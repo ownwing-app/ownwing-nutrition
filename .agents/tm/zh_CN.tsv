@@ -14,6 +14,7 @@
 2zscqltc	食谱
 33aorug6	已将 {kcal} {unit} 加回今天的目标。
 35vsxecm	身高与围度
+365s5lj4	回答几个关于你和你的目标的问题，Nutrition 就会算出你的热量和宏量营养素。你随时可以修改。
 36nn27nl	返回 OwnWing
 3bhoxlnj	照片
 3c4dslrm	重试
@@ -122,6 +123,7 @@ cmabc5lb	开启
 cmpnonbj	千克
 cswyvzda	使用此目标
 ctbj7fo3	矿物质
+ctp4drgy	起点：告诉 Nutrition 你的信息，以获取你自己的方案。
 cue7kyps	保存
 cwzuuge6	平均常量营养素
 czqt6cyz	{n, plural, other {# 种食物}}
@@ -268,6 +270,7 @@ o2ia6g75	返回
 o3bl57bm	没有 Nutrition 的访问权限
 oeetfflu	你从标签或手动创建的食物。AI 应用也可以根据标签照片为你添加。
 oh6xvdku	常量营养素及更多（可选）
+ok2lur4w	所有内容都保存在你服务器上自己的 Nutrition 文件夹里，存于一个 SQLite 文件中，照片也放在旁边。
 oryl2o6c	方式
 os354egy	午餐
 osuihibx	设置
@@ -304,6 +307,7 @@ rrho6wvs	本周
 rvrlqd6u	第{n}餐
 ryuxqtdd	生酮
 s6cqjeep	煮好后称锅的重量，以便按克记录：失去或吸收的水分会改变每克所含的内容。
+sblghgo3	只保存在你自己的 Nutrition 文件夹中，其他人看不到。长按一项即可删除。
 sdzopz4m	在 {n} 个已记录的日子里的日均值
 se6thr75	早餐
 skdsrr5j	该时段的体重及其趋势
