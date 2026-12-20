@@ -13,6 +13,7 @@
 2ynr5cyc	Gula
 2zscqltc	Resep
 33aorug6	{kcal} {unit} dikembalikan ke target hari ini.
+34zt5eyq	Berapa yang didapat setiap hari
 35vsxecm	Tinggi dan ukuran tubuh
 365s5lj4	Beberapa pertanyaan tentang Anda dan tujuan Anda, lalu Nutrition menghitung kalori dan makro Anda. Anda bisa mengubahnya kapan saja.
 36nn27nl	Kembali ke OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Diatur oleh Anda.
 4kfhbmrv	Selenium
 4likksli	Hapus
+4lrtamxa	Arahkan kamera ke barcode
 4myjy6ml	Omega-3
 4ncyd7ww	Berat ({unit})
 4pj2pu5q	dalam {n} hari
@@ -54,6 +56,7 @@
 5lcpcvvd	Sisa {unit}
 5qyakxny	Pelatih mulai dari rumus lalu mengikuti apa yang dicatat buku harian dan timbangan Anda, minggu demi minggu.
 5s6ittjx	Dimulai
+5sqdoiqx	sehari sekarang
 5uak6n5h	Bagaimana perasaan Anda, apa yang berbeda hari ini…
 5uefga3s	Foto makanannya
 5yaabcri	„Apa yang sebaiknya saya makan malam ini agar mencapai protein saya?”
@@ -63,6 +66,7 @@
 62qxp5m3	Puasa selesai
 635ii45l	Salin dari kemarin
 63sphuy7	Gula tambahan
+64nod3zp	Pindai lagi
 65qtz32m	Kalori dipindahkan ke setiap hari. Minggu totalnya {sum} {unit}: pada 0, total minggu tetap sama.
 6dthvlgm	{hours} jam dari {goal} jam
 6ebjq2zz	Timbangan
@@ -87,6 +91,7 @@
 7g7kvons	Mililiter
 7j5it54m	Niasin (B3)
 7khnbpnl	Rencana
+7ogq4eb6	Target {target} {unit} per hari
 7pflgggr	Target {target} {unit}
 7qtukfsf	Anda mencapai target {hours} jam. Akhiri kapan pun Anda siap.
 7srl3krk	Pati
@@ -105,6 +110,7 @@ amnjlcmf	Pengeluaran energi Anda
 anuf4brp	Tinggi protein
 ap4mcjz6	Laki-laki
 ar3frs6e	Cari di Open Food Facts
+ayb55ssp	7 hari terakhir
 azfrabmy	Data makanan
 b6jotwsy	Proses masuk belum disiapkan
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Kalium
 bsg3e7nr	Data USDA berada di domain publik. Open Food Facts dibuat kontributornya dan dibagikan di bawah Open Database License.
 btyqd35f	Pemeriksaan mingguan
 bv5ohvtc	Setengah kilo (sekitar satu pon) seminggu adalah tempo yang kebanyakan orang bisa pertahankan.
+bwllo4xo	Batas terlampaui: {n}
 bxdn7vwy	Nutrition tidak bisa dihubungi untuk menyelesaikan masuk Anda. Coba lagi sebentar lagi.
 bzg6sqgp	Rata-rata {avg} {unit} sehari, target {target}, dari {n} hari yang dicatat
 bzlqzjx2	Sumber
 c46a5qfj	Berat target ({unit}, opsional)
+cjfljf44	Sedang dicari
 cmabc5lb	Nyala
 cmpnonbj	kg
 cswyvzda	Gunakan target ini
@@ -134,6 +142,7 @@ dbzagkok	Hapus dari favorit
 dcytfepr	Tiamin (B1)
 dfnyfn7f	Hari pemeriksaan
 dfw4baop	Belum ada yang bernama “{q}” di sini.
+dml5klbz	Kalori yang dimakan setiap hari dalam tujuh hari terakhir
 dnzkqfis	Di Claude atau aplikasi lain yang mendukung MCP, tambahkan alamat MCP OwnWing (OwnWing › Pengaturan › Aplikasi AI), masuk, dan izinkan Nutrition.
 do2tuxqu	Kilogram
 dojiknzg	Tambah foto kemajuan
@@ -159,6 +168,7 @@ fmi6ybni	Timbang
 fnvdroe7	Hari berikutnya
 fqdpw2gn	Karbo
 fqm7vctk	Satu porsi
+fwukq6nu	Membuka Progres
 fy5vqruc	Nutrition memiliki alat untuk aplikasi AI, melalui gerbang MCP OwnWing: hubungkan aplikasi AI Anda ke OwnWing sekali, lalu ajak bicara.
 g6gyhaec	Dada
 geshr2m7	Kolin
@@ -188,6 +198,7 @@ iv2rog2i	Rentetan harian
 ivvhho6o	Besok
 izge77ib	Edit
 izsie74o	Kemajuan
+j27xng6l	sehari rata-rata
 j5jn2tzs	Menghasilkan {n} porsi
 j6cgvbhh	Menit
 j6e736pr	Seng
@@ -208,6 +219,7 @@ jyjfupxw	Naikkan
 k2ryutcm	Jadwal kalori
 k35vwaka	Hapus semua di {meal}?
 k42yasre	Air per hari ({unit})
+k5sy4fu7	Target {target} {unit} · {n} hari tercatat
 kbthtj5m	Menu tersimpan
 kfsleris	Tanggal lahir
 kh56dxek	Masuk lagi
@@ -224,9 +236,11 @@ kzqycjkl	Kemarin
 l2isqfay	Air lebih sedikit
 l333vsw5	mis. Makan siang di luar
 l44cg4kl	Lemak (g)
+l4geaik6	Dari mana kalori Anda berasal
 lauwou2n	in
 lcaybtzq	Produk ini belum dikenal
 ldyz6qeq	Coba lagi lebih dekat, dengan barcode datar, tajam, dan cukup terang, atau ketik nomornya.
+lhncwp64	Makanan Anda sendiri lebih dulu, lalu Open Food Facts, hanya untuk barcode ini.
 liuwtujn	„Catat ini” dengan foto piring Anda
 ll73ssa3	Seperti tercetak di label: nilai di bawah ini untuk satu porsi ini.
 lnlxgeqt	Lemak: {pct} % dari kalori
@@ -247,6 +261,7 @@ mj7nw5lm	Makanan Anda maupun Open Food Facts tidak punya {code}. Buat dari label
 mmhpac34	Samping
 mnxq3qw7	Kalsium
 mp7oe3zb	Kalori ({unit})
+mqrohz4p	Keyakinan
 mssxgbn7	Informasi gizi
 myfraldf	Itu tidak tersimpan. Coba lagi.
 n45z3as4	Lemak tak jenuh tunggal
@@ -271,6 +286,8 @@ o3bl57bm	Tidak ada akses ke Nutrition
 oeetfflu	Makanan yang Anda buat, dari label atau secara manual. Aplikasi AI juga bisa menambahkannya, dari foto label.
 oh6xvdku	Makro dan lainnya (opsional)
 ok2lur4w	Semua ada di folder Nutrition Anda di server, dalam satu berkas SQLite, dengan foto Anda di sebelahnya.
+omszujqv	Sampai target
+oos76qjc	Rata-rata harian
 oryl2o6c	Bagaimana
 os354egy	Makan siang
 osuihibx	Pengaturan
@@ -283,6 +300,7 @@ p3iklyz6	Serat
 p46apavp	Tambahkan ke favorit
 p6jaxnrz	7 hari
 p6n63bza	Pertahankan berat badan
+p77dxbk7	Semua batas terjaga
 phn3xrmy	Dimatikan di server ini
 pipsva5m	Favorit
 po4l3xbe	Lemak tak jenuh ganda
@@ -326,6 +344,7 @@ t7lsrrtm	Tambah
 tavegjkq	Akun OwnWing Anda belum menyertakan Nutrition. Mintalah kepada pengelola OwnWing untuk memberikannya.
 tg5exvl3	Protein (g)
 tkrwn3we	Atur tujuan Anda
+tl736wyw	Melebihi target
 tmojr4dy	Nutrition belum terhubung ke OwnWing. Siapa pun yang menjalankannya bisa menyelesaikan pengaturannya.
 tn3xh6nz	Tren memperhalus naik turun harian
 tpbvc23y	Olahraga
@@ -363,6 +382,7 @@ wcnqrarq	Perubahannya dibatasi 300 per minggu, agar berjalan perlahan.
 wgeqdqfj	Sangat aktif (6–7 hari seminggu)
 wgp2k4df	Biarkan pelatih menyesuaikan kalori saya setiap minggu
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	{met} dari {n} target tercapai
 wsaxnlcb	Pon
 wubowneo	Magnesium
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Baca barcode
 yxvrcyyt	Setiap minggu
 z2onwunp	Berat matang (g, opsional)
 z7sfxuug	Mulai puasa
+zb5f4ail	Kamera tidak tersedia di sini: ketik nomornya di bawah.
 zj4ydndo	Mati
 zls23wvl	Camilan
 zpig3nsn	Natrium

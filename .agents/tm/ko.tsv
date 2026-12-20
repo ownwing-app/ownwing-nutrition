@@ -13,6 +13,7 @@
 2ynr5cyc	당류
 2zscqltc	레시피
 33aorug6	{kcal} {unit}을 오늘 목표에 다시 더했습니다.
+34zt5eyq	날마다 섭취한 양
 35vsxecm	키와 측정값
 365s5lj4	나에 대한 몇 가지 질문과 목표를 답하면 Nutrition이 칼로리와 다량영양소를 계산합니다. 언제든지 바꿀 수 있습니다.
 36nn27nl	OwnWing으로 돌아가기
@@ -35,6 +36,7 @@
 4an6wnvo	직접 설정함.
 4kfhbmrv	셀레늄
 4likksli	삭제
+4lrtamxa	카메라를 바코드에 맞추세요
 4myjy6ml	오메가-3
 4ncyd7ww	체중 ({unit})
 4pj2pu5q	{n}일 후
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} 남음
 5qyakxny	코치는 공식에서 시작해, 일기와 체중계가 알려 주는 내용을 주 단위로 따라갑니다.
 5s6ittjx	시작됨
+5sqdoiqx	현재 하루 기준
 5uak6n5h	오늘의 컨디션과 평소와 달랐던 점…
 5uefga3s	식사 사진
 5yaabcri	“단백질 목표를 채우려면 오늘 저녁에 무엇을 먹어야 할까?”
@@ -63,6 +66,7 @@
 62qxp5m3	단식 완료
 635ii45l	전날에서 복사
 63sphuy7	첨가당
+64nod3zp	다른 것 스캔
 65qtz32m	칼로리를 날마다 옮깁니다. 주간 합계는 {sum} {unit}입니다. 0이면 주간 합계는 그대로 유지됩니다.
 6dthvlgm	{goal}시간 중 {hours}시간
 6ebjq2zz	체중계
@@ -87,6 +91,7 @@
 7g7kvons	밀리리터
 7j5it54m	나이아신 (B3)
 7khnbpnl	계획
+7ogq4eb6	하루 목표 {target} {unit}
 7pflgggr	목표 {target} {unit}
 7qtukfsf	{hours}시간 목표를 달성했습니다. 준비되면 단식을 끝내세요.
 7srl3krk	전분
@@ -105,6 +110,7 @@ amnjlcmf	나의 소비량
 anuf4brp	고단백
 ap4mcjz6	남성
 ar3frs6e	Open Food Facts 검색
+ayb55ssp	최근 7일
 azfrabmy	음식 데이터
 b6jotwsy	로그인이 설정되지 않았습니다
 b6zxsus5	인
@@ -115,10 +121,12 @@ bp2ttx7w	칼륨
 bsg3e7nr	USDA 데이터는 퍼블릭 도메인입니다. Open Food Facts는 기여자들이 만들며 Open Database License에 따라 공유됩니다.
 btyqd35f	주간 점검
 bv5ohvtc	주당 0.5 kg (약 1 파운드)은 대부분 사람들이 지키는 속도입니다.
+bwllo4xo	넘긴 한도: {n}
 bxdn7vwy	Nutrition이 로그인을 마무리하기 위해 연결할 수 없습니다. 잠시 후 다시 시도하세요.
 bzg6sqgp	기록한 {n}일 동안 하루 평균 {avg} {unit}, 목표 {target}
 bzlqzjx2	출처
 c46a5qfj	목표 체중 ({unit}, 선택)
+cjfljf44	조회 중
 cmabc5lb	켬
 cmpnonbj	kg
 cswyvzda	이 목표 사용
@@ -134,6 +142,7 @@ dbzagkok	즐겨찾기에서 제거
 dcytfepr	티아민 (B1)
 dfnyfn7f	점검 요일
 dfw4baop	여기에 “{q}”라는 항목이 아직 없습니다.
+dml5klbz	지난 7일 동안 날마다 섭취한 칼로리
 dnzkqfis	Claude 또는 MCP를 지원하는 다른 앱에서 OwnWing의 MCP 주소(OwnWing › 설정 › AI 앱)를 추가하고, 로그인한 뒤 Nutrition을 허용하세요.
 do2tuxqu	킬로그램
 dojiknzg	진행 사진 추가
@@ -159,6 +168,7 @@ fmi6ybni	체중 재기
 fnvdroe7	다음 날
 fqdpw2gn	탄수화물
 fqm7vctk	1인분
+fwukq6nu	Progress 열기
 fy5vqruc	Nutrition은 OwnWing의 MCP 게이트웨이를 통해 AI 앱을 위한 도구를 제공합니다. AI 앱을 OwnWing에 한 번 연결한 뒤 대화하세요.
 g6gyhaec	가슴
 geshr2m7	콜린
@@ -188,6 +198,7 @@ iv2rog2i	연속 일수
 ivvhho6o	내일
 izge77ib	편집
 izsie74o	진행
+j27xng6l	하루 평균
 j5jn2tzs	{n}인분
 j6cgvbhh	분
 j6e736pr	아연
@@ -208,6 +219,7 @@ jyjfupxw	증량
 k2ryutcm	칼로리 일정
 k35vwaka	{meal}의 모든 항목을 삭제할까요?
 k42yasre	하루 물 ({unit})
+k5sy4fu7	목표 {target} {unit} · {n}일 기록됨
 kbthtj5m	저장된 식사
 kfsleris	생년월일
 kh56dxek	다시 로그인
@@ -224,9 +236,11 @@ kzqycjkl	어제
 l2isqfay	물 줄이기
 l333vsw5	예: 외식 점심
 l44cg4kl	지방 (g)
+l4geaik6	칼로리의 출처
 lauwou2n	in
 lcaybtzq	이 제품은 아직 알려지지 않았습니다
 ldyz6qeq	바코드를 평평하고 선명하게, 밝은 곳에서 더 가까이 찍어 다시 시도하거나 번호를 입력하세요.
+lhncwp64	먼저 내 음식에서 찾고, 그다음 Open Food Facts에서 이 바코드만 조회합니다.
 liuwtujn	접시 사진과 함께 “이거 기록해 줘”
 ll73ssa3	라벨에 적힌 대로: 아래 값은 이 1회 분량 기준입니다.
 lnlxgeqt	지방: 칼로리의 {pct} %
@@ -247,6 +261,7 @@ mj7nw5lm	나의 음식과 Open Food Facts 모두에 {code} 코드가 없습니�
 mmhpac34	측면
 mnxq3qw7	칼슘
 mp7oe3zb	칼로리 ({unit})
+mqrohz4p	신뢰도
 mssxgbn7	영양 정보
 myfraldf	저장되지 않았습니다. 다시 시도하세요.
 n45z3as4	단일불포화지방
@@ -271,6 +286,8 @@ o3bl57bm	Nutrition 접근 권한 없음
 oeetfflu	라벨이나 직접 만든 음식입니다. AI 앱도 라벨 사진으로 추가할 수 있습니다.
 oh6xvdku	다량영양소 등 (선택)
 ok2lur4w	모든 것은 서버의 나만의 Nutrition 폴더에 SQLite 파일 하나로, 사진과 함께 들어 있습니다.
+omszujqv	목표까지
+oos76qjc	일일 평균
 oryl2o6c	방법
 os354egy	점심
 osuihibx	설정
@@ -283,6 +300,7 @@ p3iklyz6	식이섬유
 p46apavp	즐겨찾기에 추가
 p6jaxnrz	7일
 p6n63bza	체중 유지
+p77dxbk7	모든 한도 지킴
 phn3xrmy	이 서버에서 꺼져 있음
 pipsva5m	즐겨찾기
 po4l3xbe	다중불포화지방
@@ -326,6 +344,7 @@ t7lsrrtm	추가
 tavegjkq	당신의 OwnWing 계정에는 아직 Nutrition이 포함되어 있지 않습니다. OwnWing을 운영하는 분에게 추가를 요청하세요.
 tg5exvl3	단백질 (g)
 tkrwn3we	목표 설정
+tl736wyw	목표 초과
 tmojr4dy	Nutrition은 아직 OwnWing에 연결되지 않았습니다. 운영자가 설정을 마칠 수 있습니다.
 tn3xh6nz	추세는 날마다의 변동을 부드럽게 합니다
 tpbvc23y	운동
@@ -362,6 +381,7 @@ wcnqrarq	변화는 주당 300으로 제한해 부드럽게 진행합니다.
 wgeqdqfj	매우 활동적 (주 6–7일)
 wgp2k4df	코치가 매주 칼로리를 조정하게 하기
 wk6qk545	킬로줄 (kJ)
+wrwnb4nz	목표 {n}개 중 {met}개 달성
 wsaxnlcb	파운드
 wubowneo	마그네슘
 wubzyms5	cm
@@ -396,6 +416,7 @@ ytsrfpc6	바코드 읽기
 yxvrcyyt	매주
 z2onwunp	조리 후 무게 (g, 선택)
 z7sfxuug	단식 시작
+zb5f4ail	이 기기에서는 카메라를 쓸 수 없습니다. 아래에 번호를 입력하세요.
 zj4ydndo	끔
 zls23wvl	간식
 zpig3nsn	나트륨

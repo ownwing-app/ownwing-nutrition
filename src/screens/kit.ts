@@ -27,8 +27,58 @@ export const PAGE_PADDING = { horizontal: "=if(env.sizeClass == 'regular', 28, 1
 export const column = (children: Block[], spacing: "md" | "lg" = "lg"): Block =>
   vstack([vstack(children, { spacing, align: "stretch", padding: PAGE_PADDING, maxWidth: 760, width: "fill", alignSelf: "center" })], { align: "center" });
 
+/** A window wide enough for two columns (a laptop's, a tablet on its side). */
+export const WIDE = "env.width >= 1000";
+
+/** A page that spreads to two columns in a wide window: 1,160 at most, else the 760 column. */
+export const wideColumn = (children: Block[], spacing: "md" | "lg" = "lg"): Block =>
+  vstack([vstack(children, { spacing, align: "stretch", padding: PAGE_PADDING, maxWidth: `=if(${WIDE}, 1160, 760)`, width: "fill", alignSelf: "center" })], { align: "center" });
+
+/**
+ * Two columns side by side in a wide window (`first` takes `ratio[0]` of 12), one after the other below: put what
+ * should come first on a phone in `first`.
+ */
+export function split(first: Block[], second: Block[], ratio: [number, number] = [5, 7]): Block {
+  const col = (children: Block[], span: number) => vstack(children, { spacing: "lg", align: "stretch", span: `=if(${WIDE}, ${span}, 12)` } as never);
+  return { type: "grid", columns: 12, spacing: "lg", rowSpacing: "lg", children: [col(first, ratio[0]), col(second, ratio[1])] } as Block;
+}
+
+/** Cards in a grid: two across in a wide window, one below; a block with `wide: true` takes the whole row. */
+export function tiles(children: (Block & { wide?: boolean })[]): Block {
+  return {
+    type: "grid",
+    columns: 2,
+    spacing: "lg",
+    rowSpacing: "lg",
+    // each in a bare stack, so a short card keeps its height beside a taller one
+    children: children.map(({ wide, ...b }) => vstack([b as Block], { align: "stretch", span: wide ? 2 : `=if(${WIDE}, 1, 2)` } as never)),
+  } as Block;
+}
+
 export const card = (children: Block[], props: Record<string, unknown> = {}): Block =>
   vstack(children, { spacing: "md", align: "stretch", padding: "lg", background: "surface", cornerRadius: "card", ...props });
+
+/** A card's title, an optional line under it, and an optional block at its end (a number, a button). */
+export function cardHeader(title: string, sub?: string | Expr, end?: Block): Block {
+  return hstack(
+    [
+      vstack([text(title, { style: "headline", lines: 1 }), ...(sub ? [text(sub, { style: "footnote", color: "ink2" })] : [])], { spacing: "xxs", align: "start", grow: 1 }),
+      ...(end ? [end] : []),
+    ],
+    { spacing: "md", align: "center" },
+  );
+}
+
+/** A big number with its unit and a caption, aligned to `align` (a card's headline figure). */
+export function figure(value: Expr, unit: string | Expr, caption: string | Expr, align: "start" | "end" | "center" = "start", color: Color = "ink"): Block {
+  return vstack(
+    [
+      hstack([text(value, { style: "title2", weight: "bold", monospacedDigits: true, color, lines: 1 }), text(unit, { style: "subheadline", color: "ink2", lines: 1 })], { spacing: "xxs", align: "baseline" }),
+      text(caption, { style: "caption", color: "ink2", lines: 1 }),
+    ],
+    { spacing: "xxs", align },
+  );
+}
 
 /** The person's units, as factors from the metric data and their labels. */
 export type U = { wf: number; wu: string; ef: number; eu: string; vf: number; vu: string; vstep: number; hu: "cm" | "in" };

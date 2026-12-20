@@ -30,6 +30,8 @@ export type DaySummary = {
   units: Settings["units"];
   streak: number;
   entryCount: number;
+  /** The seven days ending on this one: what was eaten (null: nothing logged) against each day's target */
+  week: { day: string; kcal: number | null; target: number }[];
 };
 
 const r1 = (v: number | undefined) => Math.round((v ?? 0) * 10) / 10;
@@ -61,6 +63,13 @@ export function daySummary(n: Nutrition, usr: string, day: string): DaySummary {
   const flags = n.dayFlags(usr, day);
   const w = n.weights(usr, day, day)[0];
   const fast = n.currentFast(usr);
+  const from = addDays(day, -6);
+  const intake = n.intakeByDay(usr, from, day);
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(from, i);
+    const kcal = d === day ? (totals.kcal ?? 0) : intake.get(d)?.nutrients.kcal;
+    return { day: d, kcal: kcal === undefined ? null : Math.round(kcal), target: d === day ? targets.kcal : targetsOn(n, usr, d, s).kcal };
+  });
   return {
     day,
     today,
@@ -79,6 +88,7 @@ export function daySummary(n: Nutrition, usr: string, day: string): DaySummary {
     units: s.units,
     streak: streak(n, usr, today),
     entryCount: entries.length,
+    week,
   };
 }
 
@@ -181,7 +191,7 @@ export function history(n: Nutrition, usr: string, from: string, to: string): Hi
 export type NutrientRow = { id: NutrientId; unit: string; group: string; amount: number | null; target: number | null; limit: boolean; pct: number | null; top: { name: string; amount: number }[] };
 
 /** Every nutrient over a range: the daily average (over the days logged), against its target, and the foods that gave most. */
-export function nutrientsReport(n: Nutrition, usr: string, from: string, to: string): { from: string; to: string; days: number; rows: NutrientRow[] } {
+export function nutrientsReport(n: Nutrition, usr: string, from: string, to: string, one?: NutrientId): { from: string; to: string; days: number; rows: NutrientRow[]; daily?: { day: string; amount: number | null }[] } {
   const entries = n.entriesBetween(usr, from, to);
   const days = new Set(entries.map((e) => e.day)).size;
   const t = targetsOn(n, usr, to);
@@ -216,7 +226,13 @@ export function nutrientsReport(n: Nutrition, usr: string, from: string, to: str
       top,
     };
   });
-  return { from, to, days, rows };
+  if (!one) return { from, to, days, rows };
+  // one nutrient's days, for its chart: what each logged day gave (null: nothing logged)
+  const perDay = new Map<string, number>();
+  for (const e of entries) perDay.set(e.day, (perDay.get(e.day) ?? 0) + (e.nutrients[one] ?? 0));
+  const daily: { day: string; amount: number | null }[] = [];
+  for (let d = from; d <= to; d = addDays(d, 1)) daily.push({ day: d, amount: perDay.has(d) ? Math.round(perDay.get(d)! * 100) / 100 : null });
+  return { from, to, days, rows, daily };
 }
 
 /** This week's check-in, as the coach would make it now (not saved). */

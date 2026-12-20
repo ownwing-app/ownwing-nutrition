@@ -13,7 +13,9 @@
 2ynr5cyc	Sukker
 2zscqltc	Opskrifter
 33aorug6	{kcal} {unit} lagt tilbage til dagens mål.
+34zt5eyq	Hvor meget hver dag gav
 35vsxecm	Højde og mål
+365s5lj4	Et par spørgsmål om dig og dine mål, og Nutrition finder ud af dine kalorier og makroer. Du kan ændre dem når som helst.
 36nn27nl	Tilbage til OwnWing
 3bhoxlnj	Foto
 3c4dslrm	Prøv igen
@@ -34,6 +36,7 @@
 4an6wnvo	Sat af dig.
 4kfhbmrv	Selen
 4likksli	Slet
+4lrtamxa	Ret kameraet mod stregkoden
 4myjy6ml	Omega-3
 4ncyd7ww	Vægt ({unit})
 4pj2pu5q	om {n} dage
@@ -53,6 +56,7 @@
 5lcpcvvd	{unit} tilbage
 5qyakxny	Coachen starter fra formlen og følger derefter det din dagbog og din vægt viser, uge for uge.
 5s6ittjx	Startet
+5sqdoiqx	pr. dag nu
 5uak6n5h	Hvordan du havde det, hvad der var anderledes i dag…
 5uefga3s	Måltidets billede
 5yaabcri	“Hvad skal jeg spise i aften for at nå mit proteinmål?”
@@ -62,6 +66,7 @@
 62qxp5m3	Faste fuldført
 635ii45l	Kopiér fra dagen før
 63sphuy7	Tilsat sukker
+64nod3zp	Skan en anden
 65qtz32m	Kalorier flyttes ind på hver dag. Ugen løber op til {sum} {unit}: ved 0 forbliver ugens total den samme.
 6dthvlgm	{hours} t af {goal} t
 6ebjq2zz	Vægt
@@ -86,6 +91,7 @@
 7g7kvons	Milliliter
 7j5it54m	Niacin (B3)
 7khnbpnl	Plan
+7ogq4eb6	Mål {target} {unit} om dagen
 7pflgggr	Mål {target} {unit}
 7qtukfsf	Du nåede dit mål på {hours} t. Bryd det, når du er klar.
 7srl3krk	Stivelse
@@ -104,6 +110,7 @@ amnjlcmf	Dit energiforbrug
 anuf4brp	Højt proteinindhold
 ap4mcjz6	Mand
 ar3frs6e	Søg i Open Food Facts
+ayb55ssp	Seneste 7 dage
 azfrabmy	Fooddata
 b6jotwsy	Login er ikke sat op
 b6zxsus5	Fosfor
@@ -114,14 +121,17 @@ bp2ttx7w	Kalium
 bsg3e7nr	USDA-data er offentligt domæne. Open Food Facts er lavet af dets bidragydere og deles under Open Database License.
 btyqd35f	Ugentligt tjek
 bv5ohvtc	Et halvt kilo (cirka et pund) om ugen er et tempo, de fleste holder.
+bwllo4xo	Grænser overskredet: {n}
 bxdn7vwy	Ernæring kunne ikke nå den for at afslutte din login. Prøv igen om et øjeblik.
 bzg6sqgp	Gennemsnit {avg} {unit} om dagen, mål {target}, over {n} loggede dage
 bzlqzjx2	Kilde
 c46a5qfj	Målvægt ({unit}, valgfri)
+cjfljf44	Slår den op
 cmabc5lb	Til
 cmpnonbj	kg
 cswyvzda	Brug dette mål
 ctbj7fo3	Mineraler
+ctp4drgy	Et udgangspunkt: fortæl Nutrition om dig, så får du dine egne.
 cue7kyps	Gem
 cwzuuge6	Gennemsnitlige makroer
 czqt6cyz	{n, plural, one {# fødevare} other {# fødevarer}}
@@ -132,6 +142,7 @@ dbzagkok	Fjern fra favoritter
 dcytfepr	Thiamin (B1)
 dfnyfn7f	Opfølgningsdag
 dfw4baop	Intet kaldet “{q}” her endnu.
+dml5klbz	Kalorier spist hver af de sidste syv dage
 dnzkqfis	I Claude eller en anden app, der taler MCP, tilføj OwnWings MCP-adresse (OwnWing › Indstillinger › AI-apps), log ind, og tillad Nutrition.
 do2tuxqu	Kilogram
 dojiknzg	Tilføj et fremskridtsfoto
@@ -157,6 +168,7 @@ fmi6ybni	Vej dig
 fnvdroe7	Næste dag
 fqdpw2gn	Kulhydrater
 fqm7vctk	En portion
+fwukq6nu	Åbner Fremskridt
 fy5vqruc	Nutrition har værktøjer til AI-apps, via OwnWings MCP-gateway: forbind din AI-app til OwnWing én gang, og tal derefter med den.
 g6gyhaec	Bryst
 geshr2m7	Cholin
@@ -186,6 +198,7 @@ iv2rog2i	Dagsrække
 ivvhho6o	I morgen
 izge77ib	Rediger
 izsie74o	Fremskridt
+j27xng6l	i gennemsnit pr. dag
 j5jn2tzs	Giver {n} portioner
 j6cgvbhh	Minutter
 j6e736pr	Zink
@@ -206,6 +219,7 @@ jyjfupxw	Tag på
 k2ryutcm	Kalorieplan
 k35vwaka	Slet alt i {meal}?
 k42yasre	Vand om dagen ({unit})
+k5sy4fu7	Mål {target} {unit} · {n} dage registreret
 kbthtj5m	Gemte måltider
 kfsleris	Fødselsdato
 kh56dxek	Log ind igen
@@ -222,9 +236,11 @@ kzqycjkl	I går
 l2isqfay	Mindre vand
 l333vsw5	f.eks. Frokost ude
 l44cg4kl	Fedt (g)
+l4geaik6	Hvor dine kalorier kom fra
 lauwou2n	in
 lcaybtzq	Dette produkt er ikke kendt endnu
 ldyz6qeq	Prøv igen tættere på, med stregkoden flad, skarp og godt belyst, eller skriv nummeret.
+lhncwp64	Dine egne fødevarer først, derefter Open Food Facts, spurgt kun for denne stregkode.
 liuwtujn	“Log det” med et billede af din tallerken
 ll73ssa3	Som angivet på etiketten: værdierne nedenfor gælder for denne portion.
 lnlxgeqt	Fedt: {pct} % af kalorierne
@@ -245,6 +261,7 @@ mj7nw5lm	Hverken dine fødevarer eller Open Food Facts har {code}. Lav det ud fr
 mmhpac34	Fra siden
 mnxq3qw7	Calcium
 mp7oe3zb	Kalorier ({unit})
+mqrohz4p	Sikkerhed
 mssxgbn7	Næringsindhold
 myfraldf	Det blev ikke gemt. Prøv igen.
 n45z3as4	Enkeltumættet fedt
@@ -268,6 +285,9 @@ o2ia6g75	Tilbage
 o3bl57bm	Ingen adgang til Nutrition
 oeetfflu	Fødevarer du har lavet, ud fra en etiket eller i hånden. En AI-app kan også tilføje dem, ud fra et billede af etiketten.
 oh6xvdku	Makroer og mere (valgfrit)
+ok2lur4w	Alt ligger i din egen Nutrition-mappe på din server, i én SQLite-fil, med dine fotos ved siden af.
+omszujqv	Op til målet
+oos76qjc	Gennemsnit pr. dag
 oryl2o6c	Hvordan
 os354egy	Frokost
 osuihibx	Indstillinger
@@ -280,6 +300,7 @@ p3iklyz6	Fibre
 p46apavp	Tilføj til favoritter
 p6jaxnrz	7 dage
 p6n63bza	Behold min vægt
+p77dxbk7	Alle grænser holdt
 phn3xrmy	Slået fra på denne server
 pipsva5m	Favoritter
 po4l3xbe	Flerumættet fedt
@@ -304,6 +325,7 @@ rrho6wvs	Denne uge
 rvrlqd6u	Måltid {n}
 ryuxqtdd	Keto
 s6cqjeep	Vej gryden efter tilberedning for at logge den pr. gram: vand, der er tabt eller optaget, ændrer hvad et gram indeholder.
+sblghgo3	Gemt i din egen Nutrition-mappe, set af ingen andre. Hold længe på en for at slette den.
 sdzopz4m	Dagligt gennemsnit over {n} loggede dage
 se6thr75	Morgenmad
 skdsrr5j	Vægt og dens tendens i perioden
@@ -322,6 +344,7 @@ t7lsrrtm	Tilføj
 tavegjkq	Din OwnWing-konto inkluderer ikke Nutrition endnu. Spørg den, der driver OwnWing, om at give dig den.
 tg5exvl3	Protein (g)
 tkrwn3we	Sæt dit mål
+tl736wyw	Over målet
 tmojr4dy	Ernæring er endnu ikke forbundet med OwnWing. Den, der driver det, kan fuldføre opsætningen.
 tn3xh6nz	Tendensen udjævner de daglige udsving
 tpbvc23y	Træning
@@ -359,6 +382,7 @@ wcnqrarq	Ændringen holdes til 300 om ugen, for at gå forsigtigt frem.
 wgeqdqfj	Meget aktiv (6–7 dage om ugen)
 wgp2k4df	Lad coachen justere mine kalorier hver uge
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	{met} af {n} mål nået
 wsaxnlcb	Pund
 wubowneo	Magnesium
 wubzyms5	cm
@@ -393,6 +417,7 @@ ytsrfpc6	Læs stregkoden
 yxvrcyyt	Hver uge
 z2onwunp	Tilberedt vægt (g, valgfri)
 z7sfxuug	Start en faste
+zb5f4ail	Kameraet er ikke tilgængeligt her: skriv nummeret nedenfor.
 zj4ydndo	Fra
 zls23wvl	Mellemmåltider
 zpig3nsn	Natrium

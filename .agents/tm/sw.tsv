@@ -13,6 +13,7 @@
 2ynr5cyc	Sukari
 2zscqltc	Mapishi
 33aorug6	{kcal} {unit} zimerudishwa kwenye lengo la leo.
+34zt5eyq	Kila siku ilitoa kiasi gani
 35vsxecm	Urefu na vipimo
 365s5lj4	Maswali machache kukuhusu na unachotaka, na Nutrition itahesabu kalori na virutubisho vyako vikuu. Unaweza kubadilisha wakati wowote.
 36nn27nl	Rudi kwa OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Umeweka wewe mwenyewe.
 4kfhbmrv	Selenium
 4likksli	Futa
+4lrtamxa	Elekeza kamera kwenye msimbopau
 4myjy6ml	Omega-3
 4ncyd7ww	Uzito ({unit})
 4pj2pu5q	ndani ya siku {n}
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} zimebaki
 5qyakxny	Kocha huanza kutoka kwenye fomula kisha hufuata unachosema shajara yako na kipimo chako cha uzito, wiki baada ya wiki.
 5s6ittjx	Imeanza
+5sqdoiqx	kwa siku sasa
 5uak6n5h	Ulivyojisikia, kilichokuwa tofauti leo…
 5uefga3s	Picha ya mlo
 5yaabcri	“Nile nini usiku wa leo ili nifikie protini yangu?”
@@ -63,6 +66,7 @@
 62qxp5m3	Kufunga kumekamilika
 635ii45l	Nakili kutoka siku iliyotangulia
 63sphuy7	Sukari iliyoongezwa
+64nod3zp	Chambua nyingine
 65qtz32m	Kalori zinahamishiwa kila siku. Wiki inajumlisha {sum} {unit}: kwa 0, jumla ya wiki inabaki vile vile.
 6dthvlgm	saa {hours} kati ya {goal} h
 6ebjq2zz	Kipimo cha uzito
@@ -87,6 +91,7 @@
 7g7kvons	Mililita
 7j5it54m	Naikotinamidi (B3)
 7khnbpnl	Mpango
+7ogq4eb6	Lengo {target} {unit} kwa siku
 7pflgggr	Lengo {target} {unit}
 7qtukfsf	Umefikia lengo lako la saa {hours}. Vunja kufunga ukiwa tayari.
 7srl3krk	Wanga mnene
@@ -105,6 +110,7 @@ amnjlcmf	Matumizi yako ya nishati
 anuf4brp	Protini nyingi
 ap4mcjz6	Mwanaume
 ar3frs6e	Tafuta Open Food Facts
+ayb55ssp	Siku 7 zilizopita
 azfrabmy	Data ya vyakula
 b6jotwsy	Kuingia hakujasanidiwa
 b6zxsus5	Fosforasi
@@ -115,10 +121,12 @@ bp2ttx7w	Potasiamu
 bsg3e7nr	Data ya USDA ni mali ya umma. Open Food Facts inatengenezwa na wachangiaji wake na kushirikiwa chini ya Open Database License.
 btyqd35f	Ukaguzi wa kila wiki
 bv5ohvtc	Nusu kilo (takriban pauni moja) kwa wiki ni kasi ambayo watu wengi huishikilia.
+bwllo4xo	Mipaka iliyovukwa: {n}
 bxdn7vwy	Nutrition haikuweza kuifikia ili kukamilisha kuingia kwako. Jaribu tena baada ya muda mfupi.
 bzg6sqgp	Wastani {avg} {unit} kwa siku, lengo {target}, katika siku {n} zilizorekodiwa
 bzlqzjx2	Chanzo
 c46a5qfj	Uzito lengwa ({unit}, si lazima)
+cjfljf44	Inatafutwa
 cmabc5lb	Imewashwa
 cmpnonbj	kg
 cswyvzda	Tumia lengo hili
@@ -134,6 +142,7 @@ dbzagkok	Ondoa kwenye vipendwa
 dcytfepr	Thiamini (B1)
 dfnyfn7f	Siku ya ukaguzi
 dfw4baop	Hakuna kinachoitwa “{q}” hapa bado.
+dml5klbz	Kalori zilizoliwa kila siku kati ya siku saba zilizopita
 dnzkqfis	Katika Claude au programu nyingine inayozungumza MCP, ongeza anwani ya MCP ya OwnWing (OwnWing › Mipangilio › Programu za AI), ingia, kisha ruhusu Nutrition.
 do2tuxqu	Kilogramu
 dojiknzg	Ongeza picha ya maendeleo
@@ -159,6 +168,7 @@ fmi6ybni	Jipime
 fnvdroe7	Siku inayofuata
 fqdpw2gn	Wanga
 fqm7vctk	Huduma moja
+fwukq6nu	Inafungua Maendeleo
 fy5vqruc	Nutrition ina zana za programu za AI, kupitia lango la MCP la OwnWing: unganisha programu yako ya AI na OwnWing mara moja, kisha zungumza nayo.
 g6gyhaec	Kifua
 geshr2m7	Kolini
@@ -188,6 +198,7 @@ iv2rog2i	Mfululizo wa siku
 ivvhho6o	Kesho
 izge77ib	Hariri
 izsie74o	Maendeleo
+j27xng6l	kwa siku wastani
 j5jn2tzs	Inatoa huduma {n}
 j6cgvbhh	Dakika
 j6e736pr	Zinki
@@ -208,6 +219,7 @@ jyjfupxw	Ongeza
 k2ryutcm	Ratiba ya kalori
 k35vwaka	Futa kila kitu kilichomo kwenye {meal}?
 k42yasre	Maji kwa siku ({unit})
+k5sy4fu7	Lengo {target} {unit} · siku {n} zimerekodiwa
 kbthtj5m	Milo iliyohifadhiwa
 kfsleris	Tarehe ya kuzaliwa
 kh56dxek	Ingia tena
@@ -224,9 +236,11 @@ kzqycjkl	Jana
 l2isqfay	Maji kidogo
 l333vsw5	k.m. Chakula cha mchana nje
 l44cg4kl	Mafuta (g)
+l4geaik6	Kalori zako zilitoka wapi
 lauwou2n	in
 lcaybtzq	Bidhaa hii bado haijulikani
 ldyz6qeq	Jaribu tena ukiwa karibu zaidi, msimbopau ukiwa tambarare, wenye ukali na mwanga wa kutosha, au andika namba yake.
+lhncwp64	Kwanza vyakula vyako, kisha Open Food Facts, iliulizwa kwa msimbopau huu pekee.
 liuwtujn	“Rekodi hii” pamoja na picha ya sahani yako
 ll73ssa3	Kama inavyoonekana kwenye lebo: thamani zilizo hapa chini ni za huduma hii.
 lnlxgeqt	Mafuta: {pct} % ya kalori
@@ -247,6 +261,7 @@ mj7nw5lm	Vyakula vyako wala Open Food Facts vina {code}. Itengeneze kutoka lebo 
 mmhpac34	Kando
 mnxq3qw7	Kalsiamu
 mp7oe3zb	Kalori ({unit})
+mqrohz4p	Uhakika
 mssxgbn7	Taarifa za lishe
 myfraldf	Haikuhifadhiwa. Jaribu tena.
 n45z3as4	Mafuta yasiyojaa moja
@@ -271,6 +286,8 @@ o3bl57bm	Hakuna ufikiaji wa Nutrition
 oeetfflu	Vyakula ulivyotengeneza, kutoka kwenye lebo au kwa mkono. Programu ya AI pia inaweza kuviongeza, kutoka picha ya lebo.
 oh6xvdku	Virutubisho vikuu na zaidi (si lazima)
 ok2lur4w	Yote yako kwenye folda yako ya Nutrition kwenye seva yako, kwenye faili moja la SQLite, pamoja na picha zako pembeni.
+omszujqv	Hadi lengo
+oos76qjc	Wastani wa kila siku
 oryl2o6c	Jinsi
 os354egy	Chakula cha mchana
 osuihibx	Mipangilio
@@ -283,6 +300,7 @@ p3iklyz6	Nyuzinyuzi
 p46apavp	Ongeza kwenye vipendwa
 p6jaxnrz	Siku 7
 p6n63bza	Dumisha uzito wangu
+p77dxbk7	Mipaka yote imezingatiwa
 phn3xrmy	Imezimwa kwenye seva hii
 pipsva5m	Vipendwa
 po4l3xbe	Mafuta yasiyojaa mengi
@@ -326,6 +344,7 @@ t7lsrrtm	Ongeza
 tavegjkq	Akaunti yako ya OwnWing bado haijumuishi Nutrition. Muulize aliyesimamia OwnWing akupe ufikiaji.
 tg5exvl3	Protini (g)
 tkrwn3we	Weka lengo lako
+tl736wyw	Zaidi ya lengo
 tmojr4dy	Nutrition bado haijaunganishwa na OwnWing. Yeyote anayeiendesha anaweza kukamilisha usanidi.
 tn3xh6nz	Mwelekeo hulainisha mabadiliko ya kila siku
 tpbvc23y	Mazoezi
@@ -363,6 +382,7 @@ wcnqrarq	Mabadiliko yamewekwa kwa 300 kwa wiki, ili kwenda kwa upole.
 wgeqdqfj	Hai sana (siku 6–7 kwa wiki)
 wgp2k4df	Acha kocha arekebishe kalori zangu kila wiki
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	{met} kati ya {n} malengo yamefikiwa
 wsaxnlcb	Paundi
 wubowneo	Magnesiamu
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Soma msimbopau
 yxvrcyyt	Kila wiki
 z2onwunp	Uzito baada ya kupika (g, si lazima)
 z7sfxuug	Anza kufunga
+zb5f4ail	Kamera haipatikani hapa: andika namba hapa chini.
 zj4ydndo	Imezimwa
 zls23wvl	Vitafunio
 zpig3nsn	Sodiamu

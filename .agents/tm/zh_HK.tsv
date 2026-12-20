@@ -13,6 +13,7 @@
 2ynr5cyc	糖
 2zscqltc	食譜
 33aorug6	{kcal} {unit} 已加回今日目標。
+34zt5eyq	每日攝取咗幾多
 35vsxecm	身高與身體量度
 365s5lj4	回答幾條關於你及你的目標的問題，Nutrition 便會計算你的熱量及營養素。你隨時可以更改。
 36nn27nl	返回 OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	由你設定。
 4kfhbmrv	硒
 4likksli	刪除
+4lrtamxa	將鏡頭對準條碼
 4myjy6ml	Omega-3
 4ncyd7ww	體重（{unit}）
 4pj2pu5q	{n} 日後
@@ -54,6 +56,7 @@
 5lcpcvvd	尚餘 {unit}
 5qyakxny	教練先以公式為起點，然後每週根據你的日記和體重計數據調整。
 5s6ittjx	開始時間
+5sqdoiqx	而家每日
 5uak6n5h	你的感受、今天有何不同…
 5uefga3s	餐點照片
 5yaabcri	「今晚應該吃什麼才能達到蛋白質目標？」
@@ -63,6 +66,7 @@
 62qxp5m3	禁食完成
 635ii45l	從前一天複製
 63sphuy7	添加糖
+64nod3zp	再掃一個
 65qtz32m	熱量會移到每一天。一週總計為 {sum} {unit}：設為 0 時，一週總量維持不變。
 6dthvlgm	{hours} 小時 / {goal} 小時
 6ebjq2zz	體重計
@@ -87,6 +91,7 @@
 7g7kvons	毫升
 7j5it54m	菸鹼酸（維他命 B3）
 7khnbpnl	計劃
+7ogq4eb6	每日目標 {target} {unit}
 7pflgggr	目標 {target} {unit}
 7qtukfsf	你已達到 {hours} 小時的目標。準備好時便可結束。
 7srl3krk	澱粉
@@ -105,6 +110,7 @@ amnjlcmf	你的消耗量
 anuf4brp	高蛋白
 ap4mcjz6	男性
 ar3frs6e	搜尋 Open Food Facts
+ayb55ssp	過去 7 天
 azfrabmy	食物資料
 b6jotwsy	登入未設定
 b6zxsus5	磷
@@ -115,10 +121,12 @@ bp2ttx7w	鉀
 bsg3e7nr	USDA 資料屬公有領域。Open Food Facts 由其貢獻者製作，並以開放資料庫授權條款（Open Database License）分享。
 btyqd35f	每週檢視
 bv5ohvtc	每週約半公斤（約一磅）是大多數人能堅持的速度。
+bwllo4xo	超標：{n}
 bxdn7vwy	Nutrition 無法連線以完成你的登入，請稍後再試。
 bzg6sqgp	過去 {n} 個有記錄的日子平均每日 {avg} {unit}，目標 {target}。
 bzlqzjx2	來源
 c46a5qfj	目標體重（{unit}，選填）
+cjfljf44	搜尋緊
 cmabc5lb	開啟
 cmpnonbj	kg
 cswyvzda	採用此目標
@@ -134,6 +142,7 @@ dbzagkok	從最愛中移除
 dcytfepr	硫胺素（維他命 B1）
 dfnyfn7f	檢視日
 dfw4baop	這裡暫時沒有名為「{q}」的項目。
+dml5klbz	過去七日每日攝取嘅熱量
 dnzkqfis	在 Claude 或其他支援 MCP 的應用程式中，加入 OwnWing 的 MCP 地址（OwnWing › 設定 › AI 應用程式），登入，並允許 Nutrition。
 do2tuxqu	公斤
 dojiknzg	新增進度相片
@@ -159,6 +168,7 @@ fmi6ybni	量體重
 fnvdroe7	下一日
 fqdpw2gn	碳水
 fqm7vctk	一份
+fwukq6nu	開啟「進度」
 fy5vqruc	Nutrition 透過 OwnWing 的 MCP 閘道為 AI 應用程式提供工具：將你的 AI 應用程式連接至 OwnWing 一次，然後與它對話即可。
 g6gyhaec	胸圍
 geshr2m7	膽鹼
@@ -188,6 +198,7 @@ iv2rog2i	連續天數
 ivvhho6o	聽日
 izge77ib	編輯
 izsie74o	進度
+j27xng6l	平均每日
 j5jn2tzs	可做 {n} 份
 j6cgvbhh	分鐘
 j6e736pr	鋅
@@ -208,6 +219,7 @@ jyjfupxw	增重
 k2ryutcm	熱量時間表
 k35vwaka	刪除 {meal} 內的所有項目？
 k42yasre	每日水量（{unit}）
+k5sy4fu7	目標 {target} {unit} · 已記錄 {n} 日
 kbthtj5m	已儲存的餐點
 kfsleris	出生日期
 kh56dxek	重新登入
@@ -224,9 +236,11 @@ kzqycjkl	昨天
 l2isqfay	水分較少
 l333vsw5	例如：外出午餐
 l44cg4kl	脂肪（克）
+l4geaik6	你攝取嘅熱量來自邊度
 lauwou2n	in
 lcaybtzq	尚未認識此產品
 ldyz6qeq	請再靠近一點重試，條碼要平放、清晰、光線充足，或輸入其號碼。
+lhncwp64	先搵你自己嘅食物，再只為呢個條碼向 Open Food Facts 查詢。
 liuwtujn	附上餐盤照片，說「記錄這個」
 ll73ssa3	按標籤所示：以下數值為此份量。
 lnlxgeqt	脂肪：佔熱量 {pct} %
@@ -247,6 +261,7 @@ mj7nw5lm	你的食物和 Open Food Facts 都沒有 {code}。請根據其營養�
 mmhpac34	側面
 mnxq3qw7	鈣
 mp7oe3zb	熱量（{unit}）
+mqrohz4p	可信度
 mssxgbn7	營養資料
 myfraldf	未能儲存。請再試一次。
 n45z3as4	單元不飽和脂肪
@@ -271,6 +286,8 @@ o3bl57bm	無法存取 Nutrition
 oeetfflu	你自行建立的食物，可從標籤或手動輸入。AI 應用程式也可以從標籤相片加入。
 oh6xvdku	常量營養素及其他（選填）
 ok2lur4w	所有內容都在你伺服器上自己的 Nutrition 資料夾內，存於一個 SQLite 檔案中，相片置於旁邊。
+omszujqv	未超過目標
+oos76qjc	每日平均
 oryl2o6c	方式
 os354egy	午餐
 osuihibx	設定
@@ -283,6 +300,7 @@ p3iklyz6	膳食纖維
 p46apavp	加入收藏
 p6jaxnrz	7 天
 p6n63bza	維持體重
+p77dxbk7	每項限制都守住了
 phn3xrmy	此伺服器已關閉
 pipsva5m	最愛
 po4l3xbe	多元不飽和脂肪
@@ -326,6 +344,7 @@ t7lsrrtm	新增
 tavegjkq	你的 OwnWing 帳戶尚未包括 Nutrition。請向管理 OwnWing 的人士索取。
 tg5exvl3	蛋白質（克）
 tkrwn3we	設定你的目標
+tl736wyw	超出目標
 tmojr4dy	Nutrition 尚未連接 OwnWing。負責營運的人可以完成設定。
 tn3xh6nz	趨勢會平滑每日的波動
 tpbvc23y	運動
@@ -363,6 +382,7 @@ wcnqrarq	變化幅度限制為每週 300，循序漸進。
 wgeqdqfj	非常活躍（每週 6–7 日）
 wgp2k4df	讓教練每週調整我的熱量
 wk6qk545	千焦耳（kJ）
+wrwnb4nz	{n} 個目標中已達成 {met} 個
 wsaxnlcb	磅
 wubowneo	鎂
 wubzyms5	厘米
@@ -397,6 +417,7 @@ ytsrfpc6	讀取條碼
 yxvrcyyt	每週
 z2onwunp	熟重（克，選填）
 z7sfxuug	開始禁食
+zb5f4ail	呢度用唔到鏡頭：請在下面輸入號碼。
 zj4ydndo	關閉
 zls23wvl	小食
 zpig3nsn	鈉

@@ -20,7 +20,7 @@ replaces: `.agents/design/features.md`.
 | The JSON API the screens read | `src/app.ts`, shapes in `contract/` |
 | The service every route, screen and tool calls; each person's database | `src/service.ts`, `src/db.ts`; sums and reports in `src/reports.ts` |
 | Targets and the coach | `src/targets.ts`, `src/expenditure.ts` |
-| The food database (USDA FoodData Central, public domain), Open Food Facts (ODbL), barcodes (zxing-wasm) | `scripts/build-catalog.ts` (`npm run catalog`), `src/foods.ts`, `src/off.ts`, `src/barcode.ts` |
+| The food database (USDA FoodData Central, public domain), Open Food Facts (ODbL), barcodes (read live by OwnWing's `scanner` block) | `scripts/build-catalog.ts` (`npm run catalog`), `src/foods.ts`, `src/off.ts`, `barcodeScreen` |
 | Fasting's live activity and its notification | `src/live.ts` (`GET /api/live`), `src/notify.ts` |
 | Its MCP server for AI apps (`nutrition_*` tools: log a meal, look a food up, the day, the week) | `src/mcp.ts`, mounted at the manifest's `mcp.path` |
 | What OwnWing's Home search finds in it | `GET /api/search` in `src/app.ts` |

@@ -13,6 +13,7 @@
 2ynr5cyc	Sucres
 2zscqltc	Receptes
 33aorug6	{kcal} {unit} tornats a l'objectiu d'avui.
+34zt5eyq	Quant va aportar cada dia
 35vsxecm	Alçada i mesures
 365s5lj4	Algunes preguntes sobre tu i el que vols, i Nutrition calcula les teves calories i macros. Ho pots canviar en qualsevol moment.
 36nn27nl	Torna a OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Fixat per tu.
 4kfhbmrv	Seleni
 4likksli	Suprimeix
+4lrtamxa	Apunta la càmera al codi de barres
 4myjy6ml	Omega-3
 4ncyd7ww	Pes ({unit})
 4pj2pu5q	d'aquí a {n} dies
@@ -54,6 +56,7 @@
 5lcpcvvd	Queden {unit}
 5qyakxny	L'entrenador parteix de la fórmula i després segueix el que diuen el diari i la bàscula, setmana a setmana.
 5s6ittjx	Començat
+5sqdoiqx	al dia ara
 5uak6n5h	Com t'has sentit, què ha estat diferent avui…
 5uefga3s	La foto de l'àpat
 5yaabcri	“Què hauria de menjar aquesta nit per arribar a la meva proteïna?”
@@ -63,6 +66,7 @@
 62qxp5m3	Dejuni completat
 635ii45l	Copia del dia anterior
 63sphuy7	Sucres afegits
+64nod3zp	Escaneja'n un altre
 65qtz32m	Les calories es mouen a cada dia. La setmana suma {sum} {unit}: amb 0, el total setmanal es manté igual.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Bàscula
@@ -87,6 +91,7 @@
 7g7kvons	Mil·lilitres
 7j5it54m	Niacina (B3)
 7khnbpnl	Pla
+7ogq4eb6	Objectiu {target} {unit} al dia
 7pflgggr	Objectiu {target} {unit}
 7qtukfsf	Heu assolit el vostre objectiu de {hours} h. Trenqueu-lo quan vulgueu.
 7srl3krk	Midó
@@ -105,6 +110,7 @@ amnjlcmf	La teva despesa
 anuf4brp	Alt en proteïna
 ap4mcjz6	Home
 ar3frs6e	Cerca a Open Food Facts
+ayb55ssp	Últims 7 dies
 azfrabmy	Dades dels aliments
 b6jotwsy	La sessió no està configurada
 b6zxsus5	Fòsfor
@@ -115,10 +121,12 @@ bp2ttx7w	Potassi
 bsg3e7nr	Les dades de l'USDA són de domini públic. Open Food Facts el fan els seus col·laboradors i es comparteix amb la Open Database License.
 btyqd35f	Revisió setmanal
 bv5ohvtc	Mig quilo (uns 1,1 lliures) a la setmana és un ritme que la majoria de gent aguanta.
+bwllo4xo	Límits superats: {n}
 bxdn7vwy	Nutrition no ha pogut arribar-hi per acabar d'iniciar la teva sessió. Torna-ho a provar d'aquí a un moment.
 bzg6sqgp	Mitjana de {avg} {unit} al dia, objectiu {target}, en {n} dies registrats
 bzlqzjx2	Font
 c46a5qfj	Pes objectiu ({unit}, opcional)
+cjfljf44	S'està consultant
 cmabc5lb	Activat
 cmpnonbj	kg
 cswyvzda	Usa aquest objectiu
@@ -134,6 +142,7 @@ dbzagkok	Elimina dels preferits
 dcytfepr	Tiamina (B1)
 dfnyfn7f	Dia de revisió
 dfw4baop	Encara no hi ha res que es digui «{q}».
+dml5klbz	Calories ingerides cadascun dels últims set dies
 dnzkqfis	A Claude o una altra aplicació que parli MCP, afegiu l'adreça MCP d'OwnWing (OwnWing › Configuració › Aplicacions d'IA), inicieu sessió i permeteu Nutrition.
 do2tuxqu	Quilograms
 dojiknzg	Afegeix una foto de progrés
@@ -159,6 +168,7 @@ fmi6ybni	Pesa't
 fnvdroe7	Dia següent
 fqdpw2gn	Hidrats de carboni
 fqm7vctk	Una ració
+fwukq6nu	Obre Progrés
 fy5vqruc	Nutrition té eines per a aplicacions d'IA, a través de la passarel·la MCP d'OwnWing: connecteu la vostra aplicació d'IA a OwnWing una vegada, i després parleu-hi.
 g6gyhaec	Pit
 geshr2m7	Colina
@@ -188,6 +198,7 @@ iv2rog2i	Ratxa diària
 ivvhho6o	Demà
 izge77ib	Edita
 izsie74o	Progrés
+j27xng6l	al dia de mitjana
 j5jn2tzs	Fa {n} racions
 j6cgvbhh	Minuts
 j6e736pr	Zinc
@@ -208,6 +219,7 @@ jyjfupxw	Augmentar
 k2ryutcm	Calendari de calories
 k35vwaka	Vols suprimir tot el que hi ha a {meal}?
 k42yasre	Aigua al dia ({unit})
+k5sy4fu7	Objectiu {target} {unit} · {n} dies registrats
 kbthtj5m	Àpats desats
 kfsleris	Data de naixement
 kh56dxek	Torna a iniciar la sessió
@@ -224,9 +236,11 @@ kzqycjkl	Ahir
 l2isqfay	Menys aigua
 l333vsw5	p. ex. Dinar fora
 l44cg4kl	Greix (g)
+l4geaik6	D'on venien les calories
 lauwou2n	in
 lcaybtzq	Aquest producte encara no es coneix
 ldyz6qeq	Torna-ho a provar més a prop, amb el codi de barres pla, nítid i ben il·luminat, o escriu-ne el número.
+lhncwp64	Primer els teus aliments, després Open Food Facts, només per a aquest codi de barres.
 liuwtujn	“Registra-ho” amb una foto del vostre plat
 ll73ssa3	Tal com figura a l'etiqueta: els valors següents són per a aquesta ració.
 lnlxgeqt	Greix: {pct} % de les calories
@@ -247,6 +261,7 @@ mj7nw5lm	Ni els teus aliments ni Open Food Facts tenen {code}. Fes-lo a partir d
 mmhpac34	Perfil
 mnxq3qw7	Calci
 mp7oe3zb	Calories ({unit})
+mqrohz4p	Confiança
 mssxgbn7	Informació nutricional
 myfraldf	No s'ha desat. Torneu-ho a provar.
 n45z3as4	Greixos monoinsaturats
@@ -271,6 +286,8 @@ o3bl57bm	Sense accés a Nutrition
 oeetfflu	Aliments que has fet, a partir d'una etiqueta o a mà. Una app d'IA també els pot afegir, a partir d'una foto de l'etiqueta.
 oh6xvdku	Macros i més (opcional)
 ok2lur4w	Tot és a la teva carpeta de Nutrition del teu servidor, en un sol fitxer SQLite, amb les teves fotos al costat.
+omszujqv	Fins a l'objectiu
+oos76qjc	Mitjana diària
 oryl2o6c	Com
 os354egy	Dinar
 osuihibx	Configuració
@@ -283,6 +300,7 @@ p3iklyz6	Fibra
 p46apavp	Afegeix als preferits
 p6jaxnrz	7 dies
 p6n63bza	Mantenir el pes
+p77dxbk7	Tots els límits complerts
 phn3xrmy	Desactivat en aquest servidor
 pipsva5m	Preferits
 po4l3xbe	Greixos poliinsaturats
@@ -326,6 +344,7 @@ t7lsrrtm	Afegeix
 tavegjkq	El vostre compte d'OwnWing encara no inclou Nutrition. Demaneu a qui gestiona OwnWing que us l'afegeixi.
 tg5exvl3	Proteïna (g)
 tkrwn3we	Fixa el teu objectiu
+tl736wyw	Per sobre de l'objectiu
 tmojr4dy	Nutrition encara no està connectat a OwnWing. Qui el gestiona pot acabar la configuració.
 tn3xh6nz	La tendència suavitza les oscil·lacions de cada dia
 tpbvc23y	Exercici
@@ -363,6 +382,7 @@ wcnqrarq	El canvi es limita a 300 a la setmana, per anar amb suavitat.
 wgeqdqfj	Molt actiu (6–7 dies a la setmana)
 wgp2k4df	Que l'entrenador ajusti les meves calories cada setmana
 wk6qk545	Quilojoules (kJ)
+wrwnb4nz	{met} de {n} objectius assolits
 wsaxnlcb	Lliures
 wubowneo	Magnesi
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Llegeix el codi de barres
 yxvrcyyt	Cada setmana
 z2onwunp	Pes cuit (g, opcional)
 z7sfxuug	Comença un dejuni
+zb5f4ail	La càmera no està disponible aquí: escriu el número d'a baix.
 zj4ydndo	Desactivat
 zls23wvl	Berenars
 zpig3nsn	Sodi

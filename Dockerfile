@@ -41,7 +41,6 @@ RUN npm run build
 FROM node:24.22.3-alpine
 WORKDIR /app
 COPY --from=build /src/extensions/nutrition/dist/server.js ./dist/server.js
-COPY --from=build /src/extensions/nutrition/dist/zxing_reader.wasm ./dist/zxing_reader.wasm
 COPY --from=catalog /catalog.db ./catalog.db
 COPY --from=web /src/packages/sdk/react/dist ./web
 COPY icon.svg ./icon.svg

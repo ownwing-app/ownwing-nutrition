@@ -13,6 +13,7 @@
 2ynr5cyc	糖
 2zscqltc	食谱
 33aorug6	已将 {kcal} {unit} 加回今天的目标。
+34zt5eyq	每天的贡献
 35vsxecm	身高与围度
 365s5lj4	回答几个关于你和你的目标的问题，Nutrition 就会算出你的热量和宏量营养素。你随时可以修改。
 36nn27nl	返回 OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	由你设定。
 4kfhbmrv	硒
 4likksli	删除
+4lrtamxa	将相机对准条码
 4myjy6ml	Omega-3
 4ncyd7ww	体重（{unit}）
 4pj2pu5q	{n} 天后
@@ -54,6 +56,7 @@
 5lcpcvvd	剩余 {unit}
 5qyakxny	教练从公式开始，然后每周根据你的日记和体重秤的数据进行调整。
 5s6ittjx	已开始
+5sqdoiqx	当前日均
 5uak6n5h	你的感受，今天有何不同……
 5uefga3s	餐点照片
 5yaabcri	“今晚吃什么才能达到我的蛋白质目标？”
@@ -63,6 +66,7 @@
 62qxp5m3	快速完成
 635ii45l	从前一天复制
 63sphuy7	添加糖
+64nod3zp	再扫一个
 65qtz32m	热量会在每天之间转移。整周合计为 {sum} {unit}：为 0 时，周总量保持不变。
 6dthvlgm	{hours} 小时，共 {goal} 小时
 6ebjq2zz	体重秤
@@ -87,6 +91,7 @@
 7g7kvons	毫升
 7j5it54m	烟酸（B3）
 7khnbpnl	计划
+7ogq4eb6	每日目标 {target} {unit}
 7pflgggr	目标 {target} {unit}
 7qtukfsf	你已达到 {hours} 小时的目标。准备好时可以结束。
 7srl3krk	淀粉
@@ -105,6 +110,7 @@ amnjlcmf	你的消耗量
 anuf4brp	高蛋白
 ap4mcjz6	男
 ar3frs6e	搜索 Open Food Facts
+ayb55ssp	最近 7 天
 azfrabmy	食物数据
 b6jotwsy	登录未设置
 b6zxsus5	磷
@@ -115,10 +121,12 @@ bp2ttx7w	钾
 bsg3e7nr	USDA 数据属于公共领域。Open Food Facts 由其贡献者制作，依据 Open Database License 共享。
 btyqd35f	每周检查
 bv5ohvtc	每周减重或增重半公斤（约一磅）是大多数人能坚持的节奏。
+bwllo4xo	超出的限制：{n}
 bxdn7vwy	营养功能暂时无法连接，无法完成你的登录。请稍后再试。
 bzg6sqgp	在 {n} 个已记录的日子里，日均 {avg} {unit}，目标 {target}
 bzlqzjx2	来源
 c46a5qfj	目标体重（{unit}，可选）
+cjfljf44	正在查询
 cmabc5lb	开启
 cmpnonbj	千克
 cswyvzda	使用此目标
@@ -134,6 +142,7 @@ dbzagkok	从收藏中移除
 dcytfepr	硫胺素（B1）
 dfnyfn7f	检查日
 dfw4baop	这里还没有名为“{q}”的内容。
+dml5klbz	最近七天每天摄入的热量
 dnzkqfis	在 Claude 或其他支持 MCP 的应用中，添加 OwnWing 的 MCP 地址（OwnWing › 设置 › AI 应用），登录并允许 Nutrition。
 do2tuxqu	千克
 dojiknzg	添加进度照片
@@ -159,6 +168,7 @@ fmi6ybni	称重
 fnvdroe7	下一天
 fqdpw2gn	碳水
 fqm7vctk	一份
+fwukq6nu	打开“进度”
 fy5vqruc	Nutrition 通过 OwnWing 的 MCP 网关为 AI 应用提供工具：将你的 AI 应用连接到 OwnWing 一次，然后与它对话即可。
 g6gyhaec	胸围
 geshr2m7	胆碱
@@ -188,6 +198,7 @@ iv2rog2i	连续天数
 ivvhho6o	明天
 izge77ib	编辑
 izsie74o	进度
+j27xng6l	日均
 j5jn2tzs	可做 {n} 份
 j6cgvbhh	分钟
 j6e736pr	锌
@@ -208,6 +219,7 @@ jyjfupxw	增重
 k2ryutcm	热量安排
 k35vwaka	删除{meal}中的所有内容？
 k42yasre	每日饮水（{unit}）
+k5sy4fu7	目标 {target} {unit} · 已记录 {n} 天
 kbthtj5m	已保存的餐次
 kfsleris	出生日期
 kh56dxek	重新登录
@@ -224,9 +236,11 @@ kzqycjkl	昨天
 l2isqfay	饮水较少
 l333vsw5	例如：外出午餐
 l44cg4kl	脂肪（克）
+l4geaik6	热量来源
 lauwou2n	英寸
 lcaybtzq	尚未收录此产品
 ldyz6qeq	请靠近些、保持条形码平整、清晰并光线充足后重试，或输入其编号。
+lhncwp64	先查你自己的食物，再查 Open Food Facts，仅查询此条码。
 liuwtujn	“记录这个”，附上餐盘照片
 ll73ssa3	标签上的数值：以下数据均为本份量的数值。
 lnlxgeqt	脂肪：占热量的 {pct}%
@@ -247,6 +261,7 @@ mj7nw5lm	你的食物和 Open Food Facts 中都没有 {code}。请根据其营�
 mmhpac34	侧面
 mnxq3qw7	钙
 mp7oe3zb	热量（{unit}）
+mqrohz4p	置信度
 mssxgbn7	营养成分
 myfraldf	未能保存。请重试。
 n45z3as4	单不饱和脂肪
@@ -271,6 +286,8 @@ o3bl57bm	没有 Nutrition 的访问权限
 oeetfflu	你从标签或手动创建的食物。AI 应用也可以根据标签照片为你添加。
 oh6xvdku	常量营养素及更多（可选）
 ok2lur4w	所有内容都保存在你服务器上自己的 Nutrition 文件夹里，存于一个 SQLite 文件中，照片也放在旁边。
+omszujqv	未超过目标
+oos76qjc	日均
 oryl2o6c	方式
 os354egy	午餐
 osuihibx	设置
@@ -283,6 +300,7 @@ p3iklyz6	膳食纤维
 p46apavp	添加到收藏
 p6jaxnrz	7 天
 p6n63bza	保持体重
+p77dxbk7	所有限制均已遵守
 phn3xrmy	此服务器已关闭
 pipsva5m	收藏
 po4l3xbe	多不饱和脂肪
@@ -326,6 +344,7 @@ t7lsrrtm	添加
 tavegjkq	你的 OwnWing 账户尚未包含 Nutrition。请向管理 OwnWing 的人申请开通。
 tg5exvl3	蛋白质（克）
 tkrwn3we	设定你的目标
+tl736wyw	超出目标
 tmojr4dy	营养功能尚未连接到 OwnWing。运行它的人可以完成设置。
 tn3xh6nz	趋势会平滑每日的波动
 tpbvc23y	运动
@@ -363,6 +382,7 @@ wcnqrarq	变化幅度限制在每周 300，以便平稳进行。
 wgeqdqfj	非常活跃（每周 6–7 天）
 wgp2k4df	让教练每周调整我的热量
 wk6qk545	千焦（kJ）
+wrwnb4nz	{n} 项目标中已达成 {met} 项
 wsaxnlcb	磅
 wubowneo	镁
 wubzyms5	厘米
@@ -397,6 +417,7 @@ ytsrfpc6	读取条形码
 yxvrcyyt	每周
 z2onwunp	熟重（克，可选）
 z7sfxuug	开始断食
+zb5f4ail	此处无法使用相机：请在下方输入数字。
 zj4ydndo	关闭
 zls23wvl	加餐
 zpig3nsn	钠

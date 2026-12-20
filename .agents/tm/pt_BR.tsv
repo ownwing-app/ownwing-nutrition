@@ -13,6 +13,7 @@
 2ynr5cyc	Açúcares
 2zscqltc	Receitas
 33aorug6	{kcal} {unit} devolvidos à meta de hoje.
+34zt5eyq	Quanto cada dia rendeu
 35vsxecm	Altura e medidas
 365s5lj4	Algumas perguntas sobre você e o que quer; o Nutrition calcula suas calorias e macros. Você pode mudar quando quiser.
 36nn27nl	Voltar ao OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Definido por você.
 4kfhbmrv	Selênio
 4likksli	Excluir
+4lrtamxa	Aponte a câmera para o código de barras
 4myjy6ml	Ômega-3
 4ncyd7ww	Peso ({unit})
 4pj2pu5q	em {n} dias
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} restantes
 5qyakxny	O coach parte da fórmula e depois segue o que seu diário e sua balança mostram, semana a semana.
 5s6ittjx	Iniciado
+5sqdoiqx	por dia agora
 5uak6n5h	Como você se sentiu, o que foi diferente hoje…
 5uefga3s	A foto da refeição
 5yaabcri	“O que devo comer hoje para bater minha proteína?”
@@ -63,6 +66,7 @@
 62qxp5m3	Jejum concluído
 635ii45l	Copiar do dia anterior
 63sphuy7	Açúcares adicionados
+64nod3zp	Escanear outro
 65qtz32m	As calorias são movidas para cada dia. A semana soma {sum} {unit}: com 0, o total da semana continua o mesmo.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Balança
@@ -87,6 +91,7 @@
 7g7kvons	Mililitros
 7j5it54m	Niacina (B3)
 7khnbpnl	Plano
+7ogq4eb6	Meta {target} {unit} por dia
 7pflgggr	Meta {target} {unit}
 7qtukfsf	Você atingiu sua meta de {hours} h. Quebre quando quiser.
 7srl3krk	Amido
@@ -105,6 +110,7 @@ amnjlcmf	Seu gasto
 anuf4brp	Alta proteína
 ap4mcjz6	Masculino
 ar3frs6e	Pesquisar no Open Food Facts
+ayb55ssp	Últimos 7 dias
 azfrabmy	Dados de alimentos
 b6jotwsy	Login não configurado
 b6zxsus5	Fósforo
@@ -115,10 +121,12 @@ bp2ttx7w	Potássio
 bsg3e7nr	Os dados do USDA são de domínio público. O Open Food Facts é feito por seus colaboradores e compartilhado sob a Open Database License.
 btyqd35f	Revisão semanal
 bv5ohvtc	Meio quilo (cerca de uma libra) por semana é um ritmo que a maioria das pessoas mantém.
+bwllo4xo	Limites ultrapassados: {n}
 bxdn7vwy	O Nutrition não conseguiu se conectar para concluir seu login. Tente de novo em instantes.
 bzg6sqgp	Média de {avg} {unit} por dia, meta {target}, em {n} dias registrados
 bzlqzjx2	Fonte
 c46a5qfj	Peso alvo ({unit}, opcional)
+cjfljf44	Buscando
 cmabc5lb	Ativado
 cmpnonbj	kg
 cswyvzda	Usar esta meta
@@ -134,6 +142,7 @@ dbzagkok	Remover dos favoritos
 dcytfepr	Tiamina (B1)
 dfnyfn7f	Dia de check-in
 dfw4baop	Nada chamado “{q}” aqui ainda.
+dml5klbz	Calorias consumidas em cada um dos últimos sete dias
 dnzkqfis	No Claude ou em outro app que fale MCP, adicione o endereço MCP do OwnWing (OwnWing › Configurações › Apps de IA), entre e permita o Nutrition.
 do2tuxqu	Quilogramas
 dojiknzg	Adicionar uma foto de progresso
@@ -159,6 +168,7 @@ fmi6ybni	Pesar-se
 fnvdroe7	Dia seguinte
 fqdpw2gn	Carboidratos
 fqm7vctk	Uma porção
+fwukq6nu	Abre Progresso
 fy5vqruc	O Nutrition tem ferramentas para apps de IA, pelo gateway MCP do OwnWing: conecte seu app de IA ao OwnWing uma vez e depois converse com ele.
 g6gyhaec	Peito
 geshr2m7	Colina
@@ -188,6 +198,7 @@ iv2rog2i	Sequência de dias
 ivvhho6o	Amanhã
 izge77ib	Editar
 izsie74o	Progresso
+j27xng6l	por dia, em média
 j5jn2tzs	Rende {n} porções
 j6cgvbhh	Minutos
 j6e736pr	Zinco
@@ -208,6 +219,7 @@ jyjfupxw	Ganhar
 k2ryutcm	Cronograma de calorias
 k35vwaka	Apagar tudo em {meal}?
 k42yasre	Água por dia ({unit})
+k5sy4fu7	Meta {target} {unit} · {n} dias registrados
 kbthtj5m	Refeições salvas
 kfsleris	Data de nascimento
 kh56dxek	Entrar de novo
@@ -224,9 +236,11 @@ kzqycjkl	Ontem
 l2isqfay	Menos água
 l333vsw5	ex.: Almoço fora
 l44cg4kl	Gordura (g)
+l4geaik6	De onde vieram suas calorias
 lauwou2n	in
 lcaybtzq	Este produto ainda não é conhecido
 ldyz6qeq	Tente de novo mais perto, com o código de barras plano, nítido e bem iluminado, ou digite o número.
+lhncwp64	Primeiro seus próprios alimentos, depois Open Food Facts, consultado apenas por este código de barras.
 liuwtujn	“Registre isto” com uma foto do seu prato
 ll73ssa3	Como está no rótulo: os valores abaixo são para esta porção.
 lnlxgeqt	Gordura: {pct} % das calorias
@@ -247,6 +261,7 @@ mj7nw5lm	Nem seus alimentos nem o Open Food Facts têm {code}. Crie-o a partir d
 mmhpac34	Lateral
 mnxq3qw7	Cálcio
 mp7oe3zb	Calorias ({unit})
+mqrohz4p	Confiança
 mssxgbn7	Informações nutricionais
 myfraldf	Não foi salvo. Tente de novo.
 n45z3as4	Gordura monoinsaturada
@@ -271,6 +286,8 @@ o3bl57bm	Sem acesso ao Nutrition
 oeetfflu	Alimentos que você fez, a partir de um rótulo ou à mão. Um app de IA também pode adicioná-los, a partir de uma foto do rótulo.
 oh6xvdku	Macros e mais (opcional)
 ok2lur4w	Tudo fica na sua pasta do Nutrition no seu servidor, em um único arquivo SQLite, com suas fotos ao lado.
+omszujqv	Até a meta
+oos76qjc	Média diária
 oryl2o6c	Como
 os354egy	Almoço
 osuihibx	Ajustes
@@ -283,6 +300,7 @@ p3iklyz6	Fibras
 p46apavp	Adicionar aos favoritos
 p6jaxnrz	7 dias
 p6n63bza	Manter meu peso
+p77dxbk7	Todos os limites cumpridos
 phn3xrmy	Desativado neste servidor
 pipsva5m	Favoritos
 po4l3xbe	Gordura poli-insaturada
@@ -326,6 +344,7 @@ t7lsrrtm	Adicionar
 tavegjkq	Sua conta OwnWing ainda não inclui Nutrition. Peça a quem administra o OwnWing para liberá-la para você.
 tg5exvl3	Proteína (g)
 tkrwn3we	Defina seu objetivo
+tl736wyw	Acima da meta
 tmojr4dy	O Nutrition ainda não está conectado ao OwnWing. Quem o administra pode concluir a configuração.
 tn3xh6nz	A tendência suaviza as oscilações do dia a dia
 tpbvc23y	Exercício
@@ -363,6 +382,7 @@ wcnqrarq	A mudança é limitada a 300 por semana, para ir com calma.
 wgeqdqfj	Muito ativo (6–7 dias por semana)
 wgp2k4df	Deixar o coach ajustar minhas calorias toda semana
 wk6qk545	Quilojoules (kJ)
+wrwnb4nz	{met} de {n} metas atingidas
 wsaxnlcb	Libras
 wubowneo	Magnésio
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Ler o código de barras
 yxvrcyyt	Cada semana
 z2onwunp	Peso cozido (g, opcional)
 z7sfxuug	Iniciar um jejum
+zb5f4ail	A câmera não está disponível aqui: digite o número abaixo.
 zj4ydndo	Desativado
 zls23wvl	Lanches
 zpig3nsn	Sódio

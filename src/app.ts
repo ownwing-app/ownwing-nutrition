@@ -12,7 +12,6 @@ import { serve, serveLive, type ScreenDocument } from "@ownwing/sdk/ui";
 import { webRenderer } from "@ownwing/sdk/ui/host";
 import type { Config } from "./config.js";
 import { translatorFor } from "./i18n.js";
-import { decodeBarcodes } from "./barcode.js";
 import { DB_FILE } from "./db.js";
 import { addDays } from "./expenditure.js";
 import { Catalog, type Food } from "./foods.js";
@@ -533,7 +532,8 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     const d = dayOf(c);
     const span = c.req.query("span");
     const back = span === "week" ? 6 : span === "month" ? 29 : 0;
-    return c.json(nutrientsReport(nutrition, usr(c), addDays(d, -back), d));
+    const one = c.req.query("id");
+    return c.json(nutrientsReport(nutrition, usr(c), addDays(d, -back), d, one && isNutrientId(one) ? one : undefined));
   }));
 
   app.get("/api/plan", route((c) => {
@@ -640,20 +640,13 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
   app.get("/api/ui/quick", screenOf(({ t, s, u, c }) => show(quickScreen(t, s, u, whereOf(c)))));
   app.get("/api/ui/barcode", screenOf(({ t, c }) => show(barcodeScreen(t, whereOf(c)))));
 
-  /** A barcode found (in a photo, or typed): its food, ready to log; else the form to make it from its label. */
-  const barcodeAnswer = async (t: Translator, s: ReturnType<Nutrition["settings"]>, who: string, w: Where, code: string | null) => {
-    const f = code ? await nutrition.barcode(who, code) : null;
+  /** A barcode the scanner read or the person typed: its food, ready to log; else the form to make it from its label. */
+  app.post("/api/ui/barcode/lookup", screenOf(async ({ t, s, who, c }) => {
+    const code = z.object({ code: z.string().trim().min(6).max(20) }).parse(await json(c)).code.replace(/\D/g, "");
+    const w = whereOf(c);
+    const f = code.length >= 6 ? await nutrition.barcode(who, code) : null;
     if (!f) return show(barcodeUnknown(t, w, code));
     return show(foodScreen(t, s, unitsOf(t, s), f, w, { favorite: nutrition.isFavorite(who, f.id) }));
-  };
-  app.post("/api/ui/barcode/scan", screenOf(async ({ t, s, who, c }) => {
-    const { bytes } = await photoBytes(c);
-    const codes = await decodeBarcodes(bytes);
-    return barcodeAnswer(t, s, who, whereOf(c), codes[0] ?? null);
-  }));
-  app.post("/api/ui/barcode/lookup", screenOf(async ({ t, s, who, c }) => {
-    const { code } = z.object({ code: z.string().trim().min(6).max(20) }).parse(await json(c));
-    return barcodeAnswer(t, s, who, whereOf(c), code.replace(/\D/g, ""));
   }));
 
   app.get("/api/ui/foods/new", screenOf(({ t, u, c }) => show(foodFormScreen(t, u, whereOf(c), undefined, c.req.query("barcode")?.replace(/\D/g, "").slice(0, 14) || undefined))));

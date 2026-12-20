@@ -13,6 +13,7 @@
 2ynr5cyc	Cukrūs
 2zscqltc	Receptai
 33aorug6	{kcal} {unit} grąžinta į šiandienos tikslą.
+34zt5eyq	Kiek kiekvieną dieną buvo
 35vsxecm	Ūgis ir matavimai
 365s5lj4	Keli klausimai apie jus ir tai, ko norite; Nutrition apskaičiuoja kalorijas ir makroelementus. Bet kada galite pakeisti.
 36nn27nl	Atgal į OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Nustatyta jūsų.
 4kfhbmrv	Selenas
 4likksli	Ištrinti
+4lrtamxa	Nukreipkite kamerą į brūkšninį kodą
 4myjy6ml	Omega-3
 4ncyd7ww	Svoris ({unit})
 4pj2pu5q	po {n} dienų
@@ -54,6 +56,7 @@
 5lcpcvvd	Liko {unit}
 5qyakxny	Treneris pradeda nuo formulės, o paskui seka tai, ką rodo dienoraštis ir svarstyklės, savaitė po savaitės.
 5s6ittjx	Pradėta
+5sqdoiqx	dabar per dieną
 5uak6n5h	Kaip jautėtės, kas šiandien buvo kitaip…
 5uefga3s	Valgio nuotrauka
 5yaabcri	„Ką man valgyti šįvakar, kad pasiekčiau baltymų normą?“
@@ -63,6 +66,7 @@
 62qxp5m3	Pasninkas užbaigtas
 635ii45l	Kopijuoti iš ankstesnės dienos
 63sphuy7	Pridėtas cukrus
+64nod3zp	Skenuoti kitą
 65qtz32m	Kalorijos perkeliamos į kiekvieną dieną. Savaitė susidaro {sum} {unit}: jei 0, savaitės suma lieka ta pati.
 6dthvlgm	{hours} val. iš {goal} val.
 6ebjq2zz	Svarstyklės
@@ -87,6 +91,7 @@
 7g7kvons	Mililitrai
 7j5it54m	Niacinas (B3)
 7khnbpnl	Planas
+7ogq4eb6	Tikslas {target} {unit} per dieną
 7pflgggr	Tikslas {target} {unit}
 7qtukfsf	Pasiekėte savo {hours} val. tikslą. Nutraukite, kai būsite pasiruošę.
 7srl3krk	Krakmolas
@@ -105,6 +110,7 @@ amnjlcmf	Jūsų energijos sąnaudos
 anuf4brp	Daug baltymų
 ap4mcjz6	Vyras
 ar3frs6e	Ieškoti Open Food Facts
+ayb55ssp	Paskutinės 7 dienos
 azfrabmy	Maisto duomenys
 b6jotwsy	Prisijungimas nenustatytas
 b6zxsus5	Fosforas
@@ -115,10 +121,12 @@ bp2ttx7w	Kalis
 bsg3e7nr	USDA duomenys yra viešo domeno. Open Food Facts kuria jos bendradarbiai ir platinama pagal Open Database License.
 btyqd35f	Savaitinė apžvalga
 bv5ohvtc	Pusė kilogramo (maždaug svaras) per savaitę – tempas, kurio dauguma žmonių laikosi.
+bwllo4xo	Viršyta ribų: {n}
 bxdn7vwy	Nutrition nepavyko pasiekti, kad užbaigtų prisijungimą. Bandykite po akimirkos.
 bzg6sqgp	Vidutiniškai {avg} {unit} per dieną, tikslas {target}, per {n} įrašytų dienų
 bzlqzjx2	Šaltinis
 c46a5qfj	Tikslinis svoris ({unit}, neprivaloma)
+cjfljf44	Ieškoma
 cmabc5lb	Įjungta
 cmpnonbj	kg
 cswyvzda	Naudoti šį tikslą
@@ -134,6 +142,7 @@ dbzagkok	Pašalinti iš mėgstamiausių
 dcytfepr	Tiaminas (B1)
 dfnyfn7f	Patikros diena
 dfw4baop	Čia dar nėra nieko pavadinimu „{q}“.
+dml5klbz	Kalorijos, suvalgytos kiekvieną iš paskutinių septynių dienų
 dnzkqfis	Claude ar kitoje MCP palaikančioje programoje pridėkite OwnWing MCP adresą (OwnWing › Nustatymai › DI programos), prisijunkite ir leiskite Nutrition.
 do2tuxqu	Kilogramai
 dojiknzg	Pridėti pažangos nuotrauką
@@ -159,6 +168,7 @@ fmi6ybni	Pasverti
 fnvdroe7	Kita diena
 fqdpw2gn	Angliavandeniai
 fqm7vctk	Viena porcija
+fwukq6nu	Atveria pažangą
 fy5vqruc	Nutrition turi įrankių DI programoms per OwnWing MCP vartus: vieną kartą prijunkite savo DI programą prie OwnWing, tada kalbėkitės su ja.
 g6gyhaec	Krūtinė
 geshr2m7	Cholinas
@@ -188,6 +198,7 @@ iv2rog2i	Dienų serija
 ivvhho6o	Rytoj
 izge77ib	Redaguoti
 izsie74o	Eiga
+j27xng6l	per dieną vidutiniškai
 j5jn2tzs	Gaunama {n} porcijų
 j6cgvbhh	Minutės
 j6e736pr	Cinkas
@@ -208,6 +219,7 @@ jyjfupxw	Priaugti
 k2ryutcm	Kalorijų grafikas
 k35vwaka	Ištrinti viską, esantį {meal}?
 k42yasre	Vanduo per dieną ({unit})
+k5sy4fu7	Tikslas {target} {unit} · įrašyta dienų: {n}
 kbthtj5m	Išsaugoti valgiai
 kfsleris	Gimimo data
 kh56dxek	Prisijunkite iš naujo
@@ -224,9 +236,11 @@ kzqycjkl	Vakar
 l2isqfay	Mažiau vandens
 l333vsw5	pvz., pietūs restorane
 l44cg4kl	Riebalai (g)
+l4geaik6	Iš kur atkeliavo kalorijos
 lauwou2n	in
 lcaybtzq	Šio produkto dar nežinome
 ldyz6qeq	Bandykite dar kartą arčiau, brūkšninį kodą laikydami plokščiai, aiškiai ir gerai apšviestą, arba įveskite jo numerį.
+lhncwp64	Pirmiausia jūsų maisto produktai, tada Open Food Facts, klausiama tik šio brūkšninio kodo.
 liuwtujn	„Įrašyk tai“ su lėkštės nuotrauka
 ll73ssa3	Kaip nurodyta etiketėje: toliau pateiktos vertės galioja šiai porcijai.
 lnlxgeqt	Riebalai: {pct} % kalorijų
@@ -247,6 +261,7 @@ mj7nw5lm	Nei jūsų maisto, nei Open Food Facts nėra {code}. Sukurkite jį paga
 mmhpac34	Iš šono
 mnxq3qw7	Kalcis
 mp7oe3zb	Kalorijos ({unit})
+mqrohz4p	Patikimumas
 mssxgbn7	Maistingumo duomenys
 myfraldf	Neįrašyta. Bandykite dar kartą.
 n45z3as4	Vienkartinai nesotieji riebalai
@@ -271,6 +286,8 @@ o3bl57bm	Nėra prieigos prie Nutrition
 oeetfflu	Patys pagaminti produktai, pagal etiketę arba rankiniu būdu. Ir DI programa gali juos pridėti pagal etiketės nuotrauką.
 oh6xvdku	Makroelementai ir daugiau (neprivaloma)
 ok2lur4w	Viskas yra jūsų aplanke Nutrition jūsų serveryje, viename SQLite faile, o šalia – jūsų nuotraukos.
+omszujqv	Iki tikslo
+oos76qjc	Dienos vidurkis
 oryl2o6c	Kaip
 os354egy	Pietūs
 osuihibx	Nustatymai
@@ -283,6 +300,7 @@ p3iklyz6	Skaidulinės medžiagos
 p46apavp	Pridėti prie mėgstamiausių
 p6jaxnrz	7 dienos
 p6n63bza	Išlaikyti svorį
+p77dxbk7	Visos ribos laikytasi
 phn3xrmy	Šiame serveryje išjungta
 pipsva5m	Mėgstamiausi
 po4l3xbe	Daugianesotieji riebalai
@@ -326,6 +344,7 @@ t7lsrrtm	Pridėti
 tavegjkq	Jūsų OwnWing paskyroje dar nėra Nutrition. Paprašykite to, kas valdo OwnWing, jį jums suteikti.
 tg5exvl3	Baltymai (g)
 tkrwn3we	Nustatykite tikslą
+tl736wyw	Viršyta tikslo
 tmojr4dy	Nutrition dar nėra prijungtas prie OwnWing. Tai valdantis asmuo gali baigti sąranką.
 tn3xh6nz	Tendencija sušvelnina kasdienius svyravimus
 tpbvc23y	Pratimas
@@ -363,6 +382,7 @@ wcnqrarq	Pokytis ribojamas iki 300 per savaitę, kad vyktų švelniai.
 wgeqdqfj	Labai aktyvus (6–7 dienas per savaitę)
 wgp2k4df	Leisti treneriui kas savaitę koreguoti mano kalorijas
 wk6qk545	Kilodžauliai (kJ)
+wrwnb4nz	Pasiekta tikslų: {met} iš {n}
 wsaxnlcb	Svarai
 wubowneo	Magnis
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Nuskaityti brūkšninį kodą
 yxvrcyyt	Kiekvieną savaitę
 z2onwunp	Svoris po virimo (g, neprivaloma)
 z7sfxuug	Pradėti pasninką
+zb5f4ail	Kamera čia nepasiekiama: įveskite žemiau esantį numerį.
 zj4ydndo	Išjungta
 zls23wvl	Užkandžiai
 zpig3nsn	Natris

@@ -13,6 +13,7 @@
 2ynr5cyc	Cukrok
 2zscqltc	Receptek
 33aorug6	{kcal} {unit} visszakerült a mai célhoz.
+34zt5eyq	Mennyit adott minden nap
 35vsxecm	Magasság és méretek
 365s5lj4	Néhány kérdés Önről és a céljairól, és a Nutrition kiszámolja a kalóriáit és a makrótápanyagait. Bármikor módosíthatja őket.
 36nn27nl	Vissza az OwnWingbe
@@ -35,6 +36,7 @@
 4an6wnvo	Ön állította be.
 4kfhbmrv	Szelén
 4likksli	Törlés
+4lrtamxa	Irányítsd a kamerát a vonalkódra
 4myjy6ml	Omega-3
 4ncyd7ww	Súly ({unit})
 4pj2pu5q	{n} nap múlva
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} maradt
 5qyakxny	Az edző a képletből indul, majd hetente követi, amit a naplója és a mérlege mutat.
 5s6ittjx	Elkezdve
+5sqdoiqx	most naponta
 5uak6n5h	Hogyan érezte magát, mi volt másképp ma…
 5uefga3s	Az étel fotója
 5yaabcri	„Mit egyek ma este, hogy elérjem a fehérjecélomat?”
@@ -63,6 +66,7 @@
 62qxp5m3	Böjt teljesítve
 635ii45l	Másolás az előző napról
 63sphuy7	Hozzáadott cukrok
+64nod3zp	Másik beolvasása
 65qtz32m	A kalóriák napról napra átkerülnek. A hét összesen {sum} {unit}: 0-nál a hét összege változatlan marad.
 6dthvlgm	{hours} óra / {goal} óra
 6ebjq2zz	Mérleg
@@ -87,6 +91,7 @@
 7g7kvons	Milliliter
 7j5it54m	Niacin (B3)
 7khnbpnl	Terv
+7ogq4eb6	Cél: naponta {target} {unit}
 7pflgggr	Cél: {target} {unit}
 7qtukfsf	Elérte a {hours} órás célját. Megszakíthatja, amikor készen áll.
 7srl3krk	Keményítő
@@ -105,6 +110,7 @@ amnjlcmf	Az Ön energiafelhasználása
 anuf4brp	Magas fehérjetartalmú
 ap4mcjz6	Férfi
 ar3frs6e	Keresés az Open Food Facts-ben
+ayb55ssp	Az elmúlt 7 nap
 azfrabmy	Élelmiszeradatok
 b6jotwsy	A bejelentkezés nincs beállítva
 b6zxsus5	Foszfor
@@ -115,10 +121,12 @@ bp2ttx7w	Kálium
 bsg3e7nr	Az USDA adatai közkincsek. Az Open Food Facts közreműködői készítik, és az Open Database License alatt érhető el.
 btyqd35f	Heti áttekintés
 bv5ohvtc	Heti fél kiló (nagyjából egy font) olyan tempó, amit a legtöbben tartani tudnak.
+bwllo4xo	Túllépett határértékek: {n}
 bxdn7vwy	A Nutrition nem érte el a bejelentkezés befejezéséhez. Próbálja újra kicsit később.
 bzg6sqgp	Átlag {avg} {unit} naponta, cél {target}, {n} naplózott napra
 bzlqzjx2	Forrás
 c46a5qfj	Célsúly ({unit}, nem kötelező)
+cjfljf44	Keresés folyamatban
 cmabc5lb	Be
 cmpnonbj	kg
 cswyvzda	Ezt a célt használja
@@ -134,6 +142,7 @@ dbzagkok	Eltávolítás a kedvencek közül
 dcytfepr	Tiamin (B1)
 dfnyfn7f	Ellenőrzési nap
 dfw4baop	Még nincs itt semmi „{q}” nevűt.
+dml5klbz	Az elmúlt hét nap kalóriái naponta
 dnzkqfis	A Claude-ban vagy más MCP-t beszélő alkalmazásban adja hozzá az OwnWing MCP-címét (OwnWing › Beállítások › MI-alkalmazások), jelentkezzen be, és engedélyezze a Nutrition-t.
 do2tuxqu	Kilogramm
 dojiknzg	Fejlődési fotó hozzáadása
@@ -159,6 +168,7 @@ fmi6ybni	Mérés
 fnvdroe7	Következő nap
 fqdpw2gn	Szénhidrát
 fqm7vctk	Egy adag
+fwukq6nu	Megnyitja a Haladást
 fy5vqruc	A Nutrition eszközöket kínál MI-alkalmazásoknak az OwnWing MCP-átjárón keresztül: egyszer csatlakoztassa MI-alkalmazását az OwnWing-hoz, majd beszéljen vele.
 g6gyhaec	Mellkas
 geshr2m7	Kolin
@@ -188,6 +198,7 @@ iv2rog2i	Napi sorozat
 ivvhho6o	Holnap
 izge77ib	Szerkesztés
 izsie74o	Haladás
+j27xng6l	átlagosan naponta
 j5jn2tzs	{n} adagot ad
 j6cgvbhh	Perc
 j6e736pr	Cink
@@ -208,6 +219,7 @@ jyjfupxw	Tömegnövelés
 k2ryutcm	Kalóriaterv
 k35vwaka	Törli az összes bejegyzést ebben: {meal}?
 k42yasre	Napi víz ({unit})
+k5sy4fu7	Cél: {target} {unit} · {n} nap rögzítve
 kbthtj5m	Mentett étkezések
 kfsleris	Születési dátum
 kh56dxek	Jelentkezzen be újra
@@ -224,9 +236,11 @@ kzqycjkl	Tegnap
 l2isqfay	Kevesebb víz
 l333vsw5	pl. ebéd étteremben
 l44cg4kl	Zsír (g)
+l4geaik6	Honnan származtak a kalóriáid
 lauwou2n	in
 lcaybtzq	Ez a termék még nem ismert
 ldyz6qeq	Próbálja újra közelebbről, a vonalkóddal laposan, élesen és jól megvilágítva, vagy írja be a számát.
+lhncwp64	Először a saját ételeid, majd az Open Food Facts, csak erre a vonalkódra kérdezve.
 liuwtujn	„Ezt rögzítsd” a tányérja fotójával
 ll73ssa3	A címkén feltüntetve: az alábbi értékek erre az adagra vonatkoznak.
 lnlxgeqt	Zsír: a kalóriák {pct} %-a
@@ -247,6 +261,7 @@ mj7nw5lm	Sem az Ön ételei, sem az Open Food Facts nem ismerik a {code} kódot.
 mmhpac34	Oldal
 mnxq3qw7	Kalcium
 mp7oe3zb	Kalória ({unit})
+mqrohz4p	Megbízhatóság
 mssxgbn7	Tápértékadatok
 myfraldf	Nem sikerült menteni. Próbálja újra.
 n45z3as4	Egyszeresen telítetlen zsír
@@ -271,6 +286,8 @@ o3bl57bm	Nincs hozzáférés a Nutrition-hoz
 oeetfflu	Címkéről vagy kézzel készített ételek. Egy AI-alkalmazás is hozzáadhatja őket a címke fotójából.
 oh6xvdku	Makrók és egyebek (nem kötelező)
 ok2lur4w	Minden az Ön Nutrition-mappájában van a szerveren, egyetlen SQLite-fájlban, a fotóival együtt.
+omszujqv	Célig
+oos76qjc	Napi átlag
 oryl2o6c	Hogyan
 os354egy	Ebéd
 osuihibx	Beállítások
@@ -283,6 +300,7 @@ p3iklyz6	Rost
 p46apavp	Hozzáadás a kedvencekhez
 p6jaxnrz	7 nap
 p6n63bza	Testsúly megtartása
+p77dxbk7	Minden határérték betartva
 phn3xrmy	Ezen a szerveren kikapcsolva
 pipsva5m	Kedvencek
 po4l3xbe	Többszörösen telítetlen zsír
@@ -326,6 +344,7 @@ t7lsrrtm	Hozzáadás
 tavegjkq	Az OwnWing-fiókja még nem tartalmazza a Nutrition-t. Kérje meg az OwnWing üzemeltetőjét, hogy adja hozzá.
 tg5exvl3	Fehérje (g)
 tkrwn3we	Állítsa be a célját
+tl736wyw	Célon felül
 tmojr4dy	A Nutrition még nincs összekötve az OwnWing-gel. Aki üzemelteti, be tudja fejezni a beállítást.
 tn3xh6nz	A trend simítja a napi ingadozásokat
 tpbvc23y	Edzés
@@ -363,6 +382,7 @@ wcnqrarq	A változás hetente 300-ra korlátozott, hogy lassan haladjon.
 wgeqdqfj	Nagyon aktív (heti 6–7 nap)
 wgp2k4df	Az edző hetente igazítsa a kalóriáimat
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	{n} célból {met} teljesült
 wsaxnlcb	Font
 wubowneo	Magnézium
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Vonalkód olvasása
 yxvrcyyt	Hetente
 z2onwunp	Főtt tömeg (g, nem kötelező)
 z7sfxuug	Böjt indítása
+zb5f4ail	A kamera itt nem érhető el: írd be alább a számot.
 zj4ydndo	Ki
 zls23wvl	Snackek
 zpig3nsn	Nátrium

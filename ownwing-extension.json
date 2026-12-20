@@ -2,7 +2,7 @@
   "id": "nutrition",
   "name": "Nutrition",
   "description": "Log food, calories, macros and 40 nutrients, weigh in, fast, and let the coach set your targets",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "ownwing": ">=1.0",
   "host": "nutrition",
   "service": "nutrition:3000",

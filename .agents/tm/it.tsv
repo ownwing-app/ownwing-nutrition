@@ -13,6 +13,7 @@
 2ynr5cyc	Zuccheri
 2zscqltc	Ricette
 33aorug6	{kcal} {unit} riaggiunti all'obiettivo di oggi.
+34zt5eyq	Quanto ha dato ogni giorno
 35vsxecm	Altezza e misure
 365s5lj4	Qualche domanda su di te e su ciò che vuoi, e Nutrition calcola le tue calorie e i tuoi macro. Puoi cambiarli in qualsiasi momento.
 36nn27nl	Torna a OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Impostato da te.
 4kfhbmrv	Selenio
 4likksli	Elimina
+4lrtamxa	Inquadra il codice a barre con la fotocamera
 4myjy6ml	Omega-3
 4ncyd7ww	Peso ({unit})
 4pj2pu5q	tra {n} giorni
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} rimaste
 5qyakxny	Il coach parte dalla formula e poi segue, settimana per settimana, ciò che dicono il diario e la bilancia.
 5s6ittjx	Iniziato
+5sqdoiqx	al giorno ora
 5uak6n5h	Come ti sei sentito, cosa è stato diverso oggi…
 5uefga3s	La foto del pasto
 5yaabcri	«Cosa devo mangiare stasera per raggiungere le proteine?»
@@ -63,6 +66,7 @@
 62qxp5m3	Completato rapidamente
 635ii45l	Copia dal giorno prima
 63sphuy7	Zuccheri aggiunti
+64nod3zp	Scansiona un altro
 65qtz32m	Calorie spostate su ogni giorno. La settimana somma {sum} {unit}: a 0, il totale della settimana resta invariato.
 6dthvlgm	{hours} h di {goal} h
 6ebjq2zz	Bilancia
@@ -87,6 +91,7 @@
 7g7kvons	Millilitri
 7j5it54m	Niacina (B3)
 7khnbpnl	Piano
+7ogq4eb6	Obiettivo {target} {unit} al giorno
 7pflgggr	Obiettivo {target} {unit}
 7qtukfsf	Hai raggiunto il tuo obiettivo di {hours} h. Interrompilo quando vuoi.
 7srl3krk	Amido
@@ -105,6 +110,7 @@ amnjlcmf	Il tuo dispendio
 anuf4brp	Ricco di proteine
 ap4mcjz6	Uomo
 ar3frs6e	Cerca su Open Food Facts
+ayb55ssp	Ultimi 7 giorni
 azfrabmy	Dati sugli alimenti
 b6jotwsy	L'accesso non è configurato
 b6zxsus5	Fosforo
@@ -115,10 +121,12 @@ bp2ttx7w	Potassio
 bsg3e7nr	I dati USDA sono di pubblico dominio. Open Food Facts è creato dai suoi contributori e condiviso con la Open Database License.
 btyqd35f	Controllo settimanale
 bv5ohvtc	Mezzo chilo (circa una libbra) a settimana è un ritmo che la maggior parte delle persone riesce a mantenere.
+bwllo4xo	Limiti superati: {n}
 bxdn7vwy	Nutrition non è riuscito a raggiungerlo per completare l'accesso. Riprova tra poco.
 bzg6sqgp	Media di {avg} {unit} al giorno, obiettivo {target}, su {n} giorni registrati
 bzlqzjx2	Fonte
 c46a5qfj	Peso obiettivo ({unit}, facoltativo)
+cjfljf44	Ricerca in corso
 cmabc5lb	Attivo
 cmpnonbj	kg
 cswyvzda	Usa questo obiettivo
@@ -134,6 +142,7 @@ dbzagkok	Rimuovi dai preferiti
 dcytfepr	Tiamina (B1)
 dfnyfn7f	Giorno di check-in
 dfw4baop	Nessuno chiamato “{q}” qui per ora.
+dml5klbz	Calorie mangiate in ciascuno degli ultimi sette giorni
 dnzkqfis	In Claude o in un'altra app che parla MCP, aggiungi l'indirizzo MCP di OwnWing (OwnWing › Impostazioni › App IA), accedi e consenti Nutrition.
 do2tuxqu	Chilogrammi
 dojiknzg	Aggiungi una foto dei progressi
@@ -159,6 +168,7 @@ fmi6ybni	Pesati
 fnvdroe7	Giorno successivo
 fqdpw2gn	Carboidrati
 fqm7vctk	Una porzione
+fwukq6nu	Apre Progressi
 fy5vqruc	Nutrition ha strumenti per le app IA, tramite il gateway MCP di OwnWing: collega una volta la tua app IA a OwnWing, poi parlaci.
 g6gyhaec	Petto
 geshr2m7	Colina
@@ -188,6 +198,7 @@ iv2rog2i	Serie di giorni
 ivvhho6o	Domani
 izge77ib	Modifica
 izsie74o	Avanzamento
+j27xng6l	al giorno in media
 j5jn2tzs	Fa {n} porzioni
 j6cgvbhh	Minuti
 j6e736pr	Zinco
@@ -208,6 +219,7 @@ jyjfupxw	Aumenta
 k2ryutcm	Programma delle calorie
 k35vwaka	Eliminare tutto in {meal}?
 k42yasre	Acqua al giorno ({unit})
+k5sy4fu7	Obiettivo {target} {unit} · {n} giorni registrati
 kbthtj5m	Pasti salvati
 kfsleris	Data di nascita
 kh56dxek	Accedi di nuovo
@@ -224,9 +236,11 @@ kzqycjkl	Ieri
 l2isqfay	Meno acqua
 l333vsw5	es. Pranzo fuori
 l44cg4kl	Grassi (g)
+l4geaik6	Da dove arrivavano le calorie
 lauwou2n	in
 lcaybtzq	Questo prodotto non è ancora noto
 ldyz6qeq	Riprova più vicino, con il codice a barre piatto, a fuoco e ben illuminato, oppure digita il suo numero.
+lhncwp64	Prima i tuoi alimenti, poi Open Food Facts, interrogato solo per questo codice a barre.
 liuwtujn	«Registra questo» con una foto del tuo piatto
 ll73ssa3	Come indicato sull'etichetta: i valori qui sotto si riferiscono a questa porzione.
 lnlxgeqt	Grassi: {pct} % delle calorie
@@ -247,6 +261,7 @@ mj7nw5lm	Né i tuoi alimenti né Open Food Facts hanno {code}. Crealo dalla sua 
 mmhpac34	Laterale
 mnxq3qw7	Calcio
 mp7oe3zb	Calorie ({unit})
+mqrohz4p	Affidabilità
 mssxgbn7	Informazioni nutrizionali
 myfraldf	Non è stato salvato. Riprova.
 n45z3as4	Grassi monoinsaturi
@@ -271,6 +286,8 @@ o3bl57bm	Nessun accesso a Nutrition
 oeetfflu	Alimenti che hai creato, da un'etichetta o a mano. Anche un'app IA può aggiungerli, da una foto dell'etichetta.
 oh6xvdku	Macro e altro (facoltativo)
 ok2lur4w	Tutto è nella tua cartella Nutrition sul tuo server, in un unico file SQLite, con le tue foto accanto.
+omszujqv	Fino all'obiettivo
+oos76qjc	Media giornaliera
 oryl2o6c	Come
 os354egy	Pranzo
 osuihibx	Impostazioni
@@ -283,6 +300,7 @@ p3iklyz6	Fibre
 p46apavp	Aggiungi ai preferiti
 p6jaxnrz	7 giorni
 p6n63bza	Mantieni il peso
+p77dxbk7	Tutti i limiti rispettati
 phn3xrmy	Disattivato su questo server
 pipsva5m	Preferiti
 po4l3xbe	Grassi polinsaturi
@@ -326,6 +344,7 @@ t7lsrrtm	Aggiungi
 tavegjkq	Il tuo account OwnWing non include ancora Nutrition. Chiedi a chi gestisce OwnWing di dartelo.
 tg5exvl3	Proteine (g)
 tkrwn3we	Imposta il tuo obiettivo
+tl736wyw	Sopra l'obiettivo
 tmojr4dy	Nutrition non è ancora collegato a OwnWing. Chi lo gestisce può completare la configurazione.
 tn3xh6nz	La tendenza attenua le oscillazioni di giorno in giorno
 tpbvc23y	Esercizio
@@ -363,6 +382,7 @@ wcnqrarq	La variazione è limitata a 300 a settimana, per andare piano.
 wgeqdqfj	Molto attivo (6–7 giorni a settimana)
 wgp2k4df	Lascia che il coach adatti le mie calorie ogni settimana
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	{met} obiettivi su {n} raggiunti
 wsaxnlcb	Libbre
 wubowneo	Magnesio
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Leggi il codice a barre
 yxvrcyyt	Ogni settimana
 z2onwunp	Peso cotto (g, facoltativo)
 z7sfxuug	Inizia un digiuno
+zb5f4ail	La fotocamera non è disponibile qui: digita il numero qui sotto.
 zj4ydndo	Disattivo
 zls23wvl	Spuntini
 zpig3nsn	Sodio

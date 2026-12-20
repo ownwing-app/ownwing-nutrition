@@ -186,7 +186,7 @@
   "exercise": {
     "items": [
       {
-        "id": "_5r-6pIJvgUv",
+        "id": "8x343nth71zA",
         "name": "Run",
         "minutes": 30,
         "kcal": 300,
@@ -203,7 +203,7 @@
       "name": null,
       "entries": [
         {
-          "id": "aQCis8R_5VpF",
+          "id": "_kaFSAoXjtyz",
           "day": "2026-12-20",
           "meal": "breakfast",
           "time": null,
@@ -233,7 +233,7 @@
           "note": "with cinnamon",
           "photo": null,
           "createdVia": "app",
-          "createdAt": 1797748822859
+          "createdAt": 1797794840770
         }
       ],
       "kcal": 153,
@@ -280,8 +280,8 @@
     "day": "2026-12-20"
   },
   "fast": {
-    "startedAt": 1797748822860,
-    "endsAt": 1797806422860,
+    "startedAt": 1797794840771,
+    "endsAt": 1797852440771,
     "targetHours": 16
   },
   "units": {
@@ -291,5 +291,42 @@
     "energy": "kcal"
   },
   "streak": 1,
-  "entryCount": 1
+  "entryCount": 1,
+  "week": [
+    {
+      "day": "2026-12-14",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-15",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-16",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-17",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-18",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-19",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-20",
+      "kcal": 153,
+      "target": 2000
+    }
+  ]
 }

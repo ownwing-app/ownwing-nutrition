@@ -80,6 +80,7 @@ comes either from the app's own origin (the `Origin` header, for a browser's coo
 | `units` | `settings.units` |
 | `streak` | days in a row with something logged, up to today (today not logged yet doesn't break it) |
 | `entryCount` | entries that day |
+| `week` | the seven days ending on this one, oldest first: `[{day, kcal, target}]`, `kcal` null for a day with nothing logged |
 
 An `Entry` is `{id, day, meal, time ("HH:MM" or null), name, brand, foodId, amount, unit {label, grams}, grams (the whole
 entry's weight, when known), nutrients, kcal, protein, carbs, fat, source, note, photo, createdVia, createdAt}`:
@@ -189,7 +190,8 @@ weightKg, trendKg, expenditure, waterMl, exerciseKcal}]`; `averages` `{kcal, pro
 
 `GET /api/nutrients?day=&span=day|week|month&tz=` (the day or the 7 or 30 days ending on `day`) answers `{from, to, days
 (logged), rows}`: one row per nutrient, `{id, unit, group, amount (the daily average over the days logged, null if
-none), target, limit, pct, top [{name, amount}]}`, `top` the five foods that gave most.
+none), target, limit, pct, top [{name, amount}]}`, `top` the five foods that gave most. With `id=<nutrient>` it also
+answers `daily`: `[{day, amount}]` for every day of the span, that nutrient's amount (null: nothing logged).
 
 ## Exports
 
@@ -237,8 +239,8 @@ recent, frequent, favorites, mine, recipes, meals), `/api/ui/food?id=` (`&amount
 `/api/ui/fasts`, `/api/ui/day-note`, `/api/ui/nutrients`, `/api/ui/nutrient?id=&span=`, `/api/ui/setup`,
 `/api/ui/schedule`, `/api/ui/micros`, `/api/ui/measure/new`, `/api/ui/photo/new`, `/api/ui/ai`: screen documents
 (`application/vnd.ownwing.ui+json`, packages/contracts/ui/README.md) in the person's language, built per request
-(`day`, `meal` and `tz` as above; 404 for an id that isn't there). Two screens answer a POST with the next screen:
-`/api/ui/barcode/scan` (a form with `photo`: the code read from the picture) and `/api/ui/barcode/lookup {code}` (6-20
-characters): the food ready to log, or the form to make it from its label. `GET /api/ui/events` is their event stream
+(`day`, `meal` and `tz` as above; 404 for an id that isn't there). One screen answers a POST with the next
+screen: `/api/ui/barcode/lookup {code}` (6-20 characters, the digits kept: what the barcode screen's live `scanner`
+read, or the number typed): the food ready to log, or the form to make it from its label. `GET /api/ui/events` is their event stream
 (`ready`, then `changed` for this person's diary, foods, body, settings or fast changes, and a keep-alive every 25 s).
 They read and write the routes above, so nothing here is separate data.

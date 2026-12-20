@@ -1,9 +1,9 @@
-import { act, button, chart, expr, field, form, grid, hstack, list, repeat, row, screen, section, segmented, settings as settingsList, text, vstack, when, type Action, type Block, type ScreenDocument } from "@ownwing/sdk/ui";
+import { absolute, act, button, chart, expr, field, form, grid, hstack, list, repeat, row, screen, section, segmented, settings as settingsList, shape, text, vstack, when, type Action, type Block, type ScreenDocument } from "@ownwing/sdk/ui";
 import type { Translator } from "@ownwing/sdk/i18n";
 import { NUTRIENTS, type Group, type NutrientId } from "../nutrients.js";
 import { MEASUREMENTS, type MeasurementKind, type Settings } from "../service.js";
 import { ACTIVITY, MACRO_PRESETS, type Activity, type MacroPreset } from "../targets.js";
-import { MACRO_COLOR, bar, card, column, energy, energyText, failed, fill, holes, lit, mealLabel, nutrientName, unitLabel, weightText, type U } from "./kit.js";
+import { MACRO_COLOR, WIDE, bar, card, cardHeader, column, energy, energyText, failed, figure, fill, holes, lit, mealLabel, nutrientName, split, tiles, unitLabel, weightText, wideColumn, type U } from "./kit.js";
 
 /**
  * Progress (weight and its trend, calories, the expenditure the coach learnt, the body), Nutrients (every nutrient
@@ -67,62 +67,98 @@ export function progressTab(t: Translator, u: U): Block {
       ),
     ),
   ]);
+  const loggedDays = `filter(coalesce(${H}.days, []), d => d.kcal != null)`;
+  const within = lit(t.t("nutrition.week.within", "Up to the target"));
+  const over = lit(t.t("nutrition.week.over", "Over target"));
   const calories = card([
-    text(t.t("nutrition.progress.calories", "Calories"), { style: "headline" }),
+    cardHeader(
+      t.t("nutrition.progress.calories", "Calories"),
+      fill(t.t("nutrition.progress.calories.sub", "Target {target} {unit} · {n} days logged", { ...holes("target", "n"), unit: u.eu }), { target: energyText(u, `${H}.averages.target`), n: `formatNumber(${H}.averages.loggedDays)` }),
+      figure(`=if(${H}.averages.kcal == null, '—', ${energyText(u, `${H}.averages.kcal`)})`, u.eu, t.t("nutrition.progress.calories.avg_short", "a day on average"), "end"),
+    ),
     chart({
       kind: "bar",
-      data: `=filter(coalesce(${H}.days, []), d => d.kcal != null)`,
+      data: `=flatten(map(${loggedDays}, d => [{day: d.day, v: ${energy(u, "min(d.kcal, d.target)")}, s: ${within}}, {day: d.day, v: ${energy(u, "max(0, d.kcal - d.target)")}, s: ${over}}]))`,
       x: "=item.day",
-      y: `=${energy(u, "item.kcal")}`,
+      y: "=item.v",
+      series: "=item.s",
+      stacked: true,
       xType: "date",
-      colors: ["accent"],
+      colors: ["accent", "orange"],
       height: 200,
       a11y: { label: t.t("nutrition.progress.calories.chart", "Calories eaten each day") },
     }),
-    text(
-      fill(t.t("nutrition.progress.calories.avg", "Average {avg} {unit} a day, target {target}, over {n} logged days", { ...holes("avg", "target", "n"), unit: u.eu }), {
-        avg: energyText(u, `coalesce(${H}.averages.kcal, 0)`),
-        target: energyText(u, `${H}.averages.target`),
-        n: `formatNumber(${H}.averages.loggedDays)`,
-      }),
-      { style: "footnote", color: "ink2" },
-    ),
   ]);
+  const exp = `map(filter(coalesce(${H}.days, []), d => d.expenditure != null), d => {day: d.day, v: ${energy(u, "d.expenditure")}})`;
   const expenditure = card([
-    hstack(
-      [
-        vstack([text(t.t("nutrition.progress.expenditure", "Your expenditure"), { style: "headline" }), text(t.t("nutrition.progress.expenditure.sub", "What you really burn, learnt from your diary and the scale"), { style: "caption", color: "ink2" })], { spacing: "xxs", align: "start", grow: 1 }),
-        vstack([text(`=if(${H}.expenditure == null, '—', ${energyText(u, `${H}.expenditure`)})`, { style: "title2", weight: "bold", monospacedDigits: true }), text(u.eu, { style: "caption", color: "ink2" })], { spacing: "xxs", align: "end" }),
-      ],
-      { spacing: "md", align: "center" },
+    cardHeader(
+      t.t("nutrition.progress.expenditure", "Your expenditure"),
+      t.t("nutrition.progress.expenditure.sub", "What you really burn, learnt from your diary and the scale"),
+      figure(`=if(${H}.expenditure == null, '—', ${energyText(u, `${H}.expenditure`)})`, u.eu, t.t("nutrition.progress.expenditure.now", "a day now"), "end", "orange"),
     ),
     chart({
-      kind: "line",
-      data: `=filter(coalesce(${H}.days, []), d => d.expenditure != null)`,
+      kind: "area",
+      data: `=${exp}`,
       x: "=item.day",
-      y: `=${energy(u, "item.expenditure")}`,
+      y: "=item.v",
       xType: "date",
       colors: ["orange"],
-      height: 160,
-      if: `=some(coalesce(${H}.days, []), d => d.expenditure != null)`,
+      yMin: `=floor((min(map(${exp}, p => p.v)) - 150) / 100) * 100`,
+      yMax: `=ceil((max(map(${exp}, p => p.v)) + 150) / 100) * 100`,
+      height: 170,
+      if: `=not isEmpty(${exp})`,
       a11y: { label: t.t("nutrition.progress.expenditure.chart", "Your expenditure over the period") },
     }),
     vstack(
       [
-        text(fill(t.t("nutrition.progress.confidence", "Confidence {pct}", holes("pct")), { pct: `formatNumber(coalesce(${H}.confidence, 0), {style: 'percent'})` }), { style: "footnote", color: "ink2" }),
+        hstack([text(t.t("nutrition.progress.confidence.label", "Confidence"), { style: "footnote", color: "ink2", grow: 1 }), text(`=formatNumber(coalesce(${H}.confidence, 0), {style: 'percent'})`, { style: "footnote", weight: "semibold", monospacedDigits: true })], { spacing: "sm" }),
         bar(`coalesce(${H}.confidence, 0)`, "1", "orange"),
         text(t.t("nutrition.progress.confidence.text", "It starts from a formula and trusts your data more as you log full days and weigh in: about four weeks to be sure."), { style: "caption", color: "ink3" }),
       ],
       { spacing: "xs", align: "stretch" },
     ),
   ]);
+  const kcalOf = { protein: 4, carbs: 4, fat: 9 } as const;
+  const split3 = `(coalesce(${H}.averages.protein, 0) * 4 + coalesce(${H}.averages.carbs, 0) * 4 + coalesce(${H}.averages.fat, 0) * 9)`;
   const macros = card([
-    text(t.t("nutrition.progress.macros", "Average macros"), { style: "headline" }),
+    cardHeader(t.t("nutrition.progress.macros", "Average macros"), t.t("nutrition.progress.macros.sub", "Where your calories came from")),
     hstack(
-      (["protein", "carbs", "fat"] as const).map((id) =>
-        vstack([text(`=if(${H}.averages.${id} == null, '—', formatNumber(${H}.averages.${id}) + ' g')`, { style: "title3", weight: "semibold", color: MACRO_COLOR[id], monospacedDigits: true }), text(nutrientName(t, id), { style: "caption", color: "ink2" })], { spacing: "xxs", align: "center", grow: 1 }),
-      ),
-      { spacing: "md" },
+      [
+        chart({
+          kind: "donut",
+          compact: true,
+          data: `=[${(["protein", "carbs", "fat"] as const).map((id) => `{k: ${lit(nutrientName(t, id))}, v: coalesce(${H}.averages.${id}, 0) * ${kcalOf[id]}}`).join(", ")}]`,
+          x: "=item.k",
+          y: "=item.v",
+          colors: [MACRO_COLOR.protein, MACRO_COLOR.carbs, MACRO_COLOR.fat],
+          innerRadius: 0.62,
+          width: 112,
+          height: 112,
+          if: `=${split3} > 0`,
+          a11y: { label: t.t("nutrition.food.split", "Where the calories come from") },
+        }),
+        vstack(
+          (["protein", "carbs", "fat"] as const).map((id) =>
+            hstack(
+              [
+                {
+                  type: "shape",
+                  shape: "circle",
+                  fill: MACRO_COLOR[id],
+                  width: 10,
+                  height: 10,
+                } as Block,
+                text(nutrientName(t, id), { style: "subheadline", grow: 1, lines: 1 }),
+                text(`=if(${H}.averages.${id} == null, '—', formatNumber(${H}.averages.${id}) + ' g')`, { style: "subheadline", weight: "semibold", monospacedDigits: true }),
+                text(`=if(${split3} > 0, formatNumber(coalesce(${H}.averages.${id}, 0) * ${kcalOf[id]} / ${split3}, {style: 'percent'}), '')`, { style: "footnote", color: "ink2", monospacedDigits: true, minWidth: 44, align: "end" }),
+              ],
+              { spacing: "sm", align: "center" },
+            ),
+          ),
+          { spacing: "md", align: "stretch", grow: 1 },
+        ),
+      ],
+      { spacing: "xl", align: "center" },
     ),
   ]);
   const B = "data.b";
@@ -186,18 +222,14 @@ export function progressTab(t: Translator, u: U): Block {
     type: "scroll",
     onRefresh: act.refresh(["h", "b"]),
     children: [
-      column([
-        segmentedFill("range", [
+      wideColumn([
+        { ...segmentedFill("range", [
           { value: "30", label: t.t("nutrition.range.month", "1 M") },
           { value: "90", label: t.t("nutrition.range.quarter", "3 M") },
           { value: "180", label: t.t("nutrition.range.half", "6 M") },
           { value: "365", label: t.t("nutrition.range.year", "1 Y") },
-        ]),
-        weightCard,
-        calories,
-        expenditure,
-        macros,
-        body,
+        ]), maxWidth: 520, alignSelf: "center" } as Block,
+        tiles([{ ...weightCard, wide: true }, calories, expenditure, macros, body]),
       ]),
     ],
   } as Block;
@@ -293,17 +325,22 @@ const GROUPS: { id: Group; label: (t: Translator) => string }[] = [
 
 export function nutrientsBody(t: Translator, u: U): Block {
   const N = "data.n";
+  const rows = `coalesce(${N}.rows, [])`;
+  const shown = (ids: NutrientId[]) => `filter(${rows}, r => contains(${JSON.stringify(ids)}, r.id) and (r.amount != null or r.target != null))`;
+  const macroColors = `{${(["kcal", "protein", "carbs", "fat"] as const).map((id) => `${id}: '${MACRO_COLOR[id]}'`).join(", ")}}`;
+  // one colour rule everywhere: the macros keep theirs, the rest are green, and a limit gone past is orange
+  const color = `if(r.limit and coalesce(r.pct, 0) > 100, 'orange', coalesce(get(${macroColors}, r.id), 'green'))`;
   // one template per group, repeated over the answer's rows: the document stays small whatever the number of nutrients
   const rowsOf = (ids: NutrientId[]): Block => {
     const names = `{${ids.map((id) => `${id}: ${lit(nutrientName(t, id))}`).join(", ")}}`;
     const units = `{${ids.map((id) => `${id}: ${lit(unitLabel(t, id, u))}`).join(", ")}}`;
     const name = `get(${names}, r.id)`;
     const unit = `get(${units}, r.id)`;
-    const amount = `if(r.id == 'kcal', ${energyText(u, "coalesce(r.amount, 0)")}, formatNumber(coalesce(r.amount, 0), {maxDecimals: if(coalesce(r.amount, 0) >= 10, 0, 1)}))`;
+    // nothing logged gave any (or the foods don't say): a dash, not a zero
+    const amount = `if(r.amount == null, '—', if(r.id == 'kcal', ${energyText(u, "r.amount")}, formatNumber(r.amount, {maxDecimals: if(r.amount >= 10, 0, 1)})))`;
     const target = `if(r.id == 'kcal', ${energyText(u, "r.target")}, formatNumber(r.target, {maxDecimals: 1}))`;
-    const color = "if(r.limit, if(coalesce(r.pct, 0) > 100, 'danger', 'green'), if(coalesce(r.pct, 0) >= 100, 'green', if(coalesce(r.pct, 0) >= 50, 'orange', 'red')))";
     return repeat({
-      items: `=filter(coalesce(${N}.rows, []), r => contains(${JSON.stringify(ids)}, r.id) and (r.amount != null or r.target != null))`,
+      items: `=${shown(ids)}`,
       as: "r",
       key: "=r.id",
       template: row({
@@ -313,7 +350,7 @@ export function nutrientsBody(t: Translator, u: U): Block {
               [
                 text(`=${name}`, { style: "body", grow: 1, lines: 1 }),
                 text(`=${amount} + if(r.target != null, ' / ' + ${target}, '') + ' ' + ${unit}`, { style: "subheadline", color: "ink2", monospacedDigits: true, lines: 1 }),
-                text("=if(r.pct == null, '', formatNumber(r.pct / 100, {style: 'percent'}))", { style: "subheadline", weight: "semibold", monospacedDigits: true, color: `=${color}`, minWidth: 52, align: "end", if: "=r.target != null" }),
+                text("=if(r.pct == null, '', formatNumber(r.pct / 100, {style: 'percent'}))", { style: "subheadline", weight: "semibold", monospacedDigits: true, color: `=if(r.limit and coalesce(r.pct, 0) > 100, 'orange', 'ink')`, minWidth: 48, align: "end", if: "=r.target != null" }),
               ],
               { spacing: "sm", align: "center" },
             ),
@@ -321,29 +358,73 @@ export function nutrientsBody(t: Translator, u: U): Block {
           ],
           { spacing: "xs", align: "stretch" },
         ),
+        accessory: "chevron",
         onTap: act.navigate("='/api/ui/nutrient?id=' + r.id + '&day=' + state.day + '&span=' + state.span", "sheet"),
         a11y: { label: `=${name}`, value: `=${amount} + ' ' + ${unit}` },
       }),
     });
   };
+  const group = (g: Group | Group[]) => {
+    const gs = Array.isArray(g) ? g : [g];
+    return gs.map((id) => {
+      const ids = NUTRIENTS.filter((n) => n.group === id || (id === "macro" && n.group === "energy")).map((n) => n.id);
+      return list([section([rowsOf(ids)], { header: GROUPS.find((x) => x.id === id)!.label(t) })], { style: "insetGrouped", if: `=not isEmpty(${shown(ids)})` });
+    });
+  };
+  const goals = `filter(${rows}, r => r.target != null and not r.limit and r.id != 'kcal')`;
+  const met = `len(filter(${goals}, r => coalesce(r.pct, 0) >= 100))`;
+  const overLimits = `len(filter(${rows}, r => r.limit and coalesce(r.pct, 0) > 100))`;
+  const kcal3 = `(coalesce(find(${rows}, r => r.id == 'protein').amount, 0) * 4 + coalesce(find(${rows}, r => r.id == 'carbs').amount, 0) * 4 + coalesce(find(${rows}, r => r.id == 'fat').amount, 0) * 9)`;
+  const pctOf = (id: "protein" | "carbs" | "fat", k: number) => `if(${kcal3} > 0, formatNumber(coalesce(find(${rows}, r => r.id == '${id}').amount, 0) * ${k} / ${kcal3}, {style: 'percent'}), '—')`;
+  const overview = card([
+    hstack(
+      [
+        chart({
+          kind: "donut",
+          compact: true,
+          data: `=[${(["protein", "carbs", "fat"] as const).map((id) => `{k: ${lit(nutrientName(t, id))}, v: coalesce(find(${rows}, r => r.id == '${id}').amount, 0) * ${id === "fat" ? 9 : 4}}`).join(", ")}]`,
+          x: "=item.k",
+          y: "=item.v",
+          colors: [MACRO_COLOR.protein, MACRO_COLOR.carbs, MACRO_COLOR.fat],
+          innerRadius: 0.62,
+          width: 96,
+          height: 96,
+          if: `=${kcal3} > 0`,
+          a11y: { label: t.t("nutrition.food.split", "Where the calories come from") },
+        }),
+        vstack(
+          [
+            text(fill(t.t("nutrition.nutrients.met", "{met} of {n} targets reached", holes("met", "n")), { met: `formatNumber(${met})`, n: `formatNumber(len(${goals}))` }), { style: "headline" }),
+            text(`=if(${overLimits} > 0, ${fill(t.t("nutrition.nutrients.over", "Limits gone past: {n}", holes("n")), { n: `formatNumber(${overLimits})` }).slice(1)}, ${lit(t.t("nutrition.nutrients.under", "Every limit kept"))})`, { style: "subheadline", color: `=if(${overLimits} > 0, 'orange', 'ink2')` }),
+          ],
+          { spacing: "xs", align: "start", grow: 1 },
+        ),
+      ],
+      { spacing: "lg", align: "center" },
+    ),
+    hstack(
+      (["protein", "carbs", "fat"] as const).map((id) =>
+        hstack([{ type: "shape", shape: "circle", fill: MACRO_COLOR[id], width: 8, height: 8 } as Block, text(`=${lit(nutrientName(t, id))} + ' ' + ${pctOf(id, id === "fat" ? 9 : 4)}`, { style: "footnote", color: "ink2", lines: 1 })], { spacing: "xs" }),
+      ),
+      { spacing: "lg", if: `=${kcal3} > 0` },
+    ),
+  ]);
   return {
     type: "scroll",
     onRefresh: act.refresh(["n"]),
     children: [
-      column([
-        segmentedFill("span", [
+      wideColumn([
+        { ...segmentedFill("span", [
           { value: "day", label: t.t("nutrition.span.day", "Day") },
           { value: "week", label: t.t("nutrition.span.week", "7 days") },
           { value: "month", label: t.t("nutrition.span.month", "30 days") },
-        ]),
+        ]), maxWidth: 520, alignSelf: "center" } as Block,
         text(
           `=if(state.span == 'day', formatDate(state.day, 'dateLong'), ${fill(t.t("nutrition.span.avg", "Daily average over {n} logged days", holes("n")), { n: `formatNumber(coalesce(${N}.days, 0))` }).slice(1)})`,
           { style: "footnote", color: "ink2", align: "center", width: "fill" },
         ),
-        list(
-          GROUPS.map((g) => section([rowsOf(NUTRIENTS.filter((n) => n.group === g.id || (g.id === "macro" && n.group === "energy")).map((n) => n.id))], { header: g.label(t) })),
-          { style: "insetGrouped" },
-        ),
+        overview,
+        split([...group(["macro", "carb", "fat", "mineral"])], [...group(["vitamin", "other"])], [6, 6]),
         text(t.t("nutrition.nutrients.footer", "Targets are the Daily Values unless you set your own (Plan › Nutrient targets). Saturated fat, sodium, added sugars and cholesterol are limits: stay under them."), { style: "caption", color: "ink3" }),
       ]),
     ],
@@ -358,23 +439,87 @@ export function nutrientsScreen(t: Translator, u: U, day: string): ScreenDocumen
 
 export function nutrientScreen(t: Translator, u: U, id: NutrientId, day: string, span: string): ScreenDocument {
   const unit = unitLabel(t, id, u);
+  const R = `find(coalesce(data.n.rows, []), r => r.id == ${lit(id)})`;
+  const k = id === "kcal" ? u.ef : 1;
+  const num = (v: string) => `formatNumber(round((${v}) * ${k}, 1), {maxDecimals: if((${v}) * ${k} >= 10, 0, 1)})`;
+  const color = id in MACRO_COLOR ? MACRO_COLOR[id as keyof typeof MACRO_COLOR] : "green";
+  const top = `coalesce(${R}.top, [])`;
+  const most = `max(1, coalesce(first(${top}).amount, 1))`;
   return screen({
     title: nutrientName(t, id),
-    data: { n: { url: `/api/nutrients?day=${day}&span=${encodeURIComponent(span)}` } },
-    body: list([
-      section(
-        [
-          repeat({
-            items: expr(`coalesce(find(coalesce(data.n.rows, []), r => r.id == ${lit(id)}).top, [])`),
-            key: expr("index"),
-            as: "f",
-            template: row({ title: "=f.name", value: `=formatNumber(${id === "kcal" ? `f.amount * ${u.ef}` : "f.amount"}, {maxDecimals: 1}) + ' ' + ${lit(unit)}` }),
-          }),
-        ],
-        { header: t.t("nutrition.nutrient.top", "Where it came from"), footer: `=if(isEmpty(find(coalesce(data.n.rows, []), r => r.id == ${lit(id)}).top), ${lit(t.t("nutrition.nutrient.none", "Nothing logged gave any yet."))}, ${lit(t.t("nutrition.nutrient.top.footer", "Per day, the foods that gave the most."))})` },
-      ),
-    ]),
+    state: { span: span === "month" ? "month" : "week", day },
+    data: { n: { url: `='/api/nutrients?id=${id}&day=' + state.day + '&span=' + state.span + '&tz=' + urlEncode(coalesce(env.timeZone, 'UTC'))`, on: ["changed"] } },
+    events: { url: "/api/ui/events" },
+    body: {
+      type: "scroll",
+      children: [
+        column([
+          segmentedFill("span", [
+            { value: "week", label: t.t("nutrition.span.week", "7 days") },
+            { value: "month", label: t.t("nutrition.span.month", "30 days") },
+          ]),
+          card([
+            cardHeader(
+              t.t("nutrition.nutrient.average", "Daily average"),
+              `=if(${R}.target == null, null, ${fill(t.t("nutrition.nutrient.target", "Target {target} {unit}", { ...holes("target"), unit }), { target: num(`${R}.target`) }).slice(1)})`,
+              figure(`=if(${R}.amount == null, '—', ${num(`${R}.amount`)})`, unit, `=if(${R}.pct == null, '', formatNumber(${R}.pct / 100, {style: 'percent'}))`, "end", color as never),
+            ),
+            chart({
+              kind: "bar",
+              data: `=map(coalesce(data.n.daily, []), d => {day: d.day, v: round(coalesce(d.amount, 0) * ${k}, 1)})`,
+              x: "=item.day",
+              y: "=item.v",
+              xType: "date",
+              colors: [color as never],
+              height: 180,
+              a11y: { label: t.t("nutrition.nutrient.chart", "How much each day gave") },
+            }),
+          ]),
+          list(
+            [
+              section(
+                [
+                  repeat({
+                    items: expr(top),
+                    key: expr("index"),
+                    as: "f",
+                    template: row({
+                      content: vstack(
+                        [
+                          hstack([text("=f.name", { style: "body", grow: 1, lines: 1 }), text(`=${num("f.amount")} + ' ' + ${lit(unit)}`, { style: "subheadline", color: "ink2", monospacedDigits: true })], { spacing: "sm" }),
+                          bar("f.amount", most, color as never, 5),
+                        ],
+                        { spacing: "xs", align: "stretch" },
+                      ),
+                    }),
+                  }),
+                ],
+                {
+                  header: t.t("nutrition.nutrient.top", "Where it came from"),
+                  footer: `=if(isEmpty(${top}), ${lit(t.t("nutrition.nutrient.none", "Nothing logged gave any yet."))}, ${lit(t.t("nutrition.nutrient.top.footer", "Per day, the foods that gave the most."))})`,
+                },
+              ),
+            ],
+            { style: "insetGrouped" },
+          ),
+        ]),
+      ],
+    } as Block,
   });
+}
+
+/** The macros' share of the calories as one bar in their colours (protein, carbs, fat in grams). */
+function macroSplitBar(p: string, c: string, f: string): Block {
+  const total = `max(1, (${p}) * 4 + (${c}) * 4 + (${f}) * 9)`;
+  const w = (g: string, k: number) => `=box.width * (${g}) * ${k} / ${total}` as `=${string}`;
+  return absolute(
+    [
+      shape({ shape: "rect", fill: MACRO_COLOR.protein, frame: { x: 0, y: 0, width: w(p, 4), height: 8 } }),
+      shape({ shape: "rect", fill: MACRO_COLOR.carbs, frame: { x: w(p, 4), y: 0, width: w(c, 4), height: 8 } }),
+      shape({ shape: "rect", fill: MACRO_COLOR.fat, frame: { x: `=box.width * ((${p}) * 4 + (${c}) * 4) / ${total}` as `=${string}`, y: 0, width: w(f, 9), height: 8 } }),
+    ],
+    { width: "fill", height: 8, cornerRadius: "pill", clip: true, a11y: { hidden: true } },
+  );
 }
 
 // ───── Plan: the targets, the goal, the coach, the macros
@@ -424,7 +569,8 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
     type: "scroll",
     onRefresh: act.refresh(["p"]),
     children: [
-      column([
+      wideColumn([
+        split([
         card([
           text(t.t("nutrition.plan.today", "Today's targets"), { style: "footnote", color: "ink2" }),
           hstack(
@@ -436,6 +582,7 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
             ],
             { spacing: "md", align: "center" },
           ),
+          macroSplitBar(`coalesce(${P}.targets.protein, 0)`, `coalesce(${P}.targets.carbs, 0)`, `coalesce(${P}.targets.fat, 0)`),
           text(`=${sourceText}`, { style: "footnote", color: "ink2" }),
         ]),
         when(
@@ -463,6 +610,7 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
             {},
           ),
         ),
+        ], [
         list(
           [
             section(
@@ -513,6 +661,7 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
           ],
           { style: "insetGrouped" },
         ),
+        ], [5, 7]),
       ]),
     ],
   } as Block;

@@ -13,6 +13,7 @@
 2ynr5cyc	Đường
 2zscqltc	Công thức
 33aorug6	{kcal} {unit} đã được cộng lại vào mục tiêu hôm nay.
+34zt5eyq	Mỗi ngày đã đóng góp bao nhiêu
 35vsxecm	Chiều cao và số đo
 365s5lj4	Vài câu hỏi về bạn và điều bạn muốn, rồi Nutrition sẽ tính calo và đa dưỡng chất. Bạn có thể đổi bất cứ lúc nào.
 36nn27nl	Quay lại OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Do bạn đặt.
 4kfhbmrv	Selen
 4likksli	Xóa
+4lrtamxa	Hướng camera vào mã vạch
 4myjy6ml	Omega-3
 4ncyd7ww	Cân nặng ({unit})
 4pj2pu5q	sau {n} ngày
@@ -54,6 +56,7 @@
 5lcpcvvd	Còn {unit}
 5qyakxny	Huấn luyện viên bắt đầu từ công thức, rồi theo những gì nhật ký và cân của bạn cho thấy, theo từng tuần.
 5s6ittjx	Đã bắt đầu
+5sqdoiqx	mỗi ngày hiện tại
 5uak6n5h	Bạn cảm thấy thế nào, hôm nay có gì khác…
 5uefga3s	Ảnh của bữa ăn
 5yaabcri	“Tối nay tôi nên ăn gì để đủ protein?”
@@ -63,6 +66,7 @@
 62qxp5m3	Kết thúc nhanh
 635ii45l	Sao chép từ hôm trước
 63sphuy7	Đường bổ sung
+64nod3zp	Quét thêm
 65qtz32m	Calo được chuyển sang từng ngày. Tổng tuần là {sum} {unit}: ở mức 0, tổng tuần giữ nguyên.
 6dthvlgm	{hours} giờ trên {goal} giờ
 6ebjq2zz	Cân
@@ -87,6 +91,7 @@
 7g7kvons	Mililít
 7j5it54m	Niacin (B3)
 7khnbpnl	Kế hoạch
+7ogq4eb6	Mục tiêu {target} {unit} mỗi ngày
 7pflgggr	Mục tiêu {target} {unit}
 7qtukfsf	Bạn đã đạt mục tiêu {hours} giờ. Hãy phá vỡ khi bạn sẵn sàng.
 7srl3krk	Tinh bột
@@ -105,6 +110,7 @@ amnjlcmf	Calo bạn tiêu hao
 anuf4brp	Nhiều đạm
 ap4mcjz6	Nam
 ar3frs6e	Tìm trên Open Food Facts
+ayb55ssp	7 ngày qua
 azfrabmy	Dữ liệu thực phẩm
 b6jotwsy	Chưa thiết lập đăng nhập
 b6zxsus5	Phốt pho
@@ -115,10 +121,12 @@ bp2ttx7w	Kali
 bsg3e7nr	Dữ liệu USDA thuộc phạm vi công cộng. Open Food Facts do người đóng góp tạo ra và được chia sẻ theo Open Database License.
 btyqd35f	Kiểm tra hằng tuần
 bv5ohvtc	Nửa kg (khoảng một pound) mỗi tuần là tốc độ đa số người giữ được.
+bwllo4xo	Số lần vượt giới hạn: {n}
 bxdn7vwy	Nutrition không kết nối được để hoàn tất đăng nhập cho bạn. Thử lại sau ít phút.
 bzg6sqgp	Trung bình {avg} {unit} mỗi ngày, mục tiêu {target}, trong {n} ngày đã ghi
 bzlqzjx2	Nguồn
 c46a5qfj	Cân nặng mục tiêu ({unit}, tùy chọn)
+cjfljf44	Đang tra cứu
 cmabc5lb	Bật
 cmpnonbj	kg
 cswyvzda	Dùng mục tiêu này
@@ -134,6 +142,7 @@ dbzagkok	Bỏ khỏi yêu thích
 dcytfepr	Thiamin (B1)
 dfnyfn7f	Ngày kiểm tra
 dfw4baop	Chưa có gì tên “{q}” ở đây.
+dml5klbz	Calo đã ăn trong bảy ngày gần nhất
 dnzkqfis	Trong Claude hoặc ứng dụng khác nói được MCP, thêm địa chỉ MCP của OwnWing (OwnWing › Cài đặt › Ứng dụng AI), đăng nhập và cho phép Nutrition.
 do2tuxqu	Ki-lô-gam
 dojiknzg	Thêm ảnh tiến độ
@@ -159,6 +168,7 @@ fmi6ybni	Cân
 fnvdroe7	Ngày kế tiếp
 fqdpw2gn	Carb
 fqm7vctk	Một khẩu phần
+fwukq6nu	Mở Tiến độ
 fy5vqruc	Nutrition có công cụ cho ứng dụng AI, qua cổng MCP của OwnWing: kết nối ứng dụng AI với OwnWing một lần, rồi trò chuyện với nó.
 g6gyhaec	Ngực
 geshr2m7	Choline
@@ -188,6 +198,7 @@ iv2rog2i	Chuỗi ngày
 ivvhho6o	Ngày mai
 izge77ib	Sửa
 izsie74o	Tiến độ
+j27xng6l	trung bình mỗi ngày
 j5jn2tzs	Làm được {n} khẩu phần
 j6cgvbhh	Phút
 j6e736pr	Kẽm
@@ -208,6 +219,7 @@ jyjfupxw	Tăng
 k2ryutcm	Lịch calo
 k35vwaka	Xóa tất cả trong {meal}?
 k42yasre	Nước mỗi ngày ({unit})
+k5sy4fu7	Mục tiêu {target} {unit} · đã ghi {n} ngày
 kbthtj5m	Bữa ăn đã lưu
 kfsleris	Ngày sinh
 kh56dxek	Đăng nhập lại
@@ -224,9 +236,11 @@ kzqycjkl	Hôm qua
 l2isqfay	Ít nước hơn
 l333vsw5	ví dụ: Ăn trưa ngoài
 l44cg4kl	Chất béo (g)
+l4geaik6	Calo của bạn đến từ đâu
 lauwou2n	in
 lcaybtzq	Sản phẩm này chưa được biết đến
 ldyz6qeq	Thử lại gần hơn, với mã vạch phẳng, rõ nét và đủ sáng, hoặc nhập số của nó.
+lhncwp64	Trước hết là thực phẩm của bạn, rồi đến Open Food Facts, chỉ tra cứu mã vạch này.
 liuwtujn	“Ghi lại bữa này” kèm ảnh đĩa thức ăn
 ll73ssa3	Như in trên nhãn: các giá trị dưới đây dành cho khẩu phần này.
 lnlxgeqt	Chất béo: {pct} % calo
@@ -247,6 +261,7 @@ mj7nw5lm	Cả món ăn của bạn lẫn Open Food Facts đều không có {code
 mmhpac34	Bên
 mnxq3qw7	Canxi
 mp7oe3zb	Calo ({unit})
+mqrohz4p	Độ tin cậy
 mssxgbn7	Thông tin dinh dưỡng
 myfraldf	Chưa lưu được. Thử lại.
 n45z3as4	Chất béo không no đơn
@@ -271,6 +286,8 @@ o3bl57bm	Không có quyền truy cập Nutrition
 oeetfflu	Món ăn bạn tự làm, từ nhãn hoặc thủ công. Ứng dụng AI cũng có thể thêm chúng, từ ảnh chụp nhãn.
 oh6xvdku	Đa dưỡng chất và hơn nữa (tùy chọn)
 ok2lur4w	Mọi thứ nằm trong thư mục Nutrition của riêng bạn trên máy chủ, trong một tệp SQLite, cùng với ảnh của bạn.
+omszujqv	Chưa vượt mục tiêu
+oos76qjc	Trung bình mỗi ngày
 oryl2o6c	Cách
 os354egy	Bữa trưa
 osuihibx	Cài đặt
@@ -283,6 +300,7 @@ p3iklyz6	Chất xơ
 p46apavp	Thêm vào yêu thích
 p6jaxnrz	7 ngày
 p6n63bza	Giữ cân nặng
+p77dxbk7	Giữ đúng mọi giới hạn
 phn3xrmy	Đã tắt trên máy chủ này
 pipsva5m	Yêu thích
 po4l3xbe	Chất béo không no đa
@@ -326,6 +344,7 @@ t7lsrrtm	Thêm
 tavegjkq	Tài khoản OwnWing của bạn chưa bao gồm Nutrition. Hãy hỏi người quản lý OwnWing để được cấp quyền.
 tg5exvl3	Đạm (g)
 tkrwn3we	Đặt mục tiêu
+tl736wyw	Vượt mục tiêu
 tmojr4dy	Nutrition chưa được kết nối với OwnWing. Người quản trị có thể hoàn tất thiết lập.
 tn3xh6nz	Xu hướng làm phẳng những dao động hằng ngày
 tpbvc23y	Tập luyện
@@ -363,6 +382,7 @@ wcnqrarq	Thay đổi được giữ ở mức 300 mỗi tuần, để đi nhẹ 
 wgeqdqfj	Rất năng động (6–7 ngày mỗi tuần)
 wgp2k4df	Để huấn luyện viên điều chỉnh calo của tôi mỗi tuần
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	Đạt {met} trên tổng số {n} mục tiêu
 wsaxnlcb	Pound
 wubowneo	Magiê
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Đọc mã vạch
 yxvrcyyt	Mỗi tuần
 z2onwunp	Khối lượng sau nấu (g, tùy chọn)
 z7sfxuug	Bắt đầu nhịn ăn
+zb5f4ail	Không dùng được camera ở đây: hãy nhập số bên dưới.
 zj4ydndo	Tắt
 zls23wvl	Bữa phụ
 zpig3nsn	Natri

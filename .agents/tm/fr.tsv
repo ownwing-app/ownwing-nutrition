@@ -13,6 +13,7 @@
 2ynr5cyc	Sucres
 2zscqltc	Recettes
 33aorug6	{kcal} {unit} ajoutées à la cible d'aujourd'hui.
+34zt5eyq	Ce que chaque jour a apporté
 35vsxecm	Taille et mensurations
 365s5lj4	Quelques questions sur vous et sur ce que vous voulez ; Nutrition calcule vos calories et vos macronutriments. Vous pouvez les modifier à tout moment.
 36nn27nl	Retour à OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Défini par vous.
 4kfhbmrv	Sélénium
 4likksli	Supprimer
+4lrtamxa	Pointez la caméra vers le code-barres
 4myjy6ml	Oméga-3
 4ncyd7ww	Poids ({unit})
 4pj2pu5q	dans {n} jours
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} restants
 5qyakxny	Le coach part de la formule, puis suit semaine après semaine ce que disent votre journal et votre balance.
 5s6ittjx	Commencé
+5sqdoiqx	par jour actuellement
 5uak6n5h	Comment vous vous êtes senti, ce qui a été différent aujourd'hui…
 5uefga3s	La photo du repas
 5yaabcri	« Que devrais-je manger ce soir pour atteindre mes protéines? »
@@ -63,6 +66,7 @@
 62qxp5m3	Jeûne terminé
 635ii45l	Copier depuis la veille
 63sphuy7	Sucres ajoutés
+64nod3zp	Scanner un autre
 65qtz32m	Les calories sont reportées sur chaque jour. La semaine totalise {sum} {unit} : à 0, le total de la semaine reste le même.
 6dthvlgm	{hours} h sur {goal} h
 6ebjq2zz	Balance
@@ -87,6 +91,7 @@
 7g7kvons	Millilitres
 7j5it54m	Niacine (B3)
 7khnbpnl	Plan
+7ogq4eb6	Objectif {target} {unit} par jour
 7pflgggr	Objectif {target} {unit}
 7qtukfsf	Vous avez atteint votre objectif de {hours} h. Terminez-le quand vous êtes prêt.
 7srl3krk	Amidon
@@ -105,6 +110,7 @@ amnjlcmf	Votre dépense
 anuf4brp	Riche en protéines
 ap4mcjz6	Homme
 ar3frs6e	Rechercher dans Open Food Facts
+ayb55ssp	7 derniers jours
 azfrabmy	Données alimentaires
 b6jotwsy	La connexion n'est pas configurée
 b6zxsus5	Phosphore
@@ -115,10 +121,12 @@ bp2ttx7w	Potassium
 bsg3e7nr	Les données USDA sont dans le domaine public. Open Food Facts est créée par ses contributeurs et diffusée sous licence Open Database License.
 btyqd35f	Bilan hebdomadaire
 bv5ohvtc	Un demi-kilo (environ une livre) par semaine est un rythme que la plupart des gens tiennent.
+bwllo4xo	Limites dépassées : {n}
 bxdn7vwy	Nutrition n'a pas pu joindre le serveur pour finaliser votre connexion. Réessayez dans un instant.
 bzg6sqgp	Moyenne de {avg} {unit} par jour, objectif {target}, sur {n} jours saisis
 bzlqzjx2	Source
 c46a5qfj	Poids cible ({unit}, facultatif)
+cjfljf44	Recherche en cours
 cmabc5lb	Activée
 cmpnonbj	kg
 cswyvzda	Utiliser cette cible
@@ -134,6 +142,7 @@ dbzagkok	Retirer des favoris
 dcytfepr	Thiamine (B1)
 dfnyfn7f	Jour de bilan
 dfw4baop	Rien nommé « {q} » ici pour l'instant.
+dml5klbz	Calories consommées chacun des sept derniers jours
 dnzkqfis	Dans Claude ou une autre application qui parle MCP, ajoutez l'adresse MCP d'OwnWing (OwnWing › Réglages › Applications IA), connectez-vous et autorisez Nutrition.
 do2tuxqu	Kilogrammes
 dojiknzg	Ajouter une photo de suivi
@@ -159,6 +168,7 @@ fmi6ybni	Peser
 fnvdroe7	Jour suivant
 fqdpw2gn	Glucides
 fqm7vctk	Une portion
+fwukq6nu	Ouvre Progression
 fy5vqruc	Nutrition offre des outils pour les applications d'IA, par la passerelle MCP d'OwnWing : connectez votre application d'IA à OwnWing une fois, puis parlez-lui.
 g6gyhaec	Poitrine
 geshr2m7	Choline
@@ -188,6 +198,7 @@ iv2rog2i	Série en jours
 ivvhho6o	Demain
 izge77ib	Modifier
 izsie74o	Progression
+j27xng6l	par jour en moyenne
 j5jn2tzs	Fait {n} portions
 j6cgvbhh	Minutes
 j6e736pr	Zinc
@@ -208,6 +219,7 @@ jyjfupxw	Prise de poids
 k2ryutcm	Programme calorique
 k35vwaka	Supprimer tout ce qui figure dans {meal} ?
 k42yasre	Eau par jour ({unit})
+k5sy4fu7	Objectif {target} {unit} · {n} jours saisis
 kbthtj5m	Repas enregistrés
 kfsleris	Date de naissance
 kh56dxek	Reconnectez-vous
@@ -224,9 +236,11 @@ kzqycjkl	Hier
 l2isqfay	Moins d'eau
 l333vsw5	p. ex. Déjeuner au restaurant
 l44cg4kl	Lipides (g)
+l4geaik6	D'où viennent vos calories
 lauwou2n	in
 lcaybtzq	Ce produit n'est pas encore connu
 ldyz6qeq	Réessayez de plus près, avec le code-barres à plat, net et bien éclairé, ou saisissez son numéro.
+lhncwp64	Vos propres aliments d'abord, puis Open Food Facts, interrogé uniquement pour ce code-barres.
 liuwtujn	« Note ceci » avec une photo de votre assiette
 ll73ssa3	Tel qu'indiqué sur l'étiquette : les valeurs ci-dessous correspondent à cette portion.
 lnlxgeqt	Lipides : {pct} % des calories
@@ -247,6 +261,7 @@ mj7nw5lm	Ni vos aliments ni Open Food Facts n'ont {code}. Créez-le à partir de
 mmhpac34	Profil
 mnxq3qw7	Calcium
 mp7oe3zb	Calories ({unit})
+mqrohz4p	Confiance
 mssxgbn7	Valeurs nutritionnelles
 myfraldf	Ça n'a pas été enregistré. Réessayez.
 n45z3as4	Lipides monoinsaturés
@@ -271,6 +286,8 @@ o3bl57bm	Pas d'accès à Nutrition
 oeetfflu	Aliments que vous avez créés, à partir d'une étiquette ou à la main. Une application d'IA peut aussi les ajouter, à partir d'une photo de l'étiquette.
 oh6xvdku	Macronutriments et plus (facultatif)
 ok2lur4w	Tout est dans votre dossier Nutrition sur votre serveur, dans un seul fichier SQLite, avec vos photos à côté.
+omszujqv	Jusqu'à l'objectif
+oos76qjc	Moyenne quotidienne
 oryl2o6c	Comment
 os354egy	Déjeuner
 osuihibx	Réglages
@@ -283,6 +300,7 @@ p3iklyz6	Fibres
 p46apavp	Ajouter aux favoris
 p6jaxnrz	7 jours
 p6n63bza	Maintien du poids
+p77dxbk7	Toutes les limites respectées
 phn3xrmy	Désactivé sur ce serveur
 pipsva5m	Favoris
 po4l3xbe	Lipides polyinsaturés
@@ -326,6 +344,7 @@ t7lsrrtm	Ajouter
 tavegjkq	Votre compte OwnWing ne comprend pas encore Nutrition. Demandez à la personne qui gère OwnWing de vous y donner accès.
 tg5exvl3	Protéines (g)
 tkrwn3we	Définir votre objectif
+tl736wyw	Au-dessus de l'objectif
 tmojr4dy	Nutrition n'est pas encore connecté à OwnWing. La personne qui l'administre peut terminer la configuration.
 tn3xh6nz	La tendance lisse les variations au jour le jour
 tpbvc23y	Exercice
@@ -363,6 +382,7 @@ wcnqrarq	Le changement est limité à 300 par semaine, pour rester progressif.
 wgeqdqfj	Très actif (6 à 7 jours par semaine)
 wgp2k4df	Laisser le coach ajuster mes calories chaque semaine
 wk6qk545	Kilojoules (kJ)
+wrwnb4nz	{met} sur {n} objectifs atteints
 wsaxnlcb	Livres
 wubowneo	Magnésium
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Lire le code-barres
 yxvrcyyt	Chaque semaine
 z2onwunp	Poids cuit (g, facultatif)
 z7sfxuug	Commencer un jeûne
+zb5f4ail	La caméra n'est pas disponible ici : saisissez le numéro ci-dessous.
 zj4ydndo	Désactivée
 zls23wvl	Collations
 zpig3nsn	Sodium

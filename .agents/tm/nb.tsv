@@ -13,6 +13,7 @@
 2ynr5cyc	Sukker
 2zscqltc	Oppskrifter
 33aorug6	{kcal} {unit} lagt tilbake til dagens mål.
+34zt5eyq	Hvor mye hver dag ga
 35vsxecm	Høyde og mål
 365s5lj4	Noen spørsmål om deg og hva du ønsker, så regner Nutrition ut kaloriene og makroene dine. Du kan endre dem når som helst.
 36nn27nl	Tilbake til OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Satt av deg.
 4kfhbmrv	Selen
 4likksli	Slett
+4lrtamxa	Hold kameraet mot strekkoden
 4myjy6ml	Omega-3
 4ncyd7ww	Vekt ({unit})
 4pj2pu5q	om {n} dager
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} igjen
 5qyakxny	Coachen starter fra formelen og følger deretter det dagboken og vekten din viser, uke for uke.
 5s6ittjx	Startet
+5sqdoiqx	per dag nå
 5uak6n5h	Hvordan du følte deg, hva som var annerledes i dag…
 5uefga3s	Måltidets bilde
 5yaabcri	«Hva skal jeg spise i kveld for å nå proteinmålet mitt?»
@@ -63,6 +66,7 @@
 62qxp5m3	Faste fullført
 635ii45l	Kopier fra dagen før
 63sphuy7	Tilsatt sukker
+64nod3zp	Skann en til
 65qtz32m	Kalorier flyttes til hver dag. Uken summerer seg til {sum} {unit}: ved 0 forblir ukens totalt det samme.
 6dthvlgm	{hours} t av {goal} t
 6ebjq2zz	Vekt
@@ -87,6 +91,7 @@
 7g7kvons	Milliliter
 7j5it54m	Niacin (B3)
 7khnbpnl	Plan
+7ogq4eb6	Mål {target} {unit} per dag
 7pflgggr	Mål {target} {unit}
 7qtukfsf	Du nådde målet ditt på {hours} t. Bryt det når du er klar.
 7srl3krk	Stivelse
@@ -105,6 +110,7 @@ amnjlcmf	Forbruket ditt
 anuf4brp	Mye protein
 ap4mcjz6	Mann
 ar3frs6e	Søk i Open Food Facts
+ayb55ssp	Siste 7 dager
 azfrabmy	Matdata
 b6jotwsy	Innlogging er ikke satt opp
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Kalium
 bsg3e7nr	USDA-data er offentlig eiendom. Open Food Facts er laget av bidragsyterne og delt under Open Database License.
 btyqd35f	Ukentlig innsjekk
 bv5ohvtc	Et halvt kilo (omtrent et pund) i uken er et tempo de fleste klarer å holde.
+bwllo4xo	Grenser overskredet: {n}
 bxdn7vwy	Nutrition kunne ikke nå frem for å fullføre innloggingen din. Prøv igjen om litt.
 bzg6sqgp	Snitt {avg} {unit} per dag, mål {target}, over {n} loggede dager
 bzlqzjx2	Kilde
 c46a5qfj	Målvekt ({unit}, valgfritt)
+cjfljf44	Slår opp
 cmabc5lb	På
 cmpnonbj	kg
 cswyvzda	Bruk dette målet
@@ -134,6 +142,7 @@ dbzagkok	Fjern fra favoritter
 dcytfepr	Tiamin (B1)
 dfnyfn7f	Innsjekkingsdag
 dfw4baop	Ingenting kalt «{q}» her ennå.
+dml5klbz	Kalorier spist hver av de siste sju dagene
 dnzkqfis	I Claude eller en annen app som snakker MCP, legg til OwnWings MCP-adresse (OwnWing › Innstillinger › AI-apper), logg inn og tillat Nutrition.
 do2tuxqu	Kilogram
 dojiknzg	Legg til et fremgangsbilde
@@ -159,6 +168,7 @@ fmi6ybni	Veie deg
 fnvdroe7	Neste dag
 fqdpw2gn	Karbohydrater
 fqm7vctk	Én porsjon
+fwukq6nu	Åpner Progress
 fy5vqruc	Nutrition har verktøy for KI-apper, gjennom OwnWings MCP-gateway: koble KI-appen din til OwnWing én gang, og snakk deretter med den.
 g6gyhaec	Bryst
 geshr2m7	Kolin
@@ -188,6 +198,7 @@ iv2rog2i	Dagsserie
 ivvhho6o	I morgen
 izge77ib	Rediger
 izsie74o	Fremdrift
+j27xng6l	per dag i snitt
 j5jn2tzs	Gir {n} porsjoner
 j6cgvbhh	Minutter
 j6e736pr	Sink
@@ -208,6 +219,7 @@ jyjfupxw	Øke
 k2ryutcm	Kaloriplan
 k35vwaka	Slette alt i {meal}?
 k42yasre	Vann per dag ({unit})
+k5sy4fu7	Mål {target} {unit} · {n} dager registrert
 kbthtj5m	Lagrede måltider
 kfsleris	Fødselsdato
 kh56dxek	Logg inn igjen
@@ -224,9 +236,11 @@ kzqycjkl	I går
 l2isqfay	Mindre vann
 l333vsw5	f.eks. Lunsj ute
 l44cg4kl	Fett (g)
+l4geaik6	Hvor kaloriene dine kom fra
 lauwou2n	in
 lcaybtzq	Dette produktet er ikke kjent ennå
 ldyz6qeq	Prøv igjen nærmere, med strekkoden flat, skarp og godt belyst, eller skriv inn nummeret.
+lhncwp64	Dine egne matvarer først, deretter Open Food Facts, spurt kun om denne strekkoden.
 liuwtujn	«Før dette» med et bilde av tallerkenen din
 ll73ssa3	Slik det står på etiketten: verdiene under gjelder for denne porsjonen.
 lnlxgeqt	Fett: {pct} % av kaloriene
@@ -247,6 +261,7 @@ mj7nw5lm	Verken matvarene dine eller Open Food Facts har {code}. Lag det fra næ
 mmhpac34	Fra siden
 mnxq3qw7	Kalsium
 mp7oe3zb	Kalorier ({unit})
+mqrohz4p	Tillit
 mssxgbn7	Næringsinnhold
 myfraldf	Det ble ikke lagret. Prøv igjen.
 n45z3as4	Enumettet fett
@@ -271,6 +286,8 @@ o3bl57bm	Ingen tilgang til Nutrition
 oeetfflu	Matvarer du har laget, fra en etikett eller for hånd. En KI-app kan også legge dem til, fra et bilde av etiketten.
 oh6xvdku	Makroer og mer (valgfritt)
 ok2lur4w	Alt ligger i din egen Nutrition-mappe på serveren din, i én SQLite-fil, med bildene dine ved siden av.
+omszujqv	Opp til målet
+oos76qjc	Daglig gjennomsnitt
 oryl2o6c	Hvordan
 os354egy	Lunsj
 osuihibx	Innstillinger
@@ -283,6 +300,7 @@ p3iklyz6	Fiber
 p46apavp	Legg til i favoritter
 p6jaxnrz	7 dager
 p6n63bza	Behold vekten min
+p77dxbk7	Alle grenser holdt
 phn3xrmy	Slått av på denne serveren
 pipsva5m	Favoritter
 po4l3xbe	Flerumettet fett
@@ -326,6 +344,7 @@ t7lsrrtm	Legg til
 tavegjkq	OwnWing-kontoen din inkluderer ikke Nutrition ennå. Be den som driver OwnWing om å gi den til deg.
 tg5exvl3	Protein (g)
 tkrwn3we	Sett målet ditt
+tl736wyw	Over målet
 tmojr4dy	Nutrition er ikke koblet til OwnWing ennå. Den som driver den, kan fullføre oppsettet.
 tn3xh6nz	Trenden jevner ut svingninger fra dag til dag
 tpbvc23y	Trening
@@ -363,6 +382,7 @@ wcnqrarq	Endringen er begrenset til 300 i uken, for å gå forsiktig fram.
 wgeqdqfj	Svært aktiv (6–7 dager i uken)
 wgp2k4df	La coachen justere kaloriene mine hver uke
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	{met} av {n} mål nådd
 wsaxnlcb	Pund
 wubowneo	Magnesium
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Les strekkoden
 yxvrcyyt	Hver uke
 z2onwunp	Kokt vekt (g, valgfritt)
 z7sfxuug	Start en faste
+zb5f4ail	Kameraet er ikke tilgjengelig her: skriv nummeret nedenfor.
 zj4ydndo	Av
 zls23wvl	Mellommåltider
 zpig3nsn	Natrium

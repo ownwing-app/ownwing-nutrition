@@ -13,6 +13,7 @@
 2ynr5cyc	Suikers
 2zscqltc	Recepten
 33aorug6	{kcal} {unit} teruggeteld bij het doel van vandaag.
+34zt5eyq	Wat elke dag opleverde
 35vsxecm	Lengte en metingen
 365s5lj4	Een paar vragen over jou en wat je wilt, en Nutrition berekent je calorieën en macro's. Je kunt ze altijd wijzigen.
 36nn27nl	Terug naar OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Door jou ingesteld.
 4kfhbmrv	Seleen
 4likksli	Verwijderen
+4lrtamxa	Richt de camera op de barcode
 4myjy6ml	Omega-3
 4ncyd7ww	Gewicht ({unit})
 4pj2pu5q	over {n} dagen
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} over
 5qyakxny	De coach begint bij de formule en volgt daarna wat je dagboek en je weegschaal laten zien, week na week.
 5s6ittjx	Gestart
+5sqdoiqx	nu per dag
 5uak6n5h	Hoe je je voelde, wat er vandaag anders was…
 5uefga3s	De foto van de maaltijd
 5yaabcri	“Wat moet ik vanavond eten om mijn eiwitten te halen?”
@@ -63,6 +66,7 @@
 62qxp5m3	Vasten voltooid
 635ii45l	Kopiëren van de dag ervoor
 63sphuy7	Toegevoegde suikers
+64nod3zp	Nog een scannen
 65qtz32m	Calorieën worden verschoven naar elke dag. De week telt op tot {sum} {unit}: bij 0 blijft het totaal van de week gelijk.
 6dthvlgm	{hours} u van {goal} u
 6ebjq2zz	Weegschaal
@@ -87,6 +91,7 @@
 7g7kvons	Milliliter
 7j5it54m	Niacine (B3)
 7khnbpnl	Plan
+7ogq4eb6	Doel {target} {unit} per dag
 7pflgggr	Doel {target} {unit}
 7qtukfsf	Je hebt je doel van {hours} u bereikt. Verbreek het wanneer je er klaar voor bent.
 7srl3krk	Zetmeel
@@ -105,6 +110,7 @@ amnjlcmf	Je verbruik
 anuf4brp	Veel eiwit
 ap4mcjz6	Man
 ar3frs6e	Zoek in Open Food Facts
+ayb55ssp	Afgelopen 7 dagen
 azfrabmy	Voedingsgegevens
 b6jotwsy	Inloggen is niet ingesteld
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Kalium
 bsg3e7nr	USDA-gegevens zijn publiek domein. Open Food Facts wordt gemaakt door zijn bijdragers en gedeeld onder de Open Database License.
 btyqd35f	Wekelijkse check-in
 bv5ohvtc	Een half kilo (ongeveer een pond) per week is een tempo dat de meeste mensen volhouden.
+bwllo4xo	Overschreden limieten: {n}
 bxdn7vwy	Nutrition kon het niet bereiken om het inloggen af te ronden. Probeer het zo meteen opnieuw.
 bzg6sqgp	Gemiddeld {avg} {unit} per dag, doel {target}, over {n} gelogde dagen
 bzlqzjx2	Bron
 c46a5qfj	Streefgewicht ({unit}, optioneel)
+cjfljf44	Opzoeken
 cmabc5lb	Aan
 cmpnonbj	kg
 cswyvzda	Dit doel gebruiken
@@ -134,6 +142,7 @@ dbzagkok	Uit favorieten verwijderen
 dcytfepr	Thiamine (B1)
 dfnyfn7f	Check-in-dag
 dfw4baop	Nog niets met “{q}” hier.
+dml5klbz	Calorieën gegeten op elk van de afgelopen zeven dagen
 dnzkqfis	Voeg in Claude of een andere app die MCP spreekt het MCP-adres van OwnWing toe (OwnWing › Instellingen › AI-apps), log in en sta Nutrition toe.
 do2tuxqu	Kilogram
 dojiknzg	Een voortgangsfoto toevoegen
@@ -159,6 +168,7 @@ fmi6ybni	Wegen
 fnvdroe7	Volgende dag
 fqdpw2gn	Koolhydraten
 fqm7vctk	Één portie
+fwukq6nu	Opent Voortgang
 fy5vqruc	Nutrition heeft tools voor AI-apps, via de MCP-gateway van OwnWing: verbind je AI-app één keer met OwnWing en praat er daarna mee.
 g6gyhaec	Borst
 geshr2m7	Cholijn
@@ -188,6 +198,7 @@ iv2rog2i	Dagenreeks
 ivvhho6o	Morgen
 izge77ib	Bewerken
 izsie74o	Voortgang
+j27xng6l	per dag gemiddeld
 j5jn2tzs	Maakt {n} porties
 j6cgvbhh	Minuten
 j6e736pr	Zink
@@ -208,6 +219,7 @@ jyjfupxw	Aankomen
 k2ryutcm	Calorieschema
 k35vwaka	Alles in {meal} verwijderen?
 k42yasre	Water per dag ({unit})
+k5sy4fu7	Doel {target} {unit} · {n} dagen bijgehouden
 kbthtj5m	Opgeslagen maaltijden
 kfsleris	Geboortedatum
 kh56dxek	Log opnieuw in
@@ -224,9 +236,11 @@ kzqycjkl	Gisteren
 l2isqfay	Minder water
 l333vsw5	bijv. Lunch buiten de deur
 l44cg4kl	Vet (g)
+l4geaik6	Waar je calorieën vandaan kwamen
 lauwou2n	in
 lcaybtzq	Dit product is nog niet bekend
 ldyz6qeq	Probeer het van dichterbij, met de barcode plat, scherp en goed belicht, of typ het nummer.
+lhncwp64	Eerst je eigen producten, dan Open Food Facts, alleen voor deze barcode gevraagd.
 liuwtujn	“Log dit” met een foto van je bord
 ll73ssa3	Zoals op het etiket: de waarden hieronder gelden voor deze portie.
 lnlxgeqt	Vet: {pct} % van de calorieën
@@ -247,6 +261,7 @@ mj7nw5lm	Noch je eigen voedingsmiddelen noch Open Food Facts hebben {code}. Maak
 mmhpac34	Zij
 mnxq3qw7	Calcium
 mp7oe3zb	Calorieën ({unit})
+mqrohz4p	Betrouwbaarheid
 mssxgbn7	Voedingswaarden
 myfraldf	Dat is niet opgeslagen. Probeer het opnieuw.
 n45z3as4	Enkelvoudig onverzadigd vet
@@ -271,6 +286,8 @@ o3bl57bm	Geen toegang tot Nutrition
 oeetfflu	Voedingsmiddelen die je zelf hebt gemaakt, van een etiket of met de hand. Een AI-app kan ze ook toevoegen, vanaf een foto van het etiket.
 oh6xvdku	Macro's en meer (optioneel)
 ok2lur4w	Alles staat in je eigen Nutrition-map op je server, in één SQLite-bestand, met je foto's ernaast.
+omszujqv	Tot het doel
+oos76qjc	Daggemiddelde
 oryl2o6c	Hoe
 os354egy	Lunch
 osuihibx	Instellingen
@@ -283,6 +300,7 @@ p3iklyz6	Vezels
 p46apavp	Toevoegen aan favorieten
 p6jaxnrz	7 dagen
 p6n63bza	Mijn gewicht houden
+p77dxbk7	Alle limieten gehaald
 phn3xrmy	Uitgeschakeld op deze server
 pipsva5m	Favorieten
 po4l3xbe	Meervoudig onverzadigd vet
@@ -326,6 +344,7 @@ t7lsrrtm	Toevoegen
 tavegjkq	Je OwnWing-account bevat Nutrition nog niet. Vraag wie OwnWing beheert om het je te geven.
 tg5exvl3	Eiwit (g)
 tkrwn3we	Stel je doel in
+tl736wyw	Boven het doel
 tmojr4dy	Nutrition is nog niet verbonden met OwnWing. Wie het beheert, kan de installatie afronden.
 tn3xh6nz	De trend vlakt de dagelijkse schommelingen af
 tpbvc23y	Sport
@@ -363,6 +382,7 @@ wcnqrarq	De verandering wordt beperkt tot 300 per week, om rustig te gaan.
 wgeqdqfj	Zeer actief (6–7 dagen per week)
 wgp2k4df	Laat de coach mijn calorieën elke week aanpassen
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	{met} van {n} doelen behaald
 wsaxnlcb	Pond
 wubowneo	Magnesium
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	De barcode lezen
 yxvrcyyt	Elke week
 z2onwunp	Gegaard gewicht (g, optioneel)
 z7sfxuug	Begin met vasten
+zb5f4ail	De camera is hier niet beschikbaar: typ het nummer hieronder.
 zj4ydndo	Uit
 zls23wvl	Tussendoortjes
 zpig3nsn	Natrium

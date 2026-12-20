@@ -13,6 +13,7 @@
 2ynr5cyc	Cukry
 2zscqltc	Recepty
 33aorug6	{kcal} {unit} pripočítané späť k dnešnému cieľu.
+34zt5eyq	Koľko dal každý deň
 35vsxecm	Výška a miery
 365s5lj4	Niekoľko otázok o vás a o tom, čo chcete. Nutrition vypočíta vaše kalórie a makroživiny. Kedykoľvek ich môžete zmeniť.
 36nn27nl	Späť do OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Nastavené vami.
 4kfhbmrv	Selén
 4likksli	Odstrániť
+4lrtamxa	Namier fotoaparát na čiarový kód
 4myjy6ml	Omega-3
 4ncyd7ww	Váha ({unit})
 4pj2pu5q	o {n} dní
@@ -54,6 +56,7 @@
 5lcpcvvd	Zostáva {unit}
 5qyakxny	Tréner vychádza zo vzorca a potom týždeň čo týždeň sleduje, čo hovorí váš denník a váha.
 5s6ittjx	Začalo sa
+5sqdoiqx	denne teraz
 5uak6n5h	Ako ste sa cítili, čo bolo dnes iné…
 5uefga3s	Fotka jedla
 5yaabcri	„Čo mám dnes večer jesť, aby som dosiahol svoj proteín?“
@@ -63,6 +66,7 @@
 62qxp5m3	Pôst dokončený
 635ii45l	Skopírovať z predchádzajúceho dňa
 63sphuy7	Pridané cukry
+64nod3zp	Skenovať ďalší
 65qtz32m	Kalórie presunuté na jednotlivé dni. Týždeň má spolu {sum} {unit}: pri 0 sa týždenný súčet nemení.
 6dthvlgm	{hours} h z {goal} h
 6ebjq2zz	Váha
@@ -87,6 +91,7 @@
 7g7kvons	Mililitre
 7j5it54m	Niacín (B3)
 7khnbpnl	Plán
+7ogq4eb6	Cieľ {target} {unit} denne
 7pflgggr	Cieľ {target} {unit}
 7qtukfsf	Dosiahli ste svoj cieľ {hours} h. Ukončite ho, keď budete pripravení.
 7srl3krk	Škrob
@@ -105,6 +110,7 @@ amnjlcmf	Váš výdaj
 anuf4brp	Vysoký obsah bielkovín
 ap4mcjz6	Muž
 ar3frs6e	Hľadať v Open Food Facts
+ayb55ssp	Posledných 7 dní
 azfrabmy	Údaje o potravinách
 b6jotwsy	Prihlásenie nie je nastavené
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Draslík
 bsg3e7nr	Údaje USDA sú vo verejnej doméne. Open Food Facts vytvárajú jej prispievatelia a zdieľa sa pod licenciou Open Database License.
 btyqd35f	Týždenná kontrola
 bv5ohvtc	Pol kilogramu (asi libra) za týždeň je tempo, ktoré väčšina ľudí dodrží.
+bwllo4xo	Prekročené limity: {n}
 bxdn7vwy	Nutrition sa nedokázala spojiť, aby dokončila prihlásenie. Skúste to znova o chvíľu.
 bzg6sqgp	Priemer {avg} {unit} denne, cieľ {target}, za {n} zapísaných dní
 bzlqzjx2	Zdroj
 c46a5qfj	Cieľová váha ({unit}, nepovinné)
+cjfljf44	Vyhľadávam
 cmabc5lb	Zapnuté
 cmpnonbj	kg
 cswyvzda	Použiť tento cieľ
@@ -134,6 +142,7 @@ dbzagkok	Odstrániť z obľúbených
 dcytfepr	Tiamín (B1)
 dfnyfn7f	Deň kontroly
 dfw4baop	Zatiaľ tu nič s názvom „{q}“ nie je.
+dml5klbz	Kalórie zjedené každý z posledných siedmich dní
 dnzkqfis	V Claude alebo inej aplikácii, ktorá hovorí MCP, pridajte adresu MCP služby OwnWing (OwnWing › Nastavenia › AI aplikácie), prihláste sa a povoľte Nutrition.
 do2tuxqu	Kilogramy
 dojiknzg	Pridať fotku pokroku
@@ -159,6 +168,7 @@ fmi6ybni	Zvážiť sa
 fnvdroe7	Ďalší deň
 fqdpw2gn	Sacharidy
 fqm7vctk	Jedna porcia
+fwukq6nu	Otvorí Pokrok
 fy5vqruc	Nutrition má nástroje pre AI aplikácie cez bránu MCP služby OwnWing: pripojte svoju AI aplikáciu k OwnWing raz a potom s ňou hovorte.
 g6gyhaec	Hrudník
 geshr2m7	Cholín
@@ -188,6 +198,7 @@ iv2rog2i	Séria dní
 ivvhho6o	Zajtra
 izge77ib	Upraviť
 izsie74o	Priebeh
+j27xng6l	denne v priemere
 j5jn2tzs	Porcií: {n}
 j6cgvbhh	Minúty
 j6e736pr	Zinok
@@ -208,6 +219,7 @@ jyjfupxw	Priberať
 k2ryutcm	Rozvrh kalórií
 k35vwaka	Vymazať všetko v {meal}?
 k42yasre	Voda denne ({unit})
+k5sy4fu7	Cieľ {target} {unit} · zaznamenaných dní: {n}
 kbthtj5m	Uložené jedlá
 kfsleris	Dátum narodenia
 kh56dxek	Prihláste sa znova
@@ -224,9 +236,11 @@ kzqycjkl	Včera
 l2isqfay	Menej vody
 l333vsw5	napr. Obed vonku
 l44cg4kl	Tuky (g)
+l4geaik6	Odkiaľ prišli tvoje kalórie
 lauwou2n	in
 lcaybtzq	Tento produkt zatiaľ nepoznáme
 ldyz6qeq	Skúste to znova z bližšia, s čiarovým kódom rovno, ostro a dobre osvetleným, alebo zadajte jeho číslo.
+lhncwp64	Najprv tvoje vlastné potraviny, potom Open Food Facts, pýtané len pre tento čiarový kód.
 liuwtujn	„Zaznamenaj toto“ s fotkou vášho taniera
 ll73ssa3	Ako je uvedené na etikete: hodnoty nižšie platia pre túto porciu.
 lnlxgeqt	Tuky: {pct} % kalórií
@@ -247,6 +261,7 @@ mj7nw5lm	Ani vaše potraviny, ani Open Food Facts nemajú {code}. Vytvorte ho z 
 mmhpac34	Z boku
 mnxq3qw7	Vápnik
 mp7oe3zb	Kalórie ({unit})
+mqrohz4p	Istota
 mssxgbn7	Výživové údaje
 myfraldf	Nepodarilo sa uložiť. Skúste to znova.
 n45z3as4	Mononenasýtené tuky
@@ -271,6 +286,8 @@ o3bl57bm	Nemáte prístup k Nutrition
 oeetfflu	Potraviny, ktoré ste vytvorili podľa etikety alebo ručne. Pridať ich môže aj aplikácia s AI, z fotky etikety.
 oh6xvdku	Makroživiny a ďalšie (nepovinné)
 ok2lur4w	Všetko je vo vašom priečinku Nutrition na vašom serveri, v jednom súbore SQLite, s vašimi fotkami vedľa.
+omszujqv	Do cieľa
+oos76qjc	Denný priemer
 oryl2o6c	Ako
 os354egy	Obed
 osuihibx	Nastavenia
@@ -283,6 +300,7 @@ p3iklyz6	Vláknina
 p46apavp	Pridať medzi obľúbené
 p6jaxnrz	7 dní
 p6n63bza	Udržiavať váhu
+p77dxbk7	Všetky limity dodržané
 phn3xrmy	Na tomto serveri vypnuté
 pipsva5m	Obľúbené
 po4l3xbe	Polynenasýtené tuky
@@ -326,6 +344,7 @@ t7lsrrtm	Pridať
 tavegjkq	Váš účet OwnWing zatiaľ nezahŕňa Nutrition. Požiadajte toho, kto spravuje OwnWing, aby vám ho pridal.
 tg5exvl3	Bielkoviny (g)
 tkrwn3we	Nastavte si cieľ
+tl736wyw	Nad cieľom
 tmojr4dy	Nutrition zatiaľ nie je pripojená k OwnWing. Kto ju spravuje, môže dokončiť nastavenie.
 tn3xh6nz	Trend vyhladzuje denné výkyvy
 tpbvc23y	Cvičenie
@@ -363,6 +382,7 @@ wcnqrarq	Zmena je obmedzená na 300 za týždeň, aby išla jemne.
 wgeqdqfj	Veľmi aktívny (6–7 dní v týždni)
 wgp2k4df	Nechať trénera upravovať moje kalórie každý týždeň
 wk6qk545	Kilojouly (kJ)
+wrwnb4nz	{met} z {n} cieľov splnených
 wsaxnlcb	Libry
 wubowneo	Horčík
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Prečítať čiarový kód
 yxvrcyyt	Každý týždeň
 z2onwunp	Hmotnosť po uvarení (g, nepovinné)
 z7sfxuug	Začať pôst
+zb5f4ail	Fotoaparát tu nie je dostupný: zadaj číslo nižšie.
 zj4ydndo	Vypnuté
 zls23wvl	Občerstvenie
 zpig3nsn	Sodík

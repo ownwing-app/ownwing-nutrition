@@ -13,7 +13,7 @@ natively, so a screen is on all three or on none. A row differs only where a pla
 | Add food: search (theirs, the USDA database, Open Food Facts on a tap), recent, frequent, favorites, my foods, recipes, saved meals | ✅ | ✅ | ✅ | `addScreen` |
 | A food with live nutrition facts as the amount and serving change, %DV | ✅ | ✅ | ✅ | `foodScreen` |
 | Quick add (numbers), own foods from a label, recipes, saved meals | ✅ | ✅ | ✅ | |
-| Barcode: a photo decoded on the server, or the number typed | ✅ | ✅ | ✅ | the web takes a picture file (a computer has no camera to aim); a live scanner needs a core block (⏳ 2026-12-20) |
+| Barcode: read live by the camera (the core `scanner` block), or the number typed | ✅ | ✅ | ✅ | the web asks for the camera (BarcodeDetector, else zxing-wasm in the renderer); without one, the typed number |
 | Water, exercise (added back as set), weigh-ins, measurements, progress photos | ✅ | ✅ | ✅ | |
 | Fasting: start (backdated), end, history; live activity and its alert at the goal; `fast.done` notification | ✅ | ✅ | ✅ | the web shows the live document in its tab title; the phones' Live Activity / ongoing notification |
 | Progress: weight and trend, calories, expenditure, averages, measurements, photos, streak | ✅ | ✅ | ✅ | `progressTab`, `GET /api/history`, `/api/body` |
@@ -22,3 +22,5 @@ natively, so a screen is on all three or on none. A row differs only where a pla
 | Settings: units (kg/lb, cm/in, ml/oz, kcal/kJ), meals, add-back, fast length, check-in day, CSV exports | ✅ | ✅ | ✅ | |
 | Logging by AI (a photo or words in the person's AI app) | ✅ | ✅ | ✅ | through OwnWing's MCP gateway (`src/mcp.ts`); no AI inside the app |
 | Home search (foods, recipes, what was logged) | ✅ | ✅ | ✅ | `GET /api/search` |
+| Wide windows: the diary, progress, nutrients, plan and a food in two columns (`split`, `tiles` in `kit.ts`, `env.width` ≥ 1000), one column on a phone | ✅ | ✅ | ✅ | the same document: an iPad or a wide Android window gets the two columns too |
+| Charts: the last 7 days against the target (Diary, wide), calories split at the target and the macro split (Progress), a nutrient day by day (its page), where a food's calories come from | ✅ | ✅ | ✅ | |

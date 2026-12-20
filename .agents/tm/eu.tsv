@@ -13,6 +13,7 @@
 2ynr5cyc	Azukreak
 2zscqltc	Errezetak
 33aorug6	{kcal} {unit} gaurko helburura berriro gehituta.
+34zt5eyq	Egun bakoitzak zenbat eman zuen
 35vsxecm	Altuera eta neurriak
 365s5lj4	Zuri eta nahi duzunari buruzko galdera batzuk, eta Nutrition-ek zure kaloriak eta makroak kalkulatzen ditu. Edonoiz alda ditzakezu.
 36nn27nl	Itzuli OwnWing-era
@@ -35,6 +36,7 @@
 4an6wnvo	Zuk ezarrita.
 4kfhbmrv	Selenioa
 4likksli	Ezabatu
+4lrtamxa	Apuntatu kamera barra-kodera
 4myjy6ml	Omega-3
 4ncyd7ww	Pisua ({unit})
 4pj2pu5q	{n} egun barru
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} geratzen da
 5qyakxny	Entrenatzailea formulatik hasten da eta gero zure egunerokoak eta pisu-neurgailuak esaten dutena jarraitzen du, astez aste.
 5s6ittjx	Hasita
+5sqdoiqx	egunero orain
 5uak6n5h	Nola sentitu zinen, zer aldatu zen gaur…
 5uefga3s	Otordu baten argazkia
 5yaabcri	«Zer jan behar dut gaur gauean proteinak lortzeko?»
@@ -63,6 +66,7 @@
 62qxp5m3	Barau azkarra amaituta
 635ii45l	Kopiatu aurreko egunetik
 63sphuy7	Gehitutako azukreak
+64nod3zp	Beste bat eskaneatu
 65qtz32m	Kaloriak egun bakoitzera mugitzen dira. Astea {sum} {unit} batzen du: 0an, astearen guztira ez da aldatzen.
 6dthvlgm	{hours} h, {goal} h-tik
 6ebjq2zz	Pisu-neurgailua
@@ -87,6 +91,7 @@
 7g7kvons	Mililitroak
 7j5it54m	Niazina (B3)
 7khnbpnl	Plana
+7ogq4eb6	Helburua {target} {unit} egunero
 7pflgggr	Helburua {target} {unit}
 7qtukfsf	{hours} h-ko helburua lortu duzu. Hautsi nahi duzunean.
 7srl3krk	Almidoia
@@ -105,6 +110,7 @@ amnjlcmf	Zure energia-gastua
 anuf4brp	Proteina ugari
 ap4mcjz6	Gizona
 ar3frs6e	Bilatu Open Food Facts-en
+ayb55ssp	Azken 7 egunak
 azfrabmy	Elikagai datuak
 b6jotwsy	Saio-hasiera ez dago konfiguratuta
 b6zxsus5	Fosforoa
@@ -115,10 +121,12 @@ bp2ttx7w	Potasioa
 bsg3e7nr	USDA datuak domeinu publikokoak dira. Open Food Facts bere kolaboratzaileek egina da eta Open Database License-aren pean partekatzen da.
 btyqd35f	Asteroko berrikuspena
 bv5ohvtc	Kilo erdi (libra bat inguru) astean, jende gehienak mantentzen duen erritmoa da.
+bwllo4xo	Gainditako mugak: {n}
 bxdn7vwy	Nutrition-ek ezin izan du saioa amaitzeko iritsi. Saiatu berriro une batean.
 bzg6sqgp	Batez beste {avg} {unit} egunero, helburua {target}, erregistratutako {n} egunetan
 bzlqzjx2	Iturria
 c46a5qfj	Helburu pisua ({unit}, aukerakoa)
+cjfljf44	Bilatzen
 cmabc5lb	Piztuta
 cmpnonbj	kg
 cswyvzda	Erabili helburu hau
@@ -134,6 +142,7 @@ dbzagkok	Kendu gogokoetatik
 dcytfepr	Tiamina (B1)
 dfnyfn7f	Kontrol eguna
 dfw4baop	Hemen oraindik ez dago «{q}» izenekoa.
+dml5klbz	Azken zazpi egunetako bakoitzean jandako kaloriak
 dnzkqfis	Claude-n edo MCP hizkuntza hitz egiten duen beste aplikazioan, gehitu OwnWing-en MCP helbidea (OwnWing › Ezarpenak › AI aplikazioak), hasi saioa eta baimendu Nutrition.
 do2tuxqu	Kilogramoak
 dojiknzg	Gehitu aurrerapen argazki bat
@@ -159,6 +168,7 @@ fmi6ybni	Pisatu zaitez
 fnvdroe7	Hurrengo eguna
 fqdpw2gn	Karbohidratoak
 fqm7vctk	Zerbitzu bat
+fwukq6nu	Aurrerapena irekitzen du
 fy5vqruc	Nutrition-ek AI aplikazioentzako tresnak ditu, OwnWing-en MCP atebidearen bidez: konektatu zure AI aplikazioa OwnWing-era behin, eta gero hitz egin haren bidez.
 g6gyhaec	Bularra
 geshr2m7	Kolina
@@ -188,6 +198,7 @@ iv2rog2i	Egun-jarraitasuna
 ivvhho6o	Bihar
 izge77ib	Editatu
 izsie74o	Aurrerapena
+j27xng6l	egunero, batez beste
 j5jn2tzs	{n} zerbitzu ateratzen ditu
 j6cgvbhh	Minutuak
 j6e736pr	Zinka
@@ -208,6 +219,7 @@ jyjfupxw	Pisua hartu
 k2ryutcm	Kaloria egutegia
 k35vwaka	{meal}-n dagoen guztia ezabatu?
 k42yasre	Ura egunero ({unit})
+k5sy4fu7	Helburua {target} {unit} · {n} egun erregistratuta
 kbthtj5m	Gordetako otorduak
 kfsleris	Jaio data
 kh56dxek	Hasi saioa berriro
@@ -224,9 +236,11 @@ kzqycjkl	Atzo
 l2isqfay	Ur gutxiago
 l333vsw5	adib. Bazkaria kanpoan
 l44cg4kl	Koipea (g)
+l4geaik6	Non sortu ziren zure kaloriak
 lauwou2n	in
 lcaybtzq	Produktu hau oraindik ez da ezagutzen
 ldyz6qeq	Saiatu berriro hurbilago, barra-kodea lau, zorrotz eta ondo argiztatuta, edo idatzi zenbakia.
+lhncwp64	Lehenik zure elikagaiak, gero Open Food Facts, barra-kode honetarako soilik galdetuta.
 liuwtujn	«Erregistratu hau» zure platerraren argazkiarekin
 ll73ssa3	Etiketan agertzen den moduan: behean dauden balioak zerbitzu honentzat dira.
 lnlxgeqt	Koipea: {pct} % kaloriena
@@ -247,6 +261,7 @@ mj7nw5lm	Ez zure elikagaietan ez Open Food Facts-en ez dago {code}. Egin elikaga
 mmhpac34	Alboa
 mnxq3qw7	Kaltzioa
 mp7oe3zb	Kaloriak ({unit})
+mqrohz4p	Konfiantza
 mssxgbn7	Elikagai-datuak
 myfraldf	Ez da gorde. Saiatu berriro.
 n45z3as4	Koipe monoinsaturatua
@@ -271,6 +286,8 @@ o3bl57bm	Nutrition-era sarbiderik ez
 oeetfflu	Zuk egindako elikagaiak, etiketatik edo eskuz. IA aplikazio batek ere gehi ditzake, etiketaren argazkitik.
 oh6xvdku	Makroak eta gehiago (aukerakoa)
 ok2lur4w	Dena zure Nutrition karpetan dago zure zerbitzarian, SQLite fitxategi batean, zure argazkiekin ondoan.
+omszujqv	Helburura arte
+oos76qjc	Egunero batez bestekoa
 oryl2o6c	Nola
 os354egy	Bazkaria
 osuihibx	Ezarpenak
@@ -283,6 +300,7 @@ p3iklyz6	Zuntza
 p46apavp	Gehitu gogokoetara
 p6jaxnrz	7 egun
 p6n63bza	Mantendu nire pisua
+p77dxbk7	Muga guztiak bete dira
 phn3xrmy	Zerbitzari honetan itzalita
 pipsva5m	Gogokoak
 po4l3xbe	Koipe polinsaturatua
@@ -326,6 +344,7 @@ t7lsrrtm	Gehitu
 tavegjkq	Zure OwnWing kontuak oraindik ez du Nutrition barne. Galdetu OwnWing kudeatzen duenari hau emateko.
 tg5exvl3	Proteina (g)
 tkrwn3we	Ezarri zure helburua
+tl736wyw	Helburutik gora
 tmojr4dy	Nutrition oraindik ez dago OwnWing-era konektatuta. Hura kudeatzen duenak konfigurazioa amaitu dezake.
 tn3xh6nz	Joerak egunerokoa leuntzen du
 tpbvc23y	Ariketa
@@ -363,6 +382,7 @@ wcnqrarq	Aldaketa astean 300ra mugatuta dago, modu leunean joateko.
 wgeqdqfj	Oso aktiboa (asteko 6–7 egun)
 wgp2k4df	Utzi entrenatzaileak nire kaloriak astero egokitzea
 wk6qk545	Kilojouleak (kJ)
+wrwnb4nz	{n} helburutik {met} lortu dira
 wsaxnlcb	Librak
 wubowneo	Magnesioa
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Irakurri barra-kodea
 yxvrcyyt	Astero
 z2onwunp	Sukaldatutako pisua (g, aukerakoa)
 z7sfxuug	Hasi barau bat
+zb5f4ail	Kamera ez dago erabilgarri hemen: idatzi beheko zenbakia.
 zj4ydndo	Itzalita
 zls23wvl	Snack-ak
 zpig3nsn	Sodioa

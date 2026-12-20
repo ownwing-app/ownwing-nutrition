@@ -8,7 +8,6 @@ import { evaluate, parseShortcut, validateDocument, validateLive, type Block, ty
 import { createApp } from "../src/app.js";
 import { configFromEnv } from "../src/config.js";
 import { Catalog, type Food } from "../src/foods.js";
-import { barcodePng } from "./barcode-png.js";
 
 // A throwaway OwnWing: its key signs the tokens our fake token endpoint answers.
 const id = testIssuer("https://ownwing.example.com");
@@ -246,7 +245,8 @@ const upload = (path: string, session: string, fields: Record<string, string | B
   for (const [k, v] of Object.entries(fields)) form.append(k, v);
   return app.request(path, { method: "POST", body: form, headers: { cookie: session, origin: ORIGIN, "x-ownwing-ui": "1" } });
 };
-const png = (code = "3017620422003") => new File([barcodePng(code) as Uint8Array<ArrayBuffer>], "photo.png", { type: "image/png" });
+/** A 1 × 1 PNG, for the photo uploads. */
+const png = () => new File([Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64")], "photo.png", { type: "image/png" });
 
 /** A language's catalog, when it has been translated (until then the English shows). */
 const catalog = (code: string): Record<string, string> => {
@@ -582,7 +582,7 @@ describe("foods", () => {
     expect((await write("DELETE", "/api/foods/usda:169705", session!)).status).toBe(404);
   });
 
-  it("finds a barcode typed or photographed: theirs, then Open Food Facts (kept for next time), else the label form", async () => {
+  it("finds a barcode the scanner read or typed: theirs, then Open Food Facts (kept for next time), else the label form", async () => {
     const { session } = await signIn(SAM);
     await aDay(session!);
     // their own food's barcode, without asking anyone
@@ -590,21 +590,20 @@ describe("foods", () => {
     expect(mine.status).toBe(200);
     expect((await mine.json()).title).toBe("Protein bar");
     expect(offAsked).toEqual([]);
-    // a photo of the label, decoded on the server; Open Food Facts knows it
-    const scanned = await upload("/api/ui/barcode/scan?meal=snacks", session!, { photo: png("3017620422003") });
+    // the scanner read one; Open Food Facts knows it
+    const scanned = await write("POST", "/api/ui/barcode/lookup?meal=snacks", session!, { code: "3017620422003" });
     expect(scanned.status).toBe(200);
     const doc = (await scanned.json()) as ScreenDocument;
     expect(doc.title).toBe("Hazelnut spread with cocoa");
     expect(validateDocument(doc).errors).toEqual([]);
     expect(offAsked).toHaveLength(1);
-    expect((await write("POST", "/api/ui/barcode/lookup", session!, { code: "3017620422003" })).status).toBe(200);
+    expect((await write("POST", "/api/ui/barcode/lookup", session!, { code: " 3017620422003 " })).status).toBe(200);
     expect(offAsked).toHaveLength(1); // kept: not asked again
     // nobody knows it: make it from its label
     const unknown = (await (await write("POST", "/api/ui/barcode/lookup", session!, { code: "0012345678905" })).json()) as ScreenDocument;
     expect(JSON.stringify(unknown)).toContain("/api/ui/foods/new?barcode=0012345678905");
-    // not a barcode, not a picture
-    expect((await write("POST", "/api/ui/barcode/lookup", session!, { code: "1234567" })).status).toBe(400);
-    expect((await upload("/api/ui/barcode/scan", session!, { photo: new File([new TextEncoder().encode("<svg/>")], "x.png", { type: "image/png" }) })).status).toBe(400);
+    // not a barcode
+    expect((await write("POST", "/api/ui/barcode/lookup", session!, { code: "12345" })).status).toBe(400);
     // Open Food Facts' own search, on a tap
     const remote = await (await write("POST", "/api/foods/remote", session!, { q: "hazelnut spread" })).json();
     expect(remote.items[0]).toMatchObject({ id: "off:3017620422003", source: "off", serving: { label: "15 g", grams: 15 } });

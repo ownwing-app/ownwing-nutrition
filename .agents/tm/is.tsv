@@ -13,6 +13,7 @@
 2ynr5cyc	Sykur
 2zscqltc	Uppskriftir
 33aorug6	{kcal} {unit} bætt aftur við markmið dagsins.
+34zt5eyq	Hversu mikið hver dagur gaf
 35vsxecm	Hæð og mælingar
 365s5lj4	Nokkrar spurningar um þig og hvað þú vilt, og Nutrition reiknar hitaeiningar og makró. Þú getur breytt því hvenær sem er.
 36nn27nl	Til baka í OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Stillt af þér.
 4kfhbmrv	Selen
 4likksli	Eyða
+4lrtamxa	Beindu myndavélinni að strikamerkinu
 4myjy6ml	Ómega-3
 4ncyd7ww	Þyngd ({unit})
 4pj2pu5q	eftir {n} daga
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} eftir
 5qyakxny	Þjálfarinn byrjar á formúlunni og fylgir síðan því sem dagbókin og vigtin þín sýna, viku fyrir viku.
 5s6ittjx	Byrjað
+5sqdoiqx	á dag núna
 5uak6n5h	Hvernig þér leið, hvað var öðruvísi í dag…
 5uefga3s	Mynd af máltíðinni
 5yaabcri	„Hvað ætti ég að borða í kvöld til að ná próteinmarkmiðinu?“
@@ -63,6 +66,7 @@
 62qxp5m3	Föstu lokið
 635ii45l	Afrita frá deginum áður
 63sphuy7	Viðbættur sykur
+64nod3zp	Skanna annað
 65qtz32m	Hitaeiningar færðar yfir á hvern dag. Vikan leggst saman í {sum} {unit}: við 0 helst heildin óbreytt.
 6dthvlgm	{hours} klst. af {goal} klst.
 6ebjq2zz	Vigt
@@ -87,6 +91,7 @@
 7g7kvons	Millilítrar
 7j5it54m	Níasín (B3)
 7khnbpnl	Áætlun
+7ogq4eb6	Markmið {target} {unit} á dag
 7pflgggr	Markmið {target} {unit}
 7qtukfsf	Þú náðir {hours} klst. markmiði þínu. Rjúfðu það þegar þú ert tilbúin(n).
 7srl3krk	Sterkja
@@ -105,6 +110,7 @@ amnjlcmf	Orkubrennsla þín
 anuf4brp	Mikið prótein
 ap4mcjz6	Karl
 ar3frs6e	Leita í Open Food Facts
+ayb55ssp	Síðustu 7 daga
 azfrabmy	Matvælagögn
 b6jotwsy	Innskráning er ekki sett upp
 b6zxsus5	Fosfór
@@ -115,10 +121,12 @@ bp2ttx7w	Kalíum
 bsg3e7nr	Gögn USDA eru almenningseign. Open Food Facts er gert af þátttakendum og deilt undir Open Database License.
 btyqd35f	Vikuleg yfirferð
 bv5ohvtc	Hálft kíló (um eitt pund) á viku er hraði sem flestir halda.
+bwllo4xo	Farið yfir mörk: {n}
 bxdn7vwy	Nutrition náði ekki sambandi til að ljúka innskráningunni. Reyndu aftur eftir smá stund.
 bzg6sqgp	Meðaltal {avg} {unit} á dag, markmið {target}, yfir {n} skráða daga
 bzlqzjx2	Uppruni
 c46a5qfj	Markþyngd ({unit}, valfrjálst)
+cjfljf44	Fletti upp
 cmabc5lb	Kveikt
 cmpnonbj	kg
 cswyvzda	Nota þetta markmið
@@ -134,6 +142,7 @@ dbzagkok	Fjarlægja úr eftirlætum
 dcytfepr	Þíamín (B1)
 dfnyfn7f	Innritunardagur
 dfw4baop	Ekkert sem heitir „{q}“ hér enn.
+dml5klbz	Hitaeiningar sem borðaðar voru hvern af síðustu sjö dögum
 dnzkqfis	Í Claude eða öðru forriti sem talar MCP, bættu við MCP-vistfangi OwnWing (OwnWing › Stillingar › Gervigreindarforrit), skráðu þig inn og leyfðu Nutrition.
 do2tuxqu	Kílógrömm
 dojiknzg	Bæta við framvindumynd
@@ -159,6 +168,7 @@ fmi6ybni	Vigta þig
 fnvdroe7	Næsti dagur
 fqdpw2gn	Kolvetni
 fqm7vctk	Einn skammtur
+fwukq6nu	Opnar Framvindu
 fy5vqruc	Nutrition hefur verkfæri fyrir gervigreindarforrit, í gegnum MCP-gátt OwnWing: tengdu gervigreindarforritið þitt við OwnWing einu sinni, og talaðu síðan við það.
 g6gyhaec	Brjóst
 geshr2m7	Kólín
@@ -188,6 +198,7 @@ iv2rog2i	Dagarákin
 ivvhho6o	Á morgun
 izge77ib	Breyta
 izsie74o	Framvinda
+j27xng6l	á dag að meðaltali
 j5jn2tzs	Gefur {n} skammta
 j6cgvbhh	Mínútur
 j6e736pr	Sink
@@ -208,6 +219,7 @@ jyjfupxw	Þyngjast
 k2ryutcm	Kaloríuáætlun
 k35vwaka	Eyða öllu í {meal}?
 k42yasre	Vatn á dag ({unit})
+k5sy4fu7	Markmið {target} {unit} · {n} dagar skráðir
 kbthtj5m	Vistaðar máltíðir
 kfsleris	Fæðingardagur
 kh56dxek	Skráðu þig inn aftur
@@ -224,9 +236,11 @@ kzqycjkl	Í gær
 l2isqfay	Minna vatn
 l333vsw5	t.d. Hádegismatur úti
 l44cg4kl	Fita (g)
+l4geaik6	Hvaðan hitaeiningarnar þínar komu
 lauwou2n	in
 lcaybtzq	Þessi vara er ekki þekkt enn
 ldyz6qeq	Reyndu aftur nær, með strikamerkið flatt, skarpt og vel lýst, eða sláðu inn númerið.
+lhncwp64	Eigin matvæli fyrst, síðan Open Food Facts, og spurt aðeins um þetta strikamerki.
 liuwtujn	„Skráðu þetta“ með mynd af disknum þínum
 ll73ssa3	Eins og prentað er á merkimiðann: gildin hér að neðan eiga við um þennan skammt.
 lnlxgeqt	Fita: {pct} % af hitaeiningum
@@ -247,6 +261,7 @@ mj7nw5lm	Hvorki matvælin þín né Open Food Facts hafa {code}. Búðu hana til
 mmhpac34	Hlið
 mnxq3qw7	Kalsíum
 mp7oe3zb	Hitaeiningar ({unit})
+mqrohz4p	Öryggi
 mssxgbn7	Næringarstaðreyndir
 myfraldf	Það vistaðist ekki. Reyndu aftur.
 n45z3as4	Einómettuð fita
@@ -271,6 +286,8 @@ o3bl57bm	Enginn aðgangur að Nutrition
 oeetfflu	Matvæli sem þú útbjóst, af merkimiða eða handvirkt. AI-forrit geta bætt þeim við líka, út frá mynd af merkimiðanum.
 oh6xvdku	Makró og fleira (valfrjálst)
 ok2lur4w	Allt er í þinni eigin Nutrition-möppu á þjóninum þínum, í einni SQLite-skrá, með myndunum þínum við hliðina.
+omszujqv	Upp að markmiði
+oos76qjc	Dagsmeðaltal
 oryl2o6c	Hvernig
 os354egy	Hádegismatur
 osuihibx	Stillingar
@@ -283,6 +300,7 @@ p3iklyz6	Trefjar
 p46apavp	Bæta í eftirlæti
 p6jaxnrz	7 dagar
 p6n63bza	Halda þyngdinni
+p77dxbk7	Öll mörk haldin
 phn3xrmy	Slökkt á þessum þjóni
 pipsva5m	Eftirlæti
 po4l3xbe	Fjölómettuð fita
@@ -326,6 +344,7 @@ t7lsrrtm	Bæta við
 tavegjkq	OwnWing-aðgangurinn þinn inniheldur ekki Nutrition ennþá. Biddu þann sem rekur OwnWing að veita þér hann.
 tg5exvl3	Prótein (g)
 tkrwn3we	Settu markmið þitt
+tl736wyw	Umfram markmið
 tmojr4dy	Nutrition er ekki tengd OwnWing enn. Sá sem rekur hana getur lokið uppsetningunni.
 tn3xh6nz	Þróunin jafnar út sveiflurnar frá degi til dags
 tpbvc23y	Hreyfing
@@ -363,6 +382,7 @@ wcnqrarq	Breytingin er takmörkuð við 300 á viku, til að fara varlega.
 wgeqdqfj	Mjög virk(ur) (6–7 daga í viku)
 wgp2k4df	Láttu þjálfarann aðlaga hitaeiningarnar mínar í hverri viku
 wk6qk545	Kílójúl (kJ)
+wrwnb4nz	{met} af {n} markmiðum náð
 wsaxnlcb	Pund
 wubowneo	Magnesíum
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Lesa strikamerkið
 yxvrcyyt	Á viku
 z2onwunp	Soðin þyngd (g, valfrjálst)
 z7sfxuug	Byrja föstu
+zb5f4ail	Myndavélin er ekki tiltæk hér: skrifaðu töluna hér að neðan.
 zj4ydndo	Slökkt
 zls23wvl	Millibitar
 zpig3nsn	Natríum

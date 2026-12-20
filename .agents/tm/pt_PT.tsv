@@ -13,6 +13,7 @@
 2ynr5cyc	Açúcares
 2zscqltc	Receitas
 33aorug6	{kcal} {unit} devolvidos ao objetivo de hoje.
+34zt5eyq	Quanto deu cada dia
 35vsxecm	Altura e medidas
 365s5lj4	Algumas perguntas sobre si e o que quer, e a Nutrition calcula as suas calorias e macros. Pode alterá-las a qualquer momento.
 36nn27nl	Voltar ao OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Definido por si.
 4kfhbmrv	Selénio
 4likksli	Eliminar
+4lrtamxa	Aponte a câmara para o código de barras
 4myjy6ml	Ómega-3
 4ncyd7ww	Peso ({unit})
 4pj2pu5q	dentro de {n} dias
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} em falta
 5qyakxny	O treinador parte da fórmula e depois acompanha o que o diário e a balança dizem, semana a semana.
 5s6ittjx	Iniciado
+5sqdoiqx	por dia agora
 5uak6n5h	Como se sentiu, o que foi diferente hoje…
 5uefga3s	A fotografia da refeição
 5yaabcri	“O que devo comer esta noite para atingir a minha proteína?”
@@ -63,6 +66,7 @@
 62qxp5m3	Jejum concluído
 635ii45l	Copiar do dia anterior
 63sphuy7	Açúcares adicionados
+64nod3zp	Digitalizar outro
 65qtz32m	As calorias são passadas para cada dia. A semana soma {sum} {unit}: com 0, o total da semana mantém-se.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Balança
@@ -87,6 +91,7 @@
 7g7kvons	Mililitros
 7j5it54m	Niacina (B3)
 7khnbpnl	Plano
+7ogq4eb6	Meta {target} {unit} por dia
 7pflgggr	Meta {target} {unit}
 7qtukfsf	Atingiu o seu objetivo de {hours} h. Quebre-o quando estiver pronto.
 7srl3krk	Amido
@@ -105,6 +110,7 @@ amnjlcmf	O seu gasto
 anuf4brp	Rico em proteína
 ap4mcjz6	Masculino
 ar3frs6e	Pesquisar no Open Food Facts
+ayb55ssp	Últimos 7 dias
 azfrabmy	Dados de alimentos
 b6jotwsy	O início de sessão não está configurado
 b6zxsus5	Fósforo
@@ -115,10 +121,12 @@ bp2ttx7w	Potássio
 bsg3e7nr	Os dados da USDA são de domínio público. O Open Food Facts é feito pelos seus contribuidores e partilhado sob a Open Database License.
 btyqd35f	Balanço semanal
 bv5ohvtc	Meio quilo (cerca de uma libra) por semana é um ritmo que a maioria das pessoas mantém.
+bwllo4xo	Limites ultrapassados: {n}
 bxdn7vwy	A Nutrition não conseguiu contactar o servidor para concluir o seu início de sessão. Tente novamente daqui a pouco.
 bzg6sqgp	Média de {avg} {unit} por dia, meta {target}, em {n} dias registados
 bzlqzjx2	Fonte
 c46a5qfj	Peso-alvo ({unit}, opcional)
+cjfljf44	A procurar
 cmabc5lb	Ativado
 cmpnonbj	kg
 cswyvzda	Usar este objetivo
@@ -134,6 +142,7 @@ dbzagkok	Remover dos favoritos
 dcytfepr	Tiamina (B1)
 dfnyfn7f	Dia do check-in
 dfw4baop	Ainda não há nada aqui chamado «{q}».
+dml5klbz	Calorias consumidas em cada um dos últimos sete dias
 dnzkqfis	No Claude ou noutra app que fale MCP, adicione o endereço MCP do OwnWing (OwnWing › Definições › Apps de IA), inicie sessão e permita a Nutrition.
 do2tuxqu	Quilogramas
 dojiknzg	Adicionar uma foto de progresso
@@ -159,6 +168,7 @@ fmi6ybni	Pesar-me
 fnvdroe7	Dia seguinte
 fqdpw2gn	Hidratos de carbono
 fqm7vctk	Uma porção
+fwukq6nu	Abre Progresso
 fy5vqruc	A Nutrition tem ferramentas para apps de IA, através do gateway MCP do OwnWing: ligue a sua app de IA ao OwnWing uma vez, depois fale com ela.
 g6gyhaec	Peito
 geshr2m7	Colina
@@ -188,6 +198,7 @@ iv2rog2i	Sequência de dias
 ivvhho6o	Amanhã
 izge77ib	Editar
 izsie74o	Progresso
+j27xng6l	por dia, em média
 j5jn2tzs	Dá {n} porções
 j6cgvbhh	Minutos
 j6e736pr	Zinco
@@ -208,6 +219,7 @@ jyjfupxw	Ganhar
 k2ryutcm	Calendário calórico
 k35vwaka	Apagar tudo em {meal}?
 k42yasre	Água por dia ({unit})
+k5sy4fu7	Meta {target} {unit} · {n} dias registados
 kbthtj5m	Refeições guardadas
 kfsleris	Data de nascimento
 kh56dxek	Iniciar sessão novamente
@@ -224,9 +236,11 @@ kzqycjkl	Ontem
 l2isqfay	Menos água
 l333vsw5	p. ex. almoço fora
 l44cg4kl	Gordura (g)
+l4geaik6	De onde vieram as suas calorias
 lauwou2n	pol
 lcaybtzq	Este produto ainda não é conhecido
 ldyz6qeq	Tente de novo mais perto, com o código de barras plano, nítido e bem iluminado, ou escreva o número.
+lhncwp64	Primeiro os seus próprios alimentos, depois Open Food Facts, consultado apenas por este código de barras.
 liuwtujn	“Regista isto” com uma fotografia do seu prato
 ll73ssa3	Conforme indicado no rótulo: os valores abaixo são para esta porção.
 lnlxgeqt	Gordura: {pct} % das calorias
@@ -247,6 +261,7 @@ mj7nw5lm	Nem os seus alimentos nem o Open Food Facts têm {code}. Crie-o a parti
 mmhpac34	Lado
 mnxq3qw7	Cálcio
 mp7oe3zb	Calorias ({unit})
+mqrohz4p	Confiança
 mssxgbn7	Informação nutricional
 myfraldf	Não foi guardado. Tente novamente.
 n45z3as4	Gordura monoinsaturada
@@ -271,6 +286,8 @@ o3bl57bm	Sem acesso à Nutrition
 oeetfflu	Alimentos que criou, a partir de um rótulo ou à mão. Uma app de IA também os pode adicionar, a partir de uma foto do rótulo.
 oh6xvdku	Macros e mais (opcional)
 ok2lur4w	Tudo está na sua pasta Nutrition no seu servidor, num único ficheiro SQLite, com as suas fotos ao lado.
+omszujqv	Até à meta
+oos76qjc	Média diária
 oryl2o6c	Como
 os354egy	Almoço
 osuihibx	Definições
@@ -283,6 +300,7 @@ p3iklyz6	Fibra
 p46apavp	Adicionar aos favoritos
 p6jaxnrz	7 dias
 p6n63bza	Manter o meu peso
+p77dxbk7	Todos os limites cumpridos
 phn3xrmy	Desligado neste servidor
 pipsva5m	Favoritos
 po4l3xbe	Gordura polinsaturada
@@ -326,6 +344,7 @@ t7lsrrtm	Adicionar
 tavegjkq	A sua conta OwnWing ainda não inclui a Nutrition. Peça a quem gere o OwnWing que lha dê.
 tg5exvl3	Proteína (g)
 tkrwn3we	Defina o seu objetivo
+tl736wyw	Acima da meta
 tmojr4dy	A Nutrition ainda não está ligada ao OwnWing. Quem a gere pode concluir a configuração.
 tn3xh6nz	A tendência suaviza as oscilações do dia a dia
 tpbvc23y	Exercício
@@ -363,6 +382,7 @@ wcnqrarq	A alteração fica limitada a 300 por semana, para ir com suavidade.
 wgeqdqfj	Muito ativo (6–7 dias por semana)
 wgp2k4df	Deixar o treinador ajustar as minhas calorias todas as semanas
 wk6qk545	Quilojoules (kJ)
+wrwnb4nz	{met} de {n} metas atingidas
 wsaxnlcb	Libras
 wubowneo	Magnésio
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Ler o código de barras
 yxvrcyyt	Cada semana
 z2onwunp	Peso cozinhado (g, opcional)
 z7sfxuug	Iniciar um jejum
+zb5f4ail	A câmara não está disponível aqui: escreva o número abaixo.
 zj4ydndo	Desativado
 zls23wvl	Lanches
 zpig3nsn	Sódio

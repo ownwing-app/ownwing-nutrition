@@ -1,6 +1,6 @@
 {
   "name": "ownwing-nutrition",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Nutrition: an OwnWing extension, described as screens",
   "license": "MIT",
@@ -11,7 +11,7 @@
   "scripts": {
     "preinstall": "cd ../../packages/sdk/typescript && npm ci --silent --no-audit --no-fund && npm run build --silent",
     "test": "vitest run",
-    "build": "tsc --noEmit && esbuild src/server.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/server.js && cp node_modules/zxing-wasm/dist/reader/zxing_reader.wasm dist/zxing_reader.wasm",
+    "build": "tsc --noEmit && esbuild src/server.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/server.js",
     "start": "node dist/server.js",
     "web": "cd ../../packages/sdk/react && npm ci --silent --no-audit --no-fund && npm run build --silent && rm -rf ../../../extensions/nutrition/web && cp -r dist ../../../extensions/nutrition/web",
     "catalog": "esbuild scripts/build-catalog.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=.data/build-catalog.mjs && node .data/build-catalog.mjs",
@@ -22,8 +22,7 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@ownwing/sdk": "file:../../packages/sdk/typescript",
     "hono": "^4.13.23",
-    "zod": "^4.6.7",
-    "zxing-wasm": "^3.1.9"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

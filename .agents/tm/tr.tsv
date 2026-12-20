@@ -13,6 +13,7 @@
 2ynr5cyc	Şekerler
 2zscqltc	Tarifler
 33aorug6	{kcal} {unit} bugünkü hedefe geri eklendi.
+34zt5eyq	Her günün katkısı
 35vsxecm	Boy ve ölçümler
 365s5lj4	Kendiniz ve istekleriniz hakkında birkaç soru; Nutrition kalori ve makro değerlerinizi hesaplar. Bunları istediğiniz zaman değiştirebilirsiniz.
 36nn27nl	OwnWing'e dön
@@ -35,6 +36,7 @@
 4an6wnvo	Sizin belirlediğiniz.
 4kfhbmrv	Selenyum
 4likksli	Sil
+4lrtamxa	Kamerayı barkoda doğrult
 4myjy6ml	Omega-3
 4ncyd7ww	Kilo ({unit})
 4pj2pu5q	{n} gün içinde
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} kaldı
 5qyakxny	Koç formülle başlar, sonra her hafta günlüğünüzün ve tartınızın gösterdiklerini izler.
 5s6ittjx	Başladı
+5sqdoiqx	şu an günde
 5uak6n5h	Nasıl hissettiniz, bugün neler farklıydı…
 5uefga3s	Yemeğin fotoğrafı
 5yaabcri	“Proteinimi tamamlamak için bu akşam ne yemeliyim?”
@@ -63,6 +66,7 @@
 62qxp5m3	Oruç tamamlandı
 635ii45l	Bir önceki günden kopyala
 63sphuy7	Eklenen şekerler
+64nod3zp	Bir tane daha tara
 65qtz32m	Kaloriler her güne taşınır. Hafta {sum} {unit} toplar: 0 iken haftanın toplamı aynı kalır.
 6dthvlgm	{goal} saatin {hours} saati
 6ebjq2zz	Tartı
@@ -87,6 +91,7 @@
 7g7kvons	Mililitre
 7j5it54m	Niasin (B3)
 7khnbpnl	Plan
+7ogq4eb6	Günde hedef {target} {unit}
 7pflgggr	Hedef {target} {unit}
 7qtukfsf	{hours} saatlik hedefinize ulaştınız. Hazır olduğunuzda bozun.
 7srl3krk	Nişasta
@@ -105,6 +110,7 @@ amnjlcmf	Harcamanız
 anuf4brp	Yüksek protein
 ap4mcjz6	Erkek
 ar3frs6e	Open Food Facts'te ara
+ayb55ssp	Son 7 gün
 azfrabmy	Yiyecek verileri
 b6jotwsy	Oturum açma kurulmamış
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Potasyum
 bsg3e7nr	USDA verileri kamu malıdır. Open Food Facts katkıda bulunanları tarafından hazırlanır ve Açık Veritabanı Lisansı ile paylaşılır.
 btyqd35f	Haftalık kontrol
 bv5ohvtc	Haftada yarım kilo (yaklaşık bir pound) çoğu insanın sürdürebildiği bir temposdur.
+bwllo4xo	Aşılan sınır: {n}
 bxdn7vwy	Beslenme oturumunuzu tamamlamak için ulaşamadı. Biraz sonra tekrar deneyin.
 bzg6sqgp	Kaydedilen {n} günde ortalama günlük {avg} {unit}, hedef {target}
 bzlqzjx2	Kaynak
 c46a5qfj	Hedef kilo ({unit}, isteğe bağlı)
+cjfljf44	Aranıyor
 cmabc5lb	Açık
 cmpnonbj	kg
 cswyvzda	Bu hedefi kullan
@@ -134,6 +142,7 @@ dbzagkok	Favorilerden kaldır
 dcytfepr	Tiamin (B1)
 dfnyfn7f	Kontrol günü
 dfw4baop	Burada “{q}” adlı bir şey yok.
+dml5klbz	Son yedi günde her gün yenen kalori
 dnzkqfis	MCP'yi konuşan Claude ya da başka bir uygulamada, OwnWing'in MCP adresini ekleyin (OwnWing › Ayarlar › AI uygulamaları), oturum açın ve Nutrition'a izin verin.
 do2tuxqu	Kilogram
 dojiknzg	İlerleme fotoğrafı ekle
@@ -159,6 +168,7 @@ fmi6ybni	Tart
 fnvdroe7	Sonraki gün
 fqdpw2gn	Karbonhidrat
 fqm7vctk	Bir porsiyon
+fwukq6nu	İlerleme'yi açar
 fy5vqruc	Nutrition, OwnWing'in MCP geçidi üzerinden AI uygulamaları için araçlara sahiptir: AI uygulamanızı bir kez OwnWing'e bağlayın, sonra onunla konuşun.
 g6gyhaec	Göğüs
 geshr2m7	Kolin
@@ -188,6 +198,7 @@ iv2rog2i	Gün serisi
 ivvhho6o	Yarın
 izge77ib	Düzenle
 izsie74o	İlerleme
+j27xng6l	günlük ortalama
 j5jn2tzs	{n} porsiyon çıkar
 j6cgvbhh	Dakika
 j6e736pr	Çinko
@@ -208,6 +219,7 @@ jyjfupxw	Kilo al
 k2ryutcm	Kalori programı
 k35vwaka	{meal} içindeki her şey silinsin mi?
 k42yasre	Günlük su ({unit})
+k5sy4fu7	Hedef {target} {unit} · {n} gün kaydedildi
 kbthtj5m	Kaydedilmiş öğünler
 kfsleris	Doğum tarihi
 kh56dxek	Yeniden oturum açın
@@ -224,9 +236,11 @@ kzqycjkl	Dün
 l2isqfay	Daha az su
 l333vsw5	örn. Dışarıda öğle yemeği
 l44cg4kl	Yağ (g)
+l4geaik6	Kalorilerin nereden geldiği
 lauwou2n	in
 lcaybtzq	Bu ürün henüz tanınmıyor
 ldyz6qeq	Barkodu düz, net ve iyi aydınlatılmış halde daha yakından deneyin ya da numarasını yazın.
+lhncwp64	Önce kendi yiyeceklerin, sonra Open Food Facts, yalnızca bu barkod için sorulur.
 liuwtujn	Tabağınızın fotoğrafıyla “Bunu kaydet”
 ll73ssa3	Etikette yazıldığı gibi: aşağıdaki değerler bu porsiyon içindir.
 lnlxgeqt	Yağ: kalorinin %{pct}'i
@@ -247,6 +261,7 @@ mj7nw5lm	Ne yiyecekleriniz ne de Open Food Facts {code} içeriyor. Besin etiketi
 mmhpac34	Yan
 mnxq3qw7	Kalsiyum
 mp7oe3zb	Kalori ({unit})
+mqrohz4p	Güven
 mssxgbn7	Besin değerleri
 myfraldf	Bu kaydedilmedi. Tekrar deneyin.
 n45z3as4	Tekli doymamış yağ
@@ -271,6 +286,8 @@ o3bl57bm	Nutrition'a erişim yok
 oeetfflu	Etiketten ya da elle oluşturduğunuz yiyecekler. Bir yapay zekâ uygulaması da etiketin fotoğrafından ekleyebilir.
 oh6xvdku	Makrolar ve daha fazlası (isteğe bağlı)
 ok2lur4w	Her şey sunucunuzdaki kendi Nutrition klasörünüzde, tek bir SQLite dosyasında ve fotoğraflarınız yanında duruyor.
+omszujqv	Hedefe kadar
+oos76qjc	Günlük ortalama
 oryl2o6c	Nasıl
 os354egy	Öğle yemeği
 osuihibx	Ayarlar
@@ -283,6 +300,7 @@ p3iklyz6	Lif
 p46apavp	Favorilere ekle
 p6jaxnrz	7 gün
 p6n63bza	Kilomu koru
+p77dxbk7	Her sınır tutuldu
 phn3xrmy	Bu sunucuda kapalı
 pipsva5m	Favoriler
 po4l3xbe	Çoklu doymamış yağ
@@ -326,6 +344,7 @@ t7lsrrtm	Ekle
 tavegjkq	OwnWing hesabınızda henüz Nutrition yok. OwnWing'i yöneten kişiden size vermesini isteyin.
 tg5exvl3	Protein (g)
 tkrwn3we	Hedefinizi belirleyin
+tl736wyw	Hedefin üstünde
 tmojr4dy	Beslenme henüz OwnWing'e bağlı değil. Bunu yöneten kişi kurulumu tamamlayabilir.
 tn3xh6nz	Eğilim, günden güne dalgalanmaları yumuşatır
 tpbvc23y	Egzersiz
@@ -363,6 +382,7 @@ wcnqrarq	Değişiklik, nazikçe ilerlemek için haftada 300 ile sınırlıdır.
 wgeqdqfj	Çok aktif (haftada 6–7 gün)
 wgp2k4df	Koçun kalorilerimi her hafta ayarlamasına izin ver
 wk6qk545	Kilojul (kJ)
+wrwnb4nz	{n} hedeften {met} tanesine ulaşıldı
 wsaxnlcb	Pound
 wubowneo	Magnezyum
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Barkodu oku
 yxvrcyyt	Her hafta
 z2onwunp	Pişmiş ağırlık (g, isteğe bağlı)
 z7sfxuug	Oruç başlat
+zb5f4ail	Bu cihazda kamera yok: aşağıya numarayı yaz.
 zj4ydndo	Kapalı
 zls23wvl	Atıştırmalıklar
 zpig3nsn	Sodyum

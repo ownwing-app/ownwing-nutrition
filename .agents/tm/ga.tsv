@@ -13,6 +13,7 @@
 2ynr5cyc	Siúcraí
 2zscqltc	Oidis
 33aorug6	Cuireadh {kcal} {unit} ar ais le sprioc an lae.
+34zt5eyq	Cé mhéad a thug gach lá
 35vsxecm	Airde agus tomhaiseanna
 365s5lj4	Cúpla ceist fút féin agus faoi na spriocanna atá uait, agus oibríonn Nutrition amach do chalraí agus do mhacrainntí. Is féidir leat iad a athrú am ar bith.
 36nn27nl	Ar ais go OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Socraithe agat.
 4kfhbmrv	Sileiniam
 4likksli	Scrios
+4lrtamxa	Dírigh an ceamara ar an gcód barra
 4myjy6ml	Omega-3
 4ncyd7ww	Meáchan ({unit})
 4pj2pu5q	i {n} lá
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} fágtha
 5qyakxny	Tosaíonn an couits ón bhfoirmle agus ina dhiaidh sin leanann sé an rud a deir do dhialann agus do mheá, seachtain ar seachtain.
 5s6ittjx	Thosaigh
+5sqdoiqx	lá anois
 5uak6n5h	Conas a mhothaigh tú, cad a bhí difriúil inniu…
 5uefga3s	Grianghraf an phlátaí
 5yaabcri	“Cad ba chóir dom a ithe anocht chun mo phróitéin a bhaint amach?”
@@ -63,6 +66,7 @@
 62qxp5m3	Críochnaithe go tapa
 635ii45l	Cóipeáil ón lá roimhe
 63sphuy7	Siúcraí breise
+64nod3zp	Scan eile
 65qtz32m	Aistrítear calraí ar gach lá. Suimíonn an tseachtain suas go {sum} {unit}: ag 0, fanann iomlán na seachtaine mar an gcéanna.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Meá
@@ -87,6 +91,7 @@
 7g7kvons	Millilítir
 7j5it54m	Niaicin (B3)
 7khnbpnl	Plean
+7ogq4eb6	Sprioc {target} {unit} sa lá
 7pflgggr	Sprioc {target} {unit}
 7qtukfsf	Bhain tú amach do sprioc {hours} h. Bris é nuair a bheidh tú réidh.
 7srl3krk	Stáirse
@@ -105,6 +110,7 @@ amnjlcmf	Do chaiteachas
 anuf4brp	Ard-phróitéin
 ap4mcjz6	Fear
 ar3frs6e	Cuardaigh Open Food Facts
+ayb55ssp	Na 7 lá seo caite
 azfrabmy	Sonraí bia
 b6jotwsy	Níl logáil isteach socraithe
 b6zxsus5	Fosfar
@@ -115,10 +121,12 @@ bp2ttx7w	Potaisiam
 bsg3e7nr	Is sonraí poiblí iad sonraí USDA. Déanann a rannpháirtithe Open Food Facts agus roinntear faoin Open Database License é.
 btyqd35f	Seiceáil seachtainiúil
 bv5ohvtc	Is luas é leathchileagram (thart ar phunt) in aghaidh na seachtaine a choinníonn an chuid is mó daoine.
+bwllo4xo	Teorainneacha sáraithe: {n}
 bxdn7vwy	Níorbh fhéidir le Nutrition teacht air chun do chlárú isteach a chríochnú. Bain triail eile as ceann nóiméid.
 bzg6sqgp	Meán {avg} {unit} in aghaidh an lae, sprioc {target}, thar {n} lá logáilte
 bzlqzjx2	Foinse
 c46a5qfj	Meáchan spriocach ({unit}, roghnach)
+cjfljf44	Á lorg
 cmabc5lb	Air
 cmpnonbj	kg
 cswyvzda	Úsáid an sprioc seo
@@ -134,6 +142,7 @@ dbzagkok	Bain as ceanúlacha
 dcytfepr	Tiaimín (B1)
 dfnyfn7f	Lá clárúcháin
 dfw4baop	Níl aon rud darb ainm “{q}” anseo go fóill.
+dml5klbz	Calraí a itheadh gach lá de na seacht lá dheireanacha
 dnzkqfis	I Claude nó aip eile a labhraíonn MCP, cuir seoladh MCP OwnWing leis (OwnWing › Socruithe › Aipeanna AI), logáil isteach, agus ceadaigh Nutrition.
 do2tuxqu	Cileagraim
 dojiknzg	Cuir grianghraf dhul chun cinn leis
@@ -159,6 +168,7 @@ fmi6ybni	Meáigh thú féin
 fnvdroe7	An lá dar gcionn
 fqdpw2gn	Carbaihiodráití
 fqm7vctk	Portaíocht amháin
+fwukq6nu	Osclaíonn Dul Chun Cinn
 fy5vqruc	Tá uirlisí ag Nutrition d'aipeanna AI, tríd an ngátar MCP OwnWing: ceangail d'aip AI le OwnWing uair amháin, agus ansin labhair léi.
 g6gyhaec	Uchtach
 geshr2m7	Cólín
@@ -188,6 +198,7 @@ iv2rog2i	Sraith laethanta
 ivvhho6o	Amárach
 izge77ib	Cuir in eagar
 izsie74o	Dul chun cinn
+j27xng6l	lá ar an meán
 j5jn2tzs	Déanann {n} phortaíocht
 j6cgvbhh	Nóiméid
 j6e736pr	Sinc
@@ -208,6 +219,7 @@ jyjfupxw	Méadaigh
 k2ryutcm	Sceideal calraí
 k35vwaka	An scriosfar gach rud in {meal}?
 k42yasre	Uisce in aghaidh an lae ({unit})
+k5sy4fu7	Sprioc {target} {unit} · {n} lá logáilte
 kbthtj5m	Béilí sábháilte
 kfsleris	Dáta breithe
 kh56dxek	Logáil isteach arís
@@ -224,9 +236,11 @@ kzqycjkl	Inné
 l2isqfay	Níos lú uisce
 l333vsw5	m.sh. Lón amuigh
 l44cg4kl	Saill (g)
+l4geaik6	Cá dtáinig do chalraí
 lauwou2n	in
 lcaybtzq	Níl an táirge seo ar eolas go fóill
 ldyz6qeq	Bain triail eile as níos gaire, leis an mbarrchód cothrom, géar agus go maith soilsithe, nó clóscríobh a uimhir.
+lhncwp64	Do bhianna féin ar dtús, ansin Open Food Facts, iarrtha don chód barra seo amháin.
 liuwtujn	“Log this” le grianghraf de do phláta
 ll73ssa3	Mar atá ar an lipéad: is don phortaíocht seo na luachanna thíos.
 lnlxgeqt	Saill: {pct} % de na calraí
@@ -247,6 +261,7 @@ mj7nw5lm	Níl {code} ag do bhianna ná ag Open Food Facts. Déan é ó lipéad a
 mmhpac34	Taobh
 mnxq3qw7	Cailciam
 mp7oe3zb	Calraí ({unit})
+mqrohz4p	Muinín
 mssxgbn7	Fíricí cothaithe
 myfraldf	Níor sábháladh é sin. Bain triail eile as.
 n45z3as4	Saill mhonaineasaturaithe
@@ -271,6 +286,8 @@ o3bl57bm	Gan rochtain ar Nutrition
 oeetfflu	Bianna a rinne tú, ó lipéad nó de láimh. Is féidir le aip AI iad a chur leis freisin, ó ghrianghraf den lipéad.
 oh6xvdku	Macrainntí agus tuilleadh (roghnach)
 ok2lur4w	Tá gach rud i do fhillteán Nutrition féin ar do fhreastalaí, i gcomhad SQLite amháin, le do ghrianghraif taobh leis.
+omszujqv	Suas go dtí an sprioc
+oos76qjc	Meán laethúil
 oryl2o6c	Conas
 os354egy	Lón
 osuihibx	Socruithe
@@ -283,6 +300,7 @@ p3iklyz6	Snáithín
 p46apavp	Cuir le ceanáin
 p6jaxnrz	7 lá
 p6n63bza	Coinnigh m'meáchan
+p77dxbk7	Coinníodh gach teorainn
 phn3xrmy	Múchta ar an bhfreastalaí seo
 pipsva5m	Ceanúlacha
 po4l3xbe	Saill pholaisaturaithe
@@ -326,6 +344,7 @@ t7lsrrtm	Cuir leis
 tavegjkq	Níl Nutrition i do chuntas OwnWing fós. Iarr ar an duine a reáchtálann OwnWing é a thabhairt duit.
 tg5exvl3	Próitéin (g)
 tkrwn3we	Socraigh do sprioc
+tl736wyw	Thar an sprioc
 tmojr4dy	Níl Nutrition nasctha le OwnWing go fóill. Is féidir le duine ar bith a rith an socrú a chríochnú.
 tn3xh6nz	Réitíonn an treocht na hathruithe laethúla
 tpbvc23y	Aclaíocht
@@ -363,6 +382,7 @@ wcnqrarq	Coinnítear an t-athrú ag 300 sa tseachtain, go bog.
 wgeqdqfj	An-ghníomhach (6–7 lá sa tseachtain)
 wgp2k4df	Lig don couits mo chalraí a choigeartú gach seachtain
 wk6qk545	Cileajúil (kJ)
+wrwnb4nz	{met} as {n} sprioc bainte amach
 wsaxnlcb	Puint
 wubowneo	Maignéisiam
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Léigh an barrchód
 yxvrcyyt	Gach seachtain
 z2onwunp	Meáchan bruite (g, roghnach)
 z7sfxuug	Tosaigh troscadh
+zb5f4ail	Níl an ceamara ar fáil anseo: clóscríobh an uimhir thíos.
 zj4ydndo	As
 zls23wvl	Sneaiceanna
 zpig3nsn	Sóidiam

@@ -13,6 +13,7 @@
 2ynr5cyc	Shakarlar
 2zscqltc	Retseptlar
 33aorug6	{kcal} {unit} bugungi maqsadga qaytarildi.
+34zt5eyq	Har kuni qancha bergani
 35vsxecm	Bo'y va o'lchamlar
 365s5lj4	Siz va xohlaganingiz haqida bir necha savol, shundan keyin Nutrition kaloriyalaringiz va makronutriyentlaringizni hisoblaydi. Istalgan vaqtda o'zgartirishingiz mumkin.
 36nn27nl	OwnWing'ga qaytish
@@ -35,6 +36,7 @@
 4an6wnvo	Siz belgilagan.
 4kfhbmrv	Selen
 4likksli	O'chirish
+4lrtamxa	Kamerani shtrix-kodga qarating
 4myjy6ml	Omega-3
 4ncyd7ww	Vazn ({unit})
 4pj2pu5q	{n} kundan keyin
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} qoldi
 5qyakxny	Murabbiy formuladan boshlaydi, keyin haftama-hafta kundaligingiz va tarozingiz nima deyishiga qarab boradi.
 5s6ittjx	Boshlandi
+5sqdoiqx	hozir kuniga
 5uak6n5h	Qanday his qildingiz, bugun nima boshqacha bo'ldi…
 5uefga3s	Taomning surati
 5yaabcri	“Oqsilga yetish uchun bugun kechqurun nima yeyishim kerak?”
@@ -63,6 +66,7 @@
 62qxp5m3	Tez tugatish
 635ii45l	Kechagi kundan nusxalash
 63sphuy7	Qo'shilgan shakarlar
+64nod3zp	Yana skanerlash
 65qtz32m	Kaloriyalar har kunga ko'chiriladi. Hafta yig'indisi {sum} {unit}: 0 da haftalik jami o'zgarmaydi.
 6dthvlgm	{goal} soatdan {hours} soat
 6ebjq2zz	Tarozi
@@ -87,6 +91,7 @@
 7g7kvons	Millilitrlar
 7j5it54m	Niatsin (B3)
 7khnbpnl	Reja
+7ogq4eb6	Kuniga maqsad {target} {unit}
 7pflgggr	Maqsad {target} {unit}
 7qtukfsf	Siz {hours} soatlik maqsadga yetdingiz. Tayyor bo'lganingizda buzing.
 7srl3krk	Kraxmal
@@ -105,6 +110,7 @@ amnjlcmf	Sarflaganingiz
 anuf4brp	Yuqori oqsil
 ap4mcjz6	Erkak
 ar3frs6e	Open Food Facts'da qidirish
+ayb55ssp	So'nggi 7 kun
 azfrabmy	Ovqat ma'lumotlari
 b6jotwsy	Kirish sozlanmagan
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Kaliy
 bsg3e7nr	USDA ma'lumotlari ommaviy domenda. Open Food Facts hissa qo'shuvchilar tomonidan yaratilgan va Open Database License ostida ulashilgan.
 btyqd35f	Haftalik tekshiruv
 bv5ohvtc	Haftasiga yarim kilogramm (taxminan bir funt) — ko'pchilik ushlab turadigan sur'at.
+bwllo4xo	Oshib ketgan chegaralar: {n}
 bxdn7vwy	Nutrition kirishingizni yakunlash uchun unga yeta olmadi. Bir ozdan keyin qayta urinib ko'ring.
 bzg6sqgp	{n} ta qayd qilingan kun davomida kuniga o'rtacha {avg} {unit}, maqsad {target}
 bzlqzjx2	Manba
 c46a5qfj	Maqsad vazni ({unit}, ixtiyoriy)
+cjfljf44	Qidirilmoqda
 cmabc5lb	Yoqilgan
 cmpnonbj	kg
 cswyvzda	Shu maqsadni qo'llash
@@ -134,6 +142,7 @@ dbzagkok	Sevimlilardan olib tashlash
 dcytfepr	Tiamin (B1)
 dfnyfn7f	Tekshiruv kuni
 dfw4baop	Bu yerda “{q}” deb nomlangan hech narsa hali yo'q.
+dml5klbz	So‘nggi yetti kunda yeyilgan kaloriyalar
 dnzkqfis	Claude yoki MCP gapiradigan boshqa ilovada OwnWing ning MCP manzilini qo'shing (OwnWing › Sozlamalar › AI ilovalar), kiring va Nutrition ga ruxsat bering.
 do2tuxqu	Kilogrammlar
 dojiknzg	Taraqqiyot suratini qo'shish
@@ -159,6 +168,7 @@ fmi6ybni	Tortilish
 fnvdroe7	Keyingi kun
 fqdpw2gn	Uglevodlar
 fqm7vctk	Bir porsiya
+fwukq6nu	Progress bo‘limini ochadi
 fy5vqruc	Nutrition da AI ilovalar uchun vositalar bor, OwnWing ning MCP shlyuzi orqali: AI ilovangizni bir marta OwnWing ga ulang, keyin u bilan gaplashing.
 g6gyhaec	Ko'krak
 geshr2m7	Xolin
@@ -188,6 +198,7 @@ iv2rog2i	Kunlik seriya
 ivvhho6o	Ertaga
 izge77ib	Tahrirlash
 izsie74o	Jarayon
+j27xng6l	kuniga o‘rtacha
 j5jn2tzs	{n} porsiya chiqadi
 j6cgvbhh	Daqiqa
 j6e736pr	Rux
@@ -208,6 +219,7 @@ jyjfupxw	Ortish
 k2ryutcm	Kaloriyalar jadvali
 k35vwaka	{meal} dagi hammasini o'chirilsinmi?
 k42yasre	Kuniga suv ({unit})
+k5sy4fu7	Maqsad {target} {unit} · {n} kun qayd etildi
 kbthtj5m	Saqlangan ovqatlar
 kfsleris	Tug'ilgan sana
 kh56dxek	Qaytadan kirish
@@ -224,9 +236,11 @@ kzqycjkl	Kecha
 l2isqfay	Kamroq suv
 l333vsw5	masalan, Tashqarida tushlik
 l44cg4kl	Yog' (g)
+l4geaik6	Kaloriyalaringiz qayerdan kelgani
 lauwou2n	dyuym
 lcaybtzq	Bu mahsulot hali noma'lum
 ldyz6qeq	Yaqinroq, shtrix-kod tekis, aniq va yaxshi yoritilgan holda qayta urinib ko'ring yoki raqamini yozing.
+lhncwp64	Avval o‘z mahsulotlaringiz, so‘ng Open Food Facts, faqat shu shtrix-kod uchun so‘raladi.
 liuwtujn	Taomingiz suratini olib “Buni yozib qo'y”
 ll73ssa3	Etiketkada ko'rsatilganidek: quyidagi qiymatlar shu porsiya uchun.
 lnlxgeqt	Yog': kaloriyalarning {pct} %
@@ -247,6 +261,7 @@ mj7nw5lm	Na ovqatlaringizda, na Open Food Facts'da {code} yo'q. Uni oziqlanish e
 mmhpac34	Yon
 mnxq3qw7	Kalsiy
 mp7oe3zb	Kaloriyalar ({unit})
+mqrohz4p	Ishonch
 mssxgbn7	Oziqlanish faktlari
 myfraldf	Saqlanmadi. Qayta urining.
 n45z3as4	Bir to'yinmagan yog'
@@ -271,6 +286,8 @@ o3bl57bm	Nutrition ga kirish yo'q
 oeetfflu	Etiketdan yoki qo'lda yaratgan ovqatlaringiz. AI ilova ularni etiketning suratidan ham qo'shishi mumkin.
 oh6xvdku	Makronutriyentlar va boshqalar (ixtiyoriy)
 ok2lur4w	Hammasi serveringizdagi o'z Nutrition jildingizda, bitta SQLite faylida, suratlaringiz yonida.
+omszujqv	Maqsadgacha
+oos76qjc	Kunlik o‘rtacha
 oryl2o6c	Qanday
 os354egy	Tushlik
 osuihibx	Sozlamalar
@@ -283,6 +300,7 @@ p3iklyz6	Tola
 p46apavp	Sevimlilarga qo'shish
 p6jaxnrz	7 kun
 p6n63bza	Vaznimni saqlash
+p77dxbk7	Barcha chegaralar saqlandi
 phn3xrmy	Bu serverda o'chirilgan
 pipsva5m	Sevimlilar
 po4l3xbe	Ko'p to'yinmagan yog'
@@ -326,6 +344,7 @@ t7lsrrtm	Qo'shish
 tavegjkq	OwnWing hisobingizda hali Nutrition yo'q. Buni OwnWing ni boshqaradiganga so'rang.
 tg5exvl3	Oqsil (g)
 tkrwn3we	Maqsadingizni belgilang
+tl736wyw	Maqsaddan oshdi
 tmojr4dy	Nutrition hali OwnWing'ga ulanmagan. Uni ishga tushirgan kishi sozlashni yakunlashi mumkin.
 tn3xh6nz	Tendensiya kundalik tebranishlarni tekislaydi
 tpbvc23y	Mashq
@@ -363,6 +382,7 @@ wcnqrarq	O'zgarish haftasiga 300 bilan chegaralanadi, yumshoq bo'lishi uchun.
 wgeqdqfj	Juda faol (haftada 6–7 kun)
 wgp2k4df	Murabbiy kaloriyalarimni har hafta moslashtirsin
 wk6qk545	Kilojoullar (kJ)
+wrwnb4nz	{n} ta maqsaddan {met} tasiga erishildi
 wsaxnlcb	Funtlar
 wubowneo	Magniy
 wubzyms5	sm
@@ -397,6 +417,7 @@ ytsrfpc6	Shtrix-kodni o'qish
 yxvrcyyt	Har hafta
 z2onwunp	Pishgan og'irlik (g, ixtiyoriy)
 z7sfxuug	Ochlikni boshlash
+zb5f4ail	Bu yerda kamera mavjud emas: pastdagi raqamni kiriting.
 zj4ydndo	O'chiq
 zls23wvl	Gazaklar
 zpig3nsn	Natriy

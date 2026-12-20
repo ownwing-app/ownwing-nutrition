@@ -13,6 +13,7 @@
 2ynr5cyc	Cukry
 2zscqltc	Przepisy
 33aorug6	{kcal} {unit} dodane z powrotem do dzisiejszego celu.
+34zt5eyq	Ile dawał każdy dzień
 35vsxecm	Wzrost i pomiary
 365s5lj4	Kilka pytań o ciebie i twoje cele; Nutrition wyliczy kalorie i makro. Możesz to zmienić w każdej chwili.
 36nn27nl	Powrót do OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Ustawione przez ciebie.
 4kfhbmrv	Selen
 4likksli	Usuń
+4lrtamxa	Skieruj aparat na kod kreskowy
 4myjy6ml	Omega-3
 4ncyd7ww	Waga ({unit})
 4pj2pu5q	za {n} dni
@@ -54,6 +56,7 @@
 5lcpcvvd	Pozostało {unit}
 5qyakxny	Coach zaczyna od wzoru, a potem podąża za tym, co pokazują dziennik i waga, tydzień po tygodniu.
 5s6ittjx	Rozpoczęto
+5sqdoiqx	teraz dziennie
 5uak6n5h	Jak się czułeś, co dziś było inaczej…
 5uefga3s	Zdjęcie posiłku
 5yaabcri	„Co mam dziś zjeść, żeby uzupełnić białko?”
@@ -63,6 +66,7 @@
 62qxp5m3	Post zakończony
 635ii45l	Kopiuj z poprzedniego dnia
 63sphuy7	Dodane cukry
+64nod3zp	Skanuj kolejny
 65qtz32m	Kalorie są przesuwane na każdy dzień. Tydzień sumuje się do {sum} {unit}: przy 0 suma tygodnia pozostaje ta sama.
 6dthvlgm	{hours} h z {goal} h
 6ebjq2zz	Waga
@@ -87,6 +91,7 @@
 7g7kvons	Mililitry
 7j5it54m	Niacyna (B3)
 7khnbpnl	Plan
+7ogq4eb6	Cel {target} {unit} dziennie
 7pflgggr	Cel {target} {unit}
 7qtukfsf	Osiągnąłeś swój cel {hours} h. Przerwij, kiedy będziesz gotowy.
 7srl3krk	Skrobia
@@ -105,6 +110,7 @@ amnjlcmf	Twoje spalanie
 anuf4brp	Wysokie białko
 ap4mcjz6	Mężczyzna
 ar3frs6e	Szukaj w Open Food Facts
+ayb55ssp	Ostatnie 7 dni
 azfrabmy	Dane o produktach
 b6jotwsy	Logowanie nie jest skonfigurowane
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Potas
 bsg3e7nr	Dane USDA są w domenie publicznej. Open Food Facts tworzą jego współtwórcy i udostępniają na licencji Open Database License.
 btyqd35f	Cotygodniowe podsumowanie
 bv5ohvtc	Pół kilo (około funta) tygodniowo to tempo, które większość osób utrzymuje.
+bwllo4xo	Przekroczone limity: {n}
 bxdn7vwy	Nutrition nie mogło się połączyć, by dokończyć logowanie. Spróbuj za chwilę.
 bzg6sqgp	Średnio {avg} {unit} dziennie, cel {target}, z {n} zapisanych dni
 bzlqzjx2	Źródło
 c46a5qfj	Waga docelowa ({unit}, opcjonalnie)
+cjfljf44	Wyszukiwanie
 cmabc5lb	Wł.
 cmpnonbj	kg
 cswyvzda	Użyj tego celu
@@ -134,6 +142,7 @@ dbzagkok	Usuń z ulubionych
 dcytfepr	Tiamina (B1)
 dfnyfn7f	Dzień odprawy
 dfw4baop	Nic tu jeszcze nie nazywa się „{q}”.
+dml5klbz	Kalorie zjedzone w każdym z ostatnich siedmiu dni
 dnzkqfis	W Claude lub innej aplikacji obsługującej MCP dodaj adres MCP OwnWing (OwnWing › Ustawienia › Aplikacje AI), zaloguj się i zezwól na Nutrition.
 do2tuxqu	Kilogramy
 dojiknzg	Dodaj zdjęcie postępów
@@ -159,6 +168,7 @@ fmi6ybni	Zważ się
 fnvdroe7	Następny dzień
 fqdpw2gn	Węglowodany
 fqm7vctk	Jedna porcja
+fwukq6nu	Otwiera Postępy
 fy5vqruc	Nutrition ma narzędzia dla aplikacji AI, przez bramę MCP OwnWing: połącz swoją aplikację AI z OwnWing raz, a potem z nią rozmawiaj.
 g6gyhaec	Klatka piersiowa
 geshr2m7	Cholina
@@ -188,6 +198,7 @@ iv2rog2i	Seria dni
 ivvhho6o	Jutro
 izge77ib	Edytuj
 izsie74o	Postęp
+j27xng6l	dziennie średnio
 j5jn2tzs	Na {n} porcji
 j6cgvbhh	Minuty
 j6e736pr	Cynk
@@ -208,6 +219,7 @@ jyjfupxw	Przybieranie
 k2ryutcm	Harmonogram kalorii
 k35vwaka	Usunąć wszystko z: {meal}?
 k42yasre	Woda dziennie ({unit})
+k5sy4fu7	Cel {target} {unit} · zapisano dni: {n}
 kbthtj5m	Zapisane posiłki
 kfsleris	Data urodzenia
 kh56dxek	Zaloguj się ponownie
@@ -224,9 +236,11 @@ kzqycjkl	Wczoraj
 l2isqfay	Mniej wody
 l333vsw5	np. Obiad na mieście
 l44cg4kl	Tłuszcz (g)
+l4geaik6	Skąd pochodziły kalorie
 lauwou2n	in
 lcaybtzq	Tego produktu jeszcze nie znamy
 ldyz6qeq	Spróbuj z bliska, z kodem płasko, ostro i dobrze oświetlonym, lub wpisz jego numer.
+lhncwp64	Najpierw twoje własne produkty, potem Open Food Facts, pytany tylko o ten kod kreskowy.
 liuwtujn	„Zapisz to” ze zdjęciem talerza
 ll73ssa3	Jak na etykiecie: podane niżej wartości dotyczą tej porcji.
 lnlxgeqt	Tłuszcz: {pct} % kalorii
@@ -247,6 +261,7 @@ mj7nw5lm	Ani twoje produkty, ani Open Food Facts nie mają {code}. Stwórz go z 
 mmhpac34	Bok
 mnxq3qw7	Wapń
 mp7oe3zb	Kalorie ({unit})
+mqrohz4p	Pewność
 mssxgbn7	Wartości odżywcze
 myfraldf	Nie udało się zapisać. Spróbuj ponownie.
 n45z3as4	Tłuszcze jednonienasycone
@@ -271,6 +286,8 @@ o3bl57bm	Brak dostępu do Nutrition
 oeetfflu	Produkty, które sam przygotowałeś, z etykiety lub ręcznie. Aplikacja AI może je dodać także ze zdjęcia etykiety.
 oh6xvdku	Makro i więcej (opcjonalnie)
 ok2lur4w	Wszystko jest w twoim folderze Nutrition na twoim serwerze, w jednym pliku SQLite, obok twoich zdjęć.
+omszujqv	Do celu
+oos76qjc	Średnia dzienna
 oryl2o6c	Jak
 os354egy	Obiad
 osuihibx	Ustawienia
@@ -283,6 +300,7 @@ p3iklyz6	Błonnik
 p46apavp	Dodaj do ulubionych
 p6jaxnrz	7 dni
 p6n63bza	Utrzymaj wagę
+p77dxbk7	Wszystkie limity dotrzymane
 phn3xrmy	Wyłączone na tym serwerze
 pipsva5m	Ulubione
 po4l3xbe	Tłuszcze wielonienasycone
@@ -326,6 +344,7 @@ t7lsrrtm	Dodaj
 tavegjkq	Twoje konto OwnWing nie obejmuje jeszcze Nutrition. Poproś osobę zarządzającą OwnWing, by ci je przydzieliła.
 tg5exvl3	Białko (g)
 tkrwn3we	Ustaw swój cel
+tl736wyw	Powyżej celu
 tmojr4dy	Nutrition nie jest jeszcze połączone z OwnWing. Ktokolwiek nim zarządza, może dokończyć konfigurację.
 tn3xh6nz	Trend wygładza codzienne wahania
 tpbvc23y	Ćwiczenie
@@ -363,6 +382,7 @@ wcnqrarq	Zmiana jest ograniczona do 300 tygodniowo, by iść łagodnie.
 wgeqdqfj	Bardzo aktywny (6–7 dni w tygodniu)
 wgp2k4df	Niech coach zmienia moje kalorie co tydzień
 wk6qk545	Kilodżule (kJ)
+wrwnb4nz	Osiągnięto {met} z {n} celów
 wsaxnlcb	Funty
 wubowneo	Magnez
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Odczytaj kod kreskowy
 yxvrcyyt	Co tydzień
 z2onwunp	Waga po ugotowaniu (g, opcjonalnie)
 z7sfxuug	Rozpocznij post
+zb5f4ail	Aparat nie jest tu dostępny: wpisz numer poniżej.
 zj4ydndo	Wył.
 zls23wvl	Przekąski
 zpig3nsn	Sód

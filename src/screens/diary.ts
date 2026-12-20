@@ -1,7 +1,7 @@
 import { act, button, chart, expr, hstack, list, menuButton, repeat, row, section, spacer, text, timer, vstack, when, type Action, type Block } from "@ownwing/sdk/ui";
 import type { Translator } from "@ownwing/sdk/i18n";
 import type { Settings } from "../service.js";
-import { MACRO_COLOR, amountText, bar, card, column, dayWords, energyText, failed, fill, gramsText, holes, iconButton, lit, macroTile, mealLabel, stat, type U } from "./kit.js";
+import { MACRO_COLOR, WIDE, amountText, bar, card, cardHeader, dayWords, energy, energyText, failed, fill, gramsText, holes, iconButton, lit, macroTile, mealLabel, split, stat, wideColumn, type U } from "./kit.js";
 
 /**
  * The Diary: one day at a time. The day bar, what's left (eaten, burned, the target, the macros), a fast that is
@@ -48,13 +48,15 @@ function weekStrip(): Block {
         template: vstack(
           [
             text(`=formatDate(${d}, 'weekdayNarrow')`, { style: "caption2", color: `=if(${d} == state.day, 'accent', 'ink3')`, align: "center" }),
-            vstack([text(`=formatNumber(day(${d}))`, { style: "subheadline", weight: `=if(${d} == state.day, 'bold', 'regular')`, color: `=if(${d} == state.day, 'white', if(${d} == today(), 'accent', 'ink'))`, align: "center", monospacedDigits: true })], {
-              width: 34,
-              height: 34,
+            {
+              type: "zstack",
               align: "center",
+              width: 36,
+              height: 36,
               background: `=if(${d} == state.day, 'accent', 'clear')`,
               cornerRadius: "pill",
-            }),
+              children: [text(`=formatNumber(day(${d}))`, { style: "subheadline", weight: `=if(${d} == state.day or ${d} == today(), 'semibold', 'regular')`, color: `=if(${d} == state.day, 'white', if(${d} == today(), 'accent', 'ink'))`, align: "center", monospacedDigits: true })],
+            } as Block,
           ],
           { spacing: "xxs", align: "center", grow: 1, a11y: { label: `=formatDate(${d}, 'dateLong')`, role: "button" }, onTap: act.set("day", `=${d}`) },
         ),
@@ -120,26 +122,56 @@ function fastCard(t: Translator): Block {
           timer({
             since: `=${F}.startedAt`,
             format: "hm",
-            size: 18,
+            size: 13,
             weight: "semibold",
-            width: 92,
-            height: 92,
-            ring: { total: `=${F}.targetHours * 3600000`, width: 8, color: "teal", track: "surface3", show: "elapsed" },
+            width: 64,
+            height: 64,
+            ring: { total: `=${F}.targetHours * 3600000`, width: 6, color: "teal", track: "surface3", show: "elapsed" },
             a11y: { label: t.t("nutrition.fast.elapsed", "Time fasting") },
-            fallback: text(`=formatDuration(durationSince(${F}.startedAt), 'hm')`, { style: "title3" }),
+            fallback: text(`=formatDuration(durationSince(${F}.startedAt), 'hm')`, { style: "headline" }),
           }),
           vstack(
             [
               text(t.t("nutrition.fast.title", "Fasting"), { style: "headline" }),
               text(fill(t.t("nutrition.fast.goal", "{hours} h goal · ends {time}", holes("hours", "time")), { hours: `formatNumber(${F}.targetHours)`, time: `formatDate(toLocal(${F}.endsAt), 'time')` }), { style: "footnote", color: "ink2" }),
-              button(t.t("nutrition.fast.end", "End fast"), act.confirm({ title: t.t("nutrition.fast.end.confirm", "End this fast?"), confirm: t.t("nutrition.fast.end", "End fast"), then: post("/api/fast/end", {}, t, [act.haptic("success")]) }), { style: "secondary", size: "small" }),
             ],
-            { spacing: "xs", align: "start", grow: 1 },
+            { spacing: "xxs", align: "start", grow: 1 },
           ),
+          button(t.t("nutrition.fast.end", "End fast"), act.confirm({ title: t.t("nutrition.fast.end.confirm", "End this fast?"), confirm: t.t("nutrition.fast.end", "End fast"), then: post("/api/fast/end", {}, t, [act.haptic("success")]) }), { style: "secondary", size: "small" }),
         ],
-        { spacing: "lg", align: "center" },
+        { spacing: "md", align: "center" },
       ),
     ]),
+  );
+}
+
+/** The seven days ending on this one: a bar a day, green within the target, orange over it. */
+function weekCard(t: Translator, u: U, props: Record<string, unknown> = {}): Block {
+  const W = `coalesce(${D}.week, [])`;
+  const logged = `filter(${W}, x => x.kcal != null)`;
+  const avg = `if(isEmpty(${logged}), null, sum(map(${logged}, x => x.kcal)) / len(${logged}))`;
+  const within = lit(t.t("nutrition.week.within", "Up to the target"));
+  const over = lit(t.t("nutrition.week.over", "Over target"));
+  return card(
+    [
+      cardHeader(
+        t.t("nutrition.week.title", "Last 7 days"),
+        fill(t.t("nutrition.week.target", "Target {target} {unit} a day", { ...holes("target"), unit: u.eu }), { target: energyText(u, `${D}.targets.kcal`) }),
+        vstack([text(`=if(${avg} == null, '—', ${energyText(u, avg)})`, { style: "title3", weight: "bold", monospacedDigits: true }), text(t.t("nutrition.week.average", "a day on average"), { style: "caption", color: "ink2" })], { spacing: "xxs", align: "end" }),
+      ),
+      chart({
+        kind: "bar",
+        data: `=flatten(map(${W}, x => [{day: x.day, v: ${energy(u, "min(coalesce(x.kcal, 0), x.target)")}, s: ${within}}, {day: x.day, v: ${energy(u, "max(0, coalesce(x.kcal, 0) - x.target)")}, s: ${over}}]))`,
+        x: "=formatDate(item.day, 'weekdayShort')",
+        y: "=item.v",
+        series: "=item.s",
+        stacked: true,
+        colors: ["accent", "orange"],
+        height: 150,
+        a11y: { label: t.t("nutrition.week.chart", "Calories eaten each of the last seven days") },
+      }),
+    ],
+    { if: `=${D} != null`, onTap: act.set("tab", "progress"), a11y: { role: "button", hint: t.t("nutrition.week.hint", "Opens Progress") }, ...props },
   );
 }
 
@@ -308,18 +340,25 @@ function setupCard(t: Translator, s: Settings): Block | null {
 
 export function diaryTab(t: Translator, s: Settings, u: U): Block {
   const setup = setupCard(t, s);
+  // wide: the day and its numbers on one side, the meals on the other; a phone: the numbers, then the meals
   return {
     type: "scroll",
     onRefresh: act.refresh(["d"]),
     children: [
-      column([
-        dayBar(t),
-        weekStrip(),
-        ...(setup ? [setup] : []),
-        when(`=${D} == null`, { type: "progress", style: "spinner", label: t.t("nutrition.loading", "Loading") } as Block, vstack([summary(t, u), fastCard(t)], { spacing: "lg", align: "stretch" })),
-        list([...s.meals.map((m) => mealSection(t, u, m))], { style: "insetGrouped" }),
-        waterCard(t, u),
-        list([exerciseSection(t, u), daySection(t, u)], { style: "insetGrouped" }),
+      wideColumn([
+        split(
+          [
+            vstack([dayBar(t), weekStrip()], { spacing: "sm", align: "stretch" }),
+            ...(setup ? [setup] : []),
+            when(`=${D} == null`, { type: "progress", style: "spinner", label: t.t("nutrition.loading", "Loading") } as Block, vstack([summary(t, u), fastCard(t)], { spacing: "lg", align: "stretch" })),
+            waterCard(t, u),
+            weekCard(t, u, { if: `=${D} != null and ${WIDE}` }),
+          ],
+          [
+            list([...s.meals.map((m) => mealSection(t, u, m))], { style: "insetGrouped" }),
+            list([exerciseSection(t, u), daySection(t, u)], { style: "insetGrouped" }),
+          ],
+        ),
         spacer({ height: 24 }),
       ]),
     ],

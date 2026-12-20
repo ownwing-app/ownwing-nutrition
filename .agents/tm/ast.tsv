@@ -13,6 +13,7 @@
 2ynr5cyc	Azúcares
 2zscqltc	Receutes
 33aorug6	{kcal} {unit} amestados al oxetivu de güei.
+34zt5eyq	Cuánto dio cada día
 35vsxecm	Altor y medíes
 365s5lj4	Dalgunes entrugues sobre ti y lo que quies, y Nutrition calcula les tos calories y macros. Pues cambialos cuando quieras.
 36nn27nl	Volver a OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Fixástelo tu.
 4kfhbmrv	Selenu
 4likksli	Desaniciar
+4lrtamxa	Apunta la cámara al códigu de barres
 4myjy6ml	Omega-3
 4ncyd7ww	Pesu ({unit})
 4pj2pu5q	en {n} díes
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} que quedan
 5qyakxny	El entrenador empieza de la fórmula y dempués sigue lo que dicen el diariu y la báscula, selmana a selmana.
 5s6ittjx	Empezó
+5sqdoiqx	al día agora
 5uak6n5h	Cómo te sentiesti, qué foi diferente güei…
 5uefga3s	La foto de la comida
 5yaabcri	«¿Qué como esta nueche pa llegar a les proteínes?»
@@ -63,6 +66,7 @@
 62qxp5m3	Completar rápido
 635ii45l	Copiar del día anterior
 63sphuy7	Azúcares amestaos
+64nod3zp	Escanear otru
 65qtz32m	Les calories pasen a cada día. La semana suma {sum} {unit}: en 0, el total de la semana queda igual.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Báscula
@@ -87,6 +91,7 @@
 7g7kvons	Mililitros
 7j5it54m	Niacina (B3)
 7khnbpnl	Plan
+7ogq4eb6	Oxetivu {target} {unit} al día
 7pflgggr	Oxetivu {target} {unit}
 7qtukfsf	Algamasti el to oxetivu de {hours} h. Rómpelu cuando quieras.
 7srl3krk	Almidón
@@ -105,6 +110,7 @@ amnjlcmf	El to gastu
 anuf4brp	Proteína alta
 ap4mcjz6	Home
 ar3frs6e	Buscar en Open Food Facts
+ayb55ssp	Últimos 7 díes
 azfrabmy	Datos d'alimentos
 b6jotwsy	El inicio de sesión nun ta configuráu
 b6zxsus5	Fósforu
@@ -115,10 +121,12 @@ bp2ttx7w	Potasiu
 bsg3e7nr	Los datos de USDA son de dominiu públicu. Open Food Facts lo fain los sos collaboradores y compártese baxo la Open Database License.
 btyqd35f	Revisión semanal
 bv5ohvtc	Medio quilu (unes dos llibres) a la semana ye un ritmu que la mayoría caltién.
+bwllo4xo	Llímites superaos: {n}
 bxdn7vwy	Nutrition nun pudo algamar pa acabar d'aniciar la sesión. Volvi a intentalo dempués.
 bzg6sqgp	Promediu {avg} {unit} al día, oxetivu {target}, en {n} díes rexistraos
 bzlqzjx2	Fonte
 c46a5qfj	Pesu oxetivu ({unit}, opcional)
+cjfljf44	Buscando
 cmabc5lb	Activada
 cmpnonbj	kg
 cswyvzda	Usa esti oxetivu
@@ -134,6 +142,7 @@ dbzagkok	Quitar de favoritos
 dcytfepr	Tiamina (B1)
 dfnyfn7f	Día de revisión
 dfw4baop	Entá nun hai nada llamáu «{q}» equí.
+dml5klbz	Calories inxeríes cada unu de los últimos siete díes
 dnzkqfis	En Claude u otra app que fale MCP, amiesta la direición MCP de OwnWing (OwnWing › Axustes › Apps d'IA), inicia sesión y permite Nutrition.
 do2tuxqu	Quilos
 dojiknzg	Amestar una semeya de progresu
@@ -159,6 +168,7 @@ fmi6ybni	Pésate
 fnvdroe7	Día siguiente
 fqdpw2gn	Hidratos de carbonu
 fqm7vctk	Una porción
+fwukq6nu	Abre Progresu
 fy5vqruc	Nutrition tien herramientes pa apps d'IA, a traves de la pasarela MCP de OwnWing: conecta la to app d'IA una vez, y dempués fala con ella.
 g6gyhaec	Pechu
 geshr2m7	Colina
@@ -188,6 +198,7 @@ iv2rog2i	Racha de díes
 ivvhho6o	Mañana
 izge77ib	Editar
 izsie74o	Progresu
+j27xng6l	al día de mediu
 j5jn2tzs	Da {n} porciones
 j6cgvbhh	Minutos
 j6e736pr	Zinc
@@ -208,6 +219,7 @@ jyjfupxw	Ganar
 k2ryutcm	Calendariu de calories
 k35vwaka	¿Borrar too lo de {meal}?
 k42yasre	Agua al día ({unit})
+k5sy4fu7	Oxetivu {target} {unit} · {n} díes rexistraos
 kbthtj5m	Comíes guardaes
 kfsleris	Fecha de nacimientu
 kh56dxek	Inicia sesión otra vez
@@ -224,9 +236,11 @@ kzqycjkl	Ayeri
 l2isqfay	Menos agua
 l333vsw5	p. ej. Cena fuera
 l44cg4kl	Grases (g)
+l4geaik6	De dónde vinieron les tos calories
 lauwou2n	in
 lcaybtzq	Esti productu entá nun se conoz
 ldyz6qeq	Vuelvi a intentalo más cerca, col códigu de barres planu, nidiu y bien iluminau, o escribi'l so númberu.
+lhncwp64	Primero los tos propios alimentos, dempués Open Food Facts, consultao namái pa esti códigu de barres.
 liuwtujn	«Rexistra esto» con una foto del plato
 ll73ssa3	Tal como sal na etiqueta: los valores d'abaxo son pa esta porción.
 lnlxgeqt	Grases: {pct} % de les calories
@@ -247,6 +261,7 @@ mj7nw5lm	Nin los tos alimentos nin Open Food Facts tienen {code}. Créalu a part
 mmhpac34	Llateral
 mnxq3qw7	Calciu
 mp7oe3zb	Calories ({unit})
+mqrohz4p	Confianza
 mssxgbn7	Información nutricional
 myfraldf	Eso nun se guardó. Inténtalo de nuevo.
 n45z3as4	Grases monoinsaturaes
@@ -271,6 +286,8 @@ o3bl57bm	Nun tienes acceso a Nutrition
 oeetfflu	Alimentos que fixisti, d'una etiqueta o a mano. Una app d'IA tamién los puede amestar, a partir d'una semeya de la etiqueta.
 oh6xvdku	Macronutrientes y más (opcional)
 ok2lur4w	Too ta na to carpeta de Nutrition nel sirvidor, nun ficheru SQLite, cola semeyes al llau.
+omszujqv	Hasta l'oxetivu
+oos76qjc	Mediu diariu
 oryl2o6c	Cómo
 os354egy	Comida
 osuihibx	Configuración
@@ -283,6 +300,7 @@ p3iklyz6	Fibra
 p46apavp	Amestar a favoritos
 p6jaxnrz	7 díes
 p6n63bza	Caltener el mio pesu
+p77dxbk7	Cumpliéronse tolos llímites
 phn3xrmy	Apagáu nesti sirvidor
 pipsva5m	Favoritos
 po4l3xbe	Grases poliinsaturaes
@@ -326,6 +344,7 @@ t7lsrrtm	Amestar
 tavegjkq	La to cuenta d'OwnWing nun inclúi Nutrition entá. Pídelo a quien xestione OwnWing pa que te lo dea.
 tg5exvl3	Proteína (g)
 tkrwn3we	Fixa'l to oxetivu
+tl736wyw	Por cima del oxetivu
 tmojr4dy	Nutrition entá nun ta conectada a OwnWing. Quien la xestione pue completar la configuración.
 tn3xh6nz	La tendencia suaviza los altibajos de día a día
 tpbvc23y	Exercicio
@@ -363,6 +382,7 @@ wcnqrarq	El cambiu llimítase a 300 a la selmana, pa avanzar con suavidá.
 wgeqdqfj	Mui activu (6–7 díes a la selmana)
 wgp2k4df	Que'l entrenador ajuste les mios calories cada selmana
 wk6qk545	Quilojulios (kJ)
+wrwnb4nz	{met} de {n} oxetivos algamaos
 wsaxnlcb	Llibres
 wubowneo	Magnesiu
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Lleer el códigu de barres
 yxvrcyyt	Cada semana
 z2onwunp	Pesu cocíu (g, opcional)
 z7sfxuug	Empezar un ayunu
+zb5f4ail	La cámara nun ta disponible equí: escribi el númberu d'abaxo.
 zj4ydndo	Desactivada
 zls23wvl	Picoteos
 zpig3nsn	Sodiu

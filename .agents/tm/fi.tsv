@@ -13,6 +13,7 @@
 2ynr5cyc	Sokerit
 2zscqltc	Reseptit
 33aorug6	{kcal} {unit} lisätty takaisin tämän päivän tavoitteeseen.
+34zt5eyq	Paljonko kumpanakin päivänä tuli
 35vsxecm	Pituus ja mitat
 365s5lj4	Muutama kysymys sinusta ja tavoitteistasi, ja Nutrition laskee kalorisi ja makroravinteesi. Voit muuttaa niitä milloin tahansa.
 36nn27nl	Takaisin OwnWingiin
@@ -35,6 +36,7 @@
 4an6wnvo	Sinun asettamasi.
 4kfhbmrv	Seleeni
 4likksli	Poista
+4lrtamxa	Osoita kameralla viivakoodiin
 4myjy6ml	Omega-3
 4ncyd7ww	Paino ({unit})
 4pj2pu5q	{n} päivän kuluttua
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} jäljellä
 5qyakxny	Valmentaja lähtee kaavasta ja seuraa sitten viikoittain sitä, mitä päiväkirjasi ja vaakasi kertovat.
 5s6ittjx	Aloitettu
+5sqdoiqx	päivässä nyt
 5uak6n5h	Miltä sinusta tuntui, mikä oli tänään toisin…
 5uefga3s	Aterian kuva
 5yaabcri	”Mitä minun pitäisi syödä tänään illalla, että saan proteiinit?”
@@ -63,6 +66,7 @@
 62qxp5m3	Paasto valmis
 635ii45l	Kopioi edelliseltä päivältä
 63sphuy7	Lisätyt sokerit
+64nod3zp	Skannaa toinen
 65qtz32m	Kalorit siirtyvät päiviin. Viikko on yhteensä {sum} {unit}: nollalla viikon summa pysyy samana.
 6dthvlgm	{hours} h / {goal} h
 6ebjq2zz	Vaaka
@@ -87,6 +91,7 @@
 7g7kvons	Millilitrat
 7j5it54m	Niasiini (B3)
 7khnbpnl	Suunnitelma
+7ogq4eb6	Tavoite {target} {unit} päivässä
 7pflgggr	Tavoite {target} {unit}
 7qtukfsf	Saavutit tavoitteesi {hours} h. Keskeytä, kun olet valmis.
 7srl3krk	Tärkkelys
@@ -105,6 +110,7 @@ amnjlcmf	Kulutuksesi
 anuf4brp	Runsasproteiininen
 ap4mcjz6	Mies
 ar3frs6e	Hae Open Food Factsista
+ayb55ssp	Viimeiset 7 päivää
 azfrabmy	Ruokatiedot
 b6jotwsy	Kirjautumista ei ole otettu käyttöön
 b6zxsus5	Fosfori
@@ -115,10 +121,12 @@ bp2ttx7w	Kalium
 bsg3e7nr	USDA:n data on julkista aineistoa. Open Food Factsin ovat tehneet sen osallistujat, ja se jaetaan Open Database License -lisenssillä.
 btyqd35f	Viikkotarkistus
 bv5ohvtc	Puoli kiloa (noin pauna) viikossa on tahti, jonka useimmat pitävät yllä.
+bwllo4xo	Rajat ylitetty: {n}
 bxdn7vwy	Nutrition ei saanut yhteyttä kirjautumisen viimeistelemiseksi. Yritä hetken päästä uudelleen.
 bzg6sqgp	Keskimäärin {avg} {unit} päivässä, tavoite {target}, {n} kirjatulla päivällä
 bzlqzjx2	Lähde
 c46a5qfj	Tavoitepaino ({unit}, valinnainen)
+cjfljf44	Haetaan
 cmabc5lb	Päällä
 cmpnonbj	kg
 cswyvzda	Käytä tätä tavoitetta
@@ -134,6 +142,7 @@ dbzagkok	Poista suosikeista
 dcytfepr	Tiamiini (B1)
 dfnyfn7f	Tarkistuspäivä
 dfw4baop	Täällä ei ole vielä mitään nimeltä ”{q}”.
+dml5klbz	Syödyt kalorit kunakin viimeisen seitsemän päivän aikana
 dnzkqfis	Claudessa tai muussa MCP:tä puhuvassa sovelluksessa lisää OwnWingin MCP-osoite (OwnWing › Asetukset › AI-sovellukset), kirjaudu sisään ja salli Nutrition.
 do2tuxqu	Kilogrammat
 dojiknzg	Lisää edistymiskuva
@@ -159,6 +168,7 @@ fmi6ybni	Punnitse
 fnvdroe7	Seuraava päivä
 fqdpw2gn	Hiilihydraatit
 fqm7vctk	Yksi annos
+fwukq6nu	Avaa Edistyminen
 fy5vqruc	Nutritionissa on työkaluja tekoälysovelluksille OwnWingin MCP-yhdyskäytävän kautta: yhdistä tekoälysovelluksesi OwnWingiin kerran, ja puhu sille sitten.
 g6gyhaec	Rinta
 geshr2m7	Koliini
@@ -188,6 +198,7 @@ iv2rog2i	Päivien putki
 ivvhho6o	Huomenna
 izge77ib	Muokkaa
 izsie74o	Edistyminen
+j27xng6l	päivässä keskimäärin
 j5jn2tzs	Tekee {n} annosta
 j6cgvbhh	Minuuttia
 j6e736pr	Sinkki
@@ -208,6 +219,7 @@ jyjfupxw	Lihominen
 k2ryutcm	Kaloriaikataulu
 k35vwaka	Poistetaanko kaikki aterialta {meal}?
 k42yasre	Vettä päivässä ({unit})
+k5sy4fu7	Tavoite {target} {unit} · {n} päivää kirjattu
 kbthtj5m	Tallennetut ateriat
 kfsleris	Syntymäaika
 kh56dxek	Kirjaudu uudelleen sisään
@@ -224,9 +236,11 @@ kzqycjkl	Eilen
 l2isqfay	Vähemmän vettä
 l333vsw5	esim. Lounas ulkona
 l44cg4kl	Rasva (g)
+l4geaik6	Mistä kaloreita saatiin
 lauwou2n	in
 lcaybtzq	Tätä tuotetta ei vielä tunneta
 ldyz6qeq	Yritä uudelleen lähempää, niin että viivakoodi on tasainen, terävä ja hyvin valaistu, tai kirjoita sen numero.
+lhncwp64	Ensin omat ruoat, sitten Open Food Facts, vain tälle viivakoodille.
 liuwtujn	”Kirjaa tämä” lautasesi kuvalla
 ll73ssa3	Kuten etiketissä: alla olevat arvot koskevat tätä annosta.
 lnlxgeqt	Rasva: {pct} % kaloreista
@@ -247,6 +261,7 @@ mj7nw5lm	Ei omissa ruoissasi eikä Open Food Factsissa ole koodia {code}. Tee se
 mmhpac34	Sivulta
 mnxq3qw7	Kalsium
 mp7oe3zb	Kalorit ({unit})
+mqrohz4p	Luotettavuus
 mssxgbn7	Ravintoarvot
 myfraldf	Tallennus ei onnistunut. Yritä uudelleen.
 n45z3as4	Kertatyydyttymätön rasva
@@ -271,6 +286,8 @@ o3bl57bm	Ei pääsyä Nutritioniin
 oeetfflu	Itse tehdyt ruoat, etiketistä tai käsin. Tekoälysovellus voi lisätä niitä myös etiketin kuvasta.
 oh6xvdku	Makroravinteet ja muuta (valinnainen)
 ok2lur4w	Kaikki on omassa Nutrition-kansiossasi palvelimellasi, yhdessä SQLite-tiedostossa, kuvat vieressään.
+omszujqv	Tavoitteeseen asti
+oos76qjc	Päivittäinen keskiarvo
 oryl2o6c	Miten
 os354egy	Lounas
 osuihibx	Asetukset
@@ -283,6 +300,7 @@ p3iklyz6	Kuitu
 p46apavp	Lisää suosikkeihin
 p6jaxnrz	7 päivää
 p6n63bza	Painon ylläpito
+p77dxbk7	Kaikki rajat pysyivät
 phn3xrmy	Pois päältä tällä palvelimella
 pipsva5m	Suosikit
 po4l3xbe	Monityydyttymätön rasva
@@ -326,6 +344,7 @@ t7lsrrtm	Lisää
 tavegjkq	OwnWing-tilisi ei vielä sisällä Nutritionia. Pyydä OwnWingin ylläpitäjää antamaan se sinulle.
 tg5exvl3	Proteiini (g)
 tkrwn3we	Aseta tavoitteesi
+tl736wyw	Tavoitteen yli
 tmojr4dy	Nutritionia ei ole vielä yhdistetty OwnWingiin. Sen ylläpitäjä voi viimeistellä asennuksen.
 tn3xh6nz	Trendi tasoittaa päivittäiset vaihtelut
 tpbvc23y	Liikunta
@@ -363,6 +382,7 @@ wcnqrarq	Muutos rajataan 300 viikossa, jotta se etenee rauhallisesti.
 wgeqdqfj	Hyvin aktiivinen (6–7 päivää viikossa)
 wgp2k4df	Anna valmentajan säätää kaloreitani viikoittain
 wk6qk545	Kilojoulet (kJ)
+wrwnb4nz	{met} / {n} tavoitetta saavutettu
 wsaxnlcb	Paunat
 wubowneo	Magnesium
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Lue viivakoodi
 yxvrcyyt	Joka viikko
 z2onwunp	Keitetty paino (g, valinnainen)
 z7sfxuug	Aloita paasto
+zb5f4ail	Kamera ei ole käytettävissä: kirjoita numero alle.
 zj4ydndo	Pois
 zls23wvl	Välipalat
 zpig3nsn	Natrium

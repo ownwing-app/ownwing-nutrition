@@ -13,6 +13,7 @@
 2ynr5cyc	Suhkrud
 2zscqltc	Retseptid
 33aorug6	{kcal} {unit} lisati tagasi tänasesse sihti.
+34zt5eyq	Kui palju iga päev andis
 35vsxecm	Pikkus ja mõõdud
 365s5lj4	Mõned küsimused sinu ja su soovide kohta, ning Nutrition arvutab kalorid ja makrod. Saad muuta igal ajal.
 36nn27nl	Tagasi OwnWingi
@@ -35,6 +36,7 @@
 4an6wnvo	Sinu määratud.
 4kfhbmrv	Seleen
 4likksli	Kustuta
+4lrtamxa	Suuna kaamera triibukoodile
 4myjy6ml	Oomega-3
 4ncyd7ww	Kaal ({unit})
 4pj2pu5q	{n} päeva pärast
@@ -54,6 +56,7 @@
 5lcpcvvd	{unit} jäänud
 5qyakxny	Treener alustab valemist ja järgib seejärel, mida ütlevad sinu päevik ja kaal, nädalast nädalasse.
 5s6ittjx	Alustatud
+5sqdoiqx	päevas praegu
 5uak6n5h	Kuidas end tundsid, mis oli täna teisiti…
 5uefga3s	Söögi foto
 5yaabcri	„Mida peaksin õhtul sööma, et saada valku?”
@@ -63,6 +66,7 @@
 62qxp5m3	Kiire paast lõpetatud
 635ii45l	Kopeeri eelmisest päevast
 63sphuy7	Lisatud suhkrud
+64nod3zp	Skanni veel üks
 65qtz32m	Kalorid nihkuvad igale päevale. Nädal teeb kokku {sum} {unit}: nulliga jääb nädala summa samaks.
 6dthvlgm	{hours} h {goal} h-st
 6ebjq2zz	Kaal
@@ -87,6 +91,7 @@
 7g7kvons	Milliliitrid
 7j5it54m	Niatsiin (B3)
 7khnbpnl	Plaan
+7ogq4eb6	Eesmärk {target} {unit} päevas
 7pflgggr	Eesmärk {target} {unit}
 7qtukfsf	Saavutasid oma {hours} h eesmärgi. Katkesta, kui oled valmis.
 7srl3krk	Tärklis
@@ -105,6 +110,7 @@ amnjlcmf	Sinu energiakulu
 anuf4brp	Kõrge valgusisaldus
 ap4mcjz6	Mees
 ar3frs6e	Otsi Open Food Factsist
+ayb55ssp	Viimased 7 päeva
 azfrabmy	Toidu andmed
 b6jotwsy	Sisselogimine pole seadistatud
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Kaalium
 bsg3e7nr	USA andmed on avalik omand. Open Food Facts on loodud kaasautorite poolt ja jagatakse Open Database License'i alusel.
 btyqd35f	Nädala ülevaade
 bv5ohvtc	Pool kilo (umbes nael) nädalas on tempo, mida enamik hoiab.
+bwllo4xo	Ületatud piirid: {n}
 bxdn7vwy	Nutrition ei saanud sisselogimise lõpetamiseks ühendust. Proovi hetke pärast uuesti.
 bzg6sqgp	Keskmiselt {avg} {unit} päevas, eesmärk {target}, {n} registreeritud päeva jooksul
 bzlqzjx2	Allikas
 c46a5qfj	Sihtkaal ({unit}, valikuline)
+cjfljf44	Otsitakse
 cmabc5lb	Sees
 cmpnonbj	kg
 cswyvzda	Kasuta seda sihti
@@ -134,6 +142,7 @@ dbzagkok	Eemalda lemmikutest
 dcytfepr	Tiamiin (B1)
 dfnyfn7f	Kontrollipäev
 dfw4baop	Siin pole veel nimega „{q}“.
+dml5klbz	Kalorid, mis söödi igal viimasel seitsmel päeval
 dnzkqfis	Claude'is või muus MCP-d kõnelevas rakenduses lisa OwnWingi MCP-aadress (OwnWing › Seaded › AI-rakendused), logi sisse ja luba Nutrition.
 do2tuxqu	Kilogrammid
 dojiknzg	Lisa progressifoto
@@ -159,6 +168,7 @@ fmi6ybni	Kaalu end
 fnvdroe7	Järgmine päev
 fqdpw2gn	Süsivesikud
 fqm7vctk	Üks portsjon
+fwukq6nu	Avab edenemise
 fy5vqruc	Nutritionil on AI-rakendustele tööriistad OwnWingi MCP-värava kaudu: ühenda oma AI-rakendus OwnWingiga üks kord ja räägi siis temaga.
 g6gyhaec	Rind
 geshr2m7	Koliin
@@ -188,6 +198,7 @@ iv2rog2i	Päevaseeria
 ivvhho6o	Homme
 izge77ib	Muuda
 izsie74o	Edenemine
+j27xng6l	päevas keskmiselt
 j5jn2tzs	Teeb {n} portsjonit
 j6cgvbhh	Minutit
 j6e736pr	Tsink
@@ -208,6 +219,7 @@ jyjfupxw	Kaalu tõus
 k2ryutcm	Kalorite jaotus
 k35vwaka	Kas kustutada kõik söögis {meal}?
 k42yasre	Vesi päevas ({unit})
+k5sy4fu7	Eesmärk {target} {unit} · {n} päeva salvestatud
 kbthtj5m	Salvestatud söögid
 kfsleris	Sünnikuupäev
 kh56dxek	Logi uuesti sisse
@@ -224,9 +236,11 @@ kzqycjkl	Eile
 l2isqfay	Vähem vett
 l333vsw5	nt Lõunasöök väljas
 l44cg4kl	Rasv (g)
+l4geaik6	Kust su kalorid pärinesid
 lauwou2n	in
 lcaybtzq	Seda toodet pole veel tuntud
 ldyz6qeq	Proovi uuesti lähemalt, vöötkood lamedana, terava ja hea valgusega, või sisesta number.
+lhncwp64	Kõigepealt sinu enda toidud, seejärel Open Food Facts, päritud ainult selle triibukoodi jaoks.
 liuwtujn	„Logi see” koos pildiga oma taldrikust
 ll73ssa3	Nagu on märgitud sildil: allpool olevad väärtused kehtivad selle portsjoni kohta.
 lnlxgeqt	Rasv: {pct} % kaloritest
@@ -247,6 +261,7 @@ mj7nw5lm	Ei sinu toitude ega Open Food Factsi seas pole {code}. Tee see toitumis
 mmhpac34	Külg
 mnxq3qw7	Kaltsium
 mp7oe3zb	Kalorid ({unit})
+mqrohz4p	Kindlus
 mssxgbn7	Toitumisandmed
 myfraldf	See ei salvestunud. Proovi uuesti.
 n45z3as4	Monoküllastumata rasvad
@@ -271,6 +286,8 @@ o3bl57bm	Nutritionile puudub ligipääs
 oeetfflu	Ise tehtud toidud, pakendisildilt või käsitsi. Ka tehisintellekti rakendus saab need lisada, sildi fotost.
 oh6xvdku	Makrod ja veel (valikuline)
 ok2lur4w	Kõik on sinu serveris sinu Nutrition'i kaustas, ühes SQLite-failis, fotod kõrval.
+omszujqv	Eesmärgini
+oos76qjc	Keskmine päevas
 oryl2o6c	Kuidas
 os354egy	Lõunasöök
 osuihibx	Seaded
@@ -283,6 +300,7 @@ p3iklyz6	Kiudaine
 p46apavp	Lisa lemmikutesse
 p6jaxnrz	7 päeva
 p6n63bza	Hoia kaal
+p77dxbk7	Kõik piirid peetud
 phn3xrmy	Sellel serveril välja lülitatud
 pipsva5m	Lemmikud
 po4l3xbe	Polüküllastumata rasvad
@@ -326,6 +344,7 @@ t7lsrrtm	Lisa
 tavegjkq	Sinu OwnWingi konto ei sisalda veel Nutritionit. Küsi, kes OwnWingi haldab, et see sulle annaks.
 tg5exvl3	Valk (g)
 tkrwn3we	Sea oma eesmärk
+tl736wyw	Üle eesmärgi
 tmojr4dy	Nutrition pole veel OwnWingiga ühendatud. Selle haldaja saab seadistuse lõpetada.
 tn3xh6nz	Trend siluteb päevased kõikumised
 tpbvc23y	Treening
@@ -363,6 +382,7 @@ wcnqrarq	Muutus on piiratud 300-ga nädalas, et minna pehmelt.
 wgeqdqfj	Väga aktiivne (6–7 päeva nädalas)
 wgp2k4df	Las treeneril kohandada mu kaloreid iga nädal
 wk6qk545	Kilodžaulid (kJ)
+wrwnb4nz	{met} {n}-st eesmärgist saavutatud
 wsaxnlcb	Naelad
 wubowneo	Magneesium
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Loe vöötkood
 yxvrcyyt	Igal nädalal
 z2onwunp	Kuumtöödeldud kaal (g, valikuline)
 z7sfxuug	Alusta paastu
+zb5f4ail	Kaamera pole siin saadaval: sisesta allpool olev number.
 zj4ydndo	Väljas
 zls23wvl	Vahepalad
 zpig3nsn	Naatrium

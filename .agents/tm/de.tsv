@@ -13,7 +13,9 @@
 2ynr5cyc	Zucker
 2zscqltc	Rezepte
 33aorug6	{kcal} {unit} zum heutigen Ziel zurückgerechnet.
+34zt5eyq	Wie viel jeder Tag ergab
 35vsxecm	Größe und Maße
+365s5lj4	Ein paar Fragen zu dir und deinen Zielen, und Nutrition berechnet deine Kalorien und Makros. Du kannst sie jederzeit ändern.
 36nn27nl	Zurück zu OwnWing
 3bhoxlnj	Foto
 3c4dslrm	Erneut versuchen
@@ -34,6 +36,7 @@
 4an6wnvo	Von dir gesetzt.
 4kfhbmrv	Selen
 4likksli	Löschen
+4lrtamxa	Richte die Kamera auf den Barcode
 4myjy6ml	Omega-3
 4ncyd7ww	Gewicht ({unit})
 4pj2pu5q	in {n} Tagen
@@ -53,6 +56,7 @@
 5lcpcvvd	{unit} übrig
 5qyakxny	Der Coach startet bei der Formel und folgt dann dem, was dein Tagebuch und deine Waage zeigen, Woche für Woche.
 5s6ittjx	Begonnen
+5sqdoiqx	jetzt pro Tag
 5uak6n5h	Wie du dich gefühlt hast, was heute anders war…
 5uefga3s	Das Foto der Mahlzeit
 5yaabcri	„Was soll ich heute Abend essen, um auf mein Protein zu kommen?“
@@ -62,6 +66,7 @@
 62qxp5m3	Fasten vollständig
 635ii45l	Vom Vortag kopieren
 63sphuy7	Zugesetzter Zucker
+64nod3zp	Ein weiteres scannen
 65qtz32m	Kalorien werden auf jeden Tag verschoben. Die Woche ergibt {sum} {unit}: bei 0 bleibt die Wochensumme gleich.
 6dthvlgm	{hours} h von {goal} h
 6ebjq2zz	Waage
@@ -86,6 +91,7 @@
 7g7kvons	Milliliter
 7j5it54m	Niacin (B3)
 7khnbpnl	Plan
+7ogq4eb6	Ziel {target} {unit} am Tag
 7pflgggr	Ziel {target} {unit}
 7qtukfsf	Du hast dein Ziel von {hours} h erreicht. Brich es, wenn du bereit bist.
 7srl3krk	Stärke
@@ -104,6 +110,7 @@ amnjlcmf	Dein Energieverbrauch
 anuf4brp	Viel Protein
 ap4mcjz6	Männlich
 ar3frs6e	In Open Food Facts suchen
+ayb55ssp	Letzte 7 Tage
 azfrabmy	Lebensmitteldaten
 b6jotwsy	Anmeldung ist nicht eingerichtet
 b6zxsus5	Phosphor
@@ -114,14 +121,17 @@ bp2ttx7w	Kalium
 bsg3e7nr	USDA-Daten sind gemeinfrei. Open Food Facts wird von seinen Mitwirkenden erstellt und unter der Open Database License geteilt.
 btyqd35f	Wöchentlicher Check-in
 bv5ohvtc	Ein halbes Kilo (etwa ein Pfund) pro Woche ist ein Tempo, das die meisten halten.
+bwllo4xo	Überschrittene Grenzen: {n}
 bxdn7vwy	Ernährung konnte nicht erreicht werden, um die Anmeldung abzuschließen. Versuch es gleich noch einmal.
 bzg6sqgp	Durchschnitt {avg} {unit} am Tag, Ziel {target}, über {n} eingetragene Tage
 bzlqzjx2	Quelle
 c46a5qfj	Zielgewicht ({unit}, optional)
+cjfljf44	Wird nachgeschlagen
 cmabc5lb	An
 cmpnonbj	kg
 cswyvzda	Dieses Ziel verwenden
 ctbj7fo3	Mineralstoffe
+ctp4drgy	Ein Startpunkt: Sag Nutrition etwas über dich, um deinen eigenen zu bekommen.
 cue7kyps	Speichern
 cwzuuge6	Durchschnittliche Makros
 czqt6cyz	{n, plural, one {# Lebensmittel} other {# Lebensmittel}}
@@ -132,6 +142,7 @@ dbzagkok	Aus Favoriten entfernen
 dcytfepr	Thiamin (B1)
 dfnyfn7f	Check-in-Tag
 dfw4baop	Hier gibt es noch nichts mit „{q}“.
+dml5klbz	Kalorien, die an jedem der letzten sieben Tage gegessen wurden
 dnzkqfis	Trage in Claude oder einer anderen App, die MCP spricht, die MCP-Adresse von OwnWing ein (OwnWing › Einstellungen › KI-Apps), melde dich an und erlaube Nutrition.
 do2tuxqu	Kilogramm
 dojiknzg	Fortschrittsfoto hinzufügen
@@ -157,6 +168,7 @@ fmi6ybni	Wiegen
 fnvdroe7	Nächster Tag
 fqdpw2gn	Kohlenhydrate
 fqm7vctk	Eine Portion
+fwukq6nu	Öffnet Fortschritt
 fy5vqruc	Nutrition hat Werkzeuge für KI-Apps über das MCP-Gateway von OwnWing: verbinde deine KI-App einmal mit OwnWing und sprich dann mit ihr.
 g6gyhaec	Brust
 geshr2m7	Cholin
@@ -186,6 +198,7 @@ iv2rog2i	Tagesserie
 ivvhho6o	Morgen
 izge77ib	Bearbeiten
 izsie74o	Fortschritt
+j27xng6l	im Schnitt pro Tag
 j5jn2tzs	Ergibt {n} Portionen
 j6cgvbhh	Minuten
 j6e736pr	Zink
@@ -206,6 +219,7 @@ jyjfupxw	Zunehmen
 k2ryutcm	Kalorienplan
 k35vwaka	Alles in {meal} löschen?
 k42yasre	Wasser am Tag ({unit})
+k5sy4fu7	Ziel {target} {unit} · {n} Tage erfasst
 kbthtj5m	Gespeicherte Mahlzeiten
 kfsleris	Geburtsdatum
 kh56dxek	Erneut anmelden
@@ -222,9 +236,11 @@ kzqycjkl	Gestern
 l2isqfay	Weniger Wasser
 l333vsw5	z. B. Essen auswärts
 l44cg4kl	Fett (g)
+l4geaik6	Woher deine Kalorien kamen
 lauwou2n	in
 lcaybtzq	Dieses Produkt ist noch nicht bekannt
 ldyz6qeq	Versuch es näher, mit flachem, scharfem und gut beleuchtetem Barcode, oder gib die Nummer ein.
+lhncwp64	Zuerst deine eigenen Lebensmittel, dann Open Food Facts, nur für diesen Barcode gefragt.
 liuwtujn	„Das eintragen“ mit einem Foto deines Tellers
 ll73ssa3	Wie auf dem Etikett angegeben: Die Werte unten gelten für diese Portion.
 lnlxgeqt	Fett: {pct} % der Kalorien
@@ -245,6 +261,7 @@ mj7nw5lm	Weder deine Lebensmittel noch Open Food Facts haben {code}. Leg es aus 
 mmhpac34	Seite
 mnxq3qw7	Calcium
 mp7oe3zb	Kalorien ({unit})
+mqrohz4p	Sicherheit
 mssxgbn7	Nährwerte
 myfraldf	Das wurde nicht gespeichert. Versuch es noch einmal.
 n45z3as4	Einfach ungesättigte Fettsäuren
@@ -268,6 +285,9 @@ o2ia6g75	Zurück
 o3bl57bm	Kein Zugriff auf Nutrition
 oeetfflu	Lebensmittel, die du selbst angelegt hast, von einem Etikett oder von Hand. Eine KI-App kann sie auch hinzufügen, aus einem Foto des Etiketts.
 oh6xvdku	Makros und mehr (optional)
+ok2lur4w	Alles liegt in deinem eigenen Nutrition-Ordner auf deinem Server, in einer SQLite-Datei, mit deinen Fotos daneben.
+omszujqv	Bis zum Ziel
+oos76qjc	Tagesdurchschnitt
 oryl2o6c	Wie
 os354egy	Mittagessen
 osuihibx	Einstellungen
@@ -280,6 +300,7 @@ p3iklyz6	Ballaststoffe
 p46apavp	Zu Favoriten hinzufügen
 p6jaxnrz	7 Tage
 p6n63bza	Gewicht halten
+p77dxbk7	Jede Grenze eingehalten
 phn3xrmy	Auf diesem Server ausgeschaltet
 pipsva5m	Favoriten
 po4l3xbe	Mehrfach ungesättigte Fettsäuren
@@ -304,6 +325,7 @@ rrho6wvs	Diese Woche
 rvrlqd6u	Mahlzeit {n}
 ryuxqtdd	Keto
 s6cqjeep	Wiege den Topf nach dem Kochen, um es pro Gramm einzutragen: Wasser, das verloren geht oder aufgenommen wird, ändert, was ein Gramm enthält.
+sblghgo3	In deinem eigenen Nutrition-Ordner gespeichert, von niemandem sonst gesehen. Lang drücken, um einen zu löschen.
 sdzopz4m	Tagesdurchschnitt über {n} eingetragene Tage
 se6thr75	Frühstück
 skdsrr5j	Gewicht und sein Trend im Zeitraum
@@ -322,6 +344,7 @@ t7lsrrtm	Hinzufügen
 tavegjkq	Dein OwnWing-Konto enthält Nutrition noch nicht. Frag die Person, die OwnWing betreibt, ob sie es dir gibt.
 tg5exvl3	Protein (g)
 tkrwn3we	Lege dein Ziel fest
+tl736wyw	Über dem Ziel
 tmojr4dy	Ernährung ist noch nicht mit OwnWing verbunden. Wer es betreibt, kann die Einrichtung abschließen.
 tn3xh6nz	Der Trend glättet die täglichen Schwankungen
 tpbvc23y	Training
@@ -359,6 +382,7 @@ wcnqrarq	Die Änderung ist auf 300 pro Woche begrenzt, damit es sanft zugeht.
 wgeqdqfj	Sehr aktiv (6–7 Tage pro Woche)
 wgp2k4df	Der Coach darf meine Kalorien jede Woche anpassen
 wk6qk545	Kilojoule (kJ)
+wrwnb4nz	{met} von {n} Zielen erreicht
 wsaxnlcb	Pfund
 wubowneo	Magnesium
 wubzyms5	cm
@@ -393,6 +417,7 @@ ytsrfpc6	Barcode lesen
 yxvrcyyt	Jede Woche
 z2onwunp	Gargewicht (g, optional)
 z7sfxuug	Fasten beginnen
+zb5f4ail	Die Kamera ist hier nicht verfügbar: Gib die Nummer unten ein.
 zj4ydndo	Aus
 zls23wvl	Snacks
 zpig3nsn	Natrium

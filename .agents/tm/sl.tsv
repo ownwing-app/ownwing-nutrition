@@ -13,6 +13,7 @@
 2ynr5cyc	Sladkorji
 2zscqltc	Recepti
 33aorug6	{kcal} {unit} prišteto nazaj k današnjemu cilju.
+34zt5eyq	Koliko je vsak dan prispeval
 35vsxecm	Višina in mere
 365s5lj4	Nekaj vprašanj o vas in o tem, kaj želite. Nutrition izračuna vaše kalorije in makrohranila. Kadarkoli lahko spremenite.
 36nn27nl	Nazaj v OwnWing
@@ -35,6 +36,7 @@
 4an6wnvo	Nastavili ste sami.
 4kfhbmrv	Selen
 4likksli	Izbriši
+4lrtamxa	Usmeri kamero na črtno kodo
 4myjy6ml	Omega-3
 4ncyd7ww	Teža ({unit})
 4pj2pu5q	čez {n} dni
@@ -54,6 +56,7 @@
 5lcpcvvd	Še {unit}
 5qyakxny	Trener začne pri formuli, nato pa vsak teden sledi temu, kaj povedo vaš dnevnik in tehtnica.
 5s6ittjx	Začeto
+5sqdoiqx	trenutno na dan
 5uak6n5h	Kako ste se počutili, kaj je bilo danes drugače…
 5uefga3s	Fotografija obroka
 5yaabcri	„Kaj naj jem zvečer, da dosežem beljakovine?“
@@ -63,6 +66,7 @@
 62qxp5m3	Post dokončan
 635ii45l	Kopiraj od prejšnjega dne
 63sphuy7	Dodani sladkorji
+64nod3zp	Skeniraj drugega
 65qtz32m	Kalorije premaknjene na posamezne dneve. Teden skupaj znaša {sum} {unit}: pri 0 se tedenska vsota ohrani.
 6dthvlgm	{hours} h od {goal} h
 6ebjq2zz	Tehtnica
@@ -87,6 +91,7 @@
 7g7kvons	Mililitri
 7j5it54m	Niacin (B3)
 7khnbpnl	Načrt
+7ogq4eb6	Cilj {target} {unit} na dan
 7pflgggr	Cilj {target} {unit}
 7qtukfsf	Dosegli ste svoj cilj {hours} h. Prekinite, ko boste pripravljeni.
 7srl3krk	Škrob
@@ -105,6 +110,7 @@ amnjlcmf	Vaša poraba
 anuf4brp	Veliko beljakovin
 ap4mcjz6	Moški
 ar3frs6e	Išči v Open Food Facts
+ayb55ssp	Zadnjih 7 dni
 azfrabmy	Podatki o živilih
 b6jotwsy	Prijava ni nastavljena
 b6zxsus5	Fosfor
@@ -115,10 +121,12 @@ bp2ttx7w	Kalij
 bsg3e7nr	Podatki USDA so v javni domeni. Open Food Facts ustvarjajo njeni sodelavci in je deljen pod licenco Open Database License.
 btyqd35f	Tedenski pregled
 bv5ohvtc	Pol kilograma (približno funt) na teden je tempo, ki ga večina ljudi zdrži.
+bwllo4xo	Presežene meje: {n}
 bxdn7vwy	Nutrition se ni mogla povezati, da bi vas dokončno prijavila. Poskusite čez trenutek.
 bzg6sqgp	Povprečje {avg} {unit} na dan, cilj {target}, v {n} zabeleženih dneh
 bzlqzjx2	Vir
 c46a5qfj	Ciljna teža ({unit}, neobvezno)
+cjfljf44	Iščem
 cmabc5lb	Vklop
 cmpnonbj	kg
 cswyvzda	Uporabi ta cilj
@@ -134,6 +142,7 @@ dbzagkok	Odstrani iz priljubljenih
 dcytfepr	Tiamin (B1)
 dfnyfn7f	Dan pregleda
 dfw4baop	Tu še ni ničesar z imenom „{q}“.
+dml5klbz	Kalorije, zaužite v vsakem od zadnjih sedem dni
 dnzkqfis	V Claude ali drugi aplikaciji, ki govori MCP, dodajte naslov MCP za OwnWing (OwnWing › Nastavitve › AI aplikacije), se prijavite in dovolite Nutrition.
 do2tuxqu	Kilogrami
 dojiknzg	Dodaj fotografijo napredka
@@ -159,6 +168,7 @@ fmi6ybni	Stehtaj se
 fnvdroe7	Naslednji dan
 fqdpw2gn	Ogljikovi hidrati
 fqm7vctk	Ena porcija
+fwukq6nu	Odpre Napredek
 fy5vqruc	Nutrition ima orodja za AI aplikacije prek prehoda OwnWing MCP: enkrat povežite svojo AI aplikacijo z OwnWing, nato se z njo pogovarjajte.
 g6gyhaec	Prsni koš
 geshr2m7	Holin
@@ -188,6 +198,7 @@ iv2rog2i	Niz dni
 ivvhho6o	Jutri
 izge77ib	Uredi
 izsie74o	Napredek
+j27xng6l	na dan povprečno
 j5jn2tzs	Porcij: {n}
 j6cgvbhh	Minute
 j6e736pr	Cink
@@ -208,6 +219,7 @@ jyjfupxw	Pridobiti
 k2ryutcm	Razpored kalorij
 k35vwaka	Izbrišem vse v {meal}?
 k42yasre	Voda na dan ({unit})
+k5sy4fu7	Cilj {target} {unit} · {n} dni zabeleženih
 kbthtj5m	Shranjeni obroki
 kfsleris	Datum rojstva
 kh56dxek	Znova se prijavite
@@ -224,9 +236,11 @@ kzqycjkl	Včeraj
 l2isqfay	Manj vode
 l333vsw5	npr. kosilo zunaj
 l44cg4kl	Maščobe (g)
+l4geaik6	Od kod so prihajale tvoje kalorije
 lauwou2n	in
 lcaybtzq	Tega izdelka še ne poznamo
 ldyz6qeq	Poskusite znova bliže, s črtno kodo ravno, ostro in dobro osvetljeno, ali vtipkajte njeno številko.
+lhncwp64	Najprej tvoja živila, nato Open Food Facts, vprašano le za to črtno kodo.
 liuwtujn	„Zabeleži to“ s fotografijo vašega krožnika
 ll73ssa3	Kot je napisano na embalaži: spodnje vrednosti veljajo za to porcijo.
 lnlxgeqt	Maščobe: {pct} % kalorij
@@ -247,6 +261,7 @@ mj7nw5lm	Niti vaša živila niti Open Food Facts nimajo {code}. Naredite ga iz n
 mmhpac34	Od strani
 mnxq3qw7	Kalcij
 mp7oe3zb	Kalorije ({unit})
+mqrohz4p	Zaupanje
 mssxgbn7	Hranilne vrednosti
 myfraldf	Ni se shranilo. Poskusite znova.
 n45z3as4	Enkrat nenasičene maščobe
@@ -271,6 +286,8 @@ o3bl57bm	Nimate dostopa do Nutrition
 oeetfflu	Živila, ki ste jih sestavili iz embalaže ali ročno. Dodajo jih lahko tudi aplikacije z umetno inteligenco iz fotografije embalaže.
 oh6xvdku	Makrohranila in več (neobvezno)
 ok2lur4w	Vse je v vaši mapi Nutrition na vašem strežniku, v eni datoteki SQLite, s fotografijami zraven.
+omszujqv	Do cilja
+oos76qjc	Dnevno povprečje
 oryl2o6c	Kako
 os354egy	Kosilo
 osuihibx	Nastavitve
@@ -283,6 +300,7 @@ p3iklyz6	Vlaknine
 p46apavp	Dodaj med priljubljene
 p6jaxnrz	7 dni
 p6n63bza	Ohraniti težo
+p77dxbk7	Vse meje spoštovane
 phn3xrmy	Na tem strežniku izklopljeno
 pipsva5m	Priljubljene
 po4l3xbe	Večkrat nenasičene maščobe
@@ -326,6 +344,7 @@ t7lsrrtm	Dodaj
 tavegjkq	Vaš račun OwnWing še ne vključuje Nutrition. Prosite tistega, ki upravlja OwnWing, da vam ga da.
 tg5exvl3	Beljakovine (g)
 tkrwn3we	Nastavite svoj cilj
+tl736wyw	Čez cilj
 tmojr4dy	Nutrition še ni povezana z OwnWing. Kdor jo upravlja, lahko dokonča nastavitev.
 tn3xh6nz	Trend uglajuje dnevna nihanja
 tpbvc23y	Vadba
@@ -363,6 +382,7 @@ wcnqrarq	Sprememba je omejena na 300 na teden, da gre nežno.
 wgeqdqfj	Zelo aktiven (6–7 dni na teden)
 wgp2k4df	Naj trener prilagaja moje kalorije vsak teden
 wk6qk545	Kilodžuli (kJ)
+wrwnb4nz	{met} od {n} ciljev doseženih
 wsaxnlcb	Funti
 wubowneo	Magnezij
 wubzyms5	cm
@@ -397,6 +417,7 @@ ytsrfpc6	Preberi črtno kodo
 yxvrcyyt	Vsak teden
 z2onwunp	Teža po kuhanju (g, neobvezno)
 z7sfxuug	Začni post
+zb5f4ail	Kamera tukaj ni na voljo: vtipkaj številko spodaj.
 zj4ydndo	Izklop
 zls23wvl	Prigrizki
 zpig3nsn	Natrij
