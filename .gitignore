@@ -1,0 +1,17 @@
+# Nutrition is its own repository (extensions/* is outside the core's): everything built or downloaded stays out
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env*.local
+secrets/
+.DS_Store
+
+# the web renderer's build (npm run web), served at its root
+/web/
+
+# the food catalog (npm run catalog) and the USDA downloads it reads; demo and build scratch
+/catalog.db
+/catalog.db.tmp
+/.data/

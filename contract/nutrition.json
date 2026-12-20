@@ -1,0 +1,295 @@
+{
+  "day": "2026-12-20",
+  "today": "2026-12-20",
+  "isToday": true,
+  "targets": {
+    "kcal": 2000,
+    "protein": 125,
+    "carbs": 225,
+    "fat": 67,
+    "fiber": 28,
+    "waterMl": 2500,
+    "micros": [
+      {
+        "id": "fiber",
+        "target": 28,
+        "limit": false
+      },
+      {
+        "id": "addedSugar",
+        "target": 50,
+        "limit": true
+      },
+      {
+        "id": "satFat",
+        "target": 20,
+        "limit": true
+      },
+      {
+        "id": "cholesterol",
+        "target": 300,
+        "limit": true
+      },
+      {
+        "id": "sodium",
+        "target": 2300,
+        "limit": true
+      },
+      {
+        "id": "potassium",
+        "target": 4700,
+        "limit": false
+      },
+      {
+        "id": "calcium",
+        "target": 1300,
+        "limit": false
+      },
+      {
+        "id": "iron",
+        "target": 18,
+        "limit": false
+      },
+      {
+        "id": "magnesium",
+        "target": 420,
+        "limit": false
+      },
+      {
+        "id": "phosphorus",
+        "target": 1250,
+        "limit": false
+      },
+      {
+        "id": "zinc",
+        "target": 11,
+        "limit": false
+      },
+      {
+        "id": "copper",
+        "target": 0.9,
+        "limit": false
+      },
+      {
+        "id": "manganese",
+        "target": 2.3,
+        "limit": false
+      },
+      {
+        "id": "selenium",
+        "target": 55,
+        "limit": false
+      },
+      {
+        "id": "iodine",
+        "target": 150,
+        "limit": false
+      },
+      {
+        "id": "chloride",
+        "target": 2300,
+        "limit": false
+      },
+      {
+        "id": "vitA",
+        "target": 900,
+        "limit": false
+      },
+      {
+        "id": "vitC",
+        "target": 90,
+        "limit": false
+      },
+      {
+        "id": "vitD",
+        "target": 20,
+        "limit": false
+      },
+      {
+        "id": "vitE",
+        "target": 15,
+        "limit": false
+      },
+      {
+        "id": "vitK",
+        "target": 120,
+        "limit": false
+      },
+      {
+        "id": "thiamin",
+        "target": 1.2,
+        "limit": false
+      },
+      {
+        "id": "riboflavin",
+        "target": 1.3,
+        "limit": false
+      },
+      {
+        "id": "niacin",
+        "target": 16,
+        "limit": false
+      },
+      {
+        "id": "vitB6",
+        "target": 1.7,
+        "limit": false
+      },
+      {
+        "id": "folate",
+        "target": 400,
+        "limit": false
+      },
+      {
+        "id": "vitB12",
+        "target": 2.4,
+        "limit": false
+      },
+      {
+        "id": "biotin",
+        "target": 30,
+        "limit": false
+      },
+      {
+        "id": "pantothenic",
+        "target": 5,
+        "limit": false
+      },
+      {
+        "id": "choline",
+        "target": 550,
+        "limit": false
+      }
+    ],
+    "source": "default",
+    "bmr": null,
+    "tdee": null,
+    "scheduled": 0,
+    "belowFloor": false
+  },
+  "totals": {
+    "kcal": 153,
+    "protein": 5.35,
+    "carbs": 27.4,
+    "fat": 2.63,
+    "fiber": 4.09,
+    "iron": 1.72,
+    "magnesium": 55.9
+  },
+  "eaten": {
+    "kcal": 153,
+    "protein": 5.4,
+    "carbs": 27.4,
+    "fat": 2.6,
+    "fiber": 4.1
+  },
+  "exercise": {
+    "items": [
+      {
+        "id": "_5r-6pIJvgUv",
+        "name": "Run",
+        "minutes": 30,
+        "kcal": 300,
+        "steps": 4000
+      }
+    ],
+    "kcal": 300,
+    "addedBack": 0
+  },
+  "remaining": 1847,
+  "meals": [
+    {
+      "id": "breakfast",
+      "name": null,
+      "entries": [
+        {
+          "id": "aQCis8R_5VpF",
+          "day": "2026-12-20",
+          "meal": "breakfast",
+          "time": null,
+          "name": "Oats, raw",
+          "brand": null,
+          "foodId": "usda:169705",
+          "amount": 0.5,
+          "unit": {
+            "label": "1 cup",
+            "grams": 81
+          },
+          "grams": 40.5,
+          "nutrients": {
+            "kcal": 153,
+            "protein": 5.35,
+            "carbs": 27.4,
+            "fat": 2.63,
+            "fiber": 4.09,
+            "iron": 1.72,
+            "magnesium": 55.9
+          },
+          "kcal": 153,
+          "protein": 5.35,
+          "carbs": 27.4,
+          "fat": 2.63,
+          "source": "food",
+          "note": "with cinnamon",
+          "photo": null,
+          "createdVia": "app",
+          "createdAt": 1797748822859
+        }
+      ],
+      "kcal": 153,
+      "protein": 5.4,
+      "carbs": 27.4,
+      "fat": 2.6
+    },
+    {
+      "id": "lunch",
+      "name": null,
+      "entries": [],
+      "kcal": 0,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0
+    },
+    {
+      "id": "dinner",
+      "name": null,
+      "entries": [],
+      "kcal": 0,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0
+    },
+    {
+      "id": "snacks",
+      "name": null,
+      "entries": [],
+      "kcal": 0,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0
+    }
+  ],
+  "water": {
+    "ml": 0,
+    "goal": 2500
+  },
+  "complete": false,
+  "note": "Busy day",
+  "weight": {
+    "kg": 61.2,
+    "day": "2026-12-20"
+  },
+  "fast": {
+    "startedAt": 1797748822860,
+    "endsAt": 1797806422860,
+    "targetHours": 16
+  },
+  "units": {
+    "weight": "kg",
+    "height": "cm",
+    "water": "ml",
+    "energy": "kcal"
+  },
+  "streak": 1,
+  "entryCount": 1
+}

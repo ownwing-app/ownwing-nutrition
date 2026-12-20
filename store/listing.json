@@ -1,0 +1,104 @@
+{
+  "summary": "Track food, calories and nutrients privately, with a coach that adapts",
+  "description": "Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.\n\nThe coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.\n\nYour AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.\n\nSigns in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.",
+  "whatsNew": "The first release: a food diary by meal with the USDA database, barcodes, Open Food Facts, recipes and saved meals; 45 nutrients; weight, measurements and progress photos; water, exercise and fasting; formula, coach or manual targets with a weekly check-in; logging from your AI app.",
+  "version": "0.1.0",
+  "categories": [
+    "food",
+    "health"
+  ],
+  "feature": {
+    "headline": "Eat well, privately, on every device"
+  },
+  "screenshots": [
+    {
+      "platform": "iphone",
+      "screen": "/api/ui/home",
+      "headline": "Your day at a glance",
+      "caption": "What's left, your macros and every meal"
+    },
+    {
+      "platform": "web",
+      "screen": "/api/ui/add?meal=lunch&tab=recent",
+      "headline": "Log a meal in two taps",
+      "caption": "Recent foods, favorites, recipes and saved meals"
+    },
+    {
+      "platform": "android",
+      "screen": "/api/ui/nutrient?id=protein&span=week",
+      "headline": "See where your protein comes from",
+      "caption": "The foods that gave you the most this week"
+    },
+    {
+      "platform": "iphone",
+      "screen": "/api/ui/home?tab=progress",
+      "headline": "See the trend, not the noise",
+      "caption": "Your weight's trend and what you really burn"
+    },
+    {
+      "platform": "web",
+      "screen": "/api/ui/home?tab=nutrients",
+      "headline": "Every nutrient, not just calories",
+      "caption": "Vitamins and minerals against their Daily Values"
+    },
+    {
+      "platform": "android",
+      "screen": "/api/ui/home?tab=plan",
+      "headline": "Targets that adapt each week",
+      "caption": "The coach checks in and adjusts gently"
+    }
+  ],
+  "sources": [
+    "src",
+    "scripts/demo-data.ts"
+  ],
+  "record": {
+    "start": "node dist/server.js",
+    "demo": "npm run --silent demo -- \"$OWNWING_STORE_USERS\" preview"
+  },
+  "generated": {
+    "digest": "03816ed221cb8f0f24991b401f80b1f38bf111fade2ea6482965ad4118dfb2df",
+    "feature": {
+      "light": "store/feature-light.webp",
+      "dark": "store/feature-dark.webp"
+    },
+    "screenshots": [
+      {
+        "light": "store/shot-1-light.webp",
+        "dark": "store/shot-1-dark.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "light": "store/shot-2-light.webp",
+        "dark": "store/shot-2-dark.webp",
+        "width": 1920,
+        "height": 1200
+      },
+      {
+        "light": "store/shot-3-light.webp",
+        "dark": "store/shot-3-dark.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "light": "store/shot-4-light.webp",
+        "dark": "store/shot-4-dark.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "light": "store/shot-5-light.webp",
+        "dark": "store/shot-5-dark.webp",
+        "width": 1920,
+        "height": 1200
+      },
+      {
+        "light": "store/shot-6-light.webp",
+        "dark": "store/shot-6-dark.webp",
+        "width": 1080,
+        "height": 1920
+      }
+    ]
+  }
+}

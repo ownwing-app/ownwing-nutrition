@@ -1,0 +1,46 @@
+# Nutrition: agent guide
+
+A private food, calorie and nutrient tracker, an OwnWing extension (made with `./ownwing ext new nutrition`). It is adaptive: it describes its screens as data
+(`src/screens/`) and OwnWing's apps draw them natively; it has no web UI code and no iPhone package. What it does and why: `.agents/design/features.md`. The repo's rules are in the root
+`AGENTS.md`; the skills for this kind of work are `ownwing-extension-new`, `ownwing-extension-screens` (the blocks, expressions and
+actions), `ownwing-extension-signin`, `ownwing-i18n` and `ownwing-icons`. Keep this file current: add a row to Common changes when a
+change taught you where something lives.
+
+Its own agent material is in `.agents/` (it travels with the extension; the core names none of it):
+`.agents/parity.md` (its web ↔ iPhone ↔ Android table, updated with every feature change),
+`.agents/i18n.json` (its catalogs), `.agents/skills/nutrition-dev/` (its skill; add `nutrition-<topic>`
+skills beside it). `tools/scripts/agent/sync-agents.sh` links its skills into `.claude/skills/`.
+
+## Common changes
+
+| The change | Where, in order | Watch for |
+|---|---|---|
+| Its data (a new field, table or kind of item) | `src/db.ts` (`MIGRATIONS`: a new version, never an edit to a shipped one), the service `src/service.ts` (every route, screen and tool calls it; zod schemas there), then `src/reports.ts` if a screen sums it, the API in `src/app.ts`, the screens in `src/screens/`, `src/mcp.ts`, `test/app.test.ts` | one SQLite database per person under `/users/<username>/Nutrition/`; never trust a username from the request; a write calls `changed()` so screens and agents hear it |
+| A screen, or what is on it | `src/screens/` (`home.ts` the five places; `diary.ts`; `food.ts` adding and logging; `insights.ts` progress, nutrients, plan, settings; `kit.ts` the shared pieces and units), its route under `/api/ui/` in `src/app.ts`, the path list in `test/app.test.ts` § screens (every screen validated: no errors, no warnings, four languages, metric and imperial) | words through `t.t("nutrition.<what>", "English")`; numbers shown in the person's units with `kit.ts` (`energy`, `weightText`); a builder's `undefined` is dropped by `show()` in `src/app.ts`; Home holds all five places in one document, kept under 100 KB by a test: rows of a list come from one `repeat` template over the data, never one block per item |
+| An API route | `src/app.ts` (`route()` maps `NutritionError` and zod errors to translated JSON), `contract/README.md`, a test; a fixture changes with `NUTRITION_WRITE_FIXTURES=1 npx vitest run test/app.test.ts` | bearer or cookie session; 401 JSON; every write needs `X-OwnWing-UI: 1` |
+| A nutrient | `src/nutrients.ts` (id, unit, group, Daily Value, USDA numbers, Open Food Facts key), `nutrientName` in `src/screens/kit.ts`, then `npm run catalog` for the database | the catalogue's `per100` keeps only known ids |
+| The food database (USDA) or Open Food Facts | `scripts/build-catalog.ts` (`npm run catalog` → `catalog.db`, also the Dockerfile's `catalog` stage), `src/foods.ts` (`Catalog`: search, barcode, kept products), `src/off.ts` (limits: 15 product reads and 10 searches a minute; a User-Agent) | `catalog.db` is built, never committed; Open Food Facts is ODbL: say so where its data shows |
+| Barcodes | `src/barcode.ts` (zxing-wasm, its `.wasm` copied into `dist/` by `npm run build`), `/api/ui/barcode/scan` and `/lookup` in `src/app.ts`, `barcodeScreen` | the type of an upload comes from its first bytes |
+| Targets, the coach, expenditure | `src/targets.ts`, `src/expenditure.ts`, `src/reports.ts` (`targetsOn`, `weeklyCheckIn`), `test/coach.test.ts` | kcal per kg 7700; the check-in moves at most 300 kcal a week and never below the floor |
+| Fasting, the live activity, its notification | `src/service.ts` (fasts), `src/live.ts`, `src/notify.ts` (`fast.done`), `armFast` in `src/app.ts` | one alarm per person, set again when the server starts |
+| A role or permission | `ownwing-extension.json` `auth.roles` (one role, `use`), `ROLE` in `src/app.ts`, a test | a changed manifest needs `./ownwing ext remove nutrition` then `ext add` |
+| Photos (a meal's, progress) | `savePhoto` / `photo` in `src/service.ts`, `photoBytes` and `GET /api/photos/:name` in `src/app.ts` | 15 MB cap, type by the first bytes, `nosniff`, only to their owner |
+| What the Home search finds | `GET /api/search` in `src/app.ts`, `contract/search.json`, a test | only the person's own |
+| A tool or resource for AI apps (MCP) | `src/mcp.ts`, `test/mcp.test.ts` | a write tool is `access: "write"`; tools call the service, never SQL |
+| A setting | `ownwing-extension.json` `settings`, `src/config.ts`, `compose.yaml` | name it `NUTRITION_…`; `./ownwing ext check` |
+| Its icon | `icon.svg` (the ownwing-icons skill: an apple, the leaf its accent) | ext remove + ext add to refresh the launcher |
+| New or changed words | `t(…)` calls, then `tools/scripts/i18n/i18n extract` and the translate loop (the ownwing-i18n skill) | never hand-edit `src/locales/` |
+| Its listing | `store/listing.json`, then `tools/scripts/app-listing/make.sh extensions/nutrition` (from `scripts/demo-data.ts`, `npm run demo`) (the ownwing-app-listing skill) | a change to its screens, icon, manifest or demo data makes it stale: `checks.sh nutrition` fails until it is made again |
+| The web renderer it serves, or its look | not this extension's: `packages/sdk/react` (`tools/agent/trees/ui.md`) | a look only Nutrition needs is a screen made from primitives, not a fork |
+
+## See it
+
+```sh
+tools/scripts/agent/checks.sh nutrition i18n           # tests, build, its listing, catalogs
+./ownwing ext check extensions/nutrition
+npm run catalog                         # the USDA food database into catalog.db (once; ~60 MB download, cached in .data/)
+npm run web && npm run build            # the renderer into ./web, then dist/server.js
+./ownwing ext preview nutrition                # prints the two variables to start it with, then draws its screens
+```
+
+In a stack: a throwaway install (`tools/agent/trees/stack.md` § Testing), then `./ownwing ext add extensions/nutrition --yes`.

@@ -1,0 +1,7 @@
+node_modules
+dist
+test
+*.md
+web
+.data
+catalog.db

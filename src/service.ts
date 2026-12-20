@@ -1,0 +1,1121 @@
+import { randomBytes } from "node:crypto";
+import { readFileSync, rmSync, writeFileSync, renameSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import { tx, type Db, People } from "./db.js";
+import { canonicalBarcode, parseServings, validBarcode, type Catalog, type Food, type Serving } from "./foods.js";
+import { add, cleanNutrients, rounded, scale, withEnergy, type Nutrients, NUTRIENT_IDS } from "./nutrients.js";
+import { DEFAULT_PLAN, MACRO_PRESETS, PRESET_SPLITS, ACTIVITY, type Plan } from "./targets.js";
+
+/**
+ * The service layer: every reader and writer of a person's Nutrition goes through here (the JSON API the screens
+ * call, the MCP tools agents call, the Home search), so the rules are the same for all. Each person has their own
+ * database (src/db.ts); the shared food database is src/foods.ts's; looking a barcode up at Open Food Facts is
+ * src/off.ts's, handed in as `lookupRemote`. A write says so (`onChange`): every open screen of that person reads
+ * again, and agents watching are told.
+ *
+ * Days are calendar days ("2026-12-20") in the person's time zone, kept from their last screen (`seen`).
+ */
+
+export type Via = "app" | "agent";
+export type Change = { usr: string; what: "diary" | "foods" | "body" | "settings" | "fast" };
+
+export class NutritionError extends Error {
+  constructor(public code: "not_found" | "invalid" | "busy" | "unavailable", message?: string) {
+    super(message ?? code);
+  }
+}
+
+// ───── Settings
+
+export const UNITS = { weight: ["kg", "lb"], height: ["cm", "in"], water: ["ml", "oz"], energy: ["kcal", "kJ"] } as const;
+export type Units = { weight: "kg" | "lb"; height: "cm" | "in"; water: "ml" | "oz"; energy: "kcal" | "kJ" };
+export type Meal = { id: string; name: string | null };
+export const DEFAULT_MEALS: Meal[] = [
+  { id: "breakfast", name: null },
+  { id: "lunch", name: null },
+  { id: "dinner", name: null },
+  { id: "snacks", name: null },
+];
+
+export type Settings = {
+  plan: Plan;
+  meals: Meal[];
+  units: Units;
+  /** how much of the exercise logged goes back on the day's budget */
+  exerciseAddBack: "none" | "half" | "all";
+  fastHours: number;
+  timeZone: string;
+  sub: string | null;
+  /** the weekday (0 Sunday) the coach checks in */
+  checkinDay: number;
+  /** whether the person went through the first questions */
+  onboarded: boolean;
+};
+
+export const DEFAULT_SETTINGS: Settings = {
+  plan: DEFAULT_PLAN,
+  meals: DEFAULT_MEALS,
+  units: { weight: "kg", height: "cm", water: "ml", energy: "kcal" },
+  exerciseAddBack: "none",
+  fastHours: 16,
+  timeZone: "UTC",
+  sub: null,
+  checkinDay: 1,
+  onboarded: false,
+};
+
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "a day as YYYY-MM-DD");
+const mealId = z.string().regex(/^[a-z0-9-]{1,24}$/);
+const num = (min: number, max: number) => z.number().finite().min(min).max(max);
+
+/** What may change in the settings (every field optional; the API and the MCP share it). */
+export const SettingsPatch = z
+  .object({
+    sex: z.enum(["male", "female"]).nullable(),
+    birthDate: day.nullable(),
+    heightCm: num(50, 260).nullable(),
+    activity: z.enum(Object.keys(ACTIVITY) as [keyof typeof ACTIVITY, ...(keyof typeof ACTIVITY)[]]),
+    goal: z.enum(["lose", "maintain", "gain"]),
+    rateKg: num(0, 1.5),
+    targetKg: num(20, 400).nullable(),
+    mode: z.enum(["formula", "coach", "manual"]),
+    preset: z.enum(MACRO_PRESETS),
+    proteinPerKg: num(0.5, 4).nullable(),
+    proteinPct: num(5, 70),
+    fatPct: num(5, 85),
+    carbsPct: num(0, 80).nullable(),
+    manualKcal: num(500, 10000),
+    manualProtein: num(0, 600),
+    manualCarbs: num(0, 1500),
+    manualFat: num(0, 600),
+    schedule: z.array(num(-1500, 1500)).length(7),
+    micros: z.record(z.string(), num(0, 1_000_000).nullable()),
+    fiberPer1000: num(0, 40),
+    waterMl: num(0, 10000),
+    meals: z.array(z.object({ id: mealId, name: z.string().trim().max(40).nullable() })).min(1).max(8),
+    weightUnit: z.enum(UNITS.weight),
+    heightUnit: z.enum(UNITS.height),
+    waterUnit: z.enum(UNITS.water),
+    energyUnit: z.enum(UNITS.energy),
+    exerciseAddBack: z.enum(["none", "half", "all"]),
+    fastHours: num(1, 72),
+    checkinDay: z.number().int().min(0).max(6),
+    onboarded: z.boolean(),
+  })
+  .partial();
+export type SettingsPatch = z.infer<typeof SettingsPatch>;
+
+function applySettings(s: Settings, p: SettingsPatch): Settings {
+  const plan: Plan = structuredClone(s.plan);
+  if (p.sex !== undefined) plan.sex = p.sex;
+  if (p.birthDate !== undefined) plan.birthDate = p.birthDate;
+  if (p.heightCm !== undefined) plan.heightCm = p.heightCm;
+  if (p.activity) plan.activity = p.activity;
+  if (p.goal) plan.goal.kind = p.goal;
+  if (p.rateKg !== undefined) plan.goal.rateKg = p.rateKg;
+  if (p.targetKg !== undefined) plan.goal.targetKg = p.targetKg;
+  if (p.mode) plan.mode = p.mode;
+  if (p.preset) {
+    plan.macros.preset = p.preset;
+    if (p.preset !== "custom") plan.macros = { preset: p.preset, ...PRESET_SPLITS[p.preset] };
+  }
+  const custom = (k: "proteinPerKg" | "proteinPct" | "fatPct" | "carbsPct") => {
+    if (p[k] === undefined) return;
+    (plan.macros as Record<string, unknown>)[k] = p[k];
+    plan.macros.preset = "custom";
+  };
+  custom("proteinPerKg");
+  custom("proteinPct");
+  custom("fatPct");
+  custom("carbsPct");
+  if (p.manualKcal !== undefined) plan.manual.kcal = p.manualKcal;
+  if (p.manualProtein !== undefined) plan.manual.protein = p.manualProtein;
+  if (p.manualCarbs !== undefined) plan.manual.carbs = p.manualCarbs;
+  if (p.manualFat !== undefined) plan.manual.fat = p.manualFat;
+  if (p.schedule) plan.schedule = p.schedule.map(Math.round);
+  if (p.micros)
+    for (const [k, v] of Object.entries(p.micros)) {
+      if (!(NUTRIENT_IDS as readonly string[]).includes(k)) continue;
+      if (v === null) delete plan.micros[k as keyof Plan["micros"]];
+      else plan.micros[k as keyof Plan["micros"]] = v;
+    }
+  if (p.fiberPer1000 !== undefined) plan.fiberPer1000 = p.fiberPer1000;
+  if (p.waterMl !== undefined) plan.waterMl = p.waterMl;
+  const meals = p.meals ? uniqueMeals(p.meals) : s.meals;
+  return {
+    ...s,
+    plan,
+    meals,
+    units: { weight: p.weightUnit ?? s.units.weight, height: p.heightUnit ?? s.units.height, water: p.waterUnit ?? s.units.water, energy: p.energyUnit ?? s.units.energy },
+    exerciseAddBack: p.exerciseAddBack ?? s.exerciseAddBack,
+    fastHours: p.fastHours ?? s.fastHours,
+    checkinDay: p.checkinDay ?? s.checkinDay,
+    onboarded: p.onboarded ?? s.onboarded,
+  };
+}
+
+const uniqueMeals = (meals: Meal[]) => meals.filter((m, i) => meals.findIndex((x) => x.id === m.id) === i).map((m) => ({ id: m.id, name: m.name || null }));
+
+/** A settings blob read back, every field checked (a hand-edited database never breaks the app). */
+export function normalizeSettings(raw: unknown): Settings {
+  const o = (typeof raw === "object" && raw ? raw : {}) as Partial<Settings>;
+  const d = structuredClone(DEFAULT_SETTINGS);
+  const plan = { ...d.plan, ...(o.plan ?? {}) } as Plan;
+  plan.goal = { ...d.plan.goal, ...(o.plan?.goal ?? {}) };
+  plan.macros = { ...d.plan.macros, ...(o.plan?.macros ?? {}) };
+  plan.manual = { ...d.plan.manual, ...(o.plan?.manual ?? {}) };
+  if (!Array.isArray(plan.schedule) || plan.schedule.length !== 7) plan.schedule = [0, 0, 0, 0, 0, 0, 0];
+  if (!(plan.activity in ACTIVITY)) plan.activity = d.plan.activity;
+  plan.micros = typeof plan.micros === "object" && plan.micros ? plan.micros : {};
+  return {
+    ...d,
+    ...o,
+    plan,
+    meals: Array.isArray(o.meals) && o.meals.length ? uniqueMeals(o.meals.filter((m) => typeof m?.id === "string")) : d.meals,
+    units: { ...d.units, ...(o.units ?? {}) },
+  };
+}
+
+// ───── Entries
+
+export type Unit = { label: string; grams: number | null };
+
+type EntryRow = {
+  id: string; day: string; meal: string; time: string | null; pos: number; name: string; brand: string | null; food_id: string | null;
+  amount: number; unit: string; unit_grams: number | null; per100: string | null; base: string | null; nutrients: string;
+  source: string; note: string | null; photo: string | null; created_via: string; created_at: number; updated_at: number;
+};
+
+export type Entry = {
+  id: string;
+  day: string;
+  meal: string;
+  time: string | null;
+  name: string;
+  brand: string | null;
+  foodId: string | null;
+  amount: number;
+  unit: Unit;
+  /** the whole entry's weight, when known */
+  grams: number | null;
+  nutrients: Nutrients;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  /** `food` (from the database), `quick` (numbers typed), `ai` (an agent's estimate), `recipe`, `meal` */
+  source: string;
+  note: string | null;
+  photo: string | null;
+  createdVia: Via;
+  createdAt: number;
+};
+
+const json = (s: string | null): unknown => {
+  if (!s) return null;
+  try {
+    return JSON.parse(s);
+  } catch {
+    return null;
+  }
+};
+
+export function rowToEntry(r: EntryRow): Entry {
+  const n = rounded(cleanNutrients(json(r.nutrients)));
+  return {
+    id: r.id, day: r.day, meal: r.meal, time: r.time, name: r.name, brand: r.brand, foodId: r.food_id,
+    amount: r.amount, unit: { label: r.unit, grams: r.unit_grams }, grams: r.unit_grams ? Math.round(r.unit_grams * r.amount * 10) / 10 : null,
+    nutrients: n, kcal: Math.round(n.kcal ?? 0), protein: n.protein ?? 0, carbs: n.carbs ?? 0, fat: n.fat ?? 0,
+    source: r.source, note: r.note, photo: r.photo ? `/api/photos/${r.photo}` : null, createdVia: r.created_via === "agent" ? "agent" : "app", createdAt: r.created_at,
+  };
+}
+
+/** An entry's nutrients from what it was computed from. */
+export function computeNutrients(amount: number, unit: Unit, per100: Nutrients | null, base: Nutrients | null): Nutrients {
+  if (per100 && unit.grams) return scale(per100, (amount * unit.grams) / 100);
+  if (base) return scale(base, amount);
+  return {};
+}
+
+/** One thing to log: a food from the database (by id, with a serving or grams), or numbers (quick add, an agent's estimate). */
+export const ItemInput = z.object({
+  foodId: z.string().max(80).optional().describe("A food's id from search_foods, lookup_barcode or a recipe; omit to log numbers"),
+  name: z.string().trim().min(1).max(160).optional().describe("Name shown in the diary (required without foodId)"),
+  brand: z.string().trim().max(80).optional(),
+  amount: num(0.001, 100_000).optional().describe("How many of `unit` (default 1)"),
+  unit: z.string().trim().max(80).optional().describe("A serving label of the food (e.g. '1 cup'), or 'g' / 'ml'; default the food's first serving"),
+  grams: num(0.1, 100_000).optional().describe("Grams eaten (instead of amount + unit)"),
+  nutrients: z.record(z.string(), z.number()).optional().describe("Without foodId: the nutrients of the whole amount (kcal, protein, carbs, fat in g; others in the catalogue's units)"),
+  note: z.string().max(500).optional(),
+});
+export type ItemInput = z.infer<typeof ItemInput>;
+
+export const LogInput = z.object({
+  day: day.optional().describe("Default today, in the person's time zone"),
+  meal: mealId.optional().describe("breakfast, lunch, dinner, snacks or a meal id of theirs; default by the time of day"),
+  time: z.string().regex(/^\d{2}:\d{2}$/).optional(),
+  source: z.enum(["food", "quick", "ai"]).optional(),
+  items: z.array(ItemInput).min(1).max(40),
+});
+export type LogInput = z.infer<typeof LogInput>;
+
+export const EntryPatch = z
+  .object({
+    day,
+    meal: mealId,
+    time: z.string().regex(/^\d{2}:\d{2}$/).nullable(),
+    amount: num(0.001, 100_000),
+    unit: z.string().trim().max(80),
+    name: z.string().trim().min(1).max(160),
+    note: z.string().max(500).nullable(),
+    nutrients: z.record(z.string(), z.number()),
+  })
+  .partial();
+export type EntryPatch = z.infer<typeof EntryPatch>;
+
+// ───── Foods of their own and recipes
+
+export const FoodInput = z.object({
+  name: z.string().trim().min(1).max(160),
+  brand: z.string().trim().max(80).nullable().optional(),
+  barcode: z.string().trim().max(20).nullable().optional(),
+  servingLabel: z.string().trim().max(80).optional().describe("e.g. '1 bar', '2 cookies'; default '1 serving'"),
+  servingGrams: num(0.1, 10000).describe("The serving's weight in grams (or ml)"),
+  nutrients: z.record(z.string(), z.number()).describe("Per serving: kcal, protein, carbs, fat (g), and any others in the catalogue's units"),
+  notes: z.string().max(1000).nullable().optional(),
+});
+export type FoodInput = z.infer<typeof FoodInput>;
+
+export const RecipeInput = z.object({
+  name: z.string().trim().min(1).max(160),
+  servings: num(1, 200).describe("How many servings the recipe makes"),
+  yieldGrams: num(1, 100_000).nullable().optional().describe("The cooked weight, when weighed (default: the ingredients' sum)"),
+  ingredients: z
+    .array(
+      z.object({
+        foodId: z.string().max(80).optional(),
+        name: z.string().trim().max(160).optional(),
+        amount: num(0.001, 100_000).optional(),
+        unit: z.string().trim().max(80).optional(),
+        grams: num(0.1, 100_000).optional(),
+        nutrients: z.record(z.string(), z.number()).optional().describe("Without foodId: this ingredient's nutrients for its amount"),
+      }),
+    )
+    .max(100)
+    .describe("The ingredients (none yet: an empty recipe to fill in the app)"),
+  notes: z.string().max(4000).nullable().optional(),
+});
+export type RecipeInput = z.infer<typeof RecipeInput>;
+
+export type Ingredient = { foodId: string | null; name: string; amount: number; unit: Unit; grams: number | null; nutrients: Nutrients };
+
+type MyFoodRow = {
+  id: string; kind: string; name: string; brand: string | null; barcode: string | null; per100: string; servings: string;
+  ingredients: string | null; yield_grams: number | null; recipe_servings: number | null; notes: string | null; archived: number; created_via: string; created_at: number; updated_at: number;
+};
+
+export type MyFood = Food & { ingredients: Ingredient[] | null; yieldGrams: number | null; /** how many servings a recipe makes */ makes: number | null; notes: string | null; archived: boolean };
+
+const myRowToFood = (r: MyFoodRow): MyFood => ({
+  id: `${r.kind === "recipe" ? "recipe" : "my"}:${r.id}`,
+  source: r.kind === "recipe" ? "recipe" : "my",
+  name: r.name,
+  brand: r.brand,
+  barcode: r.barcode,
+  category: null,
+  per100: cleanNutrients(json(r.per100)),
+  servings: parseServings(r.servings),
+  kind: r.kind === "recipe" ? "recipe" : "food",
+  ingredients: r.kind === "recipe" ? ((json(r.ingredients) as Ingredient[] | null) ?? []) : null,
+  yieldGrams: r.yield_grams,
+  makes: r.kind === "recipe" ? (r.recipe_servings ?? 1) : null,
+  notes: r.notes,
+  archived: !!r.archived,
+});
+
+// ───── Saved meals
+
+export type SavedMeal = { id: string; name: string; items: ItemInput[]; kcal: number };
+
+// ───── The body
+
+export const MEASUREMENTS = ["waist", "hips", "chest", "neck", "arm", "thigh", "calf"] as const;
+export type MeasurementKind = (typeof MEASUREMENTS)[number];
+
+// ───── The service
+
+const id = () => randomBytes(9).toString("base64url");
+
+export type Clock = { now: () => number };
+export const systemClock: Clock = { now: () => Date.now() };
+
+/** The zone if the platform knows it, else UTC. */
+export function zoneOf(tz: string | null | undefined): string {
+  if (!tz || tz.length > 64) return "UTC";
+  try {
+    return new Intl.DateTimeFormat("en-US", { timeZone: tz }).resolvedOptions().timeZone;
+  } catch {
+    return "UTC";
+  }
+}
+
+/** The calendar day and the time of day of an instant in a zone. */
+export function localNow(ms: number, tz: string): { day: string; time: string; hour: number } {
+  const f = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const p = Object.fromEntries(f.formatToParts(ms).map((x) => [x.type, x.value]));
+  return { day: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}`, hour: Number(p.hour) };
+}
+
+/** Breakfast before 10:30, lunch to 14:30, a snack to 17:00, dinner to 21:00, then a snack. */
+export function mealAt(hour: number, minute: number, meals: Meal[]): string {
+  const t = hour * 60 + minute;
+  const want = t < 630 ? "breakfast" : t < 870 ? "lunch" : t < 1020 ? "snacks" : t < 1260 ? "dinner" : "snacks";
+  return meals.find((m) => m.id === want)?.id ?? meals[0].id;
+}
+
+export type Remote = (barcode: string) => Promise<Food | null>;
+export type RemoteSearch = (q: string) => Promise<Food[]>;
+
+export class Nutrition {
+  readonly people: People;
+  public onChange: (c: Change) => void = () => undefined;
+
+  constructor(
+    usersDir: string,
+    public catalog: Catalog,
+    private remote: { lookup?: Remote; search?: RemoteSearch } = {},
+    public clock: Clock = systemClock,
+  ) {
+    this.people = new People(usersDir);
+  }
+
+  private db(usr: string): Db {
+    return this.people.db(usr);
+  }
+
+  private changed(usr: string, what: Change["what"]) {
+    this.onChange({ usr, what });
+  }
+
+  // ───── Settings
+
+  settings(usr: string): Settings {
+    const r = this.db(usr).prepare("SELECT value FROM meta WHERE key = 'settings'").get() as { value: string } | undefined;
+    return normalizeSettings(r ? json(r.value) : null);
+  }
+
+  private writeSettings(usr: string, s: Settings) {
+    this.db(usr).prepare("INSERT INTO meta (key, value) VALUES ('settings', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(JSON.stringify(s));
+  }
+
+  updateSettings(usr: string, patch: SettingsPatch): Settings {
+    const next = applySettings(this.settings(usr), patch);
+    this.writeSettings(usr, next);
+    this.changed(usr, "settings");
+    return next;
+  }
+
+  /** A screen was opened: the person's zone and who they are at OwnWing, kept for the agents and the notifications. */
+  seen(usr: string, tz: string | null, sub?: string) {
+    const s = this.settings(usr);
+    const zone = tz ? zoneOf(tz) : s.timeZone;
+    if (zone !== s.timeZone || (sub && sub !== s.sub)) this.writeSettings(usr, { ...s, timeZone: zone, sub: sub ?? s.sub });
+  }
+
+  now(usr: string) {
+    return localNow(this.clock.now(), this.settings(usr).timeZone);
+  }
+
+  today(usr: string): string {
+    return this.now(usr).day;
+  }
+
+  // ───── Foods
+
+  /** A food by id: theirs (`my:`, `recipe:`), else the shared database's. */
+  food(usr: string, foodId: string): MyFood | Food | null {
+    const [kind, rest] = foodId.split(":", 2);
+    if ((kind === "my" || kind === "recipe") && rest) {
+      const r = this.db(usr).prepare("SELECT * FROM my_foods WHERE id = ?").get(rest) as MyFoodRow | undefined;
+      return r ? myRowToFood(r) : null;
+    }
+    return this.catalog.get(foodId);
+  }
+
+  isFavorite(usr: string, foodId: string): boolean {
+    return !!this.db(usr).prepare("SELECT 1 FROM favorites WHERE food_id = ?").get(foodId);
+  }
+
+  setFavorite(usr: string, foodId: string, on: boolean) {
+    if (on) {
+      if (!this.food(usr, foodId)) throw new NutritionError("not_found");
+      this.db(usr).prepare("INSERT OR IGNORE INTO favorites (food_id, created_at) VALUES (?, ?)").run(foodId, this.clock.now());
+    } else this.db(usr).prepare("DELETE FROM favorites WHERE food_id = ?").run(foodId);
+    this.changed(usr, "foods");
+  }
+
+  /** Search: their own foods and recipes first, then foods they've logged, then the shared database. */
+  search(usr: string, q: string, limit = 30): Food[] {
+    const words = q.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const fold = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+    const matches = (s: string) => words.every((w) => fold(s).includes(w));
+    const mine = (this.db(usr).prepare("SELECT * FROM my_foods WHERE archived = 0").all() as MyFoodRow[]).map(myRowToFood).filter((f) => matches(`${f.name} ${f.brand ?? ""}`));
+    const shared = this.catalog.search(q, limit);
+    const used = this.usage(usr);
+    const seen = new Set<string>();
+    const out: Food[] = [];
+    const score = (f: Food) => (used.get(f.id) ?? 0);
+    for (const f of [...mine.sort((a, b) => score(b) - score(a)), ...shared.sort((a, b) => score(b) - score(a))]) {
+      if (seen.has(f.id)) continue;
+      seen.add(f.id);
+      out.push(f);
+    }
+    // what they've logged before by name (an agent's estimate, a quick add) comes too, as a food to log again
+    return out.slice(0, limit);
+  }
+
+  /** How often each food was logged (the last 180 days). */
+  private usage(usr: string): Map<string, number> {
+    const rows = this.db(usr).prepare("SELECT food_id, count(*) AS n FROM entries WHERE food_id IS NOT NULL AND created_at > ? GROUP BY food_id").all(this.clock.now() - 180 * 86_400_000) as { food_id: string; n: number }[];
+    return new Map(rows.map((r) => [r.food_id, r.n]));
+  }
+
+  /** Recently logged, most recent first, one each (foods and numbers alike: a quick add can be logged again). */
+  recents(usr: string, limit = 30): Entry[] {
+    const rows = this.db(usr)
+      .prepare(
+        `SELECT * FROM entries WHERE id IN (
+           SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY coalesce(food_id, lower(name)) ORDER BY created_at DESC) AS k FROM entries) WHERE k = 1
+         ) ORDER BY created_at DESC LIMIT ?`,
+      )
+      .all(limit) as EntryRow[];
+    return rows.map(rowToEntry);
+  }
+
+  /** Logged most often (the last 90 days). */
+  frequents(usr: string, limit = 30): (Entry & { times: number })[] {
+    const rows = this.db(usr)
+      .prepare(
+        `SELECT e.*, x.n AS times FROM (SELECT coalesce(food_id, lower(name)) AS k, count(*) AS n, max(created_at) AS last FROM entries WHERE created_at > ? GROUP BY k HAVING n > 1) x
+         JOIN entries e ON coalesce(e.food_id, lower(e.name)) = x.k AND e.created_at = x.last ORDER BY x.n DESC LIMIT ?`,
+      )
+      .all(this.clock.now() - 90 * 86_400_000, limit) as (EntryRow & { times: number })[];
+    return rows.map((r) => ({ ...rowToEntry(r), times: r.times }));
+  }
+
+  favorites(usr: string): Food[] {
+    const ids = (this.db(usr).prepare("SELECT food_id FROM favorites ORDER BY created_at DESC").all() as { food_id: string }[]).map((r) => r.food_id);
+    return ids.map((i) => this.food(usr, i)).filter((f): f is Food => f !== null);
+  }
+
+  myFoods(usr: string, kind: "food" | "recipe"): MyFood[] {
+    return (this.db(usr).prepare("SELECT * FROM my_foods WHERE kind = ? AND archived = 0 ORDER BY lower(name)").all(kind) as MyFoodRow[]).map(myRowToFood);
+  }
+
+  /**
+   * A barcode: their own foods, then the shared database, then Open Food Facts (kept for next time). Null when no one
+   * knows it (the screens then offer to make the food from its label).
+   */
+  async barcode(usr: string, raw: string): Promise<Food | null> {
+    const code = canonicalBarcode(raw);
+    if (!validBarcode(code) && !validBarcode(raw.replace(/\D/g, ""))) throw new NutritionError("invalid", "That isn't a product barcode.");
+    const mine = this.db(usr).prepare("SELECT * FROM my_foods WHERE barcode = ? AND archived = 0 LIMIT 1").get(code) as MyFoodRow | undefined;
+    if (mine) return myRowToFood(mine);
+    const known = this.catalog.byBarcode(code);
+    if (known) return known;
+    if (!this.remote.lookup) return null;
+    const found = await this.remote.lookup(code);
+    if (found) this.catalog.saveProduct(found);
+    return found;
+  }
+
+  /** Open Food Facts' own search, for what the local database doesn't have (slow and limited: a button, never as you type). */
+  async searchRemote(q: string): Promise<Food[]> {
+    if (!this.remote.search || !q.trim()) return [];
+    const found = await this.remote.search(q.trim());
+    for (const f of found) this.catalog.saveProduct(f);
+    return found;
+  }
+
+  createFood(usr: string, input: FoodInput, via: Via): MyFood {
+    const per = withEnergy(cleanNutrients(input.nutrients));
+    const per100 = scale(per, 100 / input.servingGrams);
+    const fid = id();
+    const now = this.clock.now();
+    const barcode = input.barcode ? canonicalBarcode(input.barcode) : null;
+    const servings: Serving[] = [{ label: input.servingLabel?.trim() || "1 serving", grams: input.servingGrams }];
+    this.db(usr)
+      .prepare("INSERT INTO my_foods (id, kind, name, brand, barcode, per100, servings, notes, created_via, created_at, updated_at) VALUES (?, 'food', ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .run(fid, input.name, input.brand ?? null, barcode || null, JSON.stringify(per100), JSON.stringify(servings), input.notes ?? null, via, now, now);
+    this.changed(usr, "foods");
+    return this.food(usr, `my:${fid}`) as MyFood;
+  }
+
+  updateFood(usr: string, foodId: string, input: FoodInput): MyFood {
+    const f = this.food(usr, foodId);
+    if (!f || f.source !== "my") throw new NutritionError("not_found");
+    const per100 = scale(withEnergy(cleanNutrients(input.nutrients)), 100 / input.servingGrams);
+    const servings: Serving[] = [{ label: input.servingLabel?.trim() || "1 serving", grams: input.servingGrams }];
+    this.db(usr)
+      .prepare("UPDATE my_foods SET name = ?, brand = ?, barcode = ?, per100 = ?, servings = ?, notes = ?, updated_at = ? WHERE id = ?")
+      .run(input.name, input.brand ?? null, input.barcode ? canonicalBarcode(input.barcode) : null, JSON.stringify(per100), JSON.stringify(servings), input.notes ?? null, this.clock.now(), foodId.slice(3));
+    this.changed(usr, "foods");
+    return this.food(usr, foodId) as MyFood;
+  }
+
+  /** Remove a food or recipe of theirs: kept for the diary's history (archived), gone from search. */
+  archiveFood(usr: string, foodId: string) {
+    const [kind, rest] = foodId.split(":", 2);
+    if ((kind !== "my" && kind !== "recipe") || !rest) throw new NutritionError("not_found");
+    const r = this.db(usr).prepare("UPDATE my_foods SET archived = 1, updated_at = ? WHERE id = ?").run(this.clock.now(), rest);
+    if (!r.changes) throw new NutritionError("not_found");
+    this.db(usr).prepare("DELETE FROM favorites WHERE food_id = ?").run(foodId);
+    this.changed(usr, "foods");
+  }
+
+  /** One ingredient or diary item resolved: its unit, grams, nutrients and where they came from. */
+  resolve(usr: string, item: { foodId?: string; name?: string; brand?: string; amount?: number; unit?: string; grams?: number; nutrients?: Record<string, number> }) {
+    if (item.foodId) {
+      const food = this.food(usr, item.foodId);
+      if (!food) throw new NutritionError("not_found", `No food ${item.foodId}.`);
+      let amount = item.amount ?? 1;
+      let unit: Unit;
+      if (item.grams !== undefined) {
+        unit = { label: "g", grams: 1 };
+        amount = item.grams;
+      } else if (item.unit && /^(g|grams?|ml)$/i.test(item.unit.trim())) unit = { label: item.unit.trim().toLowerCase() === "ml" ? "ml" : "g", grams: 1 };
+      else if (item.unit) {
+        const want = item.unit.trim().toLowerCase();
+        const s = food.servings.find((x) => x.label.toLowerCase() === want) ?? food.servings.find((x) => x.label.toLowerCase().includes(want));
+        if (!s) throw new NutritionError("invalid", `${food.name} has no serving "${item.unit}"; use one of: ${[...food.servings.map((x) => x.label), "g"].join(", ")}.`);
+        unit = { label: s.label, grams: s.grams };
+      } else if (food.servings[0]) unit = { label: food.servings[0].label, grams: food.servings[0].grams };
+      else {
+        unit = { label: "g", grams: 1 };
+        if (item.amount === undefined) amount = 100;
+      }
+      return { food, name: item.name?.trim() || food.name, brand: food.brand, amount, unit, per100: food.per100, base: null, nutrients: computeNutrients(amount, unit, food.per100, null) };
+    }
+    if (!item.name) throw new NutritionError("invalid", "Each item needs a foodId or a name with its nutrients.");
+    const total = withEnergy(cleanNutrients(item.nutrients ?? {}));
+    if (total.kcal === undefined) throw new NutritionError("invalid", `Give "${item.name}" its calories (or its protein, carbs and fat).`);
+    const amount = item.amount ?? 1;
+    const grams = item.grams ?? null;
+    // the numbers given are for the whole amount: one unit's are those over the amount
+    const unit: Unit = grams ? { label: "g", grams: 1 } : { label: item.unit?.trim() || "serving", grams: null };
+    const n = grams ? grams : amount;
+    const base = scale(total, 1 / n);
+    return { food: null, name: item.name.trim(), brand: item.brand?.trim() || null, amount: n, unit, per100: grams ? scale(total, 100 / grams) : null, base: grams ? null : base, nutrients: total };
+  }
+
+  // ───── The diary
+
+  entry(usr: string, entryId: string): Entry | null {
+    const r = this.db(usr).prepare("SELECT * FROM entries WHERE id = ?").get(entryId) as EntryRow | undefined;
+    return r ? rowToEntry(r) : null;
+  }
+
+  entries(usr: string, d: string): Entry[] {
+    return (this.db(usr).prepare("SELECT * FROM entries WHERE day = ? ORDER BY pos, created_at").all(d) as EntryRow[]).map(rowToEntry);
+  }
+
+  /** Log one or more things eaten. */
+  log(usr: string, input: LogInput, via: Via, photo?: string | null): Entry[] {
+    const s = this.settings(usr);
+    const now = this.now(usr);
+    const d = input.day ?? now.day;
+    const [h, m] = (input.time ?? now.time).split(":").map(Number);
+    const meal = input.meal && s.meals.some((x) => x.id === input.meal) ? input.meal : mealAt(h, m, s.meals);
+    if (input.meal && !s.meals.some((x) => x.id === input.meal)) throw new NutritionError("invalid", `No meal "${input.meal}"; the meals are ${s.meals.map((x) => x.id).join(", ")}.`);
+    const db = this.db(usr);
+    const ids: string[] = [];
+    tx(db, () => {
+      let pos = ((db.prepare("SELECT max(pos) AS p FROM entries WHERE day = ? AND meal = ?").get(d, meal) as { p: number | null }).p ?? 0) + 1;
+      for (const item of input.items) {
+        const r = this.resolve(usr, item);
+        const eid = id();
+        const t = this.clock.now();
+        const source = r.food ? (r.food.kind === "recipe" ? "recipe" : "food") : (input.source ?? (via === "agent" ? "ai" : "quick"));
+        db.prepare(
+          `INSERT INTO entries (id, day, meal, time, pos, name, brand, food_id, amount, unit, unit_grams, per100, base, nutrients, source, note, photo, created_via, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ).run(
+          eid, d, meal, input.time ?? null, pos++, r.name, r.brand, r.food?.id ?? null, r.amount, r.unit.label, r.unit.grams,
+          r.per100 ? JSON.stringify(r.per100) : null, r.base ? JSON.stringify(r.base) : null, JSON.stringify(r.nutrients),
+          source, item.note ?? null, photo ?? null, via, t, t,
+        );
+        if (r.food && (r.food.source === "usda" || r.food.source === "off")) this.catalog.bump(r.food.id);
+        ids.push(eid);
+      }
+    });
+    this.changed(usr, "diary");
+    return ids.map((i) => this.entry(usr, i)!);
+  }
+
+  updateEntry(usr: string, entryId: string, patch: EntryPatch): Entry {
+    const db = this.db(usr);
+    const r = db.prepare("SELECT * FROM entries WHERE id = ?").get(entryId) as EntryRow | undefined;
+    if (!r) throw new NutritionError("not_found");
+    const s = this.settings(usr);
+    if (patch.meal && !s.meals.some((x) => x.id === patch.meal)) throw new NutritionError("invalid", "No such meal.");
+    let unit: Unit = { label: r.unit, grams: r.unit_grams };
+    let per100 = r.per100 ? cleanNutrients(json(r.per100)) : null;
+    let base = r.base ? cleanNutrients(json(r.base)) : null;
+    if (patch.unit !== undefined && patch.unit !== r.unit) {
+      const food = r.food_id ? this.food(usr, r.food_id) : null;
+      if (/^(g|ml)$/i.test(patch.unit) && per100) unit = { label: patch.unit.toLowerCase(), grams: 1 };
+      else if (food) {
+        const sv = food.servings.find((x) => x.label === patch.unit);
+        if (!sv) throw new NutritionError("invalid", "No such serving.");
+        unit = { label: sv.label, grams: sv.grams };
+      } else unit = { label: patch.unit, grams: unit.grams };
+    }
+    const amount = patch.amount ?? r.amount;
+    if (patch.nutrients) {
+      // new numbers for the whole entry (a quick add or an estimate corrected)
+      const total = withEnergy(cleanNutrients(patch.nutrients));
+      if (unit.grams) per100 = scale(total, 100 / (amount * unit.grams));
+      else base = scale(total, 1 / amount);
+    }
+    const nutrients = computeNutrients(amount, unit, per100, base);
+    db.prepare(
+      `UPDATE entries SET day = ?, meal = ?, time = ?, amount = ?, unit = ?, unit_grams = ?, per100 = ?, base = ?, nutrients = ?, name = ?, note = ?, updated_at = ? WHERE id = ?`,
+    ).run(
+      patch.day ?? r.day, patch.meal ?? r.meal, patch.time === undefined ? r.time : patch.time, amount, unit.label, unit.grams,
+      per100 ? JSON.stringify(per100) : null, base ? JSON.stringify(base) : null, JSON.stringify(nutrients),
+      patch.name ?? r.name, patch.note === undefined ? r.note : patch.note, this.clock.now(), entryId,
+    );
+    this.changed(usr, "diary");
+    return this.entry(usr, entryId)!;
+  }
+
+  deleteEntries(usr: string, entryIds: string[]): number {
+    const db = this.db(usr);
+    let n = 0;
+    tx(db, () => {
+      for (const e of entryIds) {
+        const r = db.prepare("SELECT photo FROM entries WHERE id = ?").get(e) as { photo: string | null } | undefined;
+        if (!r) continue;
+        db.prepare("DELETE FROM entries WHERE id = ?").run(e);
+        n++;
+        if (r.photo && !(db.prepare("SELECT 1 FROM entries WHERE photo = ?").get(r.photo))) this.removePhotoFile(usr, r.photo);
+      }
+    });
+    if (!n) throw new NutritionError("not_found");
+    this.changed(usr, "diary");
+    return n;
+  }
+
+  /** Copy a day's meal (or the whole day) onto another day: the same items, new entries. */
+  copy(usr: string, from: { day: string; meal?: string }, to: { day: string; meal?: string }, via: Via): Entry[] {
+    const src = this.entries(usr, from.day).filter((e) => !from.meal || e.meal === from.meal);
+    if (!src.length) throw new NutritionError("not_found", "There's nothing to copy there.");
+    return this.copyRows(usr, src.map((e) => e.id), to, via);
+  }
+
+  /** Copy chosen entries (a recent food logged again, a swipe to today) onto a day and meal. */
+  copyEntries(usr: string, entryIds: string[], to: { day: string; meal?: string }, via: Via): Entry[] {
+    const db = this.db(usr);
+    if (!entryIds.length || entryIds.some((e) => !db.prepare("SELECT 1 FROM entries WHERE id = ?").get(e))) throw new NutritionError("not_found");
+    return this.copyRows(usr, entryIds, to, via);
+  }
+
+  private copyRows(usr: string, ids: string[], to: { day: string; meal?: string }, via: Via): Entry[] {
+    if (to.meal && !this.settings(usr).meals.some((m) => m.id === to.meal)) throw new NutritionError("invalid", "No such meal.");
+    const src = ids.map((i) => ({ id: i }));
+    const db = this.db(usr);
+    const out: string[] = [];
+    tx(db, () => {
+      for (const e of src) {
+        const r = db.prepare("SELECT * FROM entries WHERE id = ?").get(e.id) as EntryRow;
+        const nid = id();
+        const t = this.clock.now();
+        const meal = to.meal ?? r.meal;
+        const pos = ((db.prepare("SELECT max(pos) AS p FROM entries WHERE day = ? AND meal = ?").get(to.day, meal) as { p: number | null }).p ?? 0) + 1;
+        db.prepare(
+          `INSERT INTO entries (id, day, meal, time, pos, name, brand, food_id, amount, unit, unit_grams, per100, base, nutrients, source, note, photo, created_via, created_at, updated_at)
+           VALUES (?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`,
+        ).run(nid, to.day, meal, pos, r.name, r.brand, r.food_id, r.amount, r.unit, r.unit_grams, r.per100, r.base, r.nutrients, r.source, r.note, via, t, t);
+        out.push(nid);
+      }
+    });
+    this.changed(usr, "diary");
+    return out.map((i) => this.entry(usr, i)!);
+  }
+
+  /** Move entries to another meal or day, in the order given. */
+  move(usr: string, entryIds: string[], to: { day?: string; meal?: string }) {
+    const db = this.db(usr);
+    const s = this.settings(usr);
+    if (to.meal && !s.meals.some((m) => m.id === to.meal)) throw new NutritionError("invalid", "No such meal.");
+    tx(db, () => {
+      entryIds.forEach((e, i) => {
+        const r = db.prepare("SELECT day, meal FROM entries WHERE id = ?").get(e) as { day: string; meal: string } | undefined;
+        if (!r) throw new NutritionError("not_found");
+        db.prepare("UPDATE entries SET day = ?, meal = ?, pos = ?, updated_at = ? WHERE id = ?").run(to.day ?? r.day, to.meal ?? r.meal, i + 1, this.clock.now(), e);
+      });
+    });
+    this.changed(usr, "diary");
+  }
+
+  /** A day's flag (complete: everything eaten is logged; the coach leaves incomplete days out) and its note. */
+  setDay(usr: string, d: string, patch: { complete?: boolean | null; note?: string | null }) {
+    const db = this.db(usr);
+    const r = db.prepare("SELECT * FROM days WHERE day = ?").get(d) as { complete: number | null; note: string | null } | undefined;
+    const complete = patch.complete === undefined ? (r?.complete ?? null) : patch.complete === null ? null : patch.complete ? 1 : 0;
+    const note = patch.note === undefined ? (r?.note ?? null) : patch.note?.trim() || null;
+    db.prepare("INSERT INTO days (day, complete, note) VALUES (?, ?, ?) ON CONFLICT(day) DO UPDATE SET complete = excluded.complete, note = excluded.note").run(d, complete, note);
+    this.changed(usr, "diary");
+  }
+
+  dayFlags(usr: string, d: string): { complete: boolean | null; note: string | null } {
+    const r = this.db(usr).prepare("SELECT complete, note FROM days WHERE day = ?").get(d) as { complete: number | null; note: string | null } | undefined;
+    return { complete: r?.complete === null || r?.complete === undefined ? null : !!r.complete, note: r?.note ?? null };
+  }
+
+  // ───── Recipes
+
+  saveRecipe(usr: string, input: RecipeInput, via: Via, recipeId?: string): MyFood {
+    const ingredients: Ingredient[] = input.ingredients.map((i) => {
+      const r = this.resolve(usr, i);
+      return { foodId: r.food?.id ?? null, name: r.name, amount: r.amount, unit: r.unit, grams: r.unit.grams ? r.amount * r.unit.grams : null, nutrients: r.nutrients };
+    });
+    const total = add(...ingredients.map((i) => i.nutrients));
+    const weighed = ingredients.length && ingredients.every((i) => i.grams !== null) ? ingredients.reduce((a, i) => a + (i.grams ?? 0), 0) : null;
+    const yieldGrams = input.yieldGrams ?? weighed ?? input.servings * 100;
+    const per100 = scale(total, 100 / yieldGrams);
+    const servings: Serving[] = [{ label: "1 serving", grams: Math.round((yieldGrams / input.servings) * 10) / 10 }];
+    const db = this.db(usr);
+    const now = this.clock.now();
+    const rid = recipeId ? recipeId.replace(/^recipe:/, "") : id();
+    if (recipeId) {
+      const r = db.prepare("UPDATE my_foods SET name = ?, per100 = ?, servings = ?, ingredients = ?, yield_grams = ?, recipe_servings = ?, notes = ?, updated_at = ? WHERE id = ? AND kind = 'recipe'").run(input.name, JSON.stringify(per100), JSON.stringify(servings), JSON.stringify(ingredients), input.yieldGrams ?? null, input.servings, input.notes ?? null, now, rid);
+      if (!r.changes) throw new NutritionError("not_found");
+    } else
+      db.prepare("INSERT INTO my_foods (id, kind, name, per100, servings, ingredients, yield_grams, recipe_servings, notes, created_via, created_at, updated_at) VALUES (?, 'recipe', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(
+        rid, input.name, JSON.stringify(per100), JSON.stringify(servings), JSON.stringify(ingredients), input.yieldGrams ?? null, input.servings, input.notes ?? null, via, now, now,
+      );
+    this.changed(usr, "foods");
+    return this.food(usr, `recipe:${rid}`) as MyFood;
+  }
+
+  /** Recipe fields the screens edit one at a time: the ingredients as they are, plus or minus one. */
+  recipeAsInput(r: MyFood): RecipeInput {
+    return {
+      name: r.name,
+      servings: r.makes ?? 1,
+      yieldGrams: r.yieldGrams,
+      notes: r.notes,
+      ingredients: (r.ingredients ?? []).map((i) =>
+        i.foodId ? { foodId: i.foodId, amount: i.amount, unit: i.unit.label } : { name: i.name, amount: i.amount, unit: i.unit.label, nutrients: i.nutrients as Record<string, number> },
+      ),
+    };
+  }
+
+  // ───── Saved meals
+
+  savedMeals(usr: string): SavedMeal[] {
+    return (this.db(usr).prepare("SELECT * FROM meals ORDER BY lower(name)").all() as { id: string; name: string; items: string }[]).map((r) => {
+      const items = (json(r.items) as ItemInput[] | null) ?? [];
+      return { id: r.id, name: r.name, items, kcal: Math.round(items.reduce((a, i) => a + this.safeKcal(usr, i), 0)) };
+    });
+  }
+
+  private safeKcal(usr: string, i: ItemInput): number {
+    try {
+      return this.resolve(usr, i).nutrients.kcal ?? 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  /** Save a day's meal as a meal to log again. */
+  saveMeal(usr: string, name: string, from: { day: string; meal: string } | { entryIds: string[] }): SavedMeal {
+    const src = "entryIds" in from ? from.entryIds.map((e) => this.entry(usr, e)).filter((e): e is Entry => e !== null) : this.entries(usr, from.day).filter((e) => e.meal === from.meal);
+    if (!src.length) throw new NutritionError("not_found", "There's nothing in that meal.");
+    const items: ItemInput[] = src.map((e) =>
+      e.foodId && this.food(usr, e.foodId)
+        ? { foodId: e.foodId, amount: e.amount, unit: e.unit.label }
+        : { name: e.name, amount: e.amount, unit: e.unit.label, grams: e.unit.grams ? e.amount * e.unit.grams : undefined, nutrients: e.nutrients as Record<string, number> },
+    );
+    const mid = id();
+    const now = this.clock.now();
+    this.db(usr).prepare("INSERT INTO meals (id, name, items, created_at, updated_at) VALUES (?, ?, ?, ?, ?)").run(mid, name.trim().slice(0, 80) || "Meal", JSON.stringify(items), now, now);
+    this.changed(usr, "foods");
+    return this.savedMeals(usr).find((m) => m.id === mid)!;
+  }
+
+  deleteSavedMeal(usr: string, mealId: string) {
+    const r = this.db(usr).prepare("DELETE FROM meals WHERE id = ?").run(mealId);
+    if (!r.changes) throw new NutritionError("not_found");
+    this.changed(usr, "foods");
+  }
+
+  logSavedMeal(usr: string, mealId: string, to: { day?: string; meal?: string }, via: Via): Entry[] {
+    const m = this.savedMeals(usr).find((x) => x.id === mealId);
+    if (!m) throw new NutritionError("not_found");
+    return this.log(usr, { day: to.day, meal: to.meal, items: m.items, source: "quick" }, via);
+  }
+
+  // ───── Water
+
+  addWater(usr: string, d: string, ml: number) {
+    if (!(ml > -5000 && ml < 5000) || ml === 0) throw new NutritionError("invalid");
+    this.db(usr).prepare("INSERT INTO water (id, day, ml, at) VALUES (?, ?, ?, ?)").run(id(), d, ml, this.clock.now());
+    this.changed(usr, "diary");
+    return this.water(usr, d);
+  }
+
+  water(usr: string, d: string): number {
+    return Math.max(0, (this.db(usr).prepare("SELECT coalesce(sum(ml), 0) AS ml FROM water WHERE day = ?").get(d) as { ml: number }).ml);
+  }
+
+  // ───── Exercise
+
+  addExercise(usr: string, input: { day?: string; name: string; minutes?: number | null; kcal: number; steps?: number | null }, via: Via) {
+    const d = input.day ?? this.today(usr);
+    if (!(input.kcal >= 0 && input.kcal < 20000)) throw new NutritionError("invalid");
+    const eid = id();
+    this.db(usr).prepare("INSERT INTO exercise (id, day, name, minutes, kcal, steps, created_via, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").run(eid, d, input.name.trim().slice(0, 80) || "Exercise", input.minutes ?? null, input.kcal, input.steps ?? null, via, this.clock.now());
+    this.changed(usr, "diary");
+    return eid;
+  }
+
+  exercise(usr: string, d: string): { id: string; name: string; minutes: number | null; kcal: number; steps: number | null }[] {
+    return this.db(usr).prepare("SELECT id, name, minutes, kcal, steps FROM exercise WHERE day = ? ORDER BY created_at").all(d) as never;
+  }
+
+  deleteExercise(usr: string, exerciseId: string) {
+    if (!this.db(usr).prepare("DELETE FROM exercise WHERE id = ?").run(exerciseId).changes) throw new NutritionError("not_found");
+    this.changed(usr, "diary");
+  }
+
+  // ───── The body
+
+  logWeight(usr: string, d: string, kg: number, bodyFat: number | null = null, note: string | null = null) {
+    if (!(kg > 20 && kg < 400)) throw new NutritionError("invalid", "A weight between 20 and 400 kg.");
+    if (bodyFat !== null && !(bodyFat > 2 && bodyFat < 70)) throw new NutritionError("invalid", "A body fat between 2 and 70 %.");
+    this.db(usr).prepare("INSERT INTO weights (day, kg, body_fat, note, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(day) DO UPDATE SET kg = excluded.kg, body_fat = coalesce(excluded.body_fat, weights.body_fat), note = coalesce(excluded.note, weights.note)").run(d, kg, bodyFat, note, this.clock.now());
+    this.changed(usr, "body");
+  }
+
+  deleteWeight(usr: string, d: string) {
+    if (!this.db(usr).prepare("DELETE FROM weights WHERE day = ?").run(d).changes) throw new NutritionError("not_found");
+    this.changed(usr, "body");
+  }
+
+  weights(usr: string, from = "0000-00-00", to = "9999-99-99"): { day: string; kg: number; bodyFat: number | null; note: string | null }[] {
+    return (this.db(usr).prepare("SELECT day, kg, body_fat, note FROM weights WHERE day >= ? AND day <= ? ORDER BY day").all(from, to) as { day: string; kg: number; body_fat: number | null; note: string | null }[]).map((r) => ({ day: r.day, kg: r.kg, bodyFat: r.body_fat, note: r.note }));
+  }
+
+  latestWeight(usr: string, upTo = "9999-99-99"): { day: string; kg: number; bodyFat: number | null } | null {
+    const r = this.db(usr).prepare("SELECT day, kg, body_fat FROM weights WHERE day <= ? ORDER BY day DESC LIMIT 1").get(upTo) as { day: string; kg: number; body_fat: number | null } | undefined;
+    if (!r) return null;
+    const bf = this.db(usr).prepare("SELECT body_fat FROM weights WHERE day <= ? AND body_fat IS NOT NULL ORDER BY day DESC LIMIT 1").get(upTo) as { body_fat: number } | undefined;
+    return { day: r.day, kg: r.kg, bodyFat: bf?.body_fat ?? null };
+  }
+
+  logMeasurement(usr: string, d: string, kind: MeasurementKind, cm: number) {
+    if (!MEASUREMENTS.includes(kind) || !(cm > 5 && cm < 400)) throw new NutritionError("invalid");
+    const db = this.db(usr);
+    db.prepare("DELETE FROM measurements WHERE day = ? AND kind = ?").run(d, kind);
+    db.prepare("INSERT INTO measurements (id, day, kind, cm, created_at) VALUES (?, ?, ?, ?, ?)").run(id(), d, kind, cm, this.clock.now());
+    this.changed(usr, "body");
+  }
+
+  measurements(usr: string): { id: string; day: string; kind: MeasurementKind; cm: number }[] {
+    return this.db(usr).prepare("SELECT id, day, kind, cm FROM measurements ORDER BY day").all() as never;
+  }
+
+  deleteMeasurement(usr: string, mid: string) {
+    if (!this.db(usr).prepare("DELETE FROM measurements WHERE id = ?").run(mid).changes) throw new NutritionError("not_found");
+    this.changed(usr, "body");
+  }
+
+  // ───── Photos (a meal's, the body's): JPEG, PNG or WebP, kept in their folder, served only to them
+
+  savePhoto(usr: string, bytes: Uint8Array): string {
+    const kind = photoKind(bytes);
+    if (!kind) throw new NutritionError("invalid", "A photo is a JPEG, PNG or WebP image.");
+    if (bytes.length > 15 * 1024 * 1024) throw new NutritionError("invalid", "A photo is 15 MB at most.");
+    const name = `${id()}.${kind}`;
+    const dir = this.people.photosDir(usr);
+    if (dir) {
+      const file = join(dir, name);
+      writeFileSync(`${file}.tmp`, bytes);
+      renameSync(`${file}.tmp`, file);
+    } else memoryPhotos.set(`${usr}/${name}`, bytes);
+    return name;
+  }
+
+  photo(usr: string, name: string): { bytes: Uint8Array; type: string } | null {
+    if (!/^[A-Za-z0-9_-]{12}\.(jpeg|png|webp)$/.test(name)) return null;
+    const type = `image/${name.split(".")[1]}`;
+    const dir = this.people.photosDir(usr);
+    if (!dir) {
+      const b = memoryPhotos.get(`${usr}/${name}`);
+      return b ? { bytes: b, type } : null;
+    }
+    try {
+      return { bytes: readFileSync(join(dir, name)), type };
+    } catch {
+      return null;
+    }
+  }
+
+  private removePhotoFile(usr: string, name: string) {
+    const dir = this.people.photosDir(usr);
+    if (!dir) memoryPhotos.delete(`${usr}/${name}`);
+    else rmSync(join(dir, name), { force: true });
+  }
+
+  /** A photo on a meal's entries (an agent logging from a picture keeps it with the meal). */
+  attachPhoto(usr: string, entryIds: string[], bytes: Uint8Array): string {
+    const name = this.savePhoto(usr, bytes);
+    const db = this.db(usr);
+    tx(db, () => {
+      for (const e of entryIds) if (!db.prepare("UPDATE entries SET photo = ? WHERE id = ?").run(name, e).changes) throw new NutritionError("not_found");
+    });
+    this.changed(usr, "diary");
+    return name;
+  }
+
+  addProgressPhoto(usr: string, d: string, bytes: Uint8Array, pose: string | null) {
+    const name = this.savePhoto(usr, bytes);
+    this.db(usr).prepare("INSERT INTO progress_photos (id, day, pose, created_at) VALUES (?, ?, ?, ?)").run(name, d, pose, this.clock.now());
+    this.changed(usr, "body");
+    return name;
+  }
+
+  progressPhotos(usr: string): { id: string; day: string; pose: string | null; url: string }[] {
+    return (this.db(usr).prepare("SELECT id, day, pose FROM progress_photos ORDER BY day DESC").all() as { id: string; day: string; pose: string | null }[]).map((p) => ({ ...p, url: `/api/photos/${p.id}` }));
+  }
+
+  deleteProgressPhoto(usr: string, pid: string) {
+    if (!this.db(usr).prepare("DELETE FROM progress_photos WHERE id = ?").run(pid).changes) throw new NutritionError("not_found");
+    this.removePhotoFile(usr, pid);
+    this.changed(usr, "body");
+  }
+
+  // ───── Fasting
+
+  currentFast(usr: string): { id: string; startedAt: number; targetHours: number; endsAt: number } | null {
+    const r = this.db(usr).prepare("SELECT * FROM fasts WHERE ended_at IS NULL ORDER BY started_at DESC LIMIT 1").get() as { id: string; started_at: number; target_hours: number } | undefined;
+    return r ? { id: r.id, startedAt: r.started_at, targetHours: r.target_hours, endsAt: r.started_at + r.target_hours * 3_600_000 } : null;
+  }
+
+  startFast(usr: string, targetHours?: number, startedAt?: number) {
+    if (this.currentFast(usr)) throw new NutritionError("invalid", "A fast is already going.");
+    const hours = targetHours ?? this.settings(usr).fastHours;
+    if (!(hours >= 1 && hours <= 168)) throw new NutritionError("invalid");
+    const at = startedAt ?? this.clock.now();
+    if (at > this.clock.now() + 60_000) throw new NutritionError("invalid", "A fast can't start in the future.");
+    this.db(usr).prepare("INSERT INTO fasts (id, started_at, ended_at, target_hours) VALUES (?, ?, NULL, ?)").run(id(), at, hours);
+    this.changed(usr, "fast");
+    return this.currentFast(usr)!;
+  }
+
+  endFast(usr: string) {
+    const f = this.currentFast(usr);
+    if (!f) throw new NutritionError("not_found", "No fast is going.");
+    this.db(usr).prepare("UPDATE fasts SET ended_at = ? WHERE id = ?").run(this.clock.now(), f.id);
+    this.changed(usr, "fast");
+  }
+
+  fasts(usr: string, limit = 30): { id: string; startedAt: number; endedAt: number | null; targetHours: number; hours: number; reached: boolean }[] {
+    const now = this.clock.now();
+    return (this.db(usr).prepare("SELECT * FROM fasts ORDER BY started_at DESC LIMIT ?").all(limit) as { id: string; started_at: number; ended_at: number | null; target_hours: number }[]).map((r) => {
+      const hours = ((r.ended_at ?? now) - r.started_at) / 3_600_000;
+      return { id: r.id, startedAt: r.started_at, endedAt: r.ended_at, targetHours: r.target_hours, hours: Math.round(hours * 10) / 10, reached: hours >= r.target_hours };
+    });
+  }
+
+  deleteFast(usr: string, fid: string) {
+    if (!this.db(usr).prepare("DELETE FROM fasts WHERE id = ?").run(fid).changes) throw new NutritionError("not_found");
+    this.changed(usr, "fast");
+  }
+
+  // ───── Check-ins (the coach's; the maths are in src/expenditure.ts, the assembling in src/reports.ts)
+
+  checkins(usr: string): { week: string; at: number; expenditure: number | null; trendKg: number | null; kcal: number; protein: number | null; carbs: number | null; fat: number | null; applied: boolean; data: unknown }[] {
+    return (this.db(usr).prepare("SELECT * FROM checkins ORDER BY week DESC").all() as { week: string; at: number; expenditure: number | null; trend_kg: number | null; kcal: number; protein: number | null; carbs: number | null; fat: number | null; applied: number; data: string }[]).map((r) => ({
+      week: r.week, at: r.at, expenditure: r.expenditure, trendKg: r.trend_kg, kcal: r.kcal, protein: r.protein, carbs: r.carbs, fat: r.fat, applied: !!r.applied, data: json(r.data),
+    }));
+  }
+
+  lastApplied(usr: string): { kcal: number; protein: number | null; carbs: number | null; fat: number | null } | null {
+    const r = this.db(usr).prepare("SELECT kcal, protein, carbs, fat FROM checkins WHERE applied = 1 ORDER BY week DESC LIMIT 1").get() as { kcal: number; protein: number | null; carbs: number | null; fat: number | null } | undefined;
+    return r ?? null;
+  }
+
+  saveCheckin(usr: string, c: { week: string; expenditure: number | null; trendKg: number | null; kcal: number; data: unknown }, apply: boolean) {
+    this.db(usr)
+      .prepare(
+        `INSERT INTO checkins (week, at, expenditure, trend_kg, kcal, applied, data) VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(week) DO UPDATE SET at = excluded.at, expenditure = excluded.expenditure, trend_kg = excluded.trend_kg, kcal = excluded.kcal, applied = excluded.applied, data = excluded.data`,
+      )
+      .run(c.week, this.clock.now(), c.expenditure, c.trendKg, c.kcal, apply ? 1 : 0, JSON.stringify(c.data));
+    if (apply) {
+      const s = this.settings(usr);
+      if (s.plan.mode !== "coach") this.writeSettings(usr, { ...s, plan: { ...s.plan, mode: "coach" } });
+    }
+    this.changed(usr, "settings");
+  }
+
+  // ───── Days in bulk (the reports)
+
+  /** kcal eaten per day (days with any entry), and whether each was marked incomplete. */
+  intakeByDay(usr: string, from: string, to: string): Map<string, { nutrients: Nutrients; incomplete: boolean }> {
+    const rows = this.db(usr).prepare("SELECT day, nutrients FROM entries WHERE day >= ? AND day <= ?").all(from, to) as { day: string; nutrients: string }[];
+    const flags = new Map((this.db(usr).prepare("SELECT day, complete FROM days WHERE day >= ? AND day <= ?").all(from, to) as { day: string; complete: number | null }[]).map((r) => [r.day, r.complete]));
+    const out = new Map<string, { nutrients: Nutrients; incomplete: boolean }>();
+    for (const r of rows) {
+      const cur = out.get(r.day) ?? { nutrients: {}, incomplete: flags.get(r.day) === 0 };
+      cur.nutrients = add(cur.nutrients, cleanNutrients(json(r.nutrients)));
+      out.set(r.day, cur);
+    }
+    return out;
+  }
+
+  entriesBetween(usr: string, from: string, to: string): Entry[] {
+    return (this.db(usr).prepare("SELECT * FROM entries WHERE day >= ? AND day <= ? ORDER BY day, pos").all(from, to) as EntryRow[]).map(rowToEntry);
+  }
+
+  waterBetween(usr: string, from: string, to: string): Map<string, number> {
+    return new Map((this.db(usr).prepare("SELECT day, sum(ml) AS ml FROM water WHERE day >= ? AND day <= ? GROUP BY day").all(from, to) as { day: string; ml: number }[]).map((r) => [r.day, r.ml]));
+  }
+
+  exerciseBetween(usr: string, from: string, to: string): Map<string, number> {
+    return new Map((this.db(usr).prepare("SELECT day, sum(kcal) AS kcal FROM exercise WHERE day >= ? AND day <= ? GROUP BY day").all(from, to) as { day: string; kcal: number }[]).map((r) => [r.day, r.kcal]));
+  }
+
+  /** The days with something logged, newest first (the streak). */
+  loggedDays(usr: string, limit = 400): string[] {
+    return (this.db(usr).prepare("SELECT DISTINCT day FROM entries ORDER BY day DESC LIMIT ?").all(limit) as { day: string }[]).map((r) => r.day);
+  }
+
+  firstDay(usr: string): string | null {
+    const a = this.db(usr).prepare("SELECT min(day) AS d FROM entries").get() as { d: string | null };
+    const b = this.db(usr).prepare("SELECT min(day) AS d FROM weights").get() as { d: string | null };
+    return [a.d, b.d].filter((x): x is string => !!x).sort()[0] ?? null;
+  }
+
+  /** Every entry they've made whose name matches (the Home search). */
+  searchDiary(usr: string, q: string, limit = 20): Entry[] {
+    const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
+    return (this.db(usr).prepare("SELECT * FROM entries WHERE name LIKE ? ESCAPE '\\' OR note LIKE ? ESCAPE '\\' ORDER BY day DESC LIMIT ?").all(like, like, limit) as EntryRow[]).map(rowToEntry);
+  }
+}
+
+/** Photos of the in-memory people (the tests). */
+const memoryPhotos = new Map<string, Uint8Array>();
+
+/** A photo's type by its first bytes (never its name). */
+export function photoKind(b: Uint8Array): "jpeg" | "png" | "webp" | null {
+  if (b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpeg";
+  if (b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "png";
+  if (b.length > 12 && String.fromCharCode(...b.slice(0, 4)) === "RIFF" && String.fromCharCode(...b.slice(8, 12)) === "WEBP") return "webp";
+  return null;
+}

@@ -1,0 +1,11 @@
+{"SurveyFoods":[
+{"fdcId":2705386,"description":"Milk, reduced fat (2%)","dataType":"Survey (FNDDS)","wweiaFoodCategory":{"wweiaFoodCategoryDescription":"Milk, reduced fat"},
+ "foodNutrients":[{"nutrient":{"number":"208"},"amount":50},{"nutrient":{"number":"203"},"amount":3.36},{"nutrient":{"number":"204"},"amount":1.9},{"nutrient":{"number":"205"},"amount":4.9},{"nutrient":{"number":"324"},"amount":1.2}],
+ "foodPortions":[
+  {"portionDescription":"1 fl oz","gramWeight":30.5,"sequenceNumber":2},
+  {"portionDescription":"1 cup","gramWeight":244,"sequenceNumber":1},
+  {"portionDescription":"Quantity not specified","gramWeight":244,"sequenceNumber":6},
+  {"portionDescription":"Guideline amount per fl oz of beverage","gramWeight":2.5,"sequenceNumber":4}]},
+{"fdcId":2000001,"description":"Protein bar","dataType":"Survey (FNDDS)","wweiaFoodCategory":{"wweiaFoodCategoryDescription":"Bars"},
+ "foodNutrients":[{"nutrient":{"number":"957"},"amount":380},{"nutrient":{"number":"203"},"amount":20}],"foodPortions":[]}
+]}

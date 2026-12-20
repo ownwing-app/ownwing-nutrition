@@ -1,0 +1,13 @@
+{"SRLegacyFoods":[
+{"fdcId":169998,"description":"Broccoli, raw (Includes foods for USDA's Food Distribution Program)","dataType":"SR Legacy","foodCategory":{"description":"Vegetables and Vegetable Products"},
+ "foodNutrients":[
+  {"nutrient":{"number":"208","unitName":"kcal"},"amount":34},
+  {"nutrient":{"number":"203"},"amount":2.82},{"nutrient":{"number":"204"},"amount":0.37},{"nutrient":{"number":"205"},"amount":6.64},
+  {"nutrient":{"number":"324"},"amount":20},{"nutrient":{"number":"401"},"amount":89.2},{"nutrient":{"number":"307"},"amount":33}],
+ "foodPortions":[
+  {"amount":1,"modifier":"cup, chopped","gramWeight":91,"sequenceNumber":2,"measureUnit":{"name":"undetermined"}},
+  {"amount":1,"modifier":"","gramWeight":148,"sequenceNumber":1,"measureUnit":{"name":"bunch"}},
+  {"amount":1,"modifier":"serving","gramWeight":0,"sequenceNumber":3,"measureUnit":{"name":"undetermined"}},
+  {"amount":1,"modifier":"Quantity not specified","gramWeight":50,"sequenceNumber":4,"measureUnit":{"name":"undetermined"}}]},
+{"fdcId":1,"description":"Water, bottled","dataType":"SR Legacy","foodCategory":{"description":"Beverages"},"foodNutrients":[{"nutrient":{"number":"255"},"amount":100}],"foodPortions":[]}
+]}

@@ -1,0 +1,74 @@
+{
+  "id": "nutrition",
+  "name": "Nutrition",
+  "description": "Log food, calories, macros and 40 nutrients, weigh in, fast, and let the coach set your targets",
+  "version": "0.1.0",
+  "ownwing": ">=1.0",
+  "host": "nutrition",
+  "service": "nutrition:3000",
+  "auth": {
+    "redirect": "/auth/callback",
+    "postLogout": "/",
+    "events": "/auth/events",
+    "roles": {
+      "use": "Keep their own food diary, foods, recipes, weight and targets"
+    },
+    "presets": {
+      "user": {
+        "name": "User",
+        "roles": [
+          "use"
+        ]
+      }
+    },
+    "defaultRoles": {
+      "admin": [
+        "use"
+      ],
+      "member": [
+        "use"
+      ]
+    }
+  },
+  "launcher": {
+    "icon": "icon.svg",
+    "color": "#3E9E4F",
+    "order": 100
+  },
+  "storage": {
+    "perPerson": "Nutrition",
+    "managed": true
+  },
+  "ui": {
+    "entry": "/api/ui/home",
+    "live": "/api/live"
+  },
+  "mcp": {
+    "path": "/mcp"
+  },
+  "search": {
+    "path": "/api/search"
+  },
+  "notifications": {
+    "kinds": {
+      "fast.done": "When a fast reaches its goal"
+    }
+  },
+  "settings": [
+    {
+      "env": "NUTRITION_PUBLIC_URL",
+      "label": "Its own address (default https://nutrition.<your domain>)",
+      "optional": true
+    },
+    {
+      "env": "NUTRITION_OPEN_FOOD_FACTS",
+      "label": "Ask Open Food Facts for barcodes and packaged foods: on (default) or off (nothing leaves the server)",
+      "optional": true
+    },
+    {
+      "env": "NUTRITION_OPEN_FOOD_FACTS_CONTACT",
+      "label": "A contact Open Food Facts can reach about this install's requests (an email or a page; optional)",
+      "optional": true
+    }
+  ]
+}

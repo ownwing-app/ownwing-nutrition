@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "activity": {
+    "id": "fmxvh8dho",
+    "title": "Fasting",
+    "subtitle": "16 h goal",
+    "icon": "hourglass",
+    "timer": {
+      "since": 1797748822860,
+      "running": true,
+      "total": 57600000
+    },
+    "actions": [
+      {
+        "id": "end",
+        "label": "End fast",
+        "icon": "stop",
+        "path": "/api/fast/end"
+      }
+    ],
+    "open": "/api/ui/home"
+  },
+  "alerts": [
+    {
+      "id": "fast-mxwfixxo",
+      "at": 1797806422860,
+      "title": "Fast complete",
+      "body": "You reached your 16 h goal. Break it when you're ready.",
+      "sound": true
+    }
+  ],
+  "refreshAt": 1797806422860
+}

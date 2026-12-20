@@ -1,0 +1,39 @@
+# Nutrition in the OwnWing stack. `./ownwing ext add extensions/nutrition` includes this file, read
+# with the stack's .env.
+# No network named here: the service joins the stack's own (named after the install), where Caddy
+# reaches nutrition:3000 (manifest `service`) and Nutrition reaches id:3000. No published ports.
+services:
+  nutrition:
+    build:
+      context: .
+      additional_contexts:
+        sdk: ../../packages/sdk
+    # no image name: compose names it after the install (<project>-nutrition), like the stack's own
+    restart: unless-stopped
+    # as the install's user, like every app: what it writes in people's folders is theirs
+    user: "${OWNWING_UID:-1000}:${OWNWING_GID:-1000}"
+    environment:
+      TZ: ${OWNWING_TZ:-UTC}
+      OWNWING_DOMAIN: ${OWNWING_DOMAIN:-ownwing.localhost}
+      # its own address and OwnWing's, as browsers see them (OWNWING_URL_PORT: the published
+      # HTTPS port when it isn't 443)
+      NUTRITION_PUBLIC_URL: ${NUTRITION_PUBLIC_URL:-https://${OWNWING_HOST_NUTRITION:-nutrition.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}}
+      NUTRITION_CLIENT_ID: ${NUTRITION_CLIENT_ID:-nutrition}
+      # Open Food Facts for barcodes and packaged foods (off: nothing leaves the server), and who to reach about it
+      NUTRITION_OPEN_FOOD_FACTS: ${NUTRITION_OPEN_FOOD_FACTS:-on}
+      NUTRITION_OPEN_FOOD_FACTS_CONTACT: ${NUTRITION_OPEN_FOOD_FACTS_CONTACT:-}
+      # OwnWing: where browsers go, where this server trades codes, and its public key
+      OWNWING_ID_ISSUER: https://${OWNWING_HOST_ID:-ownwing.${OWNWING_DOMAIN:-ownwing.localhost}}${OWNWING_URL_PORT:-}
+      OWNWING_ID_TOKEN_URL: http://id:3000/oauth/token
+      # OwnWing's service address, where it posts notifications (no key: OwnWing knows it by its address)
+      OWNWING_ID_INTERNAL_URL: http://id:3000
+      OWNWING_ID_PUBLIC_KEY: ${OWNWING_ID_PUBLIC_KEY:-}
+    volumes:
+      # its own folder in the stack's data (`ext add` makes it): the products Open Food Facts answered (products.db)
+      - ${OWNWING_DATA:-./data}/extensions/nutrition:/data
+      # everyone's files; Nutrition only touches /users/<username>/Nutrition (manifest storage.perPerson): each
+      # person's diary (nutrition.db) and photos
+      - ${OWNWING_USERS:-./users}:/users
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

@@ -1,0 +1,26 @@
+{
+  "app": "nutrition",
+  "items": [
+    {
+      "id": "FA6lK7G87wKA",
+      "title": "Soup 3",
+      "kind": "entry",
+      "url": "/?entry=%2Fapi%2Fui%2Fentry%2FFA6lK7G87wKA",
+      "subtitle": "100 kcal"
+    },
+    {
+      "id": "43NeGjRwI-cg",
+      "title": "Soup 2",
+      "kind": "entry",
+      "url": "/?entry=%2Fapi%2Fui%2Fentry%2F43NeGjRwI-cg",
+      "subtitle": "100 kcal"
+    },
+    {
+      "id": "VEFcb1oM4PvL",
+      "title": "Soup 1",
+      "kind": "entry",
+      "url": "/?entry=%2Fapi%2Fui%2Fentry%2FVEFcb1oM4PvL",
+      "subtitle": "100 kcal"
+    }
+  ]
+}
