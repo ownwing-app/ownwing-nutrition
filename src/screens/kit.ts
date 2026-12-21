@@ -29,6 +29,8 @@ export const column = (children: Block[], spacing: "md" | "lg" = "lg"): Block =>
 
 /** A window wide enough for two columns (a laptop's, a tablet on its side). */
 export const WIDE = "env.width >= 1000";
+/** A phone in portrait: what needs a wide row (six segments) is drawn another way. */
+export const NARROW = "env.width < 600";
 
 /** A page that spreads to two columns in a wide window: 1,160 at most, else the 760 column. */
 export const wideColumn = (children: Block[], spacing: "md" | "lg" = "lg"): Block =>

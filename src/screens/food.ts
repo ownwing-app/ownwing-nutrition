@@ -1,9 +1,9 @@
-import { act, button, chart, empty, expr, field, form, hstack, list, repeat, row, screen, section, segmented, text, vstack, when, type Action, type Block, type Color, type ScreenDocument } from "@ownwing/sdk/ui";
+import { act, button, chart, empty, expr, field, form, hstack, list, repeat, row, screen, scroll, section, segmented, text, vstack, when, type Action, type Block, type Color, type ScreenDocument } from "@ownwing/sdk/ui";
 import type { Translator } from "@ownwing/sdk/i18n";
 import type { Food } from "../foods.js";
 import { MICROS, NUTRIENT, NUTRIENTS, type NutrientId } from "../nutrients.js";
 import type { Entry, MyFood, Settings } from "../service.js";
-import { MACRO_COLOR, amountPlain, amountText, card, column, energy, energyText, failed, fill, holes, lit, mealLabel, mealOptions, nutrientName, split, unitLabel, wideColumn, type U } from "./kit.js";
+import { MACRO_COLOR, amountPlain, amountText, card, column, energy, energyText, failed, fill, holes, lit, mealLabel, NARROW, mealOptions, nutrientName, split, unitLabel, wideColumn, type U } from "./kit.js";
 
 /**
  * Finding and logging food: the search (their foods, the ones they eat often, the shared database, Open Food Facts),
@@ -68,7 +68,20 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
   ];
   const browse = column(
     [
-      { ...segmented({ bind: "tab", options: tabs }), width: "fill" } as Block,
+      // Six choices don't fit a segmented control on a phone: there they are a row of pills that scrolls sideways.
+      { ...segmented({ bind: "tab", options: tabs }), width: "fill", if: `=not (${NARROW})` } as Block,
+      scroll(
+        [
+          hstack(
+            tabs.flatMap((o) => [
+              button(o.label, act.set("tab", o.value), { style: "primary", size: "small", if: `=state.tab == ${lit(o.value)}`, a11y: { value: t.t("nutrition.tab.selected", "Selected") } }),
+              button(o.label, act.set("tab", o.value), { style: "secondary", size: "small", if: `=state.tab != ${lit(o.value)}` }),
+            ]),
+            { spacing: "sm" },
+          ),
+        ],
+        { axis: "horizontal", indicators: false, if: `=${NARROW}` },
+      ),
       list(
         [
           section([listOf("data.lists.entries", entryRow, "e", "e.id")], { if: "=state.tab == 'recent' or state.tab == 'frequent'", footer: `=if(isEmpty(data.lists.entries), ${lit(t.t("nutrition.lists.empty_recent", "What you log shows here, to add again in one tap."))}, null)` }),
