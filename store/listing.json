@@ -57,7 +57,7 @@
     "demo": "npm run --silent demo -- \"$OWNWING_STORE_USERS\" preview"
   },
   "generated": {
-    "digest": "03816ed221cb8f0f24991b401f80b1f38bf111fade2ea6482965ad4118dfb2df",
+    "digest": "932f09640cc5703ca75c5721f70a955f73143a4620a70c4948cf19b33fecce17",
     "feature": {
       "light": "store/feature-light.webp",
       "dark": "store/feature-dark.webp"
@@ -66,14 +66,14 @@
       {
         "light": "store/shot-1-light.webp",
         "dark": "store/shot-1-dark.webp",
-        "width": 1080,
-        "height": 1920
+        "width": 1920,
+        "height": 1200
       },
       {
         "light": "store/shot-2-light.webp",
         "dark": "store/shot-2-dark.webp",
-        "width": 1920,
-        "height": 1200
+        "width": 1080,
+        "height": 1920
       },
       {
         "light": "store/shot-3-light.webp",
@@ -84,14 +84,14 @@
       {
         "light": "store/shot-4-light.webp",
         "dark": "store/shot-4-dark.webp",
-        "width": 1080,
-        "height": 1920
+        "width": 1920,
+        "height": 1200
       },
       {
         "light": "store/shot-5-light.webp",
         "dark": "store/shot-5-dark.webp",
-        "width": 1920,
-        "height": 1200
+        "width": 1080,
+        "height": 1920
       },
       {
         "light": "store/shot-6-light.webp",
