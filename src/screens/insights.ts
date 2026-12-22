@@ -682,7 +682,7 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
           text(t.t("nutrition.plan.today", "Today's targets"), { style: "footnote", color: "ink2" }),
           hstack(
             [
-              vstack([text(`=${energyText(u, `coalesce(${P}.targets.kcal, 0)`)}`, { style: "title", weight: "bold", monospacedDigits: true }), text(u.eu, { style: "caption", color: "ink2" })], { spacing: "xxs", align: "start", grow: 1 }),
+              vstack([text(`=${energyText(u, `coalesce(${P}.targets.kcal, 0)`)}`, { style: "title", weight: "bold", monospacedDigits: true }), text(u.eu, { style: "caption", color: "ink2" })], { spacing: "xxs", align: "start" }),
               ...(["protein", "carbs", "fat"] as const).map((id) =>
                 vstack([text(`=formatNumber(coalesce(${P}.targets.${id}, 0)) + ' g'`, { style: "headline", color: MACRO_COLOR[id], monospacedDigits: true }), text(nutrientName(t, id), { style: "caption", color: "ink2" })], { spacing: "xxs", align: "center", grow: 1 }),
               ),
@@ -752,8 +752,8 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
             section(
               [
                 field({ kind: "picker", bind: "preset", label: t.t("nutrition.plan.preset", "Macros"), pickerStyle: "menu", options: MACRO_PRESETS.map((p) => ({ value: p, label: presetName(t, p) })), onChange: patch({ preset: "=event.value" }) }),
-                field({ kind: "stepper", bind: "proteinPerKg", label: fill(t.t("nutrition.plan.protein_per_kg", "Protein: {g} g per kg", holes("g")), { g: "formatNumber(coalesce(state.proteinPerKg, 0), {maxDecimals: 1})" }), min: 0.8, max: 3.5, step: 0.1, if: "=state.preset == 'custom' or state.preset == 'highProtein'", onChange: patch({ proteinPerKg: "=event.value" }) }),
-                field({ kind: "stepper", bind: "fatPct", label: fill(t.t("nutrition.plan.fat_pct", "Fat: {pct} % of calories", holes("pct")), { pct: "formatNumber(state.fatPct)" }), min: 10, max: 80, step: 5, if: "=state.preset == 'custom'", onChange: patch({ fatPct: "=event.value" }) }),
+                field({ kind: "stepper", bind: "proteinPerKg", label: t.t("nutrition.plan.protein_per_kg", "Protein (g per kg)"), min: 0.8, max: 3.5, step: 0.1, if: "=state.preset == 'custom' or state.preset == 'highProtein'", onChange: patch({ proteinPerKg: "=event.value" }) }),
+                field({ kind: "stepper", bind: "fatPct", label: t.t("nutrition.plan.fat_pct", "Fat (% of calories)"), min: 10, max: 80, step: 5, if: "=state.preset == 'custom'", onChange: patch({ fatPct: "=event.value" }) }),
               ],
               { if: "=state.mode != 'manual'", header: t.t("nutrition.plan.macros", "Macros"), footer: t.t("nutrition.plan.macros.footer", "Protein first (by your weight when set), then fat; carbs take the rest.") },
             ),
@@ -862,13 +862,13 @@ export function setupScreen(t: Translator, s: Settings, u: U, weightKg: number |
 
 export function scheduleScreen(t: Translator, s: Settings, u: U): ScreenDocument {
   const days = [1, 2, 3, 4, 5, 6, 0];
-  const names = days.map((d) => `formatDate(addDays(startOfWeek(today()), ${(d + 6) % 7}), 'weekday')`);
+  const names = days.map((d) => `formatDate(addDays(startOfWeek(today(), 1), ${(d + 6) % 7}), 'weekday')`);
   return screen({
     title: t.t("nutrition.plan.schedule", "Calorie schedule"),
     state: Object.fromEntries(days.map((d) => [`d${d}`, Math.round(s.plan.schedule[d] * u.ef)])),
     body: list([
       section(
-        days.map((d, i) => field({ kind: "stepper", bind: `d${d}`, label: `=${names[i]} + ': ' + if(state.d${d} > 0, '+', '') + formatNumber(state.d${d}) + ' ' + ${lit(u.eu)}`, min: -1500, max: 1500, step: 50 })),
+        days.map((d, i) => field({ kind: "stepper", bind: `d${d}`, label: `=${names[i]} + ' (' + ${lit(u.eu)} + ')'`, min: -1500, max: 1500, step: 50 })),
         {
           footer: fill(t.t("nutrition.schedule.footer", "Calories moved onto each day. The week adds up to {sum} {unit}: at 0, the week's total stays the same.", { ...holes("sum"), unit: u.eu }), {
             sum: `formatNumber(${days.map((d) => `state.d${d}`).join(" + ")})`,
@@ -890,7 +890,7 @@ export function microsScreen(t: Translator, s: Settings, u: U): ScreenDocument {
     body: form(
       "micros",
       [
-        section([field({ kind: "stepper", name: "fiberPer1000", label: `=${fill(t.t("nutrition.micros.fiber", "Fiber: {g} g per 1,000 kcal", holes("g")), { g: "formatNumber(form.fiberPer1000)" }).slice(1)}`, value: s.plan.fiberPer1000, min: 0, max: 40, step: 1 })], { footer: t.t("nutrition.micros.fiber.footer", "14 g per 1,000 kcal is the usual advice.") }),
+        section([field({ kind: "stepper", name: "fiberPer1000", label: t.t("nutrition.micros.fiber", "Fiber (g per 1,000 kcal)"), value: s.plan.fiberPer1000, min: 0, max: 40, step: 1 })], { footer: t.t("nutrition.micros.fiber.footer", "14 g per 1,000 kcal is the usual advice.") }),
         section(
           editable.map((n) => numberField({ name: n.id, label: `${nutrientName(t, n.id)} (${unitLabel(t, n.id, u)})`, value: s.plan.micros[n.id] ?? n.dv, min: 0, max: 1000000, placeholder: n.dv ? String(n.dv) : undefined })),
           { header: t.t("nutrition.micros.header", "Daily targets"), footer: t.t("nutrition.micros.footer", "Prefilled with the Daily Values. Clear one to go back to its Daily Value.") },
@@ -914,7 +914,7 @@ export function settingsTab(t: Translator, s: Settings, u: U, counts: { catalog:
     section(
       [
         field({ kind: "picker", bind: "weightUnit", label: t.t("nutrition.settings.weight", "Weight"), pickerStyle: "menu", options: [{ value: "kg", label: t.t("nutrition.unit.kg_long", "Kilograms") }, { value: "lb", label: t.t("nutrition.unit.lb_long", "Pounds") }], onChange: patch({ weightUnit: "=event.value" }) }),
-        field({ kind: "picker", bind: "heightUnit", label: t.t("nutrition.settings.height", "Height and measurements"), pickerStyle: "menu", options: [{ value: "cm", label: t.t("nutrition.unit.cm_long", "Centimetres") }, { value: "in", label: t.t("nutrition.unit.in_long", "Inches") }], onChange: patch({ heightUnit: "=event.value" }) }),
+        field({ kind: "picker", bind: "heightUnit", label: t.t("nutrition.settings.height", "Measurements"), pickerStyle: "menu", options: [{ value: "cm", label: t.t("nutrition.unit.cm_long", "Centimetres") }, { value: "in", label: t.t("nutrition.unit.in_long", "Inches") }], onChange: patch({ heightUnit: "=event.value" }) }),
         field({ kind: "picker", bind: "energyUnit", label: t.t("nutrition.settings.energy", "Energy"), pickerStyle: "menu", options: [{ value: "kcal", label: t.t("nutrition.unit.kcal_long", "Calories (kcal)") }, { value: "kJ", label: t.t("nutrition.unit.kj_long", "Kilojoules (kJ)") }], onChange: patch({ energyUnit: "=event.value" }) }),
         field({ kind: "picker", bind: "waterUnit", label: t.t("nutrition.settings.water", "Water"), pickerStyle: "menu", options: [{ value: "ml", label: t.t("nutrition.unit.ml_long", "Millilitres") }, { value: "oz", label: t.t("nutrition.unit.oz_long", "Fluid ounces") }], onChange: patch({ waterUnit: "=event.value" }) }),
       ],
@@ -932,7 +932,7 @@ export function settingsTab(t: Translator, s: Settings, u: U, counts: { catalog:
           options: [{ value: "none", label: t.t("nutrition.add_back.none", "Not added") }, { value: "half", label: t.t("nutrition.add_back.half", "Half added") }, { value: "all", label: t.t("nutrition.add_back.all", "All added") }],
           onChange: patch({ exerciseAddBack: "=event.value" }),
         }),
-        field({ kind: "stepper", bind: "fastHours", label: fill(t.t("nutrition.settings.fast", "Fasting goal: {h} h", holes("h")), { h: "formatNumber(state.fastHours)" }), min: 10, max: 48, step: 1, onChange: patch({ fastHours: "=event.value" }) }),
+        field({ kind: "stepper", bind: "fastHours", label: t.t("nutrition.settings.fast", "Fasting goal (hours)"), min: 10, max: 48, step: 1, onChange: patch({ fastHours: "=event.value" }) }),
         field({
           kind: "picker",
           bind: "checkinDay",
@@ -960,7 +960,7 @@ export function settingsTab(t: Translator, s: Settings, u: U, counts: { catalog:
     section(
       [
         row({ title: t.t("nutrition.settings.usda", "USDA FoodData Central"), value: t.t("nutrition.settings.foods_count", "{n, plural, one {# food} other {# foods}}", { n: counts.catalog }), icon: "leaf", iconColor: "green" }),
-        row({ title: t.t("nutrition.settings.off", "Open Food Facts"), subtitle: offOn ? t.t("nutrition.settings.off.on", "Barcodes and packaged foods, asked when you scan or search it") : t.t("nutrition.settings.off.off", "Turned off on this server"), value: t.t("nutrition.settings.foods_count", "{n, plural, one {# food} other {# foods}}", { n: counts.products }), icon: "globe", iconColor: "teal", onTap: act.open("https://world.openfoodfacts.org") }),
+        row({ title: t.t("nutrition.settings.off", "Open Food Facts"), subtitle: offOn ? t.t("nutrition.settings.off.on", "Asked when you scan or search it") : t.t("nutrition.settings.off.off", "Turned off on this server"), value: t.t("nutrition.settings.foods_count", "{n, plural, one {# food} other {# foods}}", { n: counts.products }), icon: "globe", iconColor: "teal", onTap: act.open("https://world.openfoodfacts.org") }),
       ],
       { header: t.t("nutrition.settings.sources", "Food data"), footer: t.t("nutrition.settings.sources.footer", "USDA data is public domain. Open Food Facts is made by its contributors and shared under the Open Database License.") },
     ),

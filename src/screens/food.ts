@@ -508,7 +508,7 @@ export function recipeScreen(t: Translator, u: U, r: MyFood, servings: number): 
             [
               section([
                 field({ kind: "text", bind: "name", label: t.t("nutrition.recipe.name", "Name"), maxLength: 160, onChange: save({ name: "=trim(state.name)" }) }),
-                field({ kind: "stepper", bind: "servings", label: fill(t.t("nutrition.recipe.servings", "Makes {n} servings", holes("n")), { n: "formatNumber(state.servings)" }), min: 1, max: 200, step: 1, onChange: save({ servings: "=state.servings" }) }),
+                field({ kind: "stepper", bind: "servings", label: t.t("nutrition.recipe.servings", "Servings it makes"), min: 1, max: 200, step: 1, onChange: save({ servings: "=state.servings" }) }),
                 numberField({ bind: "yieldGrams", label: t.t("nutrition.recipe.yield", "Cooked weight (g, optional)"), min: 1, max: 100000, help: t.t("nutrition.recipe.yield.help", "Weigh the pot after cooking to log it by the gram: water lost or taken up changes what a gram holds."), onChange: save({ yieldGrams: "=state.yieldGrams" }) }),
               ]),
               section(
@@ -527,7 +527,7 @@ export function recipeScreen(t: Translator, u: U, r: MyFood, servings: number): 
                   }),
                   row({ title: t.t("nutrition.recipe.add_ingredient", "Add an ingredient"), icon: "addCircle", iconColor: "accent", onTap: act.navigate(`/api/ui/add?recipe=${enc(r.id)}&meal=snacks&day=2000-01-01`) }),
                 ],
-                { header: t.t("nutrition.recipe.ingredients", "Ingredients"), footer: t.t("nutrition.recipe.ingredients.footer", "Raw weights, as they go in the pot. Swipe to remove one.") },
+                { header: t.t("nutrition.recipe.ingredients", "Ingredients"), footer: t.t("nutrition.recipe.ingredients.footer", "Raw weights, as they go in the pot.") },
               ),
             ],
             { style: "insetGrouped" },

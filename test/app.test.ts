@@ -401,6 +401,19 @@ describe("screens", () => {
     expect(cfg).toMatchObject({ entry: manifest.ui.entry, live: manifest.ui.live });
   });
 
+  it("names each day of the calorie schedule after the day it saves, wherever the week starts", async () => {
+    const { session } = await signIn(SAM);
+    const { doc } = await screen("/api/ui/schedule", session!);
+    const steppers: Block[] = [];
+    JSON.stringify(doc.body, (_, v) => (v?.kind === "stepper" ? (steppers.push(v), v) : v));
+    expect(steppers).toHaveLength(7);
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    for (const firstWeekday of [1, 6, 7]) {
+      const env = { locale: "en-US", timeZone: "UTC", now: "2026-12-22T12:00:00Z", firstWeekday };
+      for (const s of steppers) expect(evaluate(String(s.label).slice(1), {}, env).value).toContain(days[Number(String(s.bind).slice(1))]);
+    }
+  });
+
   it("keys every repeated row by its own item", async () => {
     const { session } = await signIn(SAM);
     const ids = await aDay(session!);
