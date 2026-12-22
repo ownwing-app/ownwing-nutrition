@@ -1,8 +1,8 @@
 {
   "summary": "Track food, calories and nutrients privately, with a coach that adapts",
-  "description": "Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.\n\nThe coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.\n\nYour AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.\n\nSigns in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.",
-  "whatsNew": "A new look made for big screens: the diary, progress, nutrients and plan spread over two columns on a computer or tablet. New charts show the last seven days against your target, each nutrient day by day, and where your calories come from. Barcodes are now read live by the camera on the web, iPhone and Android.",
-  "version": "0.2.0",
+  "description": "Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, or let your iPhone bring energy burned, steps, workouts and weight from Apple Health, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.\n\nThe coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.\n\nYour AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.\n\nSigns in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.",
+  "whatsNew": "Apple Health: on the iPhone, Nutrition can read what your phone and watch say you burned, with your steps, workouts and weight, and shows them on the day and on a new Activity page. Your targets then start from what you really burn instead of a formula. Nothing is counted twice, a weight you type always wins, and you can turn it off or remove it at any time.",
+  "version": "0.3.0",
   "categories": [
     "food",
     "health"
@@ -37,6 +37,12 @@
     },
     {
       "platform": "iphone",
+      "screen": "/api/ui/activity",
+      "headline": "Know what you really burn",
+      "caption": "Energy, steps and workouts from Apple Health"
+    },
+    {
+      "platform": "iphone",
       "screen": "/api/ui/home?tab=nutrients",
       "headline": "Every nutrient, not just calories",
       "caption": "Vitamins and minerals against their Daily Values"
@@ -57,7 +63,7 @@
     "demo": "npm run --silent demo -- \"$OWNWING_STORE_USERS\" preview"
   },
   "generated": {
-    "digest": "2c2ed564d5bb2e22c17fe8cf8464824e50979733d443e286c4a6d1c49329b4c6",
+    "digest": "51e2db939fecc91a74e6f6960285456185339b02d8e2937fdccf777a3864f2f0",
     "feature": {
       "light": "store/feature-light.webp",
       "dark": "store/feature-dark.webp"
@@ -96,6 +102,12 @@
       {
         "light": "store/shot-6-light.webp",
         "dark": "store/shot-6-dark.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "light": "store/shot-7-light.webp",
+        "dark": "store/shot-7-dark.webp",
         "width": 1080,
         "height": 1920
       }

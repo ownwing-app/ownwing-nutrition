@@ -30,6 +30,7 @@
 3ti5kir7	Navn
 3vwjc5uy	Pantotensyre (B5)
 3xg5uwwc	Fett
+42z7chon	Roing
 46n7pqkv	Startet tidligere, ved ditt siste måltid? Still inn når. Du får et varsel når målet er nådd.
 47ch2mxi	Lagre som måltid
 47rsq43k	14 g per 1 000 kcal er det vanlige rådet.
@@ -44,6 +45,7 @@
 4s5z6hwo	Start
 4sq6rhxb	Forrige dag
 4ttcbedw	Beregn målene mine
+4uptwx6l	Intervalltrening
 4wz34uqw	Open Food Facts
 4y3xmpmx	Legg til trening
 53pwpzhs	Dag fullført
@@ -57,6 +59,7 @@
 5qyakxny	Coachen starter fra formelen og følger deretter det dagboken og vekten din viser, uke for uke.
 5s6ittjx	Startet
 5sqdoiqx	per dag nå
+5tdkqrdr	Forbrent på en dag
 5uak6n5h	Hvordan du følte deg, hva som var annerledes i dag…
 5uefga3s	Måltidets bilde
 5yaabcri	«Hva skal jeg spise i kveld for å nå proteinmålet mitt?»
@@ -65,19 +68,23 @@
 626izzva	Kopier til i dag
 62qxp5m3	Faste fullført
 635ii45l	Kopier fra dagen før
+63pefaoi	Treninger
 63sphuy7	Tilsatt sukker
 64nod3zp	Skann en til
 65qtz32m	Kalorier flyttes til hver dag. Uken summerer seg til {sum} {unit}: ved 0 forblir ukens totalt det samme.
+6dmog4ya	Når fire hele dager med aktiv og hvilende energi er inne fra en klokke, bruker målene dine dem. Til da brukes formelen.
 6dthvlgm	{hours} t av {goal} t
 6ebjq2zz	Vekt
 6igtotc2	Lett aktiv (trening 1–3 dager i uken)
 6iphqfri	Legg til mat
 6j7rhubb	Stilling
 6l6nh564	Energi
+6peagxrw	Kampsport
 6qb66raw	f.eks. løping, sykling, trening
 6qbkoyn5	Vitamin B12
 6t4pidnz	Logg de samme matvarene igjen med ett trykk, fra Legg til mat › Måltider.
 6td2iilq	Ingen strekkode på bildet
+6tgk4kpb	Kjører
 6tq7v742	Lag fra etiketten
 6v5pw7jh	Mine
 6vpfh6pv	Porsjon
@@ -95,6 +102,7 @@
 7pflgggr	Mål {target} {unit}
 7qtukfsf	Du nådde målet ditt på {hours} t. Bryt det når du er klar.
 7srl3krk	Stivelse
+7thkwjmd	Styrketrening
 7utnwrni	lb
 a2hhdtol	Vekten din beveger seg raskere enn målet ditt.
 a3jzlpkg	Vei deg om morgenen, etter toalettbesøk, før du spiser: trenden jevner ut resten.
@@ -115,6 +123,7 @@ azfrabmy	Matdata
 b6jotwsy	Innlogging er ikke satt opp
 b6zxsus5	Fosfor
 bcq2zmbu	Klokken eller maskinen din sier hva som ble forbrent. Om det går tilbake til målet ditt, står i Innstillinger.
+bdibxewy	Hvilende energi
 behnimlp	Merke
 biqcmhay	Slå opp
 bp2ttx7w	Kalium
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition kunne ikke nå frem for å fullføre innloggingen din. Prøv 
 bzg6sqgp	Snitt {avg} {unit} per dag, mål {target}, over {n} loggede dager
 bzlqzjx2	Kilde
 c46a5qfj	Målvekt ({unit}, valgfritt)
+c4dxqzwd	Gjennomsnitt, uten i dag
 cjfljf44	Slår opp
 cmabc5lb	På
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Gjennomsnittlige makroer
 czqt6cyz	{n, plural, one {# matvare} other {# matvarer}}
 d3ccwarb	Omega-6
 d3hucqtx	Nytt mål
+d52lrvpu	Energien, skrittene, treningene og vektene fjernes fra Nutrition. Det du har skrevet inn blir værende, og Apple Helse endres ikke.
 da7qb5ed	Behold
 dbzagkok	Fjern fra favoritter
 dcytfepr	Tiamin (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogram
 dojiknzg	Legg til et fremgangsbilde
 dqjegqff	Vitaminer og mineraler (valgfritt)
 dtkgrezv	6 mnd
+dwv5key7	Gåing
 dxfpyui3	Trykk på et måltid for å logge alt i det.
+dxr564g5	Skritt
 edfxnoqz	En formel
 eftrhuei	Middag
 eh7uewyu	Protein {p} g · Karbohydrater {c} g · Fett {f} g
 eipeundd	Vitamin D
 eljsd7dp	Fastemål: {h} t
 elln7c5i	Logg med en KI-app
+eokby67i	Pilates
 ep7rhpz3	Med coachen holder du trening utenfor: det du forbrenner er allerede i det den lærer av.
+epjnonkd	Dans
 erqmmif6	Ikke lagt til
 ew5ee3gl	Alt du spiste er ført
 exnrplb5	Fremgangsbilder
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition har verktøy for KI-apper, gjennom OwnWings MCP-gateway: kobl
 g6gyhaec	Bryst
 geshr2m7	Kolin
 ghkx4pzo	Kroppsfett (%, valgfritt)
+gimodyny	Koble til Apple Helse
 gingjfri	«To egg, en toast med smør og en kaffe med melk til frokost»
+guyndadl	Basketball
 gxb624jr	Brukes til hvileenergien din (Mifflin-St Jeor). Kjønnet som spørres om, er kroppens, for formelen. Det blir på serveren din.
 h4kil7g3	Målene er de daglige referanseverdiene med mindre du setter egne (Plan › Næringsmål). Mettet fett, natrium, tilsatt sukker og kolesterol er grenser: hold deg under dem.
 h6qambb4	Vitamin B6
@@ -187,6 +204,7 @@ hqztuxrx	Karbohydrater
 hr2xqa2w	Mål
 hriws4iq	Centimeter
 i2g4c64o	Legg til mål
+idady4ha	Klatring
 iehw7nuc	Makronæringsstoffer
 ihlhzgk7	1 mnd
 ije7gbky	Vitaminer
@@ -220,13 +238,16 @@ k2ryutcm	Kaloriplan
 k35vwaka	Slette alt i {meal}?
 k42yasre	Vann per dag ({unit})
 k5sy4fu7	Mål {target} {unit} · {n} dager registrert
+k76xudht	Valgt
 kbthtj5m	Lagrede måltider
 kfsleris	Fødselsdato
 kh56dxek	Logg inn igjen
 khjnkgdw	Dagens tall
 kizrh5wh	Lagre et måltid fra dagboken (menyen … ) for å logge det igjen med ett trykk.
+knb2yebd	Sykling
 kodouxny	Balansert
 kor7zlut	Høyde ({unit})
+kqrqqaw7	Svømming
 kuu74d6m	«Legg til dette produktet» med et bilde av næringsdeklarasjonen
 kwiizu2o	Jod
 kwkv3fse	Tidsbestemt faste
@@ -235,6 +256,7 @@ kwq4qfms	Stillesittende (kontorjobb, lite trening)
 kzqycjkl	I går
 l2isqfay	Mindre vann
 l333vsw5	f.eks. Lunsj ute
+l3d55uci	Kjernetrening
 l44cg4kl	Fett (g)
 l4geaik6	Hvor kaloriene dine kom fra
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Porsjonsstørrelse (g eller ml)
 m4fialv2	Alkohol
 m4tvr7pa	Næringsmål
 m6yee75y	Lag en mat
+med42qmy	Forbrent energi, skritt og treninger fra Apple Helse
 mf5qvz4y	Målet ditt
 mfnvehry	Fyll inn dem du har målt. Midje og hals (og hofter) gir også et anslag på kroppsfettet ditt.
 mhuniswu	Kom i gang
@@ -283,7 +306,9 @@ nv2hwm2e	Forbrent
 nv44vdks	Avslutte denne fasten?
 o2ia6g75	Tilbake
 o3bl57bm	Ingen tilgang til Nutrition
+od4bb2d7	Telefonen og klokken sier at du forbrenner rundt {tdee} {unit} på en dag; målet justerer det.
 oeetfflu	Matvarer du har laget, fra en etikett eller for hånd. En KI-app kan også legge dem til, fra et bilde av etiketten.
+oelqv3u4	Skrittene for hver dag
 oh6xvdku	Makroer og mer (valgfritt)
 ok2lur4w	Alt ligger i din egen Nutrition-mappe på serveren din, i én SQLite-fil, med bildene dine ved siden av.
 omszujqv	Opp til målet
@@ -298,17 +323,21 @@ owu7obkt	Avslutt faste
 ozdwp573	Næringsinnhold, per porsjon
 p3iklyz6	Fiber
 p46apavp	Legg til i favoritter
+p52x7hbn	Fjern det Helse sendte
 p6jaxnrz	7 dager
 p6n63bza	Behold vekten min
 p77dxbk7	Alle grenser holdt
 phn3xrmy	Slått av på denne serveren
+phottw7l	Hva hver dag forbrente
 pipsva5m	Favoritter
+pm5l6jh5	Trening
 po4l3xbe	Flerumettet fett
 pst55kig	Vann
 pt564ovp	Legg til igjen
 ptfnpyxw	Anslått kroppsfett: {pct} % (U.S. Navy-metoden).
 ptjlx6z2	Faster
 punci7ff	Vitamin A
+pzdl4255	Fjerne det Helse sendte?
 q5tv3ob2	Ingredienser
 qdbxkrhm	Det en KI-app fører, merkes som dens estimat: trykk på det i dagboken for å rette det. Dagboken din blir på serveren din; appen ser det den leser gjennom verktøyene du tillater.
 qdv32xco	Det du faktisk forbrenner, lært av dagboken og vekten
@@ -317,9 +346,12 @@ qjdmrm3f	Hvor det kom fra
 qrxldlgd	3 mnd
 qryn6zrg	Midje
 qvzupp3j	Sukkeralkoholer
+qwxus7d5	{n} skritt
 qzw43ghm	Makroer
 r3hhsejt	Mine matvarer
 r4rwjyi3	Dag
+rbkscjxm	Åpne OwnWing på iPhonen, gå til Innstillinger › Helse og slå på Nutrition. Det telefonen og klokken sier du har forbrent, skritt, treninger og vekt kommer så av seg selv hit.
+rkl6qsej	Ellipsetrener
 rq5u7bnc	Kalorier spist hver dag
 rrho6wvs	Denne uken
 rvrlqd6u	Måltid {n}
@@ -333,6 +365,7 @@ skrr6hpd	Protein
 smth6ib5	Kopiert til i dag
 snuh5cip	Bilde av strekkoden
 stgkdmvs	Faste
+swtqacws	Fotturer
 szp2ln6z	Strekkoder og ferdigpakket mat, spurt når du skanner eller søker
 szx5qqo7	Kroppen din forbrenner omtrent {tdee} {unit} om dagen (hvile {bmr} × aktiviteten din); målet justerer dette.
 t222hgez	Tommer
@@ -356,7 +389,9 @@ tyqxofwe	Trend
 u6nwawiv	Ført av en KI-app: dets estimat. Rett tallene hvis du vet bedre.
 u7rgengl	Vitamin C
 uapzkaji	Nutrition · med OwnWing
+ucsxdgy5	Tennis
 uifbgk32	Likt hver dag
+umh2ttrl	Aktiv energi
 upakxmrn	Fiber: {g} g per 1 000 kcal
 uqa7g4qq	Strekkode
 uylvsaqc	Forfra
@@ -364,9 +399,11 @@ v3djguvv	Oppskrift
 v6lim37g	Det du logger vises her, så du kan legge det til igjen med ett trykk.
 v6tnrokl	Dagens mål
 vbvpogu2	Ingen av det du har logget har gitt noe ennå.
+ve2f7akv	Målene dine bruker den: du forbrenner vanligvis rundt {kcal} {unit} på en dag.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Koffein
 vhqayj3c	Coachen (lærer av deg)
+vkhtpefg	Trapper
 vkwlt3rn	Ikke nok data ennå til å endre noe.
 vq2sbvgg	Per dag, matvarene som ga mest.
 vttosexy	Næringsstoffer
@@ -384,6 +421,8 @@ wgp2k4df	La coachen justere kaloriene mine hver uke
 wk6qk545	Kilojoule (kJ)
 wrwnb4nz	{met} av {n} mål nådd
 wsaxnlcb	Pund
+wsox5dpd	Yoga
+wthim7mi	Med coachen lar du trening være utenfor: det du forbrenner er allerede med i det den lærer. Med Apple Helse legges bare det du forbrenner utover din vanlige dag til.
 wubowneo	Magnesium
 wubzyms5	cm
 wx7fjeaf	Ingen faster ennå.
@@ -421,6 +460,7 @@ zb5f4ail	Kameraet er ikke tilgjengelig her: skriv nummeret nedenfor.
 zj4ydndo	Av
 zls23wvl	Mellommåltider
 zpig3nsn	Natrium
+zpq3pv7u	Fotball
 zudxh7w5	% av daglig referanseverdi, for mengden over.
 zufktblb	g
 zw7ws5pi	Mål

@@ -30,6 +30,7 @@
 3ti5kir7	Imię
 3vwjc5uy	Kwas pantotenowy (B5)
 3xg5uwwc	Tłuszcz
+42z7chon	Wioślarstwo
 46n7pqkv	Zaczęte wcześniej, przy ostatnim posiłku? Ustaw kiedy. Dostaniesz powiadomienie, gdy cel zostanie osiągnięty.
 47ch2mxi	Zapisz jako posiłek
 47rsq43k	14 g na 1000 kcal to zwykłe zalecenie.
@@ -44,6 +45,7 @@
 4s5z6hwo	Początek
 4sq6rhxb	Poprzedni dzień
 4ttcbedw	Oblicz moje cele
+4uptwx6l	Trening interwałowy
 4wz34uqw	Open Food Facts
 4y3xmpmx	Dodaj ćwiczenie
 53pwpzhs	Dzień kompletny
@@ -57,6 +59,7 @@
 5qyakxny	Coach zaczyna od wzoru, a potem podąża za tym, co pokazują dziennik i waga, tydzień po tygodniu.
 5s6ittjx	Rozpoczęto
 5sqdoiqx	teraz dziennie
+5tdkqrdr	Spalone w ciągu dnia
 5uak6n5h	Jak się czułeś, co dziś było inaczej…
 5uefga3s	Zdjęcie posiłku
 5yaabcri	„Co mam dziś zjeść, żeby uzupełnić białko?”
@@ -65,19 +68,23 @@
 626izzva	Kopiuj na dziś
 62qxp5m3	Post zakończony
 635ii45l	Kopiuj z poprzedniego dnia
+63pefaoi	Treningi
 63sphuy7	Dodane cukry
 64nod3zp	Skanuj kolejny
 65qtz32m	Kalorie są przesuwane na każdy dzień. Tydzień sumuje się do {sum} {unit}: przy 0 suma tygodnia pozostaje ta sama.
+6dmog4ya	Gdy pojawią się cztery pełne dni energii aktywnej i spoczynkowej z zegarka, cele z nich korzystają. Do tego czasu używają wzoru.
 6dthvlgm	{hours} h z {goal} h
 6ebjq2zz	Waga
 6igtotc2	Lekko aktywny (ćwiczenia 1–3 dni w tygodniu)
 6iphqfri	Dodaj jedzenie
 6j7rhubb	Póza
 6l6nh564	Energia
+6peagxrw	Sztuki walki
 6qb66raw	np. Bieganie, Jazda na rowerze, Siłownia
 6qbkoyn5	Witamina B12
 6t4pidnz	Dodaj te same produkty ponownie jednym stuknięciem z Dodaj produkt › Posiłki.
 6td2iilq	Na tym zdjęciu nie ma kodu kreskowego
+6tgk4kpb	Działa
 6tq7v742	Utwórz z etykiety
 6v5pw7jh	Moje
 6vpfh6pv	Porcja
@@ -95,6 +102,7 @@
 7pflgggr	Cel {target} {unit}
 7qtukfsf	Osiągnąłeś swój cel {hours} h. Przerwij, kiedy będziesz gotowy.
 7srl3krk	Skrobia
+7thkwjmd	Trening siłowy
 7utnwrni	lb
 a2hhdtol	Twoja waga zmienia się szybciej niż twój cel.
 a3jzlpkg	Waż się rano, po toalecie, przed jedzeniem: trend wygładza resztę.
@@ -115,6 +123,7 @@ azfrabmy	Dane o produktach
 b6jotwsy	Logowanie nie jest skonfigurowane
 b6zxsus5	Fosfor
 bcq2zmbu	Twój zegarek lub urządzenie podaje, ile spalono. Czy wraca to do celu, ustawiasz w Ustawieniach.
+bdibxewy	Energia spoczynkowa
 behnimlp	Marka
 biqcmhay	Wyszukaj
 bp2ttx7w	Potas
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition nie mogło się połączyć, by dokończyć logowanie. Sprób
 bzg6sqgp	Średnio {avg} {unit} dziennie, cel {target}, z {n} zapisanych dni
 bzlqzjx2	Źródło
 c46a5qfj	Waga docelowa ({unit}, opcjonalnie)
+c4dxqzwd	Średnio, bez dzisiaj
 cjfljf44	Wyszukiwanie
 cmabc5lb	Wł.
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Średnie makro
 czqt6cyz	{n, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktów}}
 d3ccwarb	Omega-6
 d3hucqtx	Nowy cel
+d52lrvpu	Energia, kroki, treningi i wagi pochodzą z Nutrition. Wpisane przez Ciebie dane zostają, a Zdrowie się nie zmienia.
 da7qb5ed	Zachowaj
 dbzagkok	Usuń z ulubionych
 dcytfepr	Tiamina (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogramy
 dojiknzg	Dodaj zdjęcie postępów
 dqjegqff	Witaminy i minerały (opcjonalnie)
 dtkgrezv	6 M
+dwv5key7	Chodzenie
 dxfpyui3	Stuknij posiłek, aby dodać cały.
+dxr564g5	Kroki
 edfxnoqz	Wzór
 eftrhuei	Kolacja
 eh7uewyu	Białko {p} g · Węglowodany {c} g · Tłuszcz {f} g
 eipeundd	Witamina D
 eljsd7dp	Cel postu: {h} h
 elln7c5i	Zapisz za pomocą aplikacji AI
+eokby67i	Pilates
 ep7rhpz3	Z coachem pomiń ćwiczenia: to, co spalasz, jest już w tym, czego się uczy.
+epjnonkd	Taniec
 erqmmif6	Nie dodano
 ew5ee3gl	Wszystko, co zjadłeś, jest zapisane
 exnrplb5	Zdjęcia postępów
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition ma narzędzia dla aplikacji AI, przez bramę MCP OwnWing: po�
 g6gyhaec	Klatka piersiowa
 geshr2m7	Cholina
 ghkx4pzo	Tkanka tłuszczowa (%, opcjonalnie)
+gimodyny	Połącz z Zdrowiem
 gingjfri	„Dwa jajka, tost z masłem i kawa z mlekiem na śniadanie”
+guyndadl	Koszykówka
 gxb624jr	Służy do obliczenia podstawowej przemiany materii (Mifflin-St Jeor). Płeć pytana jest biologiczna, do wzoru. Zostaje na twoim serwerze.
 h4kil7g3	Cele to Wartości Dzienne, chyba że ustawisz własne (Plan › Cele składników). Tłuszcze nasycone, sód, dodane cukry i cholesterol to limity: trzymaj się poniżej nich.
 h6qambb4	Witamina B6
@@ -187,6 +204,7 @@ hqztuxrx	Węglowodany
 hr2xqa2w	Pomiary
 hriws4iq	Centymetry
 i2g4c64o	Dodaj pomiary
+idady4ha	Wspinaczka
 iehw7nuc	Makroskładniki
 ihlhzgk7	1 M
 ije7gbky	Witaminy
@@ -220,13 +238,16 @@ k2ryutcm	Harmonogram kalorii
 k35vwaka	Usunąć wszystko z: {meal}?
 k42yasre	Woda dziennie ({unit})
 k5sy4fu7	Cel {target} {unit} · zapisano dni: {n}
+k76xudht	Zaznaczone
 kbthtj5m	Zapisane posiłki
 kfsleris	Data urodzenia
 kh56dxek	Zaloguj się ponownie
 khjnkgdw	Dzisiejsze liczby
 kizrh5wh	Zapisz posiłek z dziennika (menu …), aby dodać go ponownie jednym stuknięciem.
+knb2yebd	Kolarstwo
 kodouxny	Zrównoważona
 kor7zlut	Wzrost ({unit})
+kqrqqaw7	Pływanie
 kuu74d6m	„Dodaj ten produkt” ze zdjęciem etykiety wartości odżywczych
 kwiizu2o	Jod
 kwkv3fse	Post czasowy
@@ -235,6 +256,7 @@ kwq4qfms	Siedzący tryb życia (praca biurowa, mało ruchu)
 kzqycjkl	Wczoraj
 l2isqfay	Mniej wody
 l333vsw5	np. Obiad na mieście
+l3d55uci	Trening core
 l44cg4kl	Tłuszcz (g)
 l4geaik6	Skąd pochodziły kalorie
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Wielkość porcji (g lub ml)
 m4fialv2	Alkohol
 m4tvr7pa	Cele składników
 m6yee75y	Utwórz produkt
+med42qmy	Spalona energia, kroki i treningi z Zdrowia
 mf5qvz4y	Twój cel
 mfnvehry	Uzupełnij te, które zmierzyłeś. Talia i szyja (oraz biodra) także szacują tkankę tłuszczową.
 mhuniswu	Zaczynamy
@@ -283,7 +306,9 @@ nv2hwm2e	Spalone
 nv44vdks	Zakończyć ten post?
 o2ia6g75	Wstecz
 o3bl57bm	Brak dostępu do Nutrition
+od4bb2d7	Telefon i zegarek pokazują, że spalasz około {tdee} {unit} dziennie; cel to koryguje.
 oeetfflu	Produkty, które sam przygotowałeś, z etykiety lub ręcznie. Aplikacja AI może je dodać także ze zdjęcia etykiety.
+oelqv3u4	Kroki z każdego dnia
 oh6xvdku	Makro i więcej (opcjonalnie)
 ok2lur4w	Wszystko jest w twoim folderze Nutrition na twoim serwerze, w jednym pliku SQLite, obok twoich zdjęć.
 omszujqv	Do celu
@@ -298,17 +323,21 @@ owu7obkt	Zakończ post
 ozdwp573	Wartości odżywcze na porcję
 p3iklyz6	Błonnik
 p46apavp	Dodaj do ulubionych
+p52x7hbn	Usuń to, co wysłało Zdrowie
 p6jaxnrz	7 dni
 p6n63bza	Utrzymaj wagę
 p77dxbk7	Wszystkie limity dotrzymane
 phn3xrmy	Wyłączone na tym serwerze
+phottw7l	Ile spalano każdego dnia
 pipsva5m	Ulubione
+pm5l6jh5	Trening
 po4l3xbe	Tłuszcze wielonienasycone
 pst55kig	Woda
 pt564ovp	Dodaj ponownie
 ptfnpyxw	Szacowana tkanka tłuszczowa: {pct} % (metoda U.S. Navy).
 ptjlx6z2	Posty
 punci7ff	Witamina A
+pzdl4255	Usunąć to, co wysłało Zdrowie?
 q5tv3ob2	Składniki
 qdbxkrhm	To, co zapisze aplikacja AI, jest oznaczone jako jej szacunek: stuknij to w dzienniku, by poprawić. Twój dziennik zostaje na twoim serwerze; aplikacja widzi to, co odczytuje, przez dozwolone przez ciebie narzędzia.
 qdv32xco	Co naprawdę spalasz, wyczytane z dziennika i wagi
@@ -317,9 +346,12 @@ qjdmrm3f	Skąd pochodzi
 qrxldlgd	3 M
 qryn6zrg	Talia
 qvzupp3j	Alkohole cukrowe
+qwxus7d5	Kroki: {n}
 qzw43ghm	Makro
 r3hhsejt	Moje produkty
 r4rwjyi3	Dzień
+rbkscjxm	Na iPhonie otwórz OwnWing, potem Ustawienia › Zdrowie i włącz Nutrition. To, co telefon i zegarek pokazują jako spalone kalorie, kroki, treningi i wagę, trafi tutaj samo.
+rkl6qsej	Orbitrek
 rq5u7bnc	Kalorie zjedzone każdego dnia
 rrho6wvs	Ten tydzień
 rvrlqd6u	Posiłek {n}
@@ -333,6 +365,7 @@ skrr6hpd	Białko
 smth6ib5	Skopiowano na dziś
 snuh5cip	Zdjęcie kodu kreskowego
 stgkdmvs	Post
+swtqacws	Piesze wędrówki
 szp2ln6z	Kody kreskowe i produkty pakowane, pytane przy skanowaniu lub wyszukiwaniu
 szx5qqo7	Twoje ciało spala około {tdee} {unit} dziennie (spoczynkowo {bmr} × aktywność); cel to koryguje.
 t222hgez	Cale
@@ -356,7 +389,9 @@ tyqxofwe	Trend
 u6nwawiv	Zapisane przez aplikację AI: to jej szacunek. Popraw liczby, jeśli wiesz lepiej.
 u7rgengl	Witamina C
 uapzkaji	Nutrition · z OwnWing
+ucsxdgy5	Tenis
 uifbgk32	Każdego dnia tyle samo
+umh2ttrl	Energia aktywna
 upakxmrn	Błonnik: {g} g na 1000 kcal
 uqa7g4qq	Kod kreskowy
 uylvsaqc	Przód
@@ -364,9 +399,11 @@ v3djguvv	Przepis
 v6lim37g	To, co dodasz, pojawi się tutaj, by dodać ponownie jednym stuknięciem.
 v6tnrokl	Dzisiejsze cele
 vbvpogu2	Nic z dodanych produktów jeszcze tego nie daje.
+ve2f7akv	Twoje cele z tego korzystają: zwykle spalasz około {kcal} {unit} dziennie.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Kofeina
 vhqayj3c	Coach (uczy się od ciebie)
+vkhtpefg	Schody
 vkwlt3rn	Na razie za mało danych, by cokolwiek zmienić.
 vq2sbvgg	Dziennie: produkty, które dały najwięcej.
 vttosexy	Składniki odżywcze
@@ -384,6 +421,8 @@ wgp2k4df	Niech coach zmienia moje kalorie co tydzień
 wk6qk545	Kilodżule (kJ)
 wrwnb4nz	Osiągnięto {met} z {n} celów
 wsaxnlcb	Funty
+wsox5dpd	Joga
+wthim7mi	Przy trenerze pomiń ćwiczenia: to, co spalasz, jest już w tym, czego on się uczy. Przy Zdrowiu dodaje się tylko to, co spalasz ponad zwykły dzień.
 wubowneo	Magnez
 wubzyms5	cm
 wx7fjeaf	Brak postów.
@@ -421,6 +460,7 @@ zb5f4ail	Aparat nie jest tu dostępny: wpisz numer poniżej.
 zj4ydndo	Wył.
 zls23wvl	Przekąski
 zpig3nsn	Sód
+zpq3pv7u	Piłka nożna
 zudxh7w5	% dziennej wartości dla podanej powyżej ilości.
 zufktblb	g
 zw7ws5pi	Cel

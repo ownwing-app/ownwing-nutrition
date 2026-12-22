@@ -67,10 +67,10 @@ comes either from the app's own origin (the `Origin` header, for a browser's coo
 | Field | Is |
 |---|---|
 | `day`, `today`, `isToday` | the day asked (default today) and today in the person's zone |
-| `targets` | `{kcal, protein, carbs, fat, fiber, waterMl, micros, source, bmr, tdee, scheduled, belowFloor}`: that day's targets. `micros` is `[{id, target, limit}]` for every nutrient with a target (the Daily Value or the person's own; `limit` true: a ceiling to stay under, such as sodium). `source` is `formula`, `coach`, `manual` or `default` (the body isn't known yet); `bmr` and `tdee` kcal or null; `scheduled` the kcal this weekday's schedule moved; `belowFloor` the formula wanted less than the safe floor |
+| `targets` | `{kcal, protein, carbs, fat, fiber, waterMl, micros, source, bmr, tdee, tdeeSource, scheduled, belowFloor}`: that day's targets. `micros` is `[{id, target, limit}]` for every nutrient with a target (the Daily Value or the person's own; `limit` true: a ceiling to stay under, such as sodium). `source` is `formula`, `coach`, `manual` or `default` (the body isn't known yet); `bmr` and `tdee` kcal or null; `scheduled` the kcal this weekday's schedule moved; `belowFloor` the formula wanted less than the safe floor |
 | `totals` | every nutrient eaten that day, `{<id>: amount}`, in `src/nutrients.ts`' units, rounded |
 | `eaten` | `{kcal, protein, carbs, fat, fiber}` the same, for the rings |
-| `exercise` | `{items: [{id, name, minutes, kcal, steps}], kcal, addedBack}`; `addedBack` is the share of `kcal` that goes back on the budget (`settings.exerciseAddBack`: none, half, all) |
+| `exercise` | `{items: [{id, name, minutes, kcal, steps}], health, kcal, addedBack}`; `items` typed by hand; `health` what the phone sent (`{day, activeKcal, restingKcal, steps, workouts: [{id, type, name, start, minutes, kcal}], source, updatedAt}`) or null; `kcal` burned moving, both told apart (`src/health.ts`); `addedBack` is the share that goes back on the budget (`settings.exerciseAddBack`: none, half, all; with `health`, a share of what is over their usual day) |
 | `remaining` | `targets.kcal + exercise.addedBack - eaten.kcal` |
 | `meals` | one per meal of the settings, in order: `{id, name, entries, kcal, protein, carbs, fat}`; `name` null for the built-in four (`breakfast`, `lunch`, `dinner`, `snacks`: the screens translate the id), the person's own text otherwise. An entry of a meal that no longer exists shows in the last one |
 | `water` | `{ml, goal}` |
@@ -134,6 +134,9 @@ are `usda:<id>`, `off:<barcode>`, `my:<id>`, `recipe:<id>`; `source` is `usda`, 
 | `POST /api/water {day, ml}` | `{ok, ml}` the day's total; `ml` -5000 to 5000 is added (negative takes away) |
 | `POST /api/exercise {day?, name, minutes?, kcal, steps?}` | 201 `{id}`; `kcal` 0-19999 |
 | `DELETE /api/exercise/<id>` | `{ok}`; 404 |
+| `POST /api/health {source, timeZone, days}` | the phone's health data (manifest `health`; the body is OwnWing's `packages/contracts/health/README.md`): `{days}`, how many were kept; each day replaces the one sent before; a weight never replaces a typed one |
+| `DELETE /api/health` | `{ok}`: everything the phone sent goes, what was typed stays |
+| `GET /api/activity?span=week\|month` | `{from, to, updatedAt, days: [{day, active, resting, steps}], averages: {total, active, steps, workouts}, usual: {total, active, days}\|null, workouts: [{id, type, name, start, minutes, kcal, day}]}`; today isn't in the averages; `updatedAt` null: the phone never sent anything |
 | `GET /api/weights` | `{weights: [{day, kg, bodyFat, note}]}` |
 | `POST /api/weights {day, kg, bodyFat?, note?}` | 201 `{ok}`; `kg` 20-400, `bodyFat` percent 2-70; one weigh-in per day, a second replaces it |
 | `DELETE /api/weights/<day>` | `{ok}` |

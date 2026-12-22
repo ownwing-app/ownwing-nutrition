@@ -31,7 +31,8 @@ Logging workflow:
 3. A photo of a nutrition label: create_food with the per-serving values exactly as printed (serving_grams, nutrients) and its barcode if visible; then log_food it with food_id from the result. The food is then reusable. Never invent values the label does not print.
 4. The meal photo can be kept with attach_meal_photo (entry_ids from log_food).
 5. ALWAYS confirm with get_day after logging (or use the totals log_food returns) and tell the person what was logged and what is left today.
-Corrections: update_entry (change amount or nutrients; the numbers are recomputed), delete_entries, move_entries, copy_meal. Meals are breakfast, lunch, dinner, snacks (get_settings lists the person's own); omit meal to pick by the time of day. Also: log_weight, log_measurement, log_water, log_exercise, start_fast / end_fast, set_day (mark a day complete when everything eaten is logged: the coach ignores incomplete days), weekly_checkin / apply_checkin, get_history and nutrient_report for trends.`;
+Corrections: update_entry (change amount or nutrients; the numbers are recomputed), delete_entries, move_entries, copy_meal. Meals are breakfast, lunch, dinner, snacks (get_settings lists the person's own); omit meal to pick by the time of day. Also: log_weight, log_measurement, log_water, log_exercise, start_fast / end_fast, set_day (mark a day complete when everything eaten is logged: the coach ignores incomplete days), weekly_checkin / apply_checkin, get_history and nutrient_report for trends.
+Burned: when their phone sends its health data, get_day exercise.health and get_history have what they really burned (active_kcal includes the workouts; do not log those again with log_exercise). A meal plan: create_recipe for what they cook, then save_meal with items for each box or plate, to log in one tap.`;
 
 // ───────────── shapes
 
@@ -95,7 +96,7 @@ const DAY_OUT = z.object({
   remaining: MACRO5,
   meals: z.array(z.object({ id: z.string(), name: z.string().nullable(), kcal: z.number(), protein: z.number(), carbs: z.number(), fat: z.number(), entries: z.array(ENTRY) })),
   water: z.object({ ml: z.number(), goal_ml: z.number() }),
-  exercise: z.object({ items: z.array(z.object({ id: z.string(), name: z.string(), minutes: z.number().nullable(), kcal: z.number(), steps: z.number().nullable() })), kcal: z.number(), added_back_kcal: z.number() }),
+  exercise: z.object({ items: z.array(z.object({ id: z.string(), name: z.string(), minutes: z.number().nullable(), kcal: z.number(), steps: z.number().nullable() })), health: z.object({ active_kcal: z.number().nullable(), resting_kcal: z.number().nullable(), steps: z.number().nullable(), workouts: z.array(z.object({ type: z.string(), start: z.string(), minutes: z.number(), kcal: z.number().nullable() })) }).nullable().describe("What their phone and watch measured that day (null: nothing sent). active_kcal includes the workouts"), kcal: z.number(), added_back_kcal: z.number() }),
   complete: z.boolean().nullable(),
   note: z.string().nullable(),
   weight_kg: z.number().nullable(),
@@ -227,6 +228,10 @@ const showEntry = (e: Entry) => ({
 
 const macro5 = (n: Nutrients) => ({ kcal: Math.round(n.kcal ?? 0), protein: r1(n.protein ?? 0), carbs: r1(n.carbs ?? 0), fat: r1(n.fat ?? 0), fiber: r1(n.fiber ?? 0) });
 
+const whole = (v: number | null) => (v === null ? null : Math.round(v));
+const showHealth = (h: DaySummary["exercise"]["health"]) =>
+  h && { active_kcal: whole(h.activeKcal), resting_kcal: whole(h.restingKcal), steps: h.steps, workouts: h.workouts.map((w) => ({ type: w.type, start: w.start, minutes: Math.round(w.minutes), kcal: whole(w.kcal) })) };
+
 function showDay(s: DaySummary) {
   const t = s.targets;
   const target = { kcal: Math.round(t.kcal), protein: Math.round(t.protein), carbs: Math.round(t.carbs), fat: Math.round(t.fat), fiber: Math.round(t.fiber) };
@@ -239,7 +244,7 @@ function showDay(s: DaySummary) {
     remaining: { kcal: s.remaining, protein: r1(target.protein - s.eaten.protein), carbs: r1(target.carbs - s.eaten.carbs), fat: r1(target.fat - s.eaten.fat), fiber: r1(target.fiber - s.eaten.fiber) },
     meals: s.meals.map((m) => ({ id: m.id, name: m.name, kcal: m.kcal, protein: m.protein, carbs: m.carbs, fat: m.fat, entries: m.entries.map(showEntry) })),
     water: { ml: s.water.ml, goal_ml: Math.round(s.water.goal) },
-    exercise: { items: s.exercise.items, kcal: s.exercise.kcal, added_back_kcal: s.exercise.addedBack },
+    exercise: { items: s.exercise.items, health: showHealth(s.exercise.health), kcal: s.exercise.kcal, added_back_kcal: s.exercise.addedBack },
     complete: s.complete,
     note: s.note,
     weight_kg: s.weight?.kg ?? null,
@@ -444,13 +449,13 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       name: "get_history",
       title: "History over a range",
       description:
-        "Per day over a range (at most 400 days): kcal and protein/carbs/fat (g) eaten (null when nothing was logged), the kcal target, weight and its smoothed trend (kg), the coach's estimated expenditure (kcal/day), water (ml) and exercise (kcal); plus averages over the logged days, the weight change, the expenditure estimate with its confidence (0 to 1) and the trend's weekly change (kg).",
+        "Per day over a range (at most 400 days): kcal and protein/carbs/fat (g) eaten (null when nothing was logged), the kcal target, weight and its smoothed trend (kg), the coach's estimated expenditure (kcal/day), water (ml), exercise (kcal burned moving), and from their phone resting energy (kcal) and steps; plus averages over the logged days, the weight change, the expenditure estimate with its confidence (0 to 1) and the trend's weekly change (kg).",
       access: "read",
       inputSchema: { from: DAY, to: DAY },
       outputSchema: out({
         from: DAY,
         to: DAY,
-        days: z.array(z.object({ day: DAY, kcal: z.number().nullable(), protein: z.number().nullable(), carbs: z.number().nullable(), fat: z.number().nullable(), target_kcal: z.number(), weight_kg: z.number().nullable(), trend_kg: z.number().nullable(), expenditure_kcal: z.number().nullable(), water_ml: z.number(), exercise_kcal: z.number() })),
+        days: z.array(z.object({ day: DAY, kcal: z.number().nullable(), protein: z.number().nullable(), carbs: z.number().nullable(), fat: z.number().nullable(), target_kcal: z.number(), weight_kg: z.number().nullable(), trend_kg: z.number().nullable(), expenditure_kcal: z.number().nullable(), water_ml: z.number(), exercise_kcal: z.number(), resting_kcal: z.number().nullable(), steps: z.number().nullable() })),
         averages: z.object({ kcal: z.number().nullable(), protein: z.number().nullable(), carbs: z.number().nullable(), fat: z.number().nullable(), target_kcal: z.number(), logged_days: z.number() }),
         weight: z.object({ start_kg: z.number().nullable(), end_kg: z.number().nullable(), change_kg: z.number().nullable(), trend_start_kg: z.number().nullable(), trend_end_kg: z.number().nullable() }),
         expenditure_kcal: z.number().nullable(),
@@ -464,7 +469,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
         return {
           from: h.from,
           to: h.to,
-          days: h.days.map((d) => ({ day: d.day, kcal: d.kcal, protein: d.protein, carbs: d.carbs, fat: d.fat, target_kcal: d.target, weight_kg: n2(d.weightKg), trend_kg: n2(d.trendKg), expenditure_kcal: d.expenditure === null ? null : Math.round(d.expenditure), water_ml: d.waterMl, exercise_kcal: d.exerciseKcal })),
+          days: h.days.map((d) => ({ day: d.day, kcal: d.kcal, protein: d.protein, carbs: d.carbs, fat: d.fat, target_kcal: d.target, weight_kg: n2(d.weightKg), trend_kg: n2(d.trendKg), expenditure_kcal: d.expenditure === null ? null : Math.round(d.expenditure), water_ml: d.waterMl, exercise_kcal: d.exerciseKcal, resting_kcal: d.restingKcal, steps: d.steps })),
           averages: { kcal: h.averages.kcal, protein: h.averages.protein, carbs: h.averages.carbs, fat: h.averages.fat, target_kcal: h.averages.target, logged_days: h.averages.loggedDays },
           weight: { start_kg: n2(h.weight.start), end_kg: n2(h.weight.end), change_kg: n2(h.weight.change), trend_start_kg: n2(h.weight.trendStart), trend_end_kg: n2(h.weight.trendEnd) },
           expenditure_kcal: h.expenditure === null ? null : Math.round(h.expenditure),
@@ -507,7 +512,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
         mode: z.string(),
         macros: z.object({ preset: z.string(), protein_per_kg: z.number().nullable(), protein_pct: z.number(), fat_pct: z.number(), carbs_pct: z.number().nullable() }),
         manual: z.object({ kcal: z.number(), protein: z.number(), carbs: z.number(), fat: z.number() }),
-        targets_today: z.object({ day: DAY, kcal: z.number(), protein: z.number(), carbs: z.number(), fat: z.number(), fiber: z.number(), water_ml: z.number(), source: z.string() }),
+        targets_today: z.object({ day: DAY, kcal: z.number(), protein: z.number(), carbs: z.number(), fat: z.number(), fiber: z.number(), water_ml: z.number(), source: z.string(), burned_kcal: z.number().nullable().describe("What they burn in a usual day, before the goal"), burned_source: z.string().nullable().describe("health (their phone and watch measured it) or formula (BMR × activity)") }),
         meals: z.array(z.object({ id: z.string(), name: z.string().nullable() })),
         units: z.object({ weight: z.string(), height: z.string(), water: z.string(), energy: z.string() }),
         exercise_add_back: z.string(),
@@ -527,7 +532,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
           mode: p.mode,
           macros: { preset: p.macros.preset, protein_per_kg: p.macros.proteinPerKg, protein_pct: p.macros.proteinPct, fat_pct: p.macros.fatPct, carbs_pct: p.macros.carbsPct },
           manual: p.manual,
-          targets_today: { day: d, kcal: Math.round(t.kcal), protein: Math.round(t.protein), carbs: Math.round(t.carbs), fat: Math.round(t.fat), fiber: Math.round(t.fiber), water_ml: Math.round(t.waterMl), source: t.source },
+          targets_today: { day: d, kcal: Math.round(t.kcal), protein: Math.round(t.protein), carbs: Math.round(t.carbs), fat: Math.round(t.fat), fiber: Math.round(t.fiber), water_ml: Math.round(t.waterMl), source: t.source, burned_kcal: t.tdee, burned_source: t.tdeeSource },
           meals: s.meals,
           units: s.units,
           exercise_add_back: s.exerciseAddBack,
@@ -759,13 +764,13 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
     tool({
       name: "save_meal",
       title: "Save a meal to log again",
-      description: "Save a meal as a named combination to log again with log_saved_meal: either from a day's meal ({day, meal}) or from specific entry_ids.",
+      description: "Save a meal as a named combination to log again with log_saved_meal: from a list of items (like log_food's; nothing goes in the diary: the way to set up a meal plan), from a day's meal ({day, meal}), or from specific entry_ids.",
       access: "write",
-      inputSchema: { name: z.string().trim().min(1).max(80), day: dayArg("With meal: the day it is taken from. Default today"), meal: z.string().max(24).optional(), entry_ids: z.array(z.string().max(40)).min(1).max(40).optional() },
+      inputSchema: { name: z.string().trim().min(1).max(80), day: dayArg("With meal: the day it is taken from. Default today"), meal: z.string().max(24).optional(), entry_ids: z.array(z.string().max(40)).min(1).max(40).optional(), items: z.array(z.object(snakeShape(ItemInput.shape))).min(1).max(40).optional().describe("Each: {food_id, amount + unit | grams} or {name, nutrients for its amount}") },
       outputSchema: out({ saved_meal: z.object({ id: z.string(), name: z.string(), kcal: z.number() }) }),
-      run: ({ name, day, meal, entry_ids }: { name: string; day?: string; meal?: string; entry_ids?: string[] }, usr) => {
-        if (!entry_ids && !meal) throw new ToolError("invalid_arguments", "Give entry_ids, or day and meal.");
-        const m = nutrition.saveMeal(usr, name, entry_ids ? { entryIds: entry_ids } : { day: dayOf(usr, day), meal: meal! });
+      run: ({ name, day, meal, entry_ids, items }: { name: string; day?: string; meal?: string; entry_ids?: string[]; items?: Record<string, unknown>[] }, usr) => {
+        if (!entry_ids && !meal && !items) throw new ToolError("invalid_arguments", "Give items, entry_ids, or day and meal.");
+        const m = items ? nutrition.createMeal(usr, name, items.map((i) => check(ItemInput, camelKeys(i)))) : nutrition.saveMeal(usr, name, entry_ids ? { entryIds: entry_ids } : { day: dayOf(usr, day), meal: meal! });
         return { saved_meal: { id: m.id, name: m.name, kcal: m.kcal } };
       },
     });
@@ -863,7 +868,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       description: "Record exercise on a day (default today): a name, the kcal burned, optional minutes and steps. Depending on the person's setting some of it goes back on the day's calories (see get_day exercise.added_back_kcal).",
       access: "write",
       inputSchema: { day: dayArg(), name: z.string().trim().min(1).max(80), minutes: z.number().min(0).max(1440).optional(), kcal: z.number().min(0).max(19999), steps: z.number().int().min(0).max(200000).optional() },
-      outputSchema: out({ id: z.string(), day: DAY, day_exercise_kcal: z.number() }),
+      outputSchema: out({ id: z.string(), day: DAY, day_exercise_kcal: z.number(), resting_kcal: z.number().nullable(), steps: z.number().nullable() }),
       targets: (_a, r) => [dayUri(r.day)],
       run: ({ day, name, minutes, kcal, steps }: { day?: string; name: string; minutes?: number; kcal: number; steps?: number }, usr) => {
         const d = dayOf(usr, day);

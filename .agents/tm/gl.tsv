@@ -30,6 +30,7 @@
 3ti5kir7	Nome
 3vwjc5uy	Ácido pantoténico (B5)
 3xg5uwwc	Graxa
+42z7chon	Remo
 46n7pqkv	¿Comezaches antes, na túa última comida? Indica cando. Recibirás unha notificación cando se alcance o obxectivo.
 47ch2mxi	Gardar como comida
 47rsq43k	14 g por 1.000 kcal é o consello habitual.
@@ -44,6 +45,7 @@
 4s5z6hwo	Inicio
 4sq6rhxb	Día anterior
 4ttcbedw	Calcular os meus obxectivos
+4uptwx6l	Adestramento por intervalos
 4wz34uqw	Open Food Facts
 4y3xmpmx	Engadir exercicio
 53pwpzhs	Día completo
@@ -57,6 +59,7 @@
 5qyakxny	O adestrador parte da fórmula e despois segue o que dicen o diario e a báscula, semana a semana.
 5s6ittjx	Comezou
 5sqdoiqx	ao día agora
+5tdkqrdr	Queimado nun día
 5uak6n5h	Como te sentiches, o que foi diferente hoxe…
 5uefga3s	A foto da comida
 5yaabcri	“Que debería comer esta noite para chegar á miña proteína?”
@@ -65,19 +68,23 @@
 626izzva	Copiar a hoxe
 62qxp5m3	Completado rápido
 635ii45l	Copiar do día anterior
+63pefaoi	Adestramentos
 63sphuy7	Azucres engadidos
 64nod3zp	Escanear outro
 65qtz32m	As calorías pasan a cada día. A semana suma {sum} {unit}: en 0, o total da semana queda igual.
+6dmog4ya	Cando entren catro días completos de enerxía activa e en repouso desde un reloxo, os teus obxectivos úsanos. Ata entón usan a fórmula.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Báscula
 6igtotc2	Lixeiramente activo (exercicio 1–3 días á semana)
 6iphqfri	Engadir comida
 6j7rhubb	Postura
 6l6nh564	Enerxía
+6peagxrw	Artes marciais
 6qb66raw	p. ex., Correr, Ciclismo, Ximnasio
 6qbkoyn5	Vitamina B12
 6t4pidnz	Rexistra de novo as mesmas comidas cun toque, desde Engadir alimento › Comidas.
 6td2iilq	Non hai código de barras nesa foto
+6tgk4kpb	En marcha
 6tq7v742	Crear desde a etiqueta
 6v5pw7jh	Meu
 6vpfh6pv	Porción
@@ -95,6 +102,7 @@
 7pflgggr	Obxectivo {target} {unit}
 7qtukfsf	Alcanzaches o teu obxectivo de {hours} h. Rómpeo cando estés preparado.
 7srl3krk	Amidón
+7thkwjmd	Adestramento de forza
 7utnwrni	lb
 a2hhdtol	O teu peso move-se máis rápido que o teu obxectivo.
 a3jzlpkg	Pésate pola mañá, despois do baño e antes de comer: a tendencia suaviza o resto.
@@ -115,6 +123,7 @@ azfrabmy	Datos de alimentos
 b6jotwsy	O inicio de sesión non está configurado
 b6zxsus5	Fósforo
 bcq2zmbu	O teu reloxo ou a máquina di o que se queimou. Se volve ao teu obxectivo está nos Axustes.
+bdibxewy	Enerxía en repouso
 behnimlp	Marca
 biqcmhay	Buscalo
 bp2ttx7w	Potasio
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition non puido chegar para rematar de iniciarte sesión. Inténtao
 bzg6sqgp	Media de {avg} {unit} ao día, obxectivo {target}, en {n} días rexistrados
 bzlqzjx2	Orixe
 c46a5qfj	Peso obxectivo ({unit}, opcional)
+c4dxqzwd	De media, hoxe non incluído
 cjfljf44	Buscando
 cmabc5lb	Activado
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Macros medios
 czqt6cyz	{n, plural, one {# alimento} other {# alimentos}}
 d3ccwarb	Omega-6
 d3hucqtx	Obxectivo novo
+d52lrvpu	A súa enerxía, pasos, adestramentos e pesos veñen de Nutrition. O que escribiches queda, e Saúde de Apple non se cambia.
 da7qb5ed	Conservar
 dbzagkok	Quitar de favoritas
 dcytfepr	Tiamina (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Quilogramos
 dojiknzg	Engadir unha foto de progreso
 dqjegqff	Vitaminas e minerais (opcional)
 dtkgrezv	6 M
+dwv5key7	Camiñar
 dxfpyui3	Toca unha comida para rexistrala toda.
+dxr564g5	Pasos
 edfxnoqz	Unha fórmula
 eftrhuei	Cea
 eh7uewyu	Proteína {p} g · Hidratos {c} g · Graxa {f} g
 eipeundd	Vitamina D
 eljsd7dp	Obxectivo de xaxún: {h} h
 elln7c5i	Rexistrar cunha app de IA
+eokby67i	Pilates
 ep7rhpz3	Co adestrador, deixa o exercicio fóra: o que queimas xa está no que aprende.
+epjnonkd	Baile
 erqmmif6	Non engadido
 ew5ee3gl	Rexistrouse todo o que comiches
 exnrplb5	Fotos de progreso
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition ten ferramentas para aplicacións de IA, a través da pasarel
 g6gyhaec	Peito
 geshr2m7	Colina
 ghkx4pzo	Graxa corporal (%, opcional)
+gimodyny	Conectar Saúde de Apple
 gingjfri	“Dous ovos, unha torrada con manteiga e un café con leite para o almorzo”
+guyndadl	Baloncesto
 gxb624jr	Úsase para a túa enerxía en repouso (Mifflin-St Jeor). O sexo pedido é o do corpo, para a fórmula. Queda no teu servidor.
 h4kil7g3	Os obxectivos son os Valores Diarios salvo que fixes os teus (Plan › Obxectivos de nutrientes). A graxa saturada, o sodio, os azucres engadidos e o colesterol son límites: mantente por debaixo.
 h6qambb4	Vitamina B6
@@ -187,6 +204,7 @@ hqztuxrx	Hidratos de carbono
 hr2xqa2w	Medidas
 hriws4iq	Centímetros
 i2g4c64o	Engadir medidas
+idady4ha	Escalada
 iehw7nuc	Macronutrientes
 ihlhzgk7	1 M
 ije7gbky	Vitaminas
@@ -220,13 +238,16 @@ k2ryutcm	Calendario de calorías
 k35vwaka	Eliminar todo en {meal}?
 k42yasre	Auga ao día ({unit})
 k5sy4fu7	Obxectivo {target} {unit} · {n} días rexistrados
+k76xudht	Seleccionado
 kbthtj5m	Comidas gardadas
 kfsleris	Data de nacemento
 kh56dxek	Inicia sesión de novo
 khjnkgdw	Números de hoxe
 kizrh5wh	Garda unha comida do diario (o seu menú …) para rexistrala de novo cun toque.
+knb2yebd	Ciclismo
 kodouxny	Equilibrado
 kor7zlut	Altura ({unit})
+kqrqqaw7	Natación
 kuu74d6m	“Add this product” cunha foto da súa etiqueta nutricional
 kwiizu2o	Iodo
 kwkv3fse	Tempo en xexún
@@ -235,6 +256,7 @@ kwq4qfms	Sedentario (traballo de escritorio, pouco exercicio)
 kzqycjkl	Onte
 l2isqfay	Menos auga
 l333vsw5	p. ex. Xantar fóra
+l3d55uci	Adestramento de core
 l44cg4kl	Graxa (g)
 l4geaik6	De onde viñeron as túas calorías
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Tamaño da porción (g ou ml)
 m4fialv2	Alcol
 m4tvr7pa	Obxectivos de nutrientes
 m6yee75y	Crear un alimento
+med42qmy	Enerxía queimada, pasos e adestramentos, desde Saúde de Apple
 mf5qvz4y	O teu obxectivo
 mfnvehry	Enche as que medises. A cintura e o pescozo (e as cadeiras) tamén estiman a túa graxa corporal.
 mhuniswu	Comezar
@@ -283,7 +306,9 @@ nv2hwm2e	Queimado
 nv44vdks	¿Rematar este xexún?
 o2ia6g75	Atrás
 o3bl57bm	Sen acceso a Nutrition
+od4bb2d7	O teu teléfono e reloxo din que queimas uns {tdee} {unit} ao día; o obxectivo axústao.
 oeetfflu	Alimentos que fixeches, dunha etiqueta ou a man. Unha app de IA tamén pode engadilos, a partir dunha foto da etiqueta.
+oelqv3u4	Os pasos de cada día
 oh6xvdku	Macros e máis (opcional)
 ok2lur4w	Todo está no teu cartafol de Nutrition do teu servidor, nun único ficheiro SQLite, coas fotos ao lado.
 omszujqv	Ata o obxectivo
@@ -298,17 +323,21 @@ owu7obkt	Rematar o xexún
 ozdwp573	Información nutricional, por ración
 p3iklyz6	Fibra
 p46apavp	Engadir aos favoritos
+p52x7hbn	Eliminar o que enviou Saúde
 p6jaxnrz	7 días
 p6n63bza	Manter o meu peso
 p77dxbk7	Cumpríronse todos os límites
 phn3xrmy	Desactivado neste servidor
+phottw7l	Canto queimou cada día
 pipsva5m	Favoritas
+pm5l6jh5	Adestramento
 po4l3xbe	Graxa poliinsaturada
 pst55kig	Auga
 pt564ovp	Engadir de novo
 ptfnpyxw	Graxa corporal estimada: {pct} % (método da Mariña dos EUA).
 ptjlx6z2	Xexúns
 punci7ff	Vitamina A
+pzdl4255	Eliminar o que enviou Saúde?
 q5tv3ob2	Ingredientes
 qdbxkrhm	O que rexistra unha aplicación de IA márcase como a súa estimación: tócao no diario para corrixilo. O teu diario queda no teu servidor; a aplicación ve o que le a través das ferramentas que permitas.
 qdv32xco	O que queimas de verdade, aprendido do diario e da báscula
@@ -317,9 +346,12 @@ qjdmrm3f	De onde veu
 qrxldlgd	3 M
 qryn6zrg	Cintura
 qvzupp3j	Alcois de azucre
+qwxus7d5	{n} pasos
 qzw43ghm	Macros
 r3hhsejt	Os meus alimentos
 r4rwjyi3	Día
+rbkscjxm	No teu iPhone, abre OwnWing e despois Axustes › Saúde, e activa Nutrition. O que din o teu teléfono e o reloxo que queimaches, os teus pasos, adestramentos e peso chegan aquí por si soos.
+rkl6qsej	Elíptica
 rq5u7bnc	Calorías comidas cada día
 rrho6wvs	Esta semana
 rvrlqd6u	Comida {n}
@@ -333,6 +365,7 @@ skrr6hpd	Proteína
 smth6ib5	Copiado a hoxe
 snuh5cip	Foto do código de barras
 stgkdmvs	Xexún
+swtqacws	Sendeirismo
 szp2ln6z	Códigos de barras e alimentos envasados, pedidos cando os escaneas ou buscas
 szx5qqo7	O teu corpo queima uns {tdee} {unit} ao día (repouso {bmr} × a túa actividade); o obxectivo axústao.
 t222hgez	Polgadas
@@ -356,7 +389,9 @@ tyqxofwe	Tendencia
 u6nwawiv	Rexistrado por unha aplicación de IA: a súa estimación. Corrixe os números se o sabes mellor.
 u7rgengl	Vitamina C
 uapzkaji	Nutrición · con OwnWing
+ucsxdgy5	Tenis
 uifbgk32	Igual todos os días
+umh2ttrl	Enerxía activa
 upakxmrn	Fibra: {g} g por 1.000 kcal
 uqa7g4qq	Código de barras
 uylvsaqc	Fronte
@@ -364,9 +399,11 @@ v3djguvv	Receita
 v6lim37g	O que rexistras aparece aquí, para engadilo de novo cun toque.
 v6tnrokl	Obxectivos de hoxe
 vbvpogu2	Nada rexistrado deu aínda ningún.
+ve2f7akv	Os teus obxectivos úsano: adoitas queimar uns {kcal} {unit} ao día.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Cafeína
 vhqayj3c	O adestrador (aprende de ti)
+vkhtpefg	Escaleiras
 vkwlt3rn	Aínda non hai datos suficientes para cambiar nada.
 vq2sbvgg	Por día, as comidas que deron máis.
 vttosexy	Nutrientes
@@ -384,6 +421,8 @@ wgp2k4df	Deixa que o adestrador axuste as miñas calorías cada semana
 wk6qk545	Quilojoules (kJ)
 wrwnb4nz	{met} de {n} obxectivos acadados
 wsaxnlcb	Libras
+wsox5dpd	Ioga
+wthim7mi	Co adestrador, deixa fóra o exercicio: o que queimas xa está no que aprende. Con Saúde de Apple, só se engade o que queimas por riba do teu día habitual.
 wubowneo	Magnesio
 wubzyms5	cm
 wx7fjeaf	Aínda non hai xexúns.
@@ -421,6 +460,7 @@ zb5f4ail	A cámara non está dispoñible aquí: escribe o número de abaixo.
 zj4ydndo	Desactivado
 zls23wvl	Lanches
 zpig3nsn	Sodio
+zpq3pv7u	Fútbol
 zudxh7w5	% do Valor Diario, para a cantidade indicada.
 zufktblb	g
 zw7ws5pi	Obxectivo

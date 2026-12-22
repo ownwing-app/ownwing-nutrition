@@ -30,6 +30,7 @@
 3ti5kir7	Vardas
 3vwjc5uy	Pantoteno rūgštis (B5)
 3xg5uwwc	Riebalai
+42z7chon	Irklavimas
 46n7pqkv	Pradėjote anksčiau, paskutinio valgio metu? Nustatykite kada. Gausite pranešimą, kai pasieksite tikslą.
 47ch2mxi	Išsaugoti kaip valgį
 47rsq43k	Įprasta rekomendacija: 14 g kiekvienoms 1 000 kcal.
@@ -44,6 +45,7 @@
 4s5z6hwo	Pradžia
 4sq6rhxb	Ankstesnė diena
 4ttcbedw	Apskaičiuoti mano tikslus
+4uptwx6l	Intervalinė treniruotė
 4wz34uqw	Open Food Facts
 4y3xmpmx	Pridėti pratimą
 53pwpzhs	Diena užbaigta
@@ -57,6 +59,7 @@
 5qyakxny	Treneris pradeda nuo formulės, o paskui seka tai, ką rodo dienoraštis ir svarstyklės, savaitė po savaitės.
 5s6ittjx	Pradėta
 5sqdoiqx	dabar per dieną
+5tdkqrdr	Per dieną sudeginta
 5uak6n5h	Kaip jautėtės, kas šiandien buvo kitaip…
 5uefga3s	Valgio nuotrauka
 5yaabcri	„Ką man valgyti šįvakar, kad pasiekčiau baltymų normą?“
@@ -65,19 +68,23 @@
 626izzva	Kopijuoti į šiandieną
 62qxp5m3	Pasninkas užbaigtas
 635ii45l	Kopijuoti iš ankstesnės dienos
+63pefaoi	Treniruotės
 63sphuy7	Pridėtas cukrus
 64nod3zp	Skenuoti kitą
 65qtz32m	Kalorijos perkeliamos į kiekvieną dieną. Savaitė susidaro {sum} {unit}: jei 0, savaitės suma lieka ta pati.
+6dmog4ya	Kai bus pilnos keturios dienos aktyvios ir poilsio energijos iš laikrodžio, jūsų tikslai naudos jas. Iki tol naudojama formulė.
 6dthvlgm	{hours} val. iš {goal} val.
 6ebjq2zz	Svarstyklės
 6igtotc2	Lengvai aktyvus (sportas 1–3 dienas per savaitę)
 6iphqfri	Pridėti maistą
 6j7rhubb	Poza
 6l6nh564	Energija
+6peagxrw	Kovos menai
 6qb66raw	pvz., bėgimas, dviratis, sporto salė
 6qbkoyn5	Vitaminas B12
 6t4pidnz	Vėl įrašykite tuos pačius maisto produktus vienu palietimu iš Pridėti maisto › Valgiai.
 6td2iilq	Toje nuotraukoje brūkšninio kodo nėra
+6tgk4kpb	Veikia
 6tq7v742	Sukurti iš etiketės
 6v5pw7jh	Mano
 6vpfh6pv	Porcija
@@ -95,6 +102,7 @@
 7pflgggr	Tikslas {target} {unit}
 7qtukfsf	Pasiekėte savo {hours} val. tikslą. Nutraukite, kai būsite pasiruošę.
 7srl3krk	Krakmolas
+7thkwjmd	Jėgos treniruotė
 7utnwrni	lb
 a2hhdtol	Jūsų svoris keičiasi greičiau nei jūsų tikslas.
 a3jzlpkg	Sverkite ryte, po tualeto, prieš valgį: tendencija išlygina kitus svyravimus.
@@ -115,6 +123,7 @@ azfrabmy	Maisto duomenys
 b6jotwsy	Prisijungimas nenustatytas
 b6zxsus5	Fosforas
 bcq2zmbu	Jūsų laikrodis ar aparatas nurodo, kiek sudeginta. Ar tai grąžinama į tikslą, nustatoma Nustatymuose.
+bdibxewy	Poilsio energija
 behnimlp	Prekės ženklas
 biqcmhay	Ieškoti
 bp2ttx7w	Kalis
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition nepavyko pasiekti, kad užbaigtų prisijungimą. Bandykite po
 bzg6sqgp	Vidutiniškai {avg} {unit} per dieną, tikslas {target}, per {n} įrašytų dienų
 bzlqzjx2	Šaltinis
 c46a5qfj	Tikslinis svoris ({unit}, neprivaloma)
+c4dxqzwd	Vidurkis, be šiandienos
 cjfljf44	Ieškoma
 cmabc5lb	Įjungta
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Vidutiniai makroelementai
 czqt6cyz	{n, plural, one {# maistas} few {# maistai} other {# maisto}}
 d3ccwarb	Omega-6
 d3hucqtx	Naujas tikslas
+d52lrvpu	Jos energija, žingsniai, treniruotės ir svoriai pašalinami iš Nutrition. Tai, ką įvedėte patys, lieka, o Apple Health nekeičiama.
 da7qb5ed	Palikti
 dbzagkok	Pašalinti iš mėgstamiausių
 dcytfepr	Tiaminas (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogramai
 dojiknzg	Pridėti pažangos nuotrauką
 dqjegqff	Vitaminai ir mineralai (neprivaloma)
 dtkgrezv	6 mėn.
+dwv5key7	Vaikščiojimas
 dxfpyui3	Palieskite valgį, kad įrašytumėte visą jį.
+dxr564g5	Žingsniai
 edfxnoqz	Formulė
 eftrhuei	Vakarienė
 eh7uewyu	Baltymai {p} g · Angliavandeniai {c} g · Riebalai {f} g
 eipeundd	Vitaminas D
 eljsd7dp	Badavimo tikslas: {h} val.
 elln7c5i	Įrašyti su DI programa
+eokby67i	Pilatesas
 ep7rhpz3	Su treneriu fizinį aktyvumą palikite nuošalyje: tai, ką sudeginate, jau yra tame, ko jis mokosi.
+epjnonkd	Šokis
 erqmmif6	Nepridėta
 ew5ee3gl	Viskas, ką valgėte, įrašyta
 exnrplb5	Pažangos nuotraukos
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition turi įrankių DI programoms per OwnWing MCP vartus: vieną k
 g6gyhaec	Krūtinė
 geshr2m7	Cholinas
 ghkx4pzo	Kūno riebalai (%, neprivaloma)
+gimodyny	Prijungti Apple Health
 gingjfri	„Du kiaušiniai, tostas su sviestu ir kava su pienu pusryčiams“
+guyndadl	Krepšinis
 gxb624jr	Naudojama jūsų poilsio energijai (Mifflin-St Jeor). Lytis klausiama kūno, formulei. Ji lieka jūsų serveryje.
 h4kil7g3	Tikslai – paros normos, nebent nustatote patys (Planas › Maistinių medžiagų tikslai). Sotieji riebalai, natris, pridėtas cukrus ir cholesterolis yra ribos: laikykitės žemiau jų.
 h6qambb4	Vitaminas B6
@@ -187,6 +204,7 @@ hqztuxrx	Angliavandeniai
 hr2xqa2w	Matavimai
 hriws4iq	Centimetrai
 i2g4c64o	Pridėti matavimus
+idady4ha	Kopimas
 iehw7nuc	Makroelementai
 ihlhzgk7	1 mėn.
 ije7gbky	Vitaminai
@@ -220,13 +238,16 @@ k2ryutcm	Kalorijų grafikas
 k35vwaka	Ištrinti viską, esantį {meal}?
 k42yasre	Vanduo per dieną ({unit})
 k5sy4fu7	Tikslas {target} {unit} · įrašyta dienų: {n}
+k76xudht	Pasirinkta
 kbthtj5m	Išsaugoti valgiai
 kfsleris	Gimimo data
 kh56dxek	Prisijunkite iš naujo
 khjnkgdw	Šiandienos skaičiai
 kizrh5wh	Išsaugokite valgį iš dienoraščio (jo … meniu), kad jį vėl įrašytumėte vienu palietimu.
+knb2yebd	Dviračiai
 kodouxny	Subalansuota
 kor7zlut	Ūgis ({unit})
+kqrqqaw7	Plaukimas
 kuu74d6m	„Pridėk šį produktą“ su jo maistingumo etiketės nuotrauka
 kwiizu2o	Jodas
 kwkv3fse	Laiko pasninkas
@@ -235,6 +256,7 @@ kwq4qfms	Sėslus (darbas prie stalo, mažai sporto)
 kzqycjkl	Vakar
 l2isqfay	Mažiau vandens
 l333vsw5	pvz., pietūs restorane
+l3d55uci	Kamieno treniruotė
 l44cg4kl	Riebalai (g)
 l4geaik6	Iš kur atkeliavo kalorijos
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Porcijos dydis (g arba ml)
 m4fialv2	Alkoholis
 m4tvr7pa	Maistinių medžiagų tikslai
 m6yee75y	Sukurti maistą
+med42qmy	Sudeginta energija, žingsniai ir treniruotės iš Apple Health
 mf5qvz4y	Jūsų tikslas
 mfnvehry	Įrašykite tuos, kuriuos išmatavote. Juosmuo ir kaklas (ir klubai) taip pat padeda apskaičiuoti kūno riebalus.
 mhuniswu	Pradėti
@@ -283,7 +306,9 @@ nv2hwm2e	Sudeginta
 nv44vdks	Baigti šį pasninką?
 o2ia6g75	Atgal
 o3bl57bm	Nėra prieigos prie Nutrition
+od4bb2d7	Jūsų telefonas ir laikrodis rodo, kad per dieną sudeginate apie {tdee} {unit}; tikslas tai koreguoja.
 oeetfflu	Patys pagaminti produktai, pagal etiketę arba rankiniu būdu. Ir DI programa gali juos pridėti pagal etiketės nuotrauką.
+oelqv3u4	Kiekvienos dienos žingsniai
 oh6xvdku	Makroelementai ir daugiau (neprivaloma)
 ok2lur4w	Viskas yra jūsų aplanke Nutrition jūsų serveryje, viename SQLite faile, o šalia – jūsų nuotraukos.
 omszujqv	Iki tikslo
@@ -298,17 +323,21 @@ owu7obkt	Baigti pasninką
 ozdwp573	Maistingumo duomenys, vienai porcijai
 p3iklyz6	Skaidulinės medžiagos
 p46apavp	Pridėti prie mėgstamiausių
+p52x7hbn	Pašalinti tai, ką perdavė Health
 p6jaxnrz	7 dienos
 p6n63bza	Išlaikyti svorį
 p77dxbk7	Visos ribos laikytasi
 phn3xrmy	Šiame serveryje išjungta
+phottw7l	Kiek sudeginta kiekvieną dieną
 pipsva5m	Mėgstamiausi
+pm5l6jh5	Treniruotė
 po4l3xbe	Daugianesotieji riebalai
 pst55kig	Vanduo
 pt564ovp	Pridėti dar kartą
 ptfnpyxw	Apskaičiuoti kūno riebalai: {pct} % (JAV laivyno metodas).
 ptjlx6z2	Pasninkai
 punci7ff	Vitaminas A
+pzdl4255	Pašalinti tai, ką perdavė Health?
 q5tv3ob2	Ingredientai
 qdbxkrhm	Tai, ką DI programa įrašo, pažymima kaip jos įvertinimas: dienoraštyje bakstelėkite, kad pataisytumėte. Jūsų dienoraštis lieka jūsų serveryje; programa mato tai, ką perskaito per jūsų leidžiamus įrankius.
 qdv32xco	Ką iš tikrųjų sudeginate, sužinota iš dienoraščio ir svarstyklių
@@ -317,9 +346,12 @@ qjdmrm3f	Iš kur gauta
 qrxldlgd	3 mėn.
 qryn6zrg	Juosmuo
 qvzupp3j	Cukraus alkoholiai
+qwxus7d5	{n} žingsnių
 qzw43ghm	Makroelementai
 r3hhsejt	Mano maistas
 r4rwjyi3	Diena
+rbkscjxm	Savo iPhone atidarykite OwnWing, tada Settings › Health ir įjunkite Nutrition. Telefono ir laikrodžio nurodyta sudeginta energija, žingsniai, treniruotės ir svoris tada patys ateis čia.
+rkl6qsej	Elipsinis treniruoklis
 rq5u7bnc	Kalorijos, suvalgytos kiekvieną dieną
 rrho6wvs	Ši savaitė
 rvrlqd6u	{n} valgis
@@ -333,6 +365,7 @@ skrr6hpd	Baltymai
 smth6ib5	Nukopijuota į šiandieną
 snuh5cip	Brūkšninio kodo nuotrauka
 stgkdmvs	Pasninkas
+swtqacws	Žygiai
 szp2ln6z	Brūkšniniai kodai ir supakuoti maisto produktai, klausiami nuskaitant ar ieškant
 szx5qqo7	Jūsų kūnas per dieną sudegina apie {tdee} {unit} (poilsio {bmr} × jūsų aktyvumas); tikslas tai koreguoja.
 t222hgez	Coliai
@@ -356,7 +389,9 @@ tyqxofwe	Tendencija
 u6nwawiv	DI programos įrašyta: tai įvertinimas. Pataisykite skaičius, jei žinote geriau.
 u7rgengl	Vitaminas C
 uapzkaji	Nutrition · su OwnWing
+ucsxdgy5	Tenisas
 uifbgk32	Kiekvieną dieną vienodai
+umh2ttrl	Aktyvi energija
 upakxmrn	Skaidulinės medžiagos: {g} g kiekvienoms 1 000 kcal
 uqa7g4qq	Brūkšninis kodas
 uylvsaqc	Iš priekio
@@ -364,9 +399,11 @@ v3djguvv	Receptas
 v6lim37g	Čia rodoma tai, ką įrašėte; galite vėl pridėti vienu palietimu.
 v6tnrokl	Šiandienos tikslai
 vbvpogu2	Kol kas nė vienas įrašytas maistas šios medžiagos neteikė.
+ve2f7akv	Jūsų tikslai tai naudoja: paprastai per dieną sudeginate apie {kcal} {unit}.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Kofeinas
 vhqayj3c	Treneris (mokosi iš jūsų)
+vkhtpefg	Laiptai
 vkwlt3rn	Dar nepakanka duomenų ką nors keisti.
 vq2sbvgg	Per dieną – maisto produktai, davę daugiausia.
 vttosexy	Maistinės medžiagos
@@ -384,6 +421,8 @@ wgp2k4df	Leisti treneriui kas savaitę koreguoti mano kalorijas
 wk6qk545	Kilodžauliai (kJ)
 wrwnb4nz	Pasiekta tikslų: {met} iš {n}
 wsaxnlcb	Svarai
+wsox5dpd	Joga
+wthim7mi	Su treneriu treniravimosi neįtraukite: sudeginta energija jau įskaičiuota į tai, ko jis mokosi. Su Apple Health pridedama tik tai, ką sudeginote daugiau nei įprastai per dieną.
 wubowneo	Magnis
 wubzyms5	cm
 wx7fjeaf	Pasninkų dar nėra.
@@ -421,6 +460,7 @@ zb5f4ail	Kamera čia nepasiekiama: įveskite žemiau esantį numerį.
 zj4ydndo	Išjungta
 zls23wvl	Užkandžiai
 zpig3nsn	Natris
+zpq3pv7u	Futbolas
 zudxh7w5	% dienos normos, nurodytam kiekiui.
 zufktblb	g
 zw7ws5pi	Tikslas

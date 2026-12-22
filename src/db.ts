@@ -61,6 +61,11 @@ const MIGRATIONS: string[] = [
   -- the weekly check-ins of the coach (src/expenditure.ts): what it saw and what it set
   CREATE TABLE checkins (week TEXT PRIMARY KEY, at INTEGER NOT NULL, expenditure REAL, trend_kg REAL, kcal REAL NOT NULL, protein REAL, carbs REAL, fat REAL, applied INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
   `,
+  `
+  -- what the phone's health data says of each day (src/health.ts); a weight that came from it says so, so a typed one wins
+  CREATE TABLE health (day TEXT PRIMARY KEY, active REAL, resting REAL, steps INTEGER, workouts TEXT NOT NULL, source TEXT NOT NULL, updated_at INTEGER NOT NULL);
+  ALTER TABLE weights ADD COLUMN source TEXT;
+  `,
 ];
 
 export type Db = DatabaseSync;

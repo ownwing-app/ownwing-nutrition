@@ -1,6 +1,6 @@
 {
-  "day": "2026-12-20",
-  "today": "2026-12-20",
+  "day": "2026-12-22",
+  "today": "2026-12-22",
   "isToday": true,
   "targets": {
     "kcal": 2000,
@@ -164,6 +164,7 @@
     "source": "default",
     "bmr": null,
     "tdee": null,
+    "tdeeSource": null,
     "scheduled": 0,
     "belowFloor": false
   },
@@ -186,13 +187,14 @@
   "exercise": {
     "items": [
       {
-        "id": "8x343nth71zA",
+        "id": "fZKJ2sA_OXgL",
         "name": "Run",
         "minutes": 30,
         "kcal": 300,
         "steps": 4000
       }
     ],
+    "health": null,
     "kcal": 300,
     "addedBack": 0
   },
@@ -203,8 +205,8 @@
       "name": null,
       "entries": [
         {
-          "id": "_kaFSAoXjtyz",
-          "day": "2026-12-20",
+          "id": "7AGlounlbYN0",
+          "day": "2026-12-22",
           "meal": "breakfast",
           "time": null,
           "name": "Oats, raw",
@@ -233,7 +235,7 @@
           "note": "with cinnamon",
           "photo": null,
           "createdVia": "app",
-          "createdAt": 1797794840770
+          "createdAt": 1797904497984
         }
       ],
       "kcal": 153,
@@ -277,11 +279,11 @@
   "note": "Busy day",
   "weight": {
     "kg": 61.2,
-    "day": "2026-12-20"
+    "day": "2026-12-22"
   },
   "fast": {
-    "startedAt": 1797794840771,
-    "endsAt": 1797852440771,
+    "startedAt": 1797904497986,
+    "endsAt": 1797962097986,
     "targetHours": 16
   },
   "units": {
@@ -293,16 +295,6 @@
   "streak": 1,
   "entryCount": 1,
   "week": [
-    {
-      "day": "2026-12-14",
-      "kcal": null,
-      "target": 2000
-    },
-    {
-      "day": "2026-12-15",
-      "kcal": null,
-      "target": 2000
-    },
     {
       "day": "2026-12-16",
       "kcal": null,
@@ -325,6 +317,16 @@
     },
     {
       "day": "2026-12-20",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-21",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-22",
       "kcal": 153,
       "target": 2000
     }

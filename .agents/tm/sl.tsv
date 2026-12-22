@@ -30,6 +30,7 @@
 3ti5kir7	Ime
 3vwjc5uy	Pantotenska kislina (B5)
 3xg5uwwc	Maščobe
+42z7chon	Veslanje
 46n7pqkv	Ste začeli prej, ob zadnjem obroku? Nastavite, kdaj. Dobite obvestilo, ko je cilj dosežen.
 47ch2mxi	Shrani kot obrok
 47rsq43k	Običajno priporočilo je 14 g na 1.000 kcal.
@@ -44,6 +45,7 @@
 4s5z6hwo	Začetek
 4sq6rhxb	Prejšnji dan
 4ttcbedw	Izračunaj moje cilje
+4uptwx6l	Intervalni trening
 4wz34uqw	Open Food Facts
 4y3xmpmx	Dodaj vadbo
 53pwpzhs	Dan dokončan
@@ -57,6 +59,7 @@
 5qyakxny	Trener začne pri formuli, nato pa vsak teden sledi temu, kaj povedo vaš dnevnik in tehtnica.
 5s6ittjx	Začeto
 5sqdoiqx	trenutno na dan
+5tdkqrdr	Porabljeno na dan
 5uak6n5h	Kako ste se počutili, kaj je bilo danes drugače…
 5uefga3s	Fotografija obroka
 5yaabcri	„Kaj naj jem zvečer, da dosežem beljakovine?“
@@ -65,19 +68,23 @@
 626izzva	Kopiraj na danes
 62qxp5m3	Post dokončan
 635ii45l	Kopiraj od prejšnjega dne
+63pefaoi	Vadbe
 63sphuy7	Dodani sladkorji
 64nod3zp	Skeniraj drugega
 65qtz32m	Kalorije premaknjene na posamezne dneve. Teden skupaj znaša {sum} {unit}: pri 0 se tedenska vsota ohrani.
+6dmog4ya	Ko so na voljo štirje celi dnevi aktivne in mirovalne energije z ure, jih vaši cilji uporabijo. Do takrat uporabljajo formulo.
 6dthvlgm	{hours} h od {goal} h
 6ebjq2zz	Tehtnica
 6igtotc2	Rahlo aktiven (vadba 1–3 dni na teden)
 6iphqfri	Dodaj hrano
 6j7rhubb	Drža
 6l6nh564	Energija
+6peagxrw	Borilne veščine
 6qb66raw	npr. Tek, Kolesarjenje, Fitnes
 6qbkoyn5	Vitamin B12
 6t4pidnz	Ista živila znova zabeležite z enim tapom v Dodaj živilo › Obroki.
 6td2iilq	Na tej fotografiji ni črtne kode
+6tgk4kpb	Deluje
 6tq7v742	Ustvari iz označbe
 6v5pw7jh	Moje
 6vpfh6pv	Porcija
@@ -95,6 +102,7 @@
 7pflgggr	Cilj {target} {unit}
 7qtukfsf	Dosegli ste svoj cilj {hours} h. Prekinite, ko boste pripravljeni.
 7srl3krk	Škrob
+7thkwjmd	Trening moči
 7utnwrni	lb
 a2hhdtol	Vaša teža se spreminja hitreje, kot je vaš cilj.
 a3jzlpkg	Tehtajte se zjutraj, po straniščni, pred jedjo: trend uglaja ostalo.
@@ -115,6 +123,7 @@ azfrabmy	Podatki o živilih
 b6jotwsy	Prijava ni nastavljena
 b6zxsus5	Fosfor
 bcq2zmbu	Vaša ura ali naprava pove, kaj je bilo porabljeno. Ali se to prišteje k vašemu cilju, je v Nastavitvah.
+bdibxewy	Energija v mirovanju
 behnimlp	Blagovna znamka
 biqcmhay	Poišči
 bp2ttx7w	Kalij
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition se ni mogla povezati, da bi vas dokončno prijavila. Poskusit
 bzg6sqgp	Povprečje {avg} {unit} na dan, cilj {target}, v {n} zabeleženih dneh
 bzlqzjx2	Vir
 c46a5qfj	Ciljna teža ({unit}, neobvezno)
+c4dxqzwd	Povprečno, danes izpuščeno
 cjfljf44	Iščem
 cmabc5lb	Vklop
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Povprečna makrohranila
 czqt6cyz	{n, plural, one {# živilo} two {# živili} few {# živila} other {# živil}}
 d3ccwarb	Omega-6
 d3hucqtx	Nov cilj
+d52lrvpu	Njegova energija, koraki, vadbe in teže gredo iz Nutrition. Kar ste vpisali, ostane, Apple Zdravje pa se ne spremeni.
 da7qb5ed	Ohrani
 dbzagkok	Odstrani iz priljubljenih
 dcytfepr	Tiamin (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogrami
 dojiknzg	Dodaj fotografijo napredka
 dqjegqff	Vitamini in minerali (neobvezno)
 dtkgrezv	6 M
+dwv5key7	Hoja
 dxfpyui3	Tapnite obrok, da zabeležite vse.
+dxr564g5	Koraki
 edfxnoqz	Formula
 eftrhuei	Večerja
 eh7uewyu	Beljakovine {p} g · ogljikovi hidrati {c} g · maščobe {f} g
 eipeundd	Vitamin D
 eljsd7dp	Cilj posta: {h} h
 elln7c5i	Zabeleži z aplikacijo z umetno inteligenco
+eokby67i	Pilates
 ep7rhpz3	S trenerjem vadbe ne vključujte: kar porabite, je že v tem, iz česar se uči.
+epjnonkd	Ples
 erqmmif6	Ni dodano
 ew5ee3gl	Vse, kar ste jedli, je zabeleženo
 exnrplb5	Fotografije napredka
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition ima orodja za AI aplikacije prek prehoda OwnWing MCP: enkrat 
 g6gyhaec	Prsni koš
 geshr2m7	Holin
 ghkx4pzo	Telesna maščoba (%, neobvezno)
+gimodyny	Poveži Apple Zdravje
 gingjfri	„Za zajtrk dve jajci, toast z maslom in kavo z mlekom“
+guyndadl	Košarka
 gxb624jr	Uporablja se za vašo mirovno porabo energije (Mifflin-St Jeor). Vprašani spol je telesni, za formulo. Ostane na vašem strežniku.
 h4kil7g3	Cilji so dnevne referenčne vrednosti, razen če nastavite svoje (Načrt › Cilji hranil). Nasičene maščobe, natrij, dodani sladkorji in holesterol so omejitve: ostanite pod njimi.
 h6qambb4	Vitamin B6
@@ -187,6 +204,7 @@ hqztuxrx	Ogljikovi hidrati
 hr2xqa2w	Meritve
 hriws4iq	Centimetri
 i2g4c64o	Dodaj meritve
+idady4ha	Plezanje
 iehw7nuc	Makrohranila
 ihlhzgk7	1 M
 ije7gbky	Vitamini
@@ -220,13 +238,16 @@ k2ryutcm	Razpored kalorij
 k35vwaka	Izbrišem vse v {meal}?
 k42yasre	Voda na dan ({unit})
 k5sy4fu7	Cilj {target} {unit} · {n} dni zabeleženih
+k76xudht	Izbrano
 kbthtj5m	Shranjeni obroki
 kfsleris	Datum rojstva
 kh56dxek	Znova se prijavite
 khjnkgdw	Današnje številke
 kizrh5wh	Obrok iz dnevnika shranite (meni …), da ga boste znova zabeležili z enim tapom.
+knb2yebd	Kolesarjenje
 kodouxny	Uravnoteženo
 kor7zlut	Višina ({unit})
+kqrqqaw7	Plavanje
 kuu74d6m	„Dodaj ta izdelek“ s fotografijo njegove označbe hranilne vrednosti
 kwiizu2o	Jod
 kwkv3fse	Čas posta
@@ -235,6 +256,7 @@ kwq4qfms	Sedeč način življenja (pisarniško delo, malo vadbe)
 kzqycjkl	Včeraj
 l2isqfay	Manj vode
 l333vsw5	npr. kosilo zunaj
+l3d55uci	Trening mišic core
 l44cg4kl	Maščobe (g)
 l4geaik6	Od kod so prihajale tvoje kalorije
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Velikost porcije (g ali ml)
 m4fialv2	Alkohol
 m4tvr7pa	Cilji hranil
 m6yee75y	Ustvari živilo
+med42qmy	Porabljena energija, koraki in vadbe iz Apple Zdravja
 mf5qvz4y	Vaš cilj
 mfnvehry	Izpolnite tiste, ki ste jih izmerili. Pas in vrat (ter boki) tudi ocenijo delež telesne maščobe.
 mhuniswu	Začnimo
@@ -283,7 +306,9 @@ nv2hwm2e	Porabljeno
 nv44vdks	Končati ta post?
 o2ia6g75	Nazaj
 o3bl57bm	Nimate dostopa do Nutrition
+od4bb2d7	Vaš telefon in ura pravita, da porabite okoli {tdee} {unit} na dan; cilj to prilagodi.
 oeetfflu	Živila, ki ste jih sestavili iz embalaže ali ročno. Dodajo jih lahko tudi aplikacije z umetno inteligenco iz fotografije embalaže.
+oelqv3u4	Koraki vsakega dne
 oh6xvdku	Makrohranila in več (neobvezno)
 ok2lur4w	Vse je v vaši mapi Nutrition na vašem strežniku, v eni datoteki SQLite, s fotografijami zraven.
 omszujqv	Do cilja
@@ -298,17 +323,21 @@ owu7obkt	Končaj post
 ozdwp573	Hranilne vrednosti na porcijo
 p3iklyz6	Vlaknine
 p46apavp	Dodaj med priljubljene
+p52x7hbn	Odstrani, kar je poslalo Zdravje
 p6jaxnrz	7 dni
 p6n63bza	Ohraniti težo
 p77dxbk7	Vse meje spoštovane
 phn3xrmy	Na tem strežniku izklopljeno
+phottw7l	Kar je vsak dan porabljeno
 pipsva5m	Priljubljene
+pm5l6jh5	Vadba
 po4l3xbe	Večkrat nenasičene maščobe
 pst55kig	Voda
 pt564ovp	Dodaj znova
 ptfnpyxw	Ocenjen delež telesne maščobe: {pct} % (metoda U.S. Navy).
 ptjlx6z2	Posti
 punci7ff	Vitamin A
+pzdl4255	Odstrani, kar je poslalo Zdravje?
 q5tv3ob2	Sestavine
 qdbxkrhm	Kar zabeleži AI aplikacija, je označeno kot njena ocena: tapnite v dnevniku za popravek. Vaš dnevnik ostane na vašem strežniku; aplikacija vidi le to, kar prebere prek orodij, ki jih dovolite.
 qdv32xco	Koliko resnično porabite, izvedeno iz dnevnika in tehtnice
@@ -317,9 +346,12 @@ qjdmrm3f	Od kod prihaja
 qrxldlgd	3 M
 qryn6zrg	Pas
 qvzupp3j	Sladkorni alkoholi
+qwxus7d5	Koraki: {n}
 qzw43ghm	Makrohranila
 r3hhsejt	Moja živila
 r4rwjyi3	Dan
+rbkscjxm	Na iPhonu odprite OwnWing, nato Nastavitve › Zdravje in vklopite Nutrition. Kar telefon in ura navedeta kot porabljeno, vaši koraki, vadbe in teža nato sami pridejo sem.
+rkl6qsej	Eliptični trener
 rq5u7bnc	Kalorije, zaužite vsak dan
 rrho6wvs	Ta teden
 rvrlqd6u	Obrok {n}
@@ -333,6 +365,7 @@ skrr6hpd	Beljakovine
 smth6ib5	Kopirano na danes
 snuh5cip	Fotografija črtne kode
 stgkdmvs	Post
+swtqacws	Pohodništvo
 szp2ln6z	Črtne kode in pakirana živila, vprašano ob skeniranju ali iskanju
 szx5qqo7	Vaše telo porabi približno {tdee} {unit} na dan (mirovanje {bmr} × vaša dejavnost); cilj to prilagodi.
 t222hgez	Palci
@@ -356,7 +389,9 @@ tyqxofwe	Trend
 u6nwawiv	Zabeležila AI aplikacija: to je njena ocena. Popravite številke, če veste bolje.
 u7rgengl	Vitamin C
 uapzkaji	Nutrition · z OwnWing
+ucsxdgy5	Tenis
 uifbgk32	Vsak dan enako
+umh2ttrl	Aktivna energija
 upakxmrn	Vlaknine: {g} g na 1.000 kcal
 uqa7g4qq	Črtna koda
 uylvsaqc	Spredaj
@@ -364,9 +399,11 @@ v3djguvv	Recept
 v6lim37g	Kar zabeležite, se prikaže tukaj, da boste lahko spet dodali z enim tapom.
 v6tnrokl	Današnji cilji
 vbvpogu2	Doslej še nobeno zabeleženo živilo ni dalo.
+ve2f7akv	Vaši cilji to uporabljajo: običajno porabite okoli {kcal} {unit} na dan.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Kofein
 vhqayj3c	Trener (uči se iz vaših podatkov)
+vkhtpefg	Stopnice
 vkwlt3rn	Še ni dovolj podatkov za kakršno koli spremembo.
 vq2sbvgg	Na dan, živila, ki so dala največ.
 vttosexy	Hranila
@@ -384,6 +421,8 @@ wgp2k4df	Naj trener prilagaja moje kalorije vsak teden
 wk6qk545	Kilodžuli (kJ)
 wrwnb4nz	{met} od {n} ciljev doseženih
 wsaxnlcb	Funti
+wsox5dpd	Joga
+wthim7mi	S trenerjem vadbe ne vključujte: kar porabite, je že v tem, kar se uči. Z Apple Zdravjem se doda le to, kar porabite nad svoj običajni dan.
 wubowneo	Magnezij
 wubzyms5	cm
 wx7fjeaf	Še ni postov.
@@ -421,6 +460,7 @@ zb5f4ail	Kamera tukaj ni na voljo: vtipkaj številko spodaj.
 zj4ydndo	Izklop
 zls23wvl	Prigrizki
 zpig3nsn	Natrij
+zpq3pv7u	Nogomet
 zudxh7w5	% dnevne vrednosti, za zgornjo količino.
 zufktblb	g
 zw7ws5pi	Cilj

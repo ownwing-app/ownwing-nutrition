@@ -258,8 +258,26 @@ function waterCard(t: Translator, u: U): Block {
 }
 
 function exerciseSection(t: Translator, u: U): Block {
+  const H = `${D}.exercise.health`;
   return section(
     [
+      // what the phone sent: the whole day's moving energy, then its workouts (already in it)
+      row({
+        title: t.t("nutrition.activity.active_energy", "Active energy"),
+        subtitle: `=if(${H}.steps != null, ${fill(t.t("nutrition.activity.steps", "{n} steps", holes("n")), { n: `formatNumber(${H}.steps)` }).slice(1)}, null)`,
+        value: `=${energyText(u, `coalesce(${H}.activeKcal, 0)`)} + ' ' + ${lit(u.eu)}`,
+        icon: "flame",
+        iconColor: "red",
+        accessory: "chevron",
+        if: `=${H} != null`,
+        onTap: act.navigate("/api/ui/activity"),
+      }),
+      repeat({
+        items: expr(`coalesce(${H}.workouts, [])`),
+        key: expr("w.id"),
+        as: "w",
+        template: row({ title: "=w.name", subtitle: "=formatNumber(w.minutes) + ' min'", value: `=if(w.kcal != null, ${energyText(u, "w.kcal")} + ' ' + ${lit(u.eu)}, '')`, icon: "heart", iconColor: "pink" }),
+      }),
       repeat({
         items: expr(`coalesce(${D}.exercise.items, [])`),
         key: expr("x.id"),

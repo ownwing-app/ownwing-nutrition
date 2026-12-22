@@ -30,6 +30,7 @@
 3ti5kir7	Nama
 3vwjc5uy	Asam pantotenat (B5)
 3xg5uwwc	Lemak
+42z7chon	Dayung
 46n7pqkv	Dimulai lebih awal, saat makan terakhir Anda? Atur kapan. Anda mendapat notifikasi saat target tercapai.
 47ch2mxi	Simpan sebagai menu
 47rsq43k	14 g per 1.000 kkal adalah saran yang umum.
@@ -44,6 +45,7 @@
 4s5z6hwo	Mulai
 4sq6rhxb	Hari sebelumnya
 4ttcbedw	Hitung target saya
+4uptwx6l	Latihan interval
 4wz34uqw	Open Food Facts
 4y3xmpmx	Tambahkan olahraga
 53pwpzhs	Hari selesai
@@ -57,6 +59,7 @@
 5qyakxny	Pelatih mulai dari rumus lalu mengikuti apa yang dicatat buku harian dan timbangan Anda, minggu demi minggu.
 5s6ittjx	Dimulai
 5sqdoiqx	sehari sekarang
+5tdkqrdr	Terbakar dalam sehari
 5uak6n5h	Bagaimana perasaan Anda, apa yang berbeda hari ini…
 5uefga3s	Foto makanannya
 5yaabcri	„Apa yang sebaiknya saya makan malam ini agar mencapai protein saya?”
@@ -65,19 +68,23 @@
 626izzva	Salin ke hari ini
 62qxp5m3	Puasa selesai
 635ii45l	Salin dari kemarin
+63pefaoi	Latihan
 63sphuy7	Gula tambahan
 64nod3zp	Pindai lagi
 65qtz32m	Kalori dipindahkan ke setiap hari. Minggu totalnya {sum} {unit}: pada 0, total minggu tetap sama.
+6dmog4ya	Setelah empat hari penuh data energi aktif dan istirahat dari jam tangan masuk, target Anda memakainya. Sampai saat itu, rumus yang dipakai.
 6dthvlgm	{hours} jam dari {goal} jam
 6ebjq2zz	Timbangan
 6igtotc2	Sedikit aktif (olahraga 1–3 hari seminggu)
 6iphqfri	Tambahkan makanan
 6j7rhubb	Pose
 6l6nh564	Energi
+6peagxrw	Bela diri
 6qb66raw	mis. Lari, Bersepeda, Gym
 6qbkoyn5	Vitamin B12
 6t4pidnz	Catat lagi makanan yang sama dengan sekali ketuk, dari Tambah makanan › Menu.
 6td2iilq	Tidak ada barcode di foto itu
+6tgk4kpb	Berjalan
 6tq7v742	Buat dari label
 6v5pw7jh	Milik saya
 6vpfh6pv	Porsi
@@ -95,6 +102,7 @@
 7pflgggr	Target {target} {unit}
 7qtukfsf	Anda mencapai target {hours} jam. Akhiri kapan pun Anda siap.
 7srl3krk	Pati
+7thkwjmd	Latihan beban
 7utnwrni	lb
 a2hhdtol	Berat badan Anda bergerak lebih cepat daripada target Anda.
 a3jzlpkg	Timbang pagi hari, setelah ke kamar mandi, sebelum makan: tren memperhalus sisanya.
@@ -115,6 +123,7 @@ azfrabmy	Data makanan
 b6jotwsy	Proses masuk belum disiapkan
 b6zxsus5	Fosfor
 bcq2zmbu	Jam tangan Anda atau mesin menunjukkan apa yang dibakar. Apakah itu dikembalikan ke target Anda ada di Pengaturan.
+bdibxewy	Energi istirahat
 behnimlp	Merek
 biqcmhay	Cari
 bp2ttx7w	Kalium
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition tidak bisa dihubungi untuk menyelesaikan masuk Anda. Coba lag
 bzg6sqgp	Rata-rata {avg} {unit} sehari, target {target}, dari {n} hari yang dicatat
 bzlqzjx2	Sumber
 c46a5qfj	Berat target ({unit}, opsional)
+c4dxqzwd	Rata-rata, tidak termasuk hari ini
 cjfljf44	Sedang dicari
 cmabc5lb	Nyala
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Rata-rata makro
 czqt6cyz	{n, plural, other {# makanan}}
 d3ccwarb	Omega-6
 d3hucqtx	Target baru
+d52lrvpu	Energi, langkah, latihan, dan berat dari Nutrition. Yang Anda ketik tetap ada, dan Apple Health tidak berubah.
 da7qb5ed	Simpan
 dbzagkok	Hapus dari favorit
 dcytfepr	Tiamin (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogram
 dojiknzg	Tambah foto kemajuan
 dqjegqff	Vitamin dan mineral (opsional)
 dtkgrezv	6 Bln
+dwv5key7	Jalan kaki
 dxfpyui3	Ketuk makanan untuk mencatat semuanya.
+dxr564g5	Langkah
 edfxnoqz	Rumus
 eftrhuei	Makan malam
 eh7uewyu	Protein {p} g · Karbo {c} g · Lemak {f} g
 eipeundd	Vitamin D
 eljsd7dp	Target puasa: {h} jam
 elln7c5i	Catat dengan aplikasi AI
+eokby67i	Pilates
 ep7rhpz3	Dengan pelatih, abaikan olahraga: yang Anda bakar sudah ada dalam yang dipelajarinya.
+epjnonkd	Dansa
 erqmmif6	Belum ditambahkan
 ew5ee3gl	Semua yang Anda makan sudah tercatat
 exnrplb5	Foto kemajuan
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition memiliki alat untuk aplikasi AI, melalui gerbang MCP OwnWing:
 g6gyhaec	Dada
 geshr2m7	Kolin
 ghkx4pzo	Lemak tubuh (%, opsional)
+gimodyny	Hubungkan Apple Health
 gingjfri	„Dua telur, roti panggang dengan mentega, dan kopi susu untuk sarapan”
+guyndadl	Bola basket
 gxb624jr	Dipakai untuk energi istirahat Anda (Mifflin-St Jeor). Jenis kelamin yang ditanyakan adalah jenis kelamin tubuh, untuk rumus. Tetap di server Anda.
 h4kil7g3	Target adalah Angka Kecukupan Harian kecuali Anda mengatur sendiri (Rencana › Target nutrisi). Lemak jenuh, natrium, gula tambahan, dan kolesterol adalah batas: tetaplah di bawahnya.
 h6qambb4	Vitamin B6
@@ -187,6 +204,7 @@ hqztuxrx	Karbohidrat
 hr2xqa2w	Ukuran tubuh
 hriws4iq	Sentimeter
 i2g4c64o	Tambah ukuran
+idady4ha	Mendaki
 iehw7nuc	Makronutrien
 ihlhzgk7	1 Bln
 ije7gbky	Vitamin
@@ -220,13 +238,16 @@ k2ryutcm	Jadwal kalori
 k35vwaka	Hapus semua di {meal}?
 k42yasre	Air per hari ({unit})
 k5sy4fu7	Target {target} {unit} · {n} hari tercatat
+k76xudht	Dipilih
 kbthtj5m	Menu tersimpan
 kfsleris	Tanggal lahir
 kh56dxek	Masuk lagi
 khjnkgdw	Angka hari ini
 kizrh5wh	Simpan makanan dari buku harian (menu …) untuk mencatatnya lagi dengan sekali ketuk.
+knb2yebd	Bersepeda
 kodouxny	Seimbang
 kor7zlut	Tinggi ({unit})
+kqrqqaw7	Renang
 kuu74d6m	„Tambahkan produk ini” dengan foto label gizinya
 kwiizu2o	Yodium
 kwkv3fse	Puasa berkala
@@ -235,6 +256,7 @@ kwq4qfms	Kurang gerak (pekerjaan meja, sedikit olahraga)
 kzqycjkl	Kemarin
 l2isqfay	Air lebih sedikit
 l333vsw5	mis. Makan siang di luar
+l3d55uci	Latihan inti
 l44cg4kl	Lemak (g)
 l4geaik6	Dari mana kalori Anda berasal
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Ukuran porsi (g atau ml)
 m4fialv2	Alkohol
 m4tvr7pa	Target nutrisi
 m6yee75y	Buat makanan
+med42qmy	Energi terbakar, langkah, dan latihan, dari Apple Health
 mf5qvz4y	Tujuan Anda
 mfnvehry	Isi yang Anda ukur. Pinggang dan leher (dan pinggul) juga memperkirakan lemak tubuh Anda.
 mhuniswu	Mulai
@@ -283,7 +306,9 @@ nv2hwm2e	Terbakar
 nv44vdks	Akhiri puasa ini?
 o2ia6g75	Kembali
 o3bl57bm	Tidak ada akses ke Nutrition
+od4bb2d7	Ponsel dan jam tangan Anda mencatat sekitar {tdee} {unit} terbakar per hari; tujuan menyesuaikannya.
 oeetfflu	Makanan yang Anda buat, dari label atau secara manual. Aplikasi AI juga bisa menambahkannya, dari foto label.
+oelqv3u4	Langkah tiap hari
 oh6xvdku	Makro dan lainnya (opsional)
 ok2lur4w	Semua ada di folder Nutrition Anda di server, dalam satu berkas SQLite, dengan foto Anda di sebelahnya.
 omszujqv	Sampai target
@@ -298,17 +323,21 @@ owu7obkt	Akhiri puasa
 ozdwp573	Informasi gizi, per porsi
 p3iklyz6	Serat
 p46apavp	Tambahkan ke favorit
+p52x7hbn	Hapus yang dikirim Health
 p6jaxnrz	7 hari
 p6n63bza	Pertahankan berat badan
 p77dxbk7	Semua batas terjaga
 phn3xrmy	Dimatikan di server ini
+phottw7l	Energi yang terbakar tiap hari
 pipsva5m	Favorit
+pm5l6jh5	Latihan
 po4l3xbe	Lemak tak jenuh ganda
 pst55kig	Air
 pt564ovp	Tambahkan lagi
 ptfnpyxw	Perkiraan lemak tubuh: {pct} % (metode U.S. Navy).
 ptjlx6z2	Puasa
 punci7ff	Vitamin A
+pzdl4255	Hapus yang dikirim Health?
 q5tv3ob2	Bahan
 qdbxkrhm	Yang dicatat aplikasi AI ditandai sebagai perkiraannya: ketuk di buku harian untuk mengoreksinya. Buku harian Anda tetap di server Anda; aplikasi hanya melihat yang dibacanya melalui alat yang Anda izinkan.
 qdv32xco	Yang benar-benar Anda bakar, dipelajari dari buku harian dan timbangan
@@ -317,9 +346,12 @@ qjdmrm3f	Asalnya dari mana
 qrxldlgd	3 Bln
 qryn6zrg	Pinggang
 qvzupp3j	Alkohol gula
+qwxus7d5	{n} langkah
 qzw43ghm	Makro
 r3hhsejt	Makanan saya
 r4rwjyi3	Hari
+rbkscjxm	Di iPhone Anda, buka OwnWing, lalu Pengaturan › Kesehatan, dan aktifkan Nutrition. Energi terbakar, langkah, latihan, dan berat yang tercatat di ponsel dan jam tangan Anda kemudian masuk ke sini dengan sendirinya.
+rkl6qsej	Eliptikal
 rq5u7bnc	Kalori yang dimakan setiap hari
 rrho6wvs	Minggu ini
 rvrlqd6u	Makan {n}
@@ -333,6 +365,7 @@ skrr6hpd	Protein
 smth6ib5	Disalin ke hari ini
 snuh5cip	Foto barcode
 stgkdmvs	Berpuasa
+swtqacws	Hiking
 szp2ln6z	Barcode dan makanan kemasan, ditanyakan saat Anda memindai atau mencarinya
 szx5qqo7	Tubuh Anda membakar sekitar {tdee} {unit} sehari (istirahat {bmr} × aktivitas); tujuan menyesuaikannya.
 t222hgez	Inci
@@ -356,7 +389,9 @@ tyqxofwe	Tren
 u6nwawiv	Dicatat oleh aplikasi AI: ini perkiraannya. Koreksi angkanya jika Anda tahu yang lebih baik.
 u7rgengl	Vitamin C
 uapzkaji	Nutrition · dengan OwnWing
+ucsxdgy5	Tenis
 uifbgk32	Sama setiap hari
+umh2ttrl	Energi aktif
 upakxmrn	Serat: {g} g per 1.000 kkal
 uqa7g4qq	Barkode
 uylvsaqc	Depan
@@ -364,9 +399,11 @@ v3djguvv	Resep
 v6lim37g	Yang Anda catat tampil di sini, untuk ditambahkan lagi dengan sekali ketuk.
 v6tnrokl	Target hari ini
 vbvpogu2	Belum ada yang dicatat yang menghasilkan data.
+ve2f7akv	Target Anda memakainya: Anda biasanya membakar sekitar {kcal} {unit} per hari.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Kafein
 vhqayj3c	Pelatih (belajar dari Anda)
+vkhtpefg	Tangga
 vkwlt3rn	Data belum cukup untuk mengubah apa pun.
 vq2sbvgg	Per hari, makanan yang memberikan paling banyak.
 vttosexy	Zat gizi
@@ -384,6 +421,8 @@ wgp2k4df	Biarkan pelatih menyesuaikan kalori saya setiap minggu
 wk6qk545	Kilojoule (kJ)
 wrwnb4nz	{met} dari {n} target tercapai
 wsaxnlcb	Pon
+wsox5dpd	Yoga
+wthim7mi	Dengan pelatih, jangan masukkan olahraga: yang terbakar sudah ada dalam yang dipelajarinya. Dengan Apple Health, hanya yang terbakar di atas hari biasa Anda yang ditambahkan.
 wubowneo	Magnesium
 wubzyms5	cm
 wx7fjeaf	Belum ada puasa.
@@ -421,6 +460,7 @@ zb5f4ail	Kamera tidak tersedia di sini: ketik nomornya di bawah.
 zj4ydndo	Mati
 zls23wvl	Camilan
 zpig3nsn	Natrium
+zpq3pv7u	Sepak bola
 zudxh7w5	% Nilai Harian, untuk jumlah di atas.
 zufktblb	g
 zw7ws5pi	Target

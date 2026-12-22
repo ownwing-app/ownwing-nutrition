@@ -30,6 +30,7 @@
 3ti5kir7	Tên
 3vwjc5uy	Axit pantothenic (B5)
 3xg5uwwc	Chất béo
+42z7chon	Chèo thuyền
 46n7pqkv	Bắt đầu sớm hơn, từ bữa ăn cuối cùng của bạn? Đặt thời điểm. Bạn sẽ nhận thông báo khi đạt mục tiêu.
 47ch2mxi	Lưu thành bữa ăn
 47rsq43k	14 g trên 1.000 kcal là khuyến nghị thông thường.
@@ -44,6 +45,7 @@
 4s5z6hwo	Bắt đầu
 4sq6rhxb	Ngày trước
 4ttcbedw	Tính mục tiêu của tôi
+4uptwx6l	Tập interval
 4wz34uqw	Open Food Facts
 4y3xmpmx	Thêm bài tập
 53pwpzhs	Đã hoàn thành ngày
@@ -57,6 +59,7 @@
 5qyakxny	Huấn luyện viên bắt đầu từ công thức, rồi theo những gì nhật ký và cân của bạn cho thấy, theo từng tuần.
 5s6ittjx	Đã bắt đầu
 5sqdoiqx	mỗi ngày hiện tại
+5tdkqrdr	Đốt trong một ngày
 5uak6n5h	Bạn cảm thấy thế nào, hôm nay có gì khác…
 5uefga3s	Ảnh của bữa ăn
 5yaabcri	“Tối nay tôi nên ăn gì để đủ protein?”
@@ -65,19 +68,23 @@
 626izzva	Sao chép sang hôm nay
 62qxp5m3	Kết thúc nhanh
 635ii45l	Sao chép từ hôm trước
+63pefaoi	Buổi tập
 63sphuy7	Đường bổ sung
 64nod3zp	Quét thêm
 65qtz32m	Calo được chuyển sang từng ngày. Tổng tuần là {sum} {unit}: ở mức 0, tổng tuần giữ nguyên.
+6dmog4ya	Khi có đủ bốn ngày đầy đủ năng lượng hoạt động và nghỉ ngơi từ đồng hồ, mục tiêu sẽ dùng chúng. Trước đó dùng công thức.
 6dthvlgm	{hours} giờ trên {goal} giờ
 6ebjq2zz	Cân
 6igtotc2	Ít vận động (tập 1–3 ngày mỗi tuần)
 6iphqfri	Thêm thức ăn
 6j7rhubb	Tư thế
 6l6nh564	Năng lượng
+6peagxrw	Võ thuật
 6qb66raw	ví dụ: Chạy, Đạp xe, Phòng gym
 6qbkoyn5	Vitamin B12
 6t4pidnz	Ghi lại cùng các món chỉ bằng một chạm, từ Thêm món › Bữa ăn.
 6td2iilq	Không có mã vạch trong ảnh này
+6tgk4kpb	Đang chạy
 6tq7v742	Tạo từ nhãn
 6v5pw7jh	Của tôi
 6vpfh6pv	Khẩu phần
@@ -95,6 +102,7 @@
 7pflgggr	Mục tiêu {target} {unit}
 7qtukfsf	Bạn đã đạt mục tiêu {hours} giờ. Hãy phá vỡ khi bạn sẵn sàng.
 7srl3krk	Tinh bột
+7thkwjmd	Tập sức mạnh
 7utnwrni	lb
 a2hhdtol	Cân nặng của bạn đang thay đổi nhanh hơn mục tiêu.
 a3jzlpkg	Cân vào buổi sáng, sau khi đi vệ sinh, trước khi ăn: xu hướng làm phẳng phần còn lại.
@@ -115,6 +123,7 @@ azfrabmy	Dữ liệu thực phẩm
 b6jotwsy	Chưa thiết lập đăng nhập
 b6zxsus5	Phốt pho
 bcq2zmbu	Đồng hồ hoặc máy của bạn cho biết đã đốt bao nhiêu. Có được cộng vào mục tiêu hay không là trong Cài đặt.
+bdibxewy	Năng lượng nghỉ ngơi
 behnimlp	Thương hiệu
 biqcmhay	Tra cứu
 bp2ttx7w	Kali
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition không kết nối được để hoàn tất đăng nhập c
 bzg6sqgp	Trung bình {avg} {unit} mỗi ngày, mục tiêu {target}, trong {n} ngày đã ghi
 bzlqzjx2	Nguồn
 c46a5qfj	Cân nặng mục tiêu ({unit}, tùy chọn)
+c4dxqzwd	Tính trung bình, không gồm hôm nay
 cjfljf44	Đang tra cứu
 cmabc5lb	Bật
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Đa dưỡng chất trung bình
 czqt6cyz	{n, plural, other {# món}}
 d3ccwarb	Omega-6
 d3hucqtx	Mục tiêu mới
+d52lrvpu	Năng lượng, số bước, buổi tập và cân nặng của bạn được lấy từ Nutrition. Những gì bạn đã nhập vẫn giữ nguyên, và Sức khỏe của Apple không bị thay đổi.
 da7qb5ed	Giữ lại
 dbzagkok	Bỏ khỏi yêu thích
 dcytfepr	Thiamin (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Ki-lô-gam
 dojiknzg	Thêm ảnh tiến độ
 dqjegqff	Vitamin và khoáng chất (không bắt buộc)
 dtkgrezv	6 tháng
+dwv5key7	Đi bộ
 dxfpyui3	Chạm vào một bữa ăn để ghi toàn bộ.
+dxr564g5	Bước
 edfxnoqz	Công thức
 eftrhuei	Bữa tối
 eh7uewyu	Đạm {p} g · Carb {c} g · Béo {f} g
 eipeundd	Vitamin D
 eljsd7dp	Mục tiêu nhịn ăn: {h} giờ
 elln7c5i	Ghi lại bằng ứng dụng AI
+eokby67i	Pilates
 ep7rhpz3	Với huấn luyện viên, hãy bỏ vận động ra: lượng bạn đốt đã có sẵn trong những gì nó học.
+epjnonkd	Nhảy
 erqmmif6	Chưa thêm
 ew5ee3gl	Đã ghi mọi thứ bạn ăn
 exnrplb5	Ảnh tiến độ
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition có công cụ cho ứng dụng AI, qua cổng MCP của OwnW
 g6gyhaec	Ngực
 geshr2m7	Choline
 ghkx4pzo	Mỡ cơ thể (%, tùy chọn)
+gimodyny	Kết nối Sức khỏe của Apple
 gingjfri	“Hai quả trứng, bánh mì nướng bơ và cà phê sữa cho bữa sáng”
+guyndadl	Bóng rổ
 gxb624jr	Dùng cho năng lượng nghỉ của bạn (Mifflin-St Jeor). Giới tính được hỏi là của cơ thể, dùng cho công thức. Nó được giữ trên máy chủ của bạn.
 h4kil7g3	Mục tiêu là Giá trị hằng ngày, trừ khi bạn đặt số riêng (Kế hoạch › Mục tiêu dưỡng chất). Chất béo bão hòa, natri, đường bổ sung và cholesterol là giới hạn: hãy giữ dưới mức đó.
 h6qambb4	Vitamin B6
@@ -187,6 +204,7 @@ hqztuxrx	Carbohydrate
 hr2xqa2w	Số đo
 hriws4iq	Xentimét
 i2g4c64o	Thêm số đo
+idady4ha	Leo núi
 iehw7nuc	Đa dưỡng chất
 ihlhzgk7	1 tháng
 ije7gbky	Vitamin
@@ -220,13 +238,16 @@ k2ryutcm	Lịch calo
 k35vwaka	Xóa tất cả trong {meal}?
 k42yasre	Nước mỗi ngày ({unit})
 k5sy4fu7	Mục tiêu {target} {unit} · đã ghi {n} ngày
+k76xudht	Đã chọn
 kbthtj5m	Bữa ăn đã lưu
 kfsleris	Ngày sinh
 kh56dxek	Đăng nhập lại
 khjnkgdw	Số liệu hôm nay
 kizrh5wh	Lưu một bữa ăn từ nhật ký (menu … của nó) để ghi lại chỉ bằng một chạm.
+knb2yebd	Đạp xe
 kodouxny	Cân bằng
 kor7zlut	Chiều cao ({unit})
+kqrqqaw7	Bơi lội
 kuu74d6m	“Thêm sản phẩm này” kèm ảnh nhãn dinh dưỡng
 kwiizu2o	Iốt
 kwkv3fse	Thời gian nhịn ăn
@@ -235,6 +256,7 @@ kwq4qfms	Ít vận động (công việc bàn giấy, ít tập)
 kzqycjkl	Hôm qua
 l2isqfay	Ít nước hơn
 l333vsw5	ví dụ: Ăn trưa ngoài
+l3d55uci	Tập cơ lõi
 l44cg4kl	Chất béo (g)
 l4geaik6	Calo của bạn đến từ đâu
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Khối lượng khẩu phần (g hoặc ml)
 m4fialv2	Rượu bia
 m4tvr7pa	Mục tiêu dưỡng chất
 m6yee75y	Tạo món ăn
+med42qmy	Năng lượng đã đốt, số bước và buổi tập, từ Sức khỏe của Apple
 mf5qvz4y	Mục tiêu của bạn
 mfnvehry	Điền những số bạn đã đo. Vòng eo và cổ (và hông) cũng giúp ước tính tỉ lệ mỡ cơ thể.
 mhuniswu	Bắt đầu
@@ -283,7 +306,9 @@ nv2hwm2e	Đã đốt
 nv44vdks	Kết thúc lần nhịn ăn này?
 o2ia6g75	Quay lại
 o3bl57bm	Không có quyền truy cập Nutrition
+od4bb2d7	Điện thoại và đồng hồ cho biết bạn đốt khoảng {tdee} {unit} mỗi ngày; mục tiêu sẽ điều chỉnh theo.
 oeetfflu	Món ăn bạn tự làm, từ nhãn hoặc thủ công. Ứng dụng AI cũng có thể thêm chúng, từ ảnh chụp nhãn.
+oelqv3u4	Số bước của mỗi ngày
 oh6xvdku	Đa dưỡng chất và hơn nữa (tùy chọn)
 ok2lur4w	Mọi thứ nằm trong thư mục Nutrition của riêng bạn trên máy chủ, trong một tệp SQLite, cùng với ảnh của bạn.
 omszujqv	Chưa vượt mục tiêu
@@ -298,17 +323,21 @@ owu7obkt	Kết thúc nhịn ăn
 ozdwp573	Thông tin dinh dưỡng, cho mỗi khẩu phần
 p3iklyz6	Chất xơ
 p46apavp	Thêm vào yêu thích
+p52x7hbn	Xóa dữ liệu Sức khỏe đã gửi
 p6jaxnrz	7 ngày
 p6n63bza	Giữ cân nặng
 p77dxbk7	Giữ đúng mọi giới hạn
 phn3xrmy	Đã tắt trên máy chủ này
+phottw7l	Mỗi ngày đốt bao nhiêu
 pipsva5m	Yêu thích
+pm5l6jh5	Tập luyện
 po4l3xbe	Chất béo không no đa
 pst55kig	Nước
 pt564ovp	Thêm lần nữa
 ptfnpyxw	Ước tính tỉ lệ mỡ cơ thể: {pct} % (phương pháp của Hải quân Hoa Kỳ).
 ptjlx6z2	Các lần nhịn ăn
 punci7ff	Vitamin A
+pzdl4255	Xóa dữ liệu Sức khỏe đã gửi?
 q5tv3ob2	Nguyên liệu
 qdbxkrhm	Những gì ứng dụng AI ghi lại được đánh dấu là ước tính của nó: chạm vào nó trong nhật ký để sửa. Nhật ký của bạn ở lại trên máy chủ của bạn; ứng dụng chỉ thấy những gì nó đọc qua các công cụ bạn cho phép.
 qdv32xco	Lượng thực sự bạn đốt, học từ nhật ký và cân
@@ -317,9 +346,12 @@ qjdmrm3f	Nguồn gốc
 qrxldlgd	3 tháng
 qryn6zrg	Eo
 qvzupp3j	Rượu đường
+qwxus7d5	{n} bước
 qzw43ghm	Đa dưỡng chất
 r3hhsejt	Món của tôi
 r4rwjyi3	Ngày
+rbkscjxm	Trên iPhone, mở OwnWing, rồi Cài đặt › Sức khỏe, và bật Nutrition. Năng lượng đã đốt, số bước, buổi tập và cân nặng mà điện thoại và đồng hồ ghi nhận sẽ tự động chuyển về đây.
+rkl6qsej	Máy elliptical
 rq5u7bnc	Calo đã ăn mỗi ngày
 rrho6wvs	Tuần này
 rvrlqd6u	Bữa {n}
@@ -333,6 +365,7 @@ skrr6hpd	Đạm
 smth6ib5	Đã sao chép sang hôm nay
 snuh5cip	Ảnh mã vạch
 stgkdmvs	Nhịn ăn
+swtqacws	Đi bộ đường dài
 szp2ln6z	Mã vạch và thực phẩm đóng gói, được hỏi khi bạn quét hoặc tìm
 szx5qqo7	Cơ thể bạn đốt khoảng {tdee} {unit} mỗi ngày (nghỉ {bmr} × mức vận động); mục tiêu sẽ điều chỉnh con số này.
 t222hgez	Inch
@@ -356,7 +389,9 @@ tyqxofwe	Xu hướng
 u6nwawiv	Được ghi bởi ứng dụng AI: đó là ước tính của nó. Hãy sửa các con số nếu bạn biết rõ hơn.
 u7rgengl	Vitamin C
 uapzkaji	Nutrition · cùng OwnWing
+ucsxdgy5	Quần vợt
 uifbgk32	Giống nhau mỗi ngày
+umh2ttrl	Năng lượng hoạt động
 upakxmrn	Chất xơ: {g} g trên 1.000 kcal
 uqa7g4qq	Mã vạch
 uylvsaqc	Trước
@@ -364,9 +399,11 @@ v3djguvv	Công thức
 v6lim37g	Những gì bạn ghi sẽ hiện ở đây, để thêm lại chỉ bằng một chạm.
 v6tnrokl	Mục tiêu hôm nay
 vbvpogu2	Chưa có món nào được ghi mang lại giá trị nào.
+ve2f7akv	Mục tiêu của bạn dùng số này: thường thì bạn đốt khoảng {kcal} {unit} mỗi ngày.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Caffeine
 vhqayj3c	Huấn luyện viên (học từ bạn)
+vkhtpefg	Leo cầu thang
 vkwlt3rn	Chưa đủ dữ liệu để thay đổi gì.
 vq2sbvgg	Mỗi ngày, những món cho nhiều nhất.
 vttosexy	Dưỡng chất
@@ -384,6 +421,8 @@ wgp2k4df	Để huấn luyện viên điều chỉnh calo của tôi mỗi tuần
 wk6qk545	Kilojoule (kJ)
 wrwnb4nz	Đạt {met} trên tổng số {n} mục tiêu
 wsaxnlcb	Pound
+wsox5dpd	Yoga
+wthim7mi	Với huấn luyện viên, hãy bỏ phần tập luyện ra: lượng đã đốt đã nằm trong những gì nó học được. Với Sức khỏe của Apple, chỉ cộng phần đốt nhiều hơn một ngày bình thường của bạn.
 wubowneo	Magiê
 wubzyms5	cm
 wx7fjeaf	Chưa có lần nhịn ăn nào.
@@ -421,6 +460,7 @@ zb5f4ail	Không dùng được camera ở đây: hãy nhập số bên dưới.
 zj4ydndo	Tắt
 zls23wvl	Bữa phụ
 zpig3nsn	Natri
+zpq3pv7u	Bóng đá
 zudxh7w5	% Giá trị hằng ngày, cho lượng ở trên.
 zufktblb	g
 zw7ws5pi	Mục tiêu

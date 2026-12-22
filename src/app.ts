@@ -17,16 +17,17 @@ import { addDays } from "./expenditure.js";
 import { Catalog, type Food } from "./foods.js";
 import { liveDocument } from "./live.js";
 import { createNutritionMcp } from "./mcp.js";
+import { HealthInput } from "./health.js";
 import { fastDone } from "./notify.js";
 import { isNutrientId, scale } from "./nutrients.js";
 import { OffBusyError, OffUnavailableError, OpenFoodFacts } from "./off.js";
 import { problemPage, type Problem } from "./pages.js";
-import { applyCheckIn, daySummary, exportCsv, history, nutrientsReport, targetsOn, weeklyCheckIn } from "./reports.js";
+import { activity, applyCheckIn, daySummary, exportCsv, history, nutrientsReport, targetsOn, weeklyCheckIn } from "./reports.js";
 import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, RecipeInput, SettingsPatch, mealAt, photoKind, systemClock, type Clock, type MyFood } from "./service.js";
 import { ADD_TABS, addScreen, barcodeScreen, barcodeUnknown, exerciseScreen, fastScreen, foodFormScreen, foodScreen, noteScreen, quickScreen, recipeScreen, saveMealScreen, weightScreen, type AddTab, type Where } from "./screens/food.js";
 import { TABS, homeScreen } from "./screens/home.js";
-import { aiScreen, fastsScreen, mealsEditScreen, measureScreen, microsScreen, nutrientScreen, nutrientsScreen, photoScreen, scheduleScreen, setupScreen } from "./screens/insights.js";
-import { unitsOf } from "./screens/kit.js";
+import { activityScreen, aiScreen, fastsScreen, mealsEditScreen, measureScreen, microsScreen, nutrientScreen, nutrientsScreen, photoScreen, scheduleScreen, setupScreen } from "./screens/insights.js";
+import { unitsOf, workoutName } from "./screens/kit.js";
 import { SESSION_COOKIE, SESSION_SECONDS, Sessions, type Session } from "./sessions.js";
 import { navyBodyFat } from "./targets.js";
 
@@ -273,9 +274,14 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     return wall - offset(guess);
   };
 
-  app.get("/api/day", route((c) => {
+  app.get("/api/day", route(async (c) => {
     seen(c);
-    return c.json(daySummary(nutrition, usr(c), dayOf(c)));
+    const d = daySummary(nutrition, usr(c), dayOf(c));
+    const h = d.exercise.health;
+    if (!h?.workouts.length) return c.json(d);
+    // the phone names a workout by its kind: said in the person's language
+    const t = await tr(c, c.get("session").locale);
+    return c.json({ ...d, exercise: { ...d.exercise, health: { ...h, workouts: h.workouts.map((w) => ({ ...w, name: workoutName(t, w.type) })) } } });
   }));
 
   // ── Foods
@@ -394,6 +400,20 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
   app.post("/api/exercise", route(async (c) => {
     const body = z.object({ day: z.string().regex(DAY).optional(), name: z.string().trim().min(1).max(80), minutes: z.number().min(0).max(1440).nullable().optional(), kcal: z.number().min(0).max(19999), steps: z.number().int().min(0).max(200000).nullable().optional() }).parse(await json(c));
     return c.json({ id: nutrition.addExercise(usr(c), body, "app") }, 201);
+  }));
+  /** The person's phone sends what it reads (manifest `health`; OwnWing's packages/contracts/health/README.md). */
+  app.post("/api/health", route(async (c) => c.json({ days: nutrition.saveHealth(usr(c), HealthInput.parse(await json(c))) })));
+  app.delete("/api/health", route((c) => {
+    nutrition.deleteHealth(usr(c));
+    return c.json({ ok: true });
+  }));
+  app.get("/api/activity", route(async (c) => {
+    seen(c);
+    const who = usr(c);
+    const t = await tr(c, c.get("session").locale);
+    const today = nutrition.today(who);
+    const a = activity(nutrition, who, addDays(today, c.req.query("span") === "month" ? -29 : -6), today);
+    return c.json({ ...a, workouts: a.workouts.map((w) => ({ ...w, name: workoutName(t, w.type) })) });
   }));
   app.delete("/api/exercise/:id", route((c) => {
     nutrition.deleteExercise(usr(c), param(c, "id"));
@@ -673,6 +693,7 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     const d = dayOf(c);
     return show(noteScreen(t, d, nutrition.dayFlags(who, d).note));
   }));
+  app.get("/api/ui/activity", screenOf(({ t, u }) => show(activityScreen(t, u))));
   app.get("/api/ui/nutrients", screenOf(({ t, u, c }) => show(nutrientsScreen(t, u, dayOf(c)))));
   app.get("/api/ui/nutrient", screenOf(({ t, u, c }) => {
     const id = c.req.query("id") ?? "";

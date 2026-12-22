@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { deflateSync } from "node:zlib";
 import { Catalog } from "../src/foods.js";
 import { addDays, weekOf } from "../src/expenditure.js";
+import type { HealthInput, WorkoutType } from "../src/health.js";
 import { applyCheckIn } from "../src/reports.js";
 import { Nutrition, type ItemInput } from "../src/service.js";
 
@@ -299,17 +300,28 @@ function seed(usr: string) {
     6: [{ name: "Long walk", minutes: 70, kcal: 270, steps: 9300 }],
     0: [{ name: "Walk", minutes: 35, kcal: 140, steps: 4700 }],
   };
+  // her watch sees them: they come with the phone's health data, the days' whole burn around them
+  const KIND: Record<string, WorkoutType> = { Walk: "walking", "Long walk": "walking", Run: "running", "Strength training": "strength" };
+  const health: HealthInput["days"] = [];
+  const luck = mulberry32(20261221);
   for (let i = 0; i < DAYS; i++) {
     const day = dayAt(i);
     const options = plan[weekday(day)];
     const isToday = i === DAYS - 1;
+    const part = isToday ? 0.55 : 1; // today isn't over
+    const d: HealthInput["days"][number] = { day, activeKcal: Math.round((270 + luck() * 90) * part), restingKcal: Math.round((1395 + luck() * 30) * part), steps: Math.round((4200 + luck() * 2600) * part), workouts: [] };
+    health.push(d);
     if (!options || (!isToday && rng() < 0.4 + (weekday(day) === 5 ? 0.2 : 0))) continue;
     for (const e of options) {
-      T = Math.min(at(day, "18:10"), realNow);
       const jitter = 0.9 + rng() * 0.2;
-      n.addExercise(usr, { day, name: e.name, minutes: Math.round(e.minutes * jitter), kcal: Math.round(e.kcal * jitter), steps: e.steps ? Math.round(e.steps * jitter) : null }, "app");
+      const kcal = Math.round(e.kcal * jitter);
+      d.workouts.push({ id: `${day}-${e.name}`, type: KIND[e.name] ?? "other", start: new Date(Math.min(at(day, "07:20"), realNow)).toISOString(), minutes: Math.round(e.minutes * jitter), kcal });
+      d.activeKcal! += kcal;
+      d.steps! += e.steps ? Math.round(e.steps * jitter) : 0;
     }
   }
+  T = realNow;
+  n.saveHealth(usr, { source: "apple-health", timeZone: TZ, days: health });
 
   // measurements and two progress photos
   const measure = (i: number, kind: "waist" | "hips" | "neck", cm: number) => {

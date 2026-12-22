@@ -15,6 +15,7 @@ natively, so a screen is on all three or on none. A row differs only where a pla
 | Quick add (numbers), own foods from a label, recipes, saved meals | ✅ | ✅ | ✅ | |
 | Barcode: read live by the camera (the core `scanner` block), or the number typed | ✅ | ✅ | ✅ | the web asks for the camera (BarcodeDetector, else zxing-wasm in the renderer); without one, the typed number |
 | Water, exercise (added back as set), weigh-ins, measurements, progress photos | ✅ | ✅ | ✅ | |
+| Apple Health: energy burned, steps, workouts, weight, body fat; the Activity page; targets from the measured burn | ✅ shows what the iPhone sent | ✅ asks and sends (2026-12-21) | ✅ shows it; ⏳ Android later (2026-12-21): sending from Health Connect | the phone's side is the core's (OwnWing's `tools/agent/parity.md` § Health); rules in `src/health.ts` |
 | Fasting: start (backdated), end, history; live activity and its alert at the goal; `fast.done` notification | ✅ | ✅ | ✅ | the web shows the live document in its tab title; the phones' Live Activity / ongoing notification |
 | Progress: weight and trend, calories, expenditure, averages, measurements, photos, streak | ✅ | ✅ | ✅ | `progressTab`, `GET /api/history`, `/api/body` |
 | Nutrients: 45 tracked, day / 7 / 30 days, the foods that gave each | ✅ | ✅ | ✅ | `nutrientsBody`, `GET /api/nutrients` |

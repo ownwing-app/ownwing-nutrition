@@ -30,6 +30,7 @@
 3ti5kir7	Nom
 3vwjc5uy	Acide pantothénique (B5)
 3xg5uwwc	Lipides
+42z7chon	Aviron
 46n7pqkv	Commencé plus tôt, à votre dernier repas? Réglez l'heure. Vous recevez une notification lorsque l'objectif est atteint.
 47ch2mxi	Enregistrer comme repas
 47rsq43k	14 g pour 1 000 kcal est le conseil habituel.
@@ -44,6 +45,7 @@
 4s5z6hwo	Début
 4sq6rhxb	Jour précédent
 4ttcbedw	Calculer mes objectifs
+4uptwx6l	Fractionné
 4wz34uqw	Open Food Facts
 4y3xmpmx	Ajouter un exercice
 53pwpzhs	Journée complète
@@ -57,6 +59,7 @@
 5qyakxny	Le coach part de la formule, puis suit semaine après semaine ce que disent votre journal et votre balance.
 5s6ittjx	Commencé
 5sqdoiqx	par jour actuellement
+5tdkqrdr	Dépensé dans la journée
 5uak6n5h	Comment vous vous êtes senti, ce qui a été différent aujourd'hui…
 5uefga3s	La photo du repas
 5yaabcri	« Que devrais-je manger ce soir pour atteindre mes protéines? »
@@ -65,19 +68,23 @@
 626izzva	Copier à aujourd'hui
 62qxp5m3	Jeûne terminé
 635ii45l	Copier depuis la veille
+63pefaoi	Entraînements
 63sphuy7	Sucres ajoutés
 64nod3zp	Scanner un autre
 65qtz32m	Les calories sont reportées sur chaque jour. La semaine totalise {sum} {unit} : à 0, le total de la semaine reste le même.
+6dmog4ya	Dès que quatre journées complètes d'énergie active et au repos sont enregistrées, depuis une montre, vos objectifs les utilisent. Jusque-là, ils utilisent la formule.
 6dthvlgm	{hours} h sur {goal} h
 6ebjq2zz	Balance
 6igtotc2	Légèrement actif (exercice 1 à 3 jours par semaine)
 6iphqfri	Ajouter un aliment
 6j7rhubb	Pose
 6l6nh564	Énergie
+6peagxrw	Arts martiaux
 6qb66raw	p. ex. course, vélo, gym
 6qbkoyn5	Vitamine B12
 6t4pidnz	Saisissez à nouveau les mêmes aliments d'une seule touche, depuis Ajouter un aliment › Repas.
 6td2iilq	Aucun code-barres sur cette photo
+6tgk4kpb	En cours
 6tq7v742	Créer à partir de l'étiquette
 6v5pw7jh	Les miens
 6vpfh6pv	Portion
@@ -95,6 +102,7 @@
 7pflgggr	Objectif {target} {unit}
 7qtukfsf	Vous avez atteint votre objectif de {hours} h. Terminez-le quand vous êtes prêt.
 7srl3krk	Amidon
+7thkwjmd	Musculation
 7utnwrni	lb
 a2hhdtol	Votre poids évolue plus vite que votre objectif.
 a3jzlpkg	Pesez-vous le matin, après être allé aux toilettes et avant de manger : la tendance lisse le reste.
@@ -115,6 +123,7 @@ azfrabmy	Données alimentaires
 b6jotwsy	La connexion n'est pas configurée
 b6zxsus5	Phosphore
 bcq2zmbu	Votre montre ou l'appareil indique ce qui a été brûlé. Le fait de le rajouter à votre cible se règle dans Réglages.
+bdibxewy	Énergie au repos
 behnimlp	Marque
 biqcmhay	Rechercher
 bp2ttx7w	Potassium
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition n'a pas pu joindre le serveur pour finaliser votre connexion.
 bzg6sqgp	Moyenne de {avg} {unit} par jour, objectif {target}, sur {n} jours saisis
 bzlqzjx2	Source
 c46a5qfj	Poids cible ({unit}, facultatif)
+c4dxqzwd	En moyenne, aujourd'hui exclu
 cjfljf44	Recherche en cours
 cmabc5lb	Activée
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Macronutriments moyens
 czqt6cyz	{n, plural, one {# aliment} other {# aliments}}
 d3ccwarb	Oméga-6
 d3hucqtx	Nouvelle cible
+d52lrvpu	Son énergie, ses pas, ses entraînements et ses poids viennent de Nutrition. Ce que vous avez saisi reste, et Apple Santé n'est pas modifiée.
 da7qb5ed	Garder
 dbzagkok	Retirer des favoris
 dcytfepr	Thiamine (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogrammes
 dojiknzg	Ajouter une photo de suivi
 dqjegqff	Vitamines et minéraux (facultatif)
 dtkgrezv	6 mois
+dwv5key7	Marche
 dxfpyui3	Appuyez sur un repas pour saisir tout son contenu.
+dxr564g5	Pas
 edfxnoqz	Une formule
 eftrhuei	Dîner
 eh7uewyu	Protéines {p} g · glucides {c} g · lipides {f} g
 eipeundd	Vitamine D
 eljsd7dp	Objectif de jeûne : {h} h
 elln7c5i	Saisir avec une application d'IA
+eokby67i	Pilates
 ep7rhpz3	Avec le coach, excluez l'exercice : ce que vous brûlez est déjà dans ce qu'il apprend.
+epjnonkd	Danse
 erqmmif6	Non ajouté
 ew5ee3gl	Tout ce que vous avez mangé est consigné
 exnrplb5	Photos de suivi
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition offre des outils pour les applications d'IA, par la passerell
 g6gyhaec	Poitrine
 geshr2m7	Choline
 ghkx4pzo	Masse grasse (%, facultatif)
+gimodyny	Connecter Apple Santé
 gingjfri	« Deux œufs, une rôtie au beurre et un café au lait pour le déjeuner »
+guyndadl	Basket-ball
 gxb624jr	Sert à votre dépense de repos (Mifflin-St Jeor). Le sexe demandé est celui du corps, pour la formule. Il reste sur votre serveur.
 h4kil7g3	Les objectifs sont les valeurs quotidiennes, sauf si vous les réglez (Plan › Objectifs nutritionnels). Les acides gras saturés, le sodium, les sucres ajoutés et le cholestérol sont des limites : restez en dessous.
 h6qambb4	Vitamine B6
@@ -187,6 +204,7 @@ hqztuxrx	Glucides
 hr2xqa2w	Mensurations
 hriws4iq	Centimètres
 i2g4c64o	Ajouter des mensurations
+idady4ha	Escalade
 iehw7nuc	Macronutriments
 ihlhzgk7	1 mois
 ije7gbky	Vitamines
@@ -220,13 +238,16 @@ k2ryutcm	Programme calorique
 k35vwaka	Supprimer tout ce qui figure dans {meal} ?
 k42yasre	Eau par jour ({unit})
 k5sy4fu7	Objectif {target} {unit} · {n} jours saisis
+k76xudht	Sélectionné
 kbthtj5m	Repas enregistrés
 kfsleris	Date de naissance
 kh56dxek	Reconnectez-vous
 khjnkgdw	Chiffres du jour
 kizrh5wh	Enregistrez un repas depuis le journal (son menu …) pour le saisir à nouveau d'une seule touche.
+knb2yebd	Vélo
 kodouxny	Équilibré
 kor7zlut	Taille ({unit})
+kqrqqaw7	Natation
 kuu74d6m	« Ajoute ce produit » avec une photo de son tableau nutritionnel
 kwiizu2o	Iode
 kwkv3fse	Jeûne minuté
@@ -235,6 +256,7 @@ kwq4qfms	Sédentaire (travail de bureau, peu d'exercice)
 kzqycjkl	Hier
 l2isqfay	Moins d'eau
 l333vsw5	p. ex. Déjeuner au restaurant
+l3d55uci	Gainage
 l44cg4kl	Lipides (g)
 l4geaik6	D'où viennent vos calories
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Taille de la portion (g ou ml)
 m4fialv2	Alcool
 m4tvr7pa	Objectifs nutritionnels
 m6yee75y	Créer un aliment
+med42qmy	Énergie dépensée, pas et entraînements, depuis Apple Santé
 mf5qvz4y	Votre objectif
 mfnvehry	Renseignez celles que vous avez mesurées. La taille et le cou (et les hanches) permettent aussi d'estimer votre masse grasse.
 mhuniswu	Commencer
@@ -283,7 +306,9 @@ nv2hwm2e	Brûlées
 nv44vdks	Terminer ce jeûne?
 o2ia6g75	Retour
 o3bl57bm	Pas d'accès à Nutrition
+od4bb2d7	Votre téléphone et votre montre indiquent que vous dépensez environ {tdee} {unit} par jour ; l'objectif l'ajuste.
 oeetfflu	Aliments que vous avez créés, à partir d'une étiquette ou à la main. Une application d'IA peut aussi les ajouter, à partir d'une photo de l'étiquette.
+oelqv3u4	Les pas de chaque jour
 oh6xvdku	Macronutriments et plus (facultatif)
 ok2lur4w	Tout est dans votre dossier Nutrition sur votre serveur, dans un seul fichier SQLite, avec vos photos à côté.
 omszujqv	Jusqu'à l'objectif
@@ -298,17 +323,21 @@ owu7obkt	Terminer le jeûne
 ozdwp573	Valeurs nutritionnelles, par portion
 p3iklyz6	Fibres
 p46apavp	Ajouter aux favoris
+p52x7hbn	Supprimer ce que Santé a envoyé
 p6jaxnrz	7 jours
 p6n63bza	Maintien du poids
 p77dxbk7	Toutes les limites respectées
 phn3xrmy	Désactivé sur ce serveur
+phottw7l	Ce que chaque jour a dépensé
 pipsva5m	Favoris
+pm5l6jh5	Entraînement
 po4l3xbe	Lipides polyinsaturés
 pst55kig	Eau
 pt564ovp	Ajouter à nouveau
 ptfnpyxw	Masse grasse estimée : {pct} % (méthode de la Navy américaine).
 ptjlx6z2	Jeûnes
 punci7ff	Vitamine A
+pzdl4255	Supprimer ce que Santé a envoyé ?
 q5tv3ob2	Ingrédients
 qdbxkrhm	Ce qu'une application d'IA consigne est marqué comme son estimation : touchez-le dans le journal pour le corriger. Votre journal reste sur votre serveur; l'application voit ce qu'elle lit au moyen des outils que vous autorisez.
 qdv32xco	Ce que vous brûlez réellement, appris de votre journal et de la balance
@@ -317,9 +346,12 @@ qjdmrm3f	Provenance
 qrxldlgd	3 mois
 qryn6zrg	Taille
 qvzupp3j	Polyols
+qwxus7d5	{n} pas
 qzw43ghm	Macronutriments
 r3hhsejt	Mes aliments
 r4rwjyi3	Jour
+rbkscjxm	Sur votre iPhone, ouvrez OwnWing, puis Réglages › Santé, et activez Nutrition. Ce que votre téléphone et votre montre indiquent comme énergie dépensée, vos pas, entraînements et poids arrivent ensuite ici tout seuls.
+rkl6qsej	Elliptique
 rq5u7bnc	Calories consommées chaque jour
 rrho6wvs	Cette semaine
 rvrlqd6u	Repas {n}
@@ -333,6 +365,7 @@ skrr6hpd	Protéines
 smth6ib5	Copié à aujourd'hui
 snuh5cip	Photo du code-barres
 stgkdmvs	Jeûne
+swtqacws	Randonnée
 szp2ln6z	Codes-barres et produits emballés, demandés lors du scan ou de la recherche
 szx5qqo7	Votre corps brûle environ {tdee} {unit} par jour (repos {bmr} × votre activité) ; l'objectif l'ajuste.
 t222hgez	Pouces
@@ -356,7 +389,9 @@ tyqxofwe	Tendance
 u6nwawiv	Consigné par une application d'IA : son estimation. Corrigez les chiffres si vous savez mieux.
 u7rgengl	Vitamine C
 uapzkaji	Nutrition · avec OwnWing
+ucsxdgy5	Tennis
 uifbgk32	Identique chaque jour
+umh2ttrl	Énergie active
 upakxmrn	Fibres : {g} g pour 1 000 kcal
 uqa7g4qq	Code-barres
 uylvsaqc	Face
@@ -364,9 +399,11 @@ v3djguvv	Recette
 v6lim37g	Ce que vous saisissez apparaît ici, pour l'ajouter à nouveau d'une seule touche.
 v6tnrokl	Objectifs du jour
 vbvpogu2	Aucun aliment saisi n'en apporte encore.
+ve2f7akv	Vos objectifs s'en servent : vous dépensez en général environ {kcal} {unit} par jour.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Caféine
 vhqayj3c	Le coach (apprend de vous)
+vkhtpefg	Escaliers
 vkwlt3rn	Pas encore assez de données pour changer quoi que ce soit.
 vq2sbvgg	Par jour, les aliments qui en ont apporté le plus.
 vttosexy	Nutriments
@@ -384,6 +421,8 @@ wgp2k4df	Laisser le coach ajuster mes calories chaque semaine
 wk6qk545	Kilojoules (kJ)
 wrwnb4nz	{met} sur {n} objectifs atteints
 wsaxnlcb	Livres
+wsox5dpd	Yoga
+wthim7mi	Avec le coach, ne comptez pas l'exercice : ce que vous dépensez est déjà dans ce qu'il apprend. Avec Apple Santé, seul ce que vous dépensez au-delà de votre journée habituelle est ajouté.
 wubowneo	Magnésium
 wubzyms5	cm
 wx7fjeaf	Aucun jeûne pour l'instant.
@@ -421,6 +460,7 @@ zb5f4ail	La caméra n'est pas disponible ici : saisissez le numéro ci-dessous.
 zj4ydndo	Désactivée
 zls23wvl	Collations
 zpig3nsn	Sodium
+zpq3pv7u	Football
 zudxh7w5	% de la valeur quotidienne, pour la quantité ci-dessus.
 zufktblb	g
 zw7ws5pi	Objectif

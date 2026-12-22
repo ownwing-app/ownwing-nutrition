@@ -30,6 +30,7 @@
 3ti5kir7	Nume
 3vwjc5uy	Acid pantotenic (B5)
 3xg5uwwc	Grăsimi
+42z7chon	Canotaj
 46n7pqkv	Ai început mai devreme, la ultima ta masă? Setează când. Primești o notificare când se atinge obiectivul.
 47ch2mxi	Salvează ca masă
 47rsq43k	14 g la 1.000 kcal este recomandarea obișnuită.
@@ -44,6 +45,7 @@
 4s5z6hwo	Început
 4sq6rhxb	Ziua anterioară
 4ttcbedw	Calculează-mi țintele
+4uptwx6l	Antrenament pe intervale
 4wz34uqw	Open Food Facts
 4y3xmpmx	Adaugă exercițiu
 53pwpzhs	Zi completă
@@ -57,6 +59,7 @@
 5qyakxny	Antrenorul pornește de la formulă și apoi urmează ce spun jurnalul și cântarul tău, săptămână de săptămână.
 5s6ittjx	Început
 5sqdoiqx	pe zi acum
+5tdkqrdr	Arse într-o zi
 5uak6n5h	Cum te-ai simțit, ce a fost diferit azi…
 5uefga3s	Fotografia mesei
 5yaabcri	„Ce ar trebui să mănânc diseară ca să ating proteinele?”
@@ -65,19 +68,23 @@
 626izzva	Copiază pentru azi
 62qxp5m3	Post complet
 635ii45l	Copiază din ziua precedentă
+63pefaoi	Antrenamente
 63sphuy7	Zaharuri adăugate
 64nod3zp	Scanează altul
 65qtz32m	Caloriile sunt mutate în fiecare zi. Săptămâna însumează {sum} {unit}: la 0, totalul săptămânii rămâne același.
+6dmog4ya	Odată ce sunt patru zile întregi de energie activă și în repaus, de la un ceas, obiectivele le folosesc. Până atunci folosesc formula.
 6dthvlgm	{hours} h din {goal} h
 6ebjq2zz	Cântar
 6igtotc2	Ușor activ (exerciții 1–3 zile pe săptămână)
 6iphqfri	Adaugă alimente
 6j7rhubb	Poziție
 6l6nh564	Energie
+6peagxrw	Arte marțiale
 6qb66raw	ex. Alergare, Ciclism, Sală
 6qbkoyn5	Vitamina B12
 6t4pidnz	Înregistrează aceleași alimente din nou cu o atingere, din Adaugă aliment › Mese.
 6td2iilq	Niciun cod de bare în fotografia aceea
+6tgk4kpb	Rulează
 6tq7v742	Creează de pe etichetă
 6v5pw7jh	Ale mele
 6vpfh6pv	Porție
@@ -95,6 +102,7 @@
 7pflgggr	Țintă {target} {unit}
 7qtukfsf	Ai atins obiectivul tău de {hours} h. Întrerupe-l când ești gata.
 7srl3krk	Amidon
+7thkwjmd	Antrenament de forță
 7utnwrni	lb
 a2hhdtol	Greutatea ta se schimbă mai repede decât obiectivul tău.
 a3jzlpkg	Cântărește-te dimineața, după baie, înainte de mâncare: tendința netezește restul.
@@ -115,6 +123,7 @@ azfrabmy	Date despre alimente
 b6jotwsy	Conectarea nu este configurată
 b6zxsus5	Fosfor
 bcq2zmbu	Ceasul sau aparatul tău spune ce s-a ars. Dacă asta se adaugă înapoi la țintă este în Setări.
+bdibxewy	Energie în repaus
 behnimlp	Marcă
 biqcmhay	Caută-l
 bp2ttx7w	Potasiu
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition n-a putut ajunge la server ca să-ți termine autentificarea.
 bzg6sqgp	Medie de {avg} {unit} pe zi, țintă {target}, din {n} zile înregistrate
 bzlqzjx2	Sursa
 c46a5qfj	Greutatea țintă ({unit}, opțional)
+c4dxqzwd	În medie, fără azi
 cjfljf44	Se caută
 cmabc5lb	Activat
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Macronutrienți medii
 czqt6cyz	{n, plural, one {# aliment} few {# alimente} other {# de alimente}}
 d3ccwarb	Omega-6
 d3hucqtx	Țintă nouă
+d52lrvpu	Energia, pașii, antrenamentele și greutățile vin din Nutrition. Ce ai scris rămâne, iar Sănătate nu se modifică.
 da7qb5ed	Păstrează
 dbzagkok	Scoate din favorite
 dcytfepr	Tiamină (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilograme
 dojiknzg	Adaugă o fotografie de progres
 dqjegqff	Vitamine și minerale (opțional)
 dtkgrezv	6 L
+dwv5key7	Mers pe jos
 dxfpyui3	Atinge o masă ca să înregistrezi tot ce conține.
+dxr564g5	Pași
 edfxnoqz	O formulă
 eftrhuei	Cina
 eh7uewyu	Proteine {p} g · Carbohidrați {c} g · Grăsimi {f} g
 eipeundd	Vitamina D
 eljsd7dp	Obiectiv de post: {h} h
 elln7c5i	Înregistrează cu o aplicație AI
+eokby67i	Pilates
 ep7rhpz3	Cu antrenorul, lasă exercițiul afară: ce arzi e deja în ce învață el.
+epjnonkd	Dans
 erqmmif6	Neadăugat
 ew5ee3gl	Tot ce ai mâncat este notat
 exnrplb5	Fotografii de progres
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition are instrumente pentru aplicații AI, prin gateway-ul MCP al 
 g6gyhaec	Piept
 geshr2m7	Colină
 ghkx4pzo	Grăsime corporală (%, opțional)
+gimodyny	Conectează Sănătate
 gingjfri	„Două ouă, o felie de pâine prăjită cu unt și o cafea cu lapte la micul dejun”
+guyndadl	Baschet
 gxb624jr	Folosită pentru energia ta de repaus (Mifflin-St Jeor). Sexul cerut este cel al corpului, pentru formulă. Rămâne pe serverul tău.
 h4kil7g3	Țintele sunt Valorile zilnice, dacă nu le setezi tu (Plan › Ținte de nutrienți). Grăsimile saturate, sodiul, zaharurile adăugate și colesterolul sunt limite: rămâi sub ele.
 h6qambb4	Vitamina B6
@@ -187,6 +204,7 @@ hqztuxrx	Carbohidrați
 hr2xqa2w	Măsurători
 hriws4iq	Centimetri
 i2g4c64o	Adaugă măsurători
+idady4ha	Escaladă
 iehw7nuc	Macronutrienți
 ihlhzgk7	1 L
 ije7gbky	Vitamine
@@ -220,13 +238,16 @@ k2ryutcm	Programul caloriilor
 k35vwaka	Ștergi tot din {meal}?
 k42yasre	Apă pe zi ({unit})
 k5sy4fu7	Țintă {target} {unit} · {n} zile înregistrate
+k76xudht	Selectat
 kbthtj5m	Mese salvate
 kfsleris	Data nașterii
 kh56dxek	Conectează-te din nou
 khjnkgdw	Cifrele de azi
 kizrh5wh	Salvează o masă din jurnal (din meniul ei …) ca s-o înregistrezi din nou cu o atingere.
+knb2yebd	Ciclism
 kodouxny	Echilibrat
 kor7zlut	Înălțime ({unit})
+kqrqqaw7	Înot
 kuu74d6m	„Adaugă produsul acesta” cu o fotografie a etichetei sale nutriționale
 kwiizu2o	Iod
 kwkv3fse	Post pe timp
@@ -235,6 +256,7 @@ kwq4qfms	Sedentar (muncă de birou, puțin exercițiu)
 kzqycjkl	Ieri
 l2isqfay	Mai puțină apă
 l333vsw5	ex. prânz în oraș
+l3d55uci	Antrenament core
 l44cg4kl	Grăsimi (g)
 l4geaik6	De unde au venit caloriile tale
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Mărimea porției (g sau ml)
 m4fialv2	Alcool
 m4tvr7pa	Ținte de nutrienți
 m6yee75y	Creează un aliment
+med42qmy	Energie arsă, pași și antrenamente, din Sănătate
 mf5qvz4y	Obiectivul tău
 mfnvehry	Completează-le pe cele pe care le-ai măsurat. Talia și gâtul (și șoldurile) estimează și grăsimea corporală.
 mhuniswu	Începe
@@ -283,7 +306,9 @@ nv2hwm2e	Arse
 nv44vdks	Încheiem acest post?
 o2ia6g75	Înapoi
 o3bl57bm	Fără acces la Nutrition
+od4bb2d7	Telefonul și ceasul spun că arzi aproximativ {tdee} {unit} pe zi; obiectivul o ajustează.
 oeetfflu	Alimente pe care le-ai făcut, dintr-o etichetă sau de mână. O aplicație cu AI le poate adăuga și ea, dintr-o fotografie a etichetei.
+oelqv3u4	Pașii fiecărei zile
 oh6xvdku	Macronutrienți și altele (opțional)
 ok2lur4w	Totul e în dosarul tău Nutrition de pe serverul tău, într-un singur fișier SQLite, cu fotografiile tale alături.
 omszujqv	Până la țintă
@@ -298,17 +323,21 @@ owu7obkt	Încheie postul
 ozdwp573	Valori nutriționale, per porție
 p3iklyz6	Fibre
 p46apavp	Adaugă la favorite
+p52x7hbn	Șterge ce a trimis Sănătate
 p6jaxnrz	7 zile
 p6n63bza	Păstrează greutatea mea
 p77dxbk7	Toate limitele respectate
 phn3xrmy	Dezactivat pe acest server
+phottw7l	Cât s-a ars în fiecare zi
 pipsva5m	Favorite
+pm5l6jh5	Antrenament
 po4l3xbe	Grăsimi polinesaturate
 pst55kig	Apă
 pt564ovp	Adaugă din nou
 ptfnpyxw	Grăsime corporală estimată: {pct} % (metoda Marinei SUA).
 ptjlx6z2	Posturi
 punci7ff	Vitamina A
+pzdl4255	Ștergi ce a trimis Sănătate?
 q5tv3ob2	Ingrediente
 qdbxkrhm	Ce notează o aplicație AI este marcat ca estimarea ei: atinge-o în jurnal ca să corectezi. Jurnalul tău rămâne pe serverul tău; aplicația vede ce citește prin instrumentele pe care le permiți.
 qdv32xco	Ce arzi de fapt, aflat din jurnal și din cântar
@@ -317,9 +346,12 @@ qjdmrm3f	De unde a venit
 qrxldlgd	3 L
 qryn6zrg	Talie
 qvzupp3j	Alcooli de zahăr
+qwxus7d5	Pași: {n}
 qzw43ghm	Macronutrienți
 r3hhsejt	Alimentele mele
 r4rwjyi3	Zi
+rbkscjxm	Pe iPhone, deschide OwnWing, apoi Setări › Sănătate, și activează Nutrition. Ce spun telefonul și ceasul că ai ars, pașii, antrenamentele și greutatea ajung aici singure.
+rkl6qsej	Eliptic
 rq5u7bnc	Calorii consumate în fiecare zi
 rrho6wvs	Săptămâna aceasta
 rvrlqd6u	Masa {n}
@@ -333,6 +365,7 @@ skrr6hpd	Proteine
 smth6ib5	Copiat pentru azi
 snuh5cip	Fotografia codului de bare
 stgkdmvs	Post
+swtqacws	Drumeție
 szp2ln6z	Coduri de bare și alimente ambalate, întrebate când scanezi sau cauți
 szx5qqo7	Corpul tău arde aproximativ {tdee} {unit} pe zi (repaus {bmr} × activitatea ta); obiectivul o ajustează.
 t222hgez	Inci
@@ -356,7 +389,9 @@ tyqxofwe	Tendință
 u6nwawiv	Notat de o aplicație AI: estimarea ei. Corectează cifrele dacă știi mai bine.
 u7rgengl	Vitamina C
 uapzkaji	Nutrition · cu OwnWing
+ucsxdgy5	Tenis
 uifbgk32	Același în fiecare zi
+umh2ttrl	Energie activă
 upakxmrn	Fibre: {g} g la 1.000 kcal
 uqa7g4qq	Cod de bare
 uylvsaqc	Față
@@ -364,9 +399,11 @@ v3djguvv	Rețetă
 v6lim37g	Ce înregistrezi apare aici, ca să-l adaugi din nou cu o atingere.
 v6tnrokl	Țintele de azi
 vbvpogu2	Nimic înregistrat nu a dat încă vreo valoare.
+ve2f7akv	Obiectivele tale o folosesc: de obicei arzi aproximativ {kcal} {unit} pe zi.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Cafeină
 vhqayj3c	Antrenorul (învață de la tine)
+vkhtpefg	Urcat scări
 vkwlt3rn	Încă nu sunt date suficiente pentru a schimba ceva.
 vq2sbvgg	Pe zi, alimentele care au dat cel mai mult.
 vttosexy	Nutrienți
@@ -384,6 +421,8 @@ wgp2k4df	Lasă antrenorul să-mi ajusteze caloriile în fiecare săptămână
 wk6qk545	Kilojouli (kJ)
 wrwnb4nz	{met} din {n} ținte atinse
 wsaxnlcb	Livre
+wsox5dpd	Yoga
+wthim7mi	Cu antrenorul, lasă exercițiile afară: ce arzi este deja în ce învață. Cu Sănătate, se adaugă doar ce arzi peste ziua ta obișnuită.
 wubowneo	Magneziu
 wubzyms5	cm
 wx7fjeaf	Încă nu există posturi.
@@ -421,6 +460,7 @@ zb5f4ail	Camera nu este disponibilă aici: scrie numărul de mai jos.
 zj4ydndo	Dezactivat
 zls23wvl	Gustări
 zpig3nsn	Sodiu
+zpq3pv7u	Fotbal
 zudxh7w5	% din Valoarea zilnică, pentru cantitatea de mai sus.
 zufktblb	g
 zw7ws5pi	Obiectiv

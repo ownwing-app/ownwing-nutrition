@@ -30,6 +30,7 @@
 3ti5kir7	Nome
 3vwjc5uy	Ácidu pantoténicu (B5)
 3xg5uwwc	Grases
+42z7chon	Remu
 46n7pqkv	¿Empezasti antes, na to última comida? Fixa cuándo. Recibirás una notificación cuando se alcance l'oxetivu.
 47ch2mxi	Guardar como comida
 47rsq43k	14 g per cada 1.000 kcal ye el consEyu habitual.
@@ -44,6 +45,7 @@
 4s5z6hwo	Inicio
 4sq6rhxb	Día anterior
 4ttcbedw	Calcular los mios oxetivos
+4uptwx6l	Entrenamientu por intervalos
 4wz34uqw	Open Food Facts
 4y3xmpmx	Amestar exercicio
 53pwpzhs	Día completu
@@ -57,6 +59,7 @@
 5qyakxny	El entrenador empieza de la fórmula y dempués sigue lo que dicen el diariu y la báscula, selmana a selmana.
 5s6ittjx	Empezó
 5sqdoiqx	al día agora
+5tdkqrdr	Gastada nun día
 5uak6n5h	Cómo te sentiesti, qué foi diferente güei…
 5uefga3s	La foto de la comida
 5yaabcri	«¿Qué como esta nueche pa llegar a les proteínes?»
@@ -65,19 +68,23 @@
 626izzva	Copiar a güei
 62qxp5m3	Completar rápido
 635ii45l	Copiar del día anterior
+63pefaoi	Entrenamientos
 63sphuy7	Azúcares amestaos
 64nod3zp	Escanear otru
 65qtz32m	Les calories pasen a cada día. La semana suma {sum} {unit}: en 0, el total de la semana queda igual.
+6dmog4ya	Cuando haya cuatro díes completos d'enerxía activa y en reposu, dende un reloxu, los tos oxetivos usen esos datos. Hasta entós usen la fórmula.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Báscula
 6igtotc2	Poco activu (exercicio 1–3 díes a la selmana)
 6iphqfri	Amestar comida
 6j7rhubb	Postura
 6l6nh564	Enerxía
+6peagxrw	Artes marciales
 6qb66raw	p. ej. Correr, Ciclismu, Gimnasiu
 6qbkoyn5	Vitamina B12
 6t4pidnz	Rexistra los mesmos alimentos otra vez con un toque, dende Amestar alimentu › Comíes.
 6td2iilq	Nun hai códigu de barres nesa semeya
+6tgk4kpb	Executando
 6tq7v742	Crear dende la etiqueta
 6v5pw7jh	Míos
 6vpfh6pv	Porción
@@ -95,6 +102,7 @@
 7pflgggr	Oxetivu {target} {unit}
 7qtukfsf	Algamasti el to oxetivu de {hours} h. Rómpelu cuando quieras.
 7srl3krk	Almidón
+7thkwjmd	Entrenamientu de fuercia
 7utnwrni	lb
 a2hhdtol	El to pesu baxa más rápido que'l to oxetivu.
 a3jzlpkg	Pésate pela mañana, dempués del bañu y enantes de comer: la tendencia suaviza lo demás.
@@ -115,6 +123,7 @@ azfrabmy	Datos d'alimentos
 b6jotwsy	El inicio de sesión nun ta configuráu
 b6zxsus5	Fósforu
 bcq2zmbu	El to reló o la máquina dicen qué se quemó. Si vuelve al oxetivu depende de los axustes.
+bdibxewy	Enerxía en reposu
 behnimlp	Marca
 biqcmhay	Búscalu
 bp2ttx7w	Potasiu
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition nun pudo algamar pa acabar d'aniciar la sesión. Volvi a inte
 bzg6sqgp	Promediu {avg} {unit} al día, oxetivu {target}, en {n} díes rexistraos
 bzlqzjx2	Fonte
 c46a5qfj	Pesu oxetivu ({unit}, opcional)
+c4dxqzwd	De media, sin el día de güei
 cjfljf44	Buscando
 cmabc5lb	Activada
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Promediu de macronutrientes
 czqt6cyz	{n, plural, one {# alimentu} other {# alimentos}}
 d3ccwarb	Omega-6
 d3hucqtx	Oxetivu nuevu
+d52lrvpu	La so enerxía, los pasos, los entrenamientos y los pesos vienen de Nutrition. Lo qu'escribiesti queda, y Apple Health nun se cambia.
 da7qb5ed	Caltener
 dbzagkok	Quitar de favoritos
 dcytfepr	Tiamina (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Quilos
 dojiknzg	Amestar una semeya de progresu
 dqjegqff	Vitamines y minerales (opcional)
 dtkgrezv	6 M
+dwv5key7	Andar
 dxfpyui3	Toca una comida pa rexistrala entera.
+dxr564g5	Pasos
 edfxnoqz	Una fórmula
 eftrhuei	Cena
 eh7uewyu	Proteína {p} g · Hidratos {c} g · Grases {f} g
 eipeundd	Vitamina D
 eljsd7dp	Oxetivu d'ayunu: {h} h
 elln7c5i	Rexistrar con una app d'IA
+eokby67i	Pilates
 ep7rhpz3	Col entrenador, deja fuera l'exercicio: lo que quemes yá ta nello que aprende.
+epjnonkd	Baille
 erqmmif6	Non amestáu
 ew5ee3gl	Too lo que comiste ta rexistráu
 exnrplb5	Semeyes de progresu
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition tien herramientes pa apps d'IA, a traves de la pasarela MCP d
 g6gyhaec	Pechu
 geshr2m7	Colina
 ghkx4pzo	Graseta corporal (%, opcional)
+gimodyny	Conectar Apple Health
 gingjfri	«Dos güevos, una tostada con manteca y un café con lleche pal almuerzu»
+guyndadl	Baloncestu
 gxb624jr	Úsase pa la enerxía en reposu (Mifflin-St Jeor). El sexu que se pide ye'l del cuerpu, pa la fórmula. Queda nel to sirvidor.
 h4kil7g3	Los oxetivos son los Valores diarios a menos que fixes los tuyos (Plan › Oxetivos de nutrientes). Les grases saturaes, el sodiu, los azúcares amestaos y el colesterol son llendes: quédate per debaxo d'ellos.
 h6qambb4	Vitamina B6
@@ -187,6 +204,7 @@ hqztuxrx	Hidratos de carbonu
 hr2xqa2w	Medíes
 hriws4iq	Centímetros
 i2g4c64o	Amestar medíes
+idady4ha	Escalada
 iehw7nuc	Macronutrientes
 ihlhzgk7	1 M
 ije7gbky	Vitamines
@@ -220,13 +238,16 @@ k2ryutcm	Calendariu de calories
 k35vwaka	¿Borrar too lo de {meal}?
 k42yasre	Agua al día ({unit})
 k5sy4fu7	Oxetivu {target} {unit} · {n} díes rexistraos
+k76xudht	Seleccionáu
 kbthtj5m	Comíes guardaes
 kfsleris	Fecha de nacimientu
 kh56dxek	Inicia sesión otra vez
 khjnkgdw	Los números de güei
 kizrh5wh	Guarda una comida del diariu (el so menú …) pa volver rexistrala con un toque.
+knb2yebd	Ciclismu
 kodouxny	Equilibráu
 kor7zlut	Altor ({unit})
+kqrqqaw7	Natación
 kuu74d6m	«Amiesta esti productu» con una foto de la etiqueta nutricional
 kwiizu2o	Iodu
 kwkv3fse	Ayunu por tiempu
@@ -235,6 +256,7 @@ kwq4qfms	Sedentariu (trabayu de mesa, poco exercicio)
 kzqycjkl	Ayeri
 l2isqfay	Menos agua
 l333vsw5	p. ej. Cena fuera
+l3d55uci	Entrenamientu del core
 l44cg4kl	Grases (g)
 l4geaik6	De dónde vinieron les tos calories
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Tamañu de la porción (g o ml)
 m4fialv2	Alcol
 m4tvr7pa	Oxetivos de nutrientes
 m6yee75y	Crear un alimentu
+med42qmy	Enerxía gastada, pasos y entrenamientos, de Apple Health
 mf5qvz4y	El to oxetivu
 mfnvehry	Completa les que midiesti. La cintura y el pescuezu (y les caderes) tamién estiman la graseta corporal.
 mhuniswu	Empezar
@@ -283,7 +306,9 @@ nv2hwm2e	Quemaes
 nv44vdks	¿Terminar esti ayunu?
 o2ia6g75	Atrás
 o3bl57bm	Nun tienes acceso a Nutrition
+od4bb2d7	El teléfonu y el reloxu dicen que gastes unes {tdee} {unit} al día; l'oxetivu ayústalo.
 oeetfflu	Alimentos que fixisti, d'una etiqueta o a mano. Una app d'IA tamién los puede amestar, a partir d'una semeya de la etiqueta.
+oelqv3u4	Los pasos de cada día
 oh6xvdku	Macronutrientes y más (opcional)
 ok2lur4w	Too ta na to carpeta de Nutrition nel sirvidor, nun ficheru SQLite, cola semeyes al llau.
 omszujqv	Hasta l'oxetivu
@@ -298,17 +323,21 @@ owu7obkt	Terminar el ayunu
 ozdwp573	Información nutricional, por porción
 p3iklyz6	Fibra
 p46apavp	Amestar a favoritos
+p52x7hbn	Quitar lo qu'unvió Health
 p6jaxnrz	7 díes
 p6n63bza	Caltener el mio pesu
 p77dxbk7	Cumpliéronse tolos llímites
 phn3xrmy	Apagáu nesti sirvidor
+phottw7l	Lo que gastó cada día
 pipsva5m	Favoritos
+pm5l6jh5	Entrenamientu
 po4l3xbe	Grases poliinsaturaes
 pst55kig	Agua
 pt564ovp	Volver a amestar
 ptfnpyxw	Graseta corporal estimada: {pct} % (métodu de la Mariña de los EE.UU.).
 ptjlx6z2	Ayunos
 punci7ff	Vitamina A
+pzdl4255	¿Quitar lo qu'unvió Health?
 q5tv3ob2	Ingredientes
 qdbxkrhm	Lo que rexistra una app d'IA marcase como la so estimación: tócalo nel diariu pa corregilo. El to diariu queda nel to sirvidor; la app ve lo que lee a traves de les herramientes que permitas.
 qdv32xco	Lo que de verdá quemes, aprendiu del diariu y la báscula
@@ -317,9 +346,12 @@ qjdmrm3f	D'ónde vienen
 qrxldlgd	3 M
 qryn6zrg	Cintura
 qvzupp3j	Alcoholes azucarinos
+qwxus7d5	{n} pasos
 qzw43ghm	Macronutrientes
 r3hhsejt	Los mios alimentos
 r4rwjyi3	Día
+rbkscjxm	NA iPhone, abre OwnWing, dempués Axustes › Health, y activa Nutrition. Lo que diz el to teléfonu y el reloxu sobre la enerxía gastada, los pasos, los entrenamientos y el pesu llega equí solo.
+rkl6qsej	Elíptica
 rq5u7bnc	Calories comíes cada día
 rrho6wvs	Esta selmana
 rvrlqd6u	Comida {n}
@@ -333,6 +365,7 @@ skrr6hpd	Proteína
 smth6ib5	Copiáu a güei
 snuh5cip	Semeya del códigu de barres
 stgkdmvs	Ayunu
+swtqacws	Senderismu
 szp2ln6z	Códigos de barres y alimentos envasaos, entrugaos al escanear o buscar
 szx5qqo7	El to cuerpu quema unos {tdee} {unit} al día (en reposu {bmr} × la to actividá); el oxetivu ajústalo.
 t222hgez	Pulgaes
@@ -356,7 +389,9 @@ tyqxofwe	Tendencia
 u6nwawiv	Rexistráu por una app d'IA: ye la so estimación. Corríxi los númberos si sabes meyor.
 u7rgengl	Vitamina C
 uapzkaji	Nutrition · con OwnWing
+ucsxdgy5	Tenis
 uifbgk32	Lo mesmo cada día
+umh2ttrl	Enerxía activa
 upakxmrn	Fibra: {g} g per cada 1.000 kcal
 uqa7g4qq	Códigu de barres
 uylvsaqc	Delantera
@@ -364,9 +399,11 @@ v3djguvv	Receta
 v6lim37g	Lo que rexistres apaez equí, pa amestalo otra vez con un toque.
 v6tnrokl	Oxetivos de güei
 vbvpogu2	Lo rexistrado entá nun diú nengún valor.
+ve2f7akv	Los tos oxetivos usen-lo: normalmente gastes unes {kcal} {unit} al día.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Cafeína
 vhqayj3c	El entrenador (aprende de ti)
+vkhtpefg	Escaleres
 vkwlt3rn	Entá nun hai datos abondo pa cambiar nada.
 vq2sbvgg	Al día, los alimentos que dieron más.
 vttosexy	Nutrientes
@@ -384,6 +421,8 @@ wgp2k4df	Que'l entrenador ajuste les mios calories cada selmana
 wk6qk545	Quilojulios (kJ)
 wrwnb4nz	{met} de {n} oxetivos algamaos
 wsaxnlcb	Llibres
+wsox5dpd	Yoga
+wthim7mi	Col entrenador, deja fuera l'exerciciu: lo que gastes ya ta na so enseñanza. Con Apple Health, namái se suma lo que gastes por riba del to día normal.
 wubowneo	Magnesiu
 wubzyms5	cm
 wx7fjeaf	Entá nun hai ayunos.
@@ -421,6 +460,7 @@ zb5f4ail	La cámara nun ta disponible equí: escribi el númberu d'abaxo.
 zj4ydndo	Desactivada
 zls23wvl	Picoteos
 zpig3nsn	Sodiu
+zpq3pv7u	Fútbol
 zudxh7w5	% del Valor Diariu, pa la cantidá de más arriba.
 zufktblb	g
 zw7ws5pi	Oxetivu

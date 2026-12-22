@@ -1,4 +1,5 @@
 import { addDays, checkIn, daysBetween, estimate, weekOf, type CheckIn, type Estimate } from "./expenditure.js";
+import { burned, held, wholeBurn, type HealthDay, type Workout } from "./health.js";
 import { add, NUTRIENT, NUTRIENTS, rounded, type NutrientId, type Nutrients } from "./nutrients.js";
 import type { Entry, Nutrition, Settings } from "./service.js";
 import { ACTIVITY, bmr, targetsFor, type Targets } from "./targets.js";
@@ -18,7 +19,8 @@ export type DaySummary = {
   targets: Targets;
   totals: Nutrients;
   eaten: { kcal: number; protein: number; carbs: number; fat: number; fiber: number };
-  exercise: { items: { id: string; name: string; minutes: number | null; kcal: number; steps: number | null }[]; kcal: number; addedBack: number };
+  /** `items`: typed by hand; `health`: what the phone sent for the day; `kcal`: burned moving, both told apart (src/health.ts) */
+  exercise: { items: { id: string; name: string; minutes: number | null; kcal: number; steps: number | null }[]; health: HealthDay | null; kcal: number; addedBack: number };
   /** target + exercise added back − eaten */
   remaining: number;
   meals: MealSummary[];
@@ -39,7 +41,7 @@ const r1 = (v: number | undefined) => Math.round((v ?? 0) * 10) / 10;
 /** The coach's context for a day: the weight then, and the last applied check-in. */
 export function targetsOn(n: Nutrition, usr: string, day: string, s = n.settings(usr)): Targets {
   const w = n.latestWeight(usr, day) ?? n.latestWeight(usr);
-  return targetsFor(s.plan, day, { weightKg: w?.kg ?? null, bodyFatPct: w?.bodyFat ?? null, coach: n.lastApplied(usr) });
+  return targetsFor(s.plan, day, { weightKg: w?.kg ?? null, bodyFatPct: w?.bodyFat ?? null, coach: n.lastApplied(usr), measured: n.usualBurn(usr, day)?.total ?? null });
 }
 
 export function daySummary(n: Nutrition, usr: string, day: string): DaySummary {
@@ -49,8 +51,12 @@ export function daySummary(n: Nutrition, usr: string, day: string): DaySummary {
   const targets = targetsOn(n, usr, day, s);
   const totals = rounded(add(...entries.map((e) => e.nutrients)));
   const ex = n.exercise(usr, day);
-  const exKcal = ex.reduce((a, e) => a + e.kcal, 0);
-  const addedBack = Math.round(s.exerciseAddBack === "all" ? exKcal : s.exerciseAddBack === "half" ? exKcal / 2 : 0);
+  const typed = ex.reduce((a, e) => a + e.kcal, 0);
+  const health = n.healthBetween(usr, day, day).get(day) ?? null;
+  const exKcal = burned(typed, health);
+  // the target already has their usual day in it: with the phone's numbers, only what is over it goes back
+  const extra = health && health.activeKcal !== null ? extraBurn(exKcal, typed, health, n.usualBurn(usr, day)?.active ?? null) : exKcal;
+  const addedBack = Math.round(s.exerciseAddBack === "all" ? extra : s.exerciseAddBack === "half" ? extra / 2 : 0);
   const meals: MealSummary[] = s.meals.map((m) => {
     const es = entries.filter((e) => e.meal === m.id);
     const t = add(...es.map((e) => e.nutrients));
@@ -77,7 +83,7 @@ export function daySummary(n: Nutrition, usr: string, day: string): DaySummary {
     targets,
     totals,
     eaten: { kcal: Math.round(totals.kcal ?? 0), protein: r1(totals.protein), carbs: r1(totals.carbs), fat: r1(totals.fat), fiber: r1(totals.fiber) },
-    exercise: { items: ex, kcal: Math.round(exKcal), addedBack },
+    exercise: { items: ex, health, kcal: exKcal, addedBack },
     remaining: Math.round(targets.kcal + addedBack - (totals.kcal ?? 0)),
     meals,
     water: { ml: Math.round(n.water(usr, day)), goal: targets.waterMl },
@@ -89,6 +95,48 @@ export function daySummary(n: Nutrition, usr: string, day: string): DaySummary {
     streak: streak(n, usr, today),
     entryCount: entries.length,
     week,
+  };
+}
+
+/** What a day burned over the usual: with no usual yet, its workouts (and what was typed when there are none). */
+function extraBurn(total: number, typed: number, h: HealthDay, usualActive: number | null): number {
+  if (usualActive !== null) return Math.max(0, total - usualActive);
+  return h.workouts.length ? h.workouts.reduce((a, w) => a + (w.kcal ?? 0), 0) : typed;
+}
+
+export type Activity = {
+  from: string;
+  to: string;
+  /** when the phone last sent something, or null: it never did */
+  updatedAt: number | null;
+  days: { day: string; active: number; resting: number | null; steps: number | null }[];
+  averages: { total: number | null; active: number | null; steps: number | null; workouts: number };
+  usual: { total: number; active: number; days: number } | null;
+  workouts: (Workout & { day: string })[];
+};
+
+/** What they burned over a range: each day's active and resting energy, the steps, the workouts. Today isn't in the averages: it isn't over. */
+export function activity(n: Nutrition, usr: string, from: string, to: string): Activity {
+  const health = n.healthBetween(usr, from, to);
+  const typed = n.exerciseBetween(usr, from, to);
+  const today = n.today(usr);
+  const days: Activity["days"] = [];
+  for (let d = from; d <= to; d = addDays(d, 1)) {
+    const h = health.get(d);
+    days.push({ day: d, active: burned(typed.get(d) ?? 0, h), resting: h?.restingKcal != null ? Math.round(h.restingKcal) : null, steps: h?.steps ?? null });
+  }
+  const over = [...health.values()].filter((h) => h.day !== today);
+  const mean = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+  const has = (x: number | null): x is number => x !== null;
+  const workouts = [...health.values()].flatMap((h) => h.workouts.map((w) => ({ ...w, day: h.day }))).sort((a, b) => b.start.localeCompare(a.start));
+  return {
+    from,
+    to,
+    updatedAt: n.healthUpdatedAt(usr),
+    days,
+    averages: { total: mean(over.map(wholeBurn).filter(has)), active: mean(over.map((h) => h.activeKcal).filter(has)), steps: mean(over.map((h) => h.steps).filter(has)), workouts: workouts.length },
+    usual: n.usualBurn(usr, to),
+    workouts: workouts.slice(0, 60),
   };
 }
 
@@ -104,7 +152,7 @@ export function streak(n: Nutrition, usr: string, today: string): number {
   return k;
 }
 
-export type HistoryDay = { day: string; kcal: number | null; protein: number | null; carbs: number | null; fat: number | null; target: number; weightKg: number | null; trendKg: number | null; expenditure: number | null; waterMl: number; exerciseKcal: number };
+export type HistoryDay = { day: string; kcal: number | null; protein: number | null; carbs: number | null; fat: number | null; target: number; weightKg: number | null; trendKg: number | null; expenditure: number | null; waterMl: number; exerciseKcal: number; restingKcal: number | null; steps: number | null };
 
 export type History = {
   from: string;
@@ -117,11 +165,13 @@ export type History = {
   weeklyChangeKg: number | null;
 };
 
-/** The formula's expenditure (BMR × activity) on a day, the coach's starting point. */
+/** The coach's starting point: what their watch says they usually burn, else the formula's (BMR × activity). */
 export function priorExpenditure(n: Nutrition, usr: string, day: string, s = n.settings(usr)): number | null {
   const w = n.latestWeight(usr, day) ?? n.latestWeight(usr);
   const b = bmr(s.plan, day, w?.kg ?? null, w?.bodyFat ?? null);
-  return b ? Math.round(b.kcal * ACTIVITY[s.plan.activity]) : null;
+  const formula = b ? Math.round(b.kcal * ACTIVITY[s.plan.activity]) : null;
+  const measured = n.usualBurn(usr, day)?.total;
+  return measured ? held(measured, formula) : formula;
 }
 
 /** The coach's estimate over everything logged (since the first entry or weigh-in) up to `to`. */
@@ -147,6 +197,7 @@ export function history(n: Nutrition, usr: string, from: string, to: string): Hi
   const intake = n.intakeByDay(usr, from, to);
   const water = n.waterBetween(usr, from, to);
   const ex = n.exerciseBetween(usr, from, to);
+  const health = n.healthBetween(usr, from, to);
   const weights = new Map(n.weights(usr, from, to).map((w) => [w.day, w.kg]));
   const days: HistoryDay[] = [];
   for (let d = from; d <= to; d = addDays(d, 1)) {
@@ -163,7 +214,9 @@ export function history(n: Nutrition, usr: string, from: string, to: string): Hi
       trendKg: e?.trendKg ?? null,
       expenditure: e?.expenditure ?? null,
       waterMl: Math.round(water.get(d) ?? 0),
-      exerciseKcal: Math.round(ex.get(d) ?? 0),
+      exerciseKcal: burned(ex.get(d) ?? 0, health.get(d)),
+      restingKcal: health.get(d)?.restingKcal != null ? Math.round(health.get(d)!.restingKcal!) : null,
+      steps: health.get(d)?.steps ?? null,
     });
   }
   const logged = days.filter((d) => d.kcal !== null);
@@ -244,7 +297,7 @@ export function weeklyCheckIn(n: Nutrition, usr: string): CheckIn & { protein: n
   const fallback = targetsOn(n, usr, today, s).kcal;
   const c = checkIn(weekOf(today), est, s.plan.goal, s.plan.sex, prev, fallback);
   const w = n.latestWeight(usr);
-  const t = targetsFor({ ...s.plan, mode: "coach", schedule: [0, 0, 0, 0, 0, 0, 0] }, today, { weightKg: w?.kg ?? null, bodyFatPct: w?.bodyFat ?? null, coach: { kcal: c.kcal, protein: null, carbs: null, fat: null } });
+  const t = targetsFor({ ...s.plan, mode: "coach", schedule: [0, 0, 0, 0, 0, 0, 0] }, today, { weightKg: w?.kg ?? null, bodyFatPct: w?.bodyFat ?? null, coach: { kcal: c.kcal, protein: null, carbs: null, fat: null }, measured: n.usualBurn(usr, today)?.total ?? null });
   return { ...c, protein: t.protein, carbs: t.carbs, fat: t.fat };
 }
 

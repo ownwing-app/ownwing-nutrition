@@ -30,6 +30,7 @@
 3ti5kir7	Naam
 3vwjc5uy	Pantotheenzuur (B5)
 3xg5uwwc	Vet
+42z7chon	Roeien
 46n7pqkv	Eerder begonnen, bij je laatste maaltijd? Stel in wanneer. Je krijgt een melding wanneer het doel is bereikt.
 47ch2mxi	Opslaan als maaltijd
 47rsq43k	14 g per 1.000 kcal is het gebruikelijke advies.
@@ -44,6 +45,7 @@
 4s5z6hwo	Start
 4sq6rhxb	Vorige dag
 4ttcbedw	Mijn doelen berekenen
+4uptwx6l	Intervaltraining
 4wz34uqw	Open Food Facts
 4y3xmpmx	Sport toevoegen
 53pwpzhs	Dag compleet
@@ -57,6 +59,7 @@
 5qyakxny	De coach begint bij de formule en volgt daarna wat je dagboek en je weegschaal laten zien, week na week.
 5s6ittjx	Gestart
 5sqdoiqx	nu per dag
+5tdkqrdr	Verbrand per dag
 5uak6n5h	Hoe je je voelde, wat er vandaag anders was…
 5uefga3s	De foto van de maaltijd
 5yaabcri	“Wat moet ik vanavond eten om mijn eiwitten te halen?”
@@ -65,19 +68,23 @@
 626izzva	Kopiëren naar vandaag
 62qxp5m3	Vasten voltooid
 635ii45l	Kopiëren van de dag ervoor
+63pefaoi	Trainingen
 63sphuy7	Toegevoegde suikers
 64nod3zp	Nog een scannen
 65qtz32m	Calorieën worden verschoven naar elke dag. De week telt op tot {sum} {unit}: bij 0 blijft het totaal van de week gelijk.
+6dmog4ya	Zodra vier volledige dagen actieve en rustenergie binnen zijn, van een horloge, gebruiken je doelen die. Tot die tijd gebruiken ze de formule.
 6dthvlgm	{hours} u van {goal} u
 6ebjq2zz	Weegschaal
 6igtotc2	Licht actief (sporten 1–3 dagen per week)
 6iphqfri	Eten toevoegen
 6j7rhubb	Houding
 6l6nh564	Energie
+6peagxrw	Vechtsporten
 6qb66raw	bijv. Hardlopen, Fietsen, Sportschool
 6qbkoyn5	Vitamine B12
 6t4pidnz	Voeg dezelfde voedingsmiddelen in één tik opnieuw toe, via Voedingsmiddel toevoegen › Maaltijden.
 6td2iilq	Geen barcode op die foto
+6tgk4kpb	Actief
 6tq7v742	Maken vanaf het etiket
 6v5pw7jh	Eigen
 6vpfh6pv	Portie
@@ -95,6 +102,7 @@
 7pflgggr	Doel {target} {unit}
 7qtukfsf	Je hebt je doel van {hours} u bereikt. Verbreek het wanneer je er klaar voor bent.
 7srl3krk	Zetmeel
+7thkwjmd	Krachttraining
 7utnwrni	lb
 a2hhdtol	Je gewicht beweegt sneller dan je doel.
 a3jzlpkg	Weeg 's ochtends, na het toilet, voor het eten: de trend vlakt de rest af.
@@ -115,6 +123,7 @@ azfrabmy	Voedingsgegevens
 b6jotwsy	Inloggen is niet ingesteld
 b6zxsus5	Fosfor
 bcq2zmbu	Je horloge of het apparaat geeft aan wat er is verbrand. Of het terugkomt op je doel, staat in Instellingen.
+bdibxewy	Rustenergie
 behnimlp	Merk
 biqcmhay	Opzoeken
 bp2ttx7w	Kalium
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition kon het niet bereiken om het inloggen af te ronden. Probeer h
 bzg6sqgp	Gemiddeld {avg} {unit} per dag, doel {target}, over {n} gelogde dagen
 bzlqzjx2	Bron
 c46a5qfj	Streefgewicht ({unit}, optioneel)
+c4dxqzwd	Gemiddeld, vandaag niet meegerekend
 cjfljf44	Opzoeken
 cmabc5lb	Aan
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Gemiddelde macro's
 czqt6cyz	{n, plural, one {# voedingsmiddel} other {# voedingsmiddelen}}
 d3ccwarb	Omega-6
 d3hucqtx	Nieuw doel
+d52lrvpu	De energie, stappen, trainingen en gewichten komen uit Nutrition. Wat je zelf hebt ingetypt blijft staan, en Gezondheid wordt niet gewijzigd.
 da7qb5ed	Bewaren
 dbzagkok	Uit favorieten verwijderen
 dcytfepr	Thiamine (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogram
 dojiknzg	Een voortgangsfoto toevoegen
 dqjegqff	Vitamines en mineralen (optioneel)
 dtkgrezv	6 M
+dwv5key7	Wandelen
 dxfpyui3	Tik op een maaltijd om alles ervan toe te voegen.
+dxr564g5	Stappen
 edfxnoqz	Een formule
 eftrhuei	Avondeten
 eh7uewyu	Eiwit {p} g · Koolhydraten {c} g · Vet {f} g
 eipeundd	Vitamine D
 eljsd7dp	Vastendoel: {h} u
 elln7c5i	Loggen met een AI-app
+eokby67i	Pilates
 ep7rhpz3	Laat beweging weg bij de coach: wat je verbrandt zit al in wat hij leert.
+epjnonkd	Dansen
 erqmmif6	Niet toegevoegd
 ew5ee3gl	Alles wat je at is geregistreerd
 exnrplb5	Voortgangsfoto's
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition heeft tools voor AI-apps, via de MCP-gateway van OwnWing: ver
 g6gyhaec	Borst
 geshr2m7	Cholijn
 ghkx4pzo	Lichaamsvet (%, optioneel)
+gimodyny	Gezondheid koppelen
 gingjfri	“Twee eieren, een toast met boter en een koffie met melk als ontbijt”
+guyndadl	Basketbal
 gxb624jr	Gebruikt voor je rustenergie (Mifflin-St Jeor). Het gevraagde geslacht is dat van het lichaam, voor de formule. Het blijft op je server.
 h4kil7g3	Doelen zijn de Dagelijkse Waarden, tenzij je er zelf andere instelt (Plan › Voedingsdoelen). Verzadigd vet, natrium, toegevoegde suikers en cholesterol zijn grenzen: blijf eronder.
 h6qambb4	Vitamine B6
@@ -187,6 +204,7 @@ hqztuxrx	Koolhydraten
 hr2xqa2w	Metingen
 hriws4iq	Centimeter
 i2g4c64o	Metingen toevoegen
+idady4ha	Klimmen
 iehw7nuc	Macronutriënten
 ihlhzgk7	1 M
 ije7gbky	Vitamines
@@ -220,13 +238,16 @@ k2ryutcm	Calorieschema
 k35vwaka	Alles in {meal} verwijderen?
 k42yasre	Water per dag ({unit})
 k5sy4fu7	Doel {target} {unit} · {n} dagen bijgehouden
+k76xudht	Geselecteerd
 kbthtj5m	Opgeslagen maaltijden
 kfsleris	Geboortedatum
 kh56dxek	Log opnieuw in
 khjnkgdw	Getallen van vandaag
 kizrh5wh	Bewaar een maaltijd uit het dagboek (via het … menu) om hem in één tik opnieuw toe te voegen.
+knb2yebd	Fietsen
 kodouxny	Gebalanceerd
 kor7zlut	Lengte ({unit})
+kqrqqaw7	Zwemmen
 kuu74d6m	“Voeg dit product toe” met een foto van het voedingsetiket
 kwiizu2o	Jodium
 kwkv3fse	Tijdgebonden vasten
@@ -235,6 +256,7 @@ kwq4qfms	Zittend (kantoorwerk, weinig sport)
 kzqycjkl	Gisteren
 l2isqfay	Minder water
 l333vsw5	bijv. Lunch buiten de deur
+l3d55uci	Core-training
 l44cg4kl	Vet (g)
 l4geaik6	Waar je calorieën vandaan kwamen
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Portiegrootte (g of ml)
 m4fialv2	Alcohol
 m4tvr7pa	Voedingsdoelen
 m6yee75y	Voedingsmiddel maken
+med42qmy	Verbrande energie, stappen en trainingen, uit Gezondheid
 mf5qvz4y	Je doel
 mfnvehry	Vul in wat je hebt gemeten. Taille en nek (en heupen) schatten ook je lichaamsvet.
 mhuniswu	Aan de slag
@@ -283,7 +306,9 @@ nv2hwm2e	Verbrand
 nv44vdks	Dit vasten beëindigen?
 o2ia6g75	Terug
 o3bl57bm	Geen toegang tot Nutrition
+od4bb2d7	Je telefoon en horloge zeggen dat je ongeveer {tdee} {unit} per dag verbrandt; het doel past dat aan.
 oeetfflu	Voedingsmiddelen die je zelf hebt gemaakt, van een etiket of met de hand. Een AI-app kan ze ook toevoegen, vanaf een foto van het etiket.
+oelqv3u4	De stappen van elke dag
 oh6xvdku	Macro's en meer (optioneel)
 ok2lur4w	Alles staat in je eigen Nutrition-map op je server, in één SQLite-bestand, met je foto's ernaast.
 omszujqv	Tot het doel
@@ -298,17 +323,21 @@ owu7obkt	Vasten beëindigen
 ozdwp573	Voedingswaarden, per portie
 p3iklyz6	Vezels
 p46apavp	Toevoegen aan favorieten
+p52x7hbn	Verwijder wat Gezondheid heeft gestuurd
 p6jaxnrz	7 dagen
 p6n63bza	Mijn gewicht houden
 p77dxbk7	Alle limieten gehaald
 phn3xrmy	Uitgeschakeld op deze server
+phottw7l	Wat elke dag is verbrand
 pipsva5m	Favorieten
+pm5l6jh5	Training
 po4l3xbe	Meervoudig onverzadigd vet
 pst55kig	Water
 pt564ovp	Opnieuw toevoegen
 ptfnpyxw	Geschat lichaamsvet: {pct} % (methode van de U.S. Navy).
 ptjlx6z2	Vastenperiodes
 punci7ff	Vitamine A
+pzdl4255	Wat Gezondheid heeft gestuurd verwijderen?
 q5tv3ob2	Ingrediënten
 qdbxkrhm	Wat een AI-app registreert, wordt als schatting gemarkeerd: tik erop in het dagboek om het te corrigeren. Je dagboek blijft op je server; de app ziet wat ze leest via de tools die je toestaat.
 qdv32xco	Wat je echt verbrandt, geleerd uit je dagboek en de weegschaal
@@ -317,9 +346,12 @@ qjdmrm3f	Waar het vandaan kwam
 qrxldlgd	3 M
 qryn6zrg	Taille
 qvzupp3j	Suikeralcoholen
+qwxus7d5	Stappen: {n}
 qzw43ghm	Macro's
 r3hhsejt	Mijn voedingsmiddelen
 r4rwjyi3	Dag
+rbkscjxm	Open OwnWing op je iPhone, ga naar Instellingen › Gezondheid en zet Nutrition aan. Wat je telefoon en horloge zeggen dat je verbrandt, je stappen, trainingen en gewicht komen dan vanzelf hier aan.
+rkl6qsej	Crosstrainer
 rq5u7bnc	Calorieën gegeten per dag
 rrho6wvs	Deze week
 rvrlqd6u	Maaltijd {n}
@@ -333,6 +365,7 @@ skrr6hpd	Eiwit
 smth6ib5	Gekopieerd naar vandaag
 snuh5cip	Foto van de barcode
 stgkdmvs	Vasten
+swtqacws	Trekken
 szp2ln6z	Barcodes en verpakte voedingsmiddelen, gevraagd wanneer je ze scant of zoekt
 szx5qqo7	Je lichaam verbrandt ongeveer {tdee} {unit} per dag (rust {bmr} × je activiteit); het doel past dat aan.
 t222hgez	Inches
@@ -356,7 +389,9 @@ tyqxofwe	Trend
 u6nwawiv	Geregistreerd door een AI-app: de schatting ervan. Corrigeer de cijfers als je het beter weet.
 u7rgengl	Vitamine C
 uapzkaji	Nutrition · met OwnWing
+ucsxdgy5	Tennis
 uifbgk32	Elke dag hetzelfde
+umh2ttrl	Actieve energie
 upakxmrn	Vezels: {g} g per 1.000 kcal
 uqa7g4qq	Barcode
 uylvsaqc	Voor
@@ -364,9 +399,11 @@ v3djguvv	Recept
 v6lim37g	Wat je toevoegt, staat hier om in één tik opnieuw toe te voegen.
 v6tnrokl	Doelen van vandaag
 vbvpogu2	Nog niets van wat je hebt toegevoegd, bevat dit al.
+ve2f7akv	Je doelen gebruiken het: je verbrandt gewoonlijk ongeveer {kcal} {unit} per dag.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Cafeïne
 vhqayj3c	De coach (leert van jou)
+vkhtpefg	Trap lopen
 vkwlt3rn	Nog niet genoeg gegevens om iets te veranderen.
 vq2sbvgg	Per dag, de voedingsmiddelen die het meest gaven.
 vttosexy	Voedingsstoffen
@@ -384,6 +421,8 @@ wgp2k4df	Laat de coach mijn calorieën elke week aanpassen
 wk6qk545	Kilojoule (kJ)
 wrwnb4nz	{met} van {n} doelen behaald
 wsaxnlcb	Pond
+wsox5dpd	Yoga
+wthim7mi	Laat met de coach het sporten weg: wat je verbrandt zit al in wat hij leert. Met Gezondheid wordt alleen toegevoegd wat je boven je gewone dag verbrandt.
 wubowneo	Magnesium
 wubzyms5	cm
 wx7fjeaf	Nog geen vastenperiodes.
@@ -421,6 +460,7 @@ zb5f4ail	De camera is hier niet beschikbaar: typ het nummer hieronder.
 zj4ydndo	Uit
 zls23wvl	Tussendoortjes
 zpig3nsn	Natrium
+zpq3pv7u	Voetbal
 zudxh7w5	% van de dagelijkse waarde, voor de hierboven vermelde hoeveelheid.
 zufktblb	g
 zw7ws5pi	Doel

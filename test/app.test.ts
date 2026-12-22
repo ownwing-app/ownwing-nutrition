@@ -355,6 +355,7 @@ describe("screens", () => {
       "/api/ui/fasts",
       `/api/ui/day-note?day=${day}`,
       `/api/ui/nutrients?day=${day}`,
+      "/api/ui/activity",
       `/api/ui/nutrient?id=iron&day=${day}&span=week`,
       `/api/ui/nutrient?id=kcal&day=${day}&span=day`,
       "/api/ui/setup",
@@ -515,6 +516,21 @@ describe("the diary", () => {
     // nutrients beyond the label follow the food: iron from the oats, potassium from the banana
     expect(d.totals.iron).toBeGreaterThan(1.5);
     expect(d.totals.potassium).toBeGreaterThan(400);
+  });
+
+  it("takes what the phone sends on its own session, and says the workouts in their language", async () => {
+    const { session } = await signIn(SAM);
+    const day = TODAY();
+    const manifest = JSON.parse(readFileSync(new URL("../ownwing-extension.json", import.meta.url), "utf8")) as { health: { path: string } };
+    const body = { source: "apple-health", timeZone: "Europe/Paris", days: [{ day, activeKcal: 640, restingKcal: 1890, steps: 9412, workouts: [{ id: "A", type: "strength", start: `${day}T17:05:00Z`, minutes: 52, kcal: 318 }] }] };
+    expect(await (await write("POST", manifest.health.path, session!, body)).json()).toEqual({ days: 1 });
+    const d = await get(`/api/day?day=${day}`, session!);
+    expect(d.exercise).toMatchObject({ kcal: 640, health: { steps: 9412, workouts: [{ name: "Strength training", minutes: 52 }] } });
+    expect((await get("/api/activity?span=week", session!)).workouts[0]).toMatchObject({ name: "Strength training", day });
+    expect((await write("POST", manifest.health.path, session!, { ...body, days: [{ day, steps: -1 }] })).status).toBe(400);
+    expect((await app.request(manifest.health.path, { method: "POST", headers: { "content-type": "application/json", "x-ownwing-ui": "1" }, body: "{}" })).status).toBe(401);
+    expect((await write("DELETE", "/api/health", session!)).status).toBe(200);
+    expect((await get(`/api/day?day=${day}`, session!)).exercise.health).toBeNull();
   });
 
   it("edits, copies, moves and deletes entries; marks a day complete with a note", async () => {

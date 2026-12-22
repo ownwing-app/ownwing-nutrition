@@ -29,6 +29,6 @@ Noom (their public feature pages, 2026-12).
 
 - ⏳ A live barcode scanner (the camera reading the code as it's aimed): a core adaptive-UI block, then the barcode
   screen uses it; the photo stays as the fallback. Also a barcode and a scale icon in the core's icon set.
-- ⏳ Steps and workouts from Apple Health and Health Connect (a native bridge on the phones).
+- ✅ (0.3.0) Energy burned, steps, workouts, weight and body fat from Apple Health (the core's `health` manifest block); ⏳ Health Connect on Android.
 - ⏳ Reminders to log (OwnWing's notifications on a schedule).
 - ⏳ Sharing a recipe or a day with someone else in the home.

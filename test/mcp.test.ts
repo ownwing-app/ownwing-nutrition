@@ -242,6 +242,20 @@ describe("Nutrition's MCP server", () => {
     expect((await call("log_measurement", { kind: "waist", inches: 32 })).data.cm).toBe(81.3);
   });
 
+  it("reads what the phone measured, and saves a meal plan's meals without touching the diary", async () => {
+    const { call } = await agent();
+    nutrition.saveHealth("ana", { source: "apple-health", days: [{ day: "2026-12-20", activeKcal: 512.6, restingKcal: 1700, steps: 8000, workouts: [{ id: "a", type: "running", start: "2026-12-20T07:00:00Z", minutes: 30, kcal: 290 }] }] });
+    expect((await call("get_day")).data.exercise).toMatchObject({ kcal: 513, health: { active_kcal: 513, resting_kcal: 1700, steps: 8000, workouts: [{ type: "running", kcal: 290 }] } });
+    expect((await call("get_history", { from: "2026-12-20", to: "2026-12-20" })).data.days[0]).toMatchObject({ exercise_kcal: 513, resting_kcal: 1700, steps: 8000 });
+    expect((await call("get_settings")).data.targets_today).toMatchObject({ burned_kcal: null, burned_source: null });
+    const saved = await call("save_meal", { name: "Oat bowl", items: [{ food_id: "usda:1", grams: 50 }, { name: "Milk", grams: 200, nutrients: { kcal: 100, protein: 7, carbs: 10, fat: 3 } }] });
+    expect(saved.data.saved_meal).toMatchObject({ name: "Oat bowl", kcal: 290 });
+    expect((await call("get_day")).data.entry_count).toBe(0);
+    expect((await call("log_saved_meal", { saved_meal_id: saved.data.saved_meal.id })).data.day.eaten).toMatchObject({ kcal: 290 });
+    expect((await call("save_meal", { name: "X", items: [{ food_id: "usda:nope" }] })).error).toBe("not_found");
+    expect((await call("save_meal", { name: "X" })).error).toBe("invalid_arguments");
+  });
+
   it("reports nutrients against targets", async () => {
     const { call } = await agent();
     await call("log_food", { items: [{ name: "Salty", nutrients: { kcal: 300, protein: 10, carbs: 30, fat: 10, sodium: 1150 } }] });

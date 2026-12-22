@@ -30,6 +30,7 @@
 3ti5kir7	姓名
 3vwjc5uy	泛酸（B5）
 3xg5uwwc	脂肪
+42z7chon	划船
 46n7pqkv	从你最后一餐开始得更早吗？请设置时间。达到目标时你会收到通知。
 47ch2mxi	保存为一餐
 47rsq43k	每 1000 千卡 14 克是常见建议。
@@ -44,6 +45,7 @@
 4s5z6hwo	开始
 4sq6rhxb	上一天
 4ttcbedw	计算我的目标
+4uptwx6l	间歇训练
 4wz34uqw	Open Food Facts
 4y3xmpmx	添加运动
 53pwpzhs	当天已完成
@@ -57,6 +59,7 @@
 5qyakxny	教练从公式开始，然后每周根据你的日记和体重秤的数据进行调整。
 5s6ittjx	已开始
 5sqdoiqx	当前日均
+5tdkqrdr	一天内消耗
 5uak6n5h	你的感受，今天有何不同……
 5uefga3s	餐点照片
 5yaabcri	“今晚吃什么才能达到我的蛋白质目标？”
@@ -65,19 +68,23 @@
 626izzva	复制到今天
 62qxp5m3	快速完成
 635ii45l	从前一天复制
+63pefaoi	锻炼
 63sphuy7	添加糖
 64nod3zp	再扫一个
 65qtz32m	热量会在每天之间转移。整周合计为 {sum} {unit}：为 0 时，周总量保持不变。
+6dmog4ya	来自手表的活动能量和静息能量满四个完整日后，目标会使用这些数据。在此之前使用公式。
 6dthvlgm	{hours} 小时，共 {goal} 小时
 6ebjq2zz	体重秤
 6igtotc2	轻度活跃（每周锻炼 1–3 天）
 6iphqfri	添加食物
 6j7rhubb	姿势
 6l6nh564	能量
+6peagxrw	武术
 6qb66raw	例如：跑步、骑行、健身房
 6qbkoyn5	维生素 B12
 6t4pidnz	在“添加食物 › 餐次”中，一键即可再次记录相同的食物。
 6td2iilq	照片中没有条形码
+6tgk4kpb	运行中
 6tq7v742	从标签创建
 6v5pw7jh	我的
 6vpfh6pv	份量
@@ -95,6 +102,7 @@
 7pflgggr	目标 {target} {unit}
 7qtukfsf	你已达到 {hours} 小时的目标。准备好时可以结束。
 7srl3krk	淀粉
+7thkwjmd	力量训练
 7utnwrni	磅
 a2hhdtol	你的体重变化快于目标。
 a3jzlpkg	早晨上厕所后、进食前称重：趋势会平滑其余的波动。
@@ -115,6 +123,7 @@ azfrabmy	食物数据
 b6jotwsy	登录未设置
 b6zxsus5	磷
 bcq2zmbu	你的手表或设备会显示消耗量。是否计入目标，在设置中设定。
+bdibxewy	静息能量
 behnimlp	品牌
 biqcmhay	查询
 bp2ttx7w	钾
@@ -126,6 +135,7 @@ bxdn7vwy	营养功能暂时无法连接，无法完成你的登录。请稍后�
 bzg6sqgp	在 {n} 个已记录的日子里，日均 {avg} {unit}，目标 {target}
 bzlqzjx2	来源
 c46a5qfj	目标体重（{unit}，可选）
+c4dxqzwd	平均值不含今天
 cjfljf44	正在查询
 cmabc5lb	开启
 cmpnonbj	千克
@@ -137,6 +147,7 @@ cwzuuge6	平均常量营养素
 czqt6cyz	{n, plural, other {# 种食物}}
 d3ccwarb	Omega-6
 d3hucqtx	新目标
+d52lrvpu	其中的能量、步数、锻炼和体重来自 Nutrition。你输入的内容保留，“健康”中的数据不会被更改。
 da7qb5ed	保留
 dbzagkok	从收藏中移除
 dcytfepr	硫胺素（B1）
@@ -148,14 +159,18 @@ do2tuxqu	千克
 dojiknzg	添加进度照片
 dqjegqff	维生素和矿物质（可选）
 dtkgrezv	6 个月
+dwv5key7	步行
 dxfpyui3	点按一餐即可记录整餐。
+dxr564g5	步数
 edfxnoqz	公式
 eftrhuei	晚餐
 eh7uewyu	蛋白质 {p} 克 · 碳水 {c} 克 · 脂肪 {f} 克
 eipeundd	维生素 D
 eljsd7dp	禁食目标：{h} 小时
 elln7c5i	用 AI 应用记录
+eokby67i	普拉提
 ep7rhpz3	使用教练时，不计入运动：你消耗的热量已包含在它所学习的数据中。
+epjnonkd	舞蹈
 erqmmif6	未添加
 ew5ee3gl	你吃的所有东西都已记录
 exnrplb5	进度照片
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition 通过 OwnWing 的 MCP 网关为 AI 应用提供工具：将�
 g6gyhaec	胸围
 geshr2m7	胆碱
 ghkx4pzo	体脂率（%，可选）
+gimodyny	连接“健康”
 gingjfri	“早餐两个鸡蛋、一片黄油吐司和一杯牛奶咖啡”
+guyndadl	篮球
 gxb624jr	用于计算你的静息能量（Mifflin-St Jeor）。所询问的性别是身体性别，仅用于公式。数据保留在你的服务器上。
 h4kil7g3	除非你自行设定（计划 › 营养素目标），否则目标即为每日参考值。饱和脂肪、钠、添加糖和胆固醇为上限：请保持在其之下。
 h6qambb4	维生素 B6
@@ -187,6 +204,7 @@ hqztuxrx	碳水化合物
 hr2xqa2w	身体围度
 hriws4iq	厘米
 i2g4c64o	添加围度
+idady4ha	攀岩
 iehw7nuc	常量营养素
 ihlhzgk7	1 个月
 ije7gbky	维生素
@@ -220,13 +238,16 @@ k2ryutcm	热量安排
 k35vwaka	删除{meal}中的所有内容？
 k42yasre	每日饮水（{unit}）
 k5sy4fu7	目标 {target} {unit} · 已记录 {n} 天
+k76xudht	已选择
 kbthtj5m	已保存的餐次
 kfsleris	出生日期
 kh56dxek	重新登录
 khjnkgdw	今日数值
 kizrh5wh	从日记中保存一餐（点其 … 菜单），即可一键再次记录。
+knb2yebd	骑行
 kodouxny	均衡
 kor7zlut	身高（{unit}）
+kqrqqaw7	游泳
 kuu74d6m	“添加此产品”，附上其营养标签照片
 kwiizu2o	碘
 kwkv3fse	断食时长
@@ -235,6 +256,7 @@ kwq4qfms	久坐（办公室工作，很少锻炼）
 kzqycjkl	昨天
 l2isqfay	饮水较少
 l333vsw5	例如：外出午餐
+l3d55uci	核心训练
 l44cg4kl	脂肪（克）
 l4geaik6	热量来源
 lauwou2n	英寸
@@ -254,6 +276,7 @@ lzmmstyu	份量大小（克或毫升）
 m4fialv2	酒精
 m4tvr7pa	营养素目标
 m6yee75y	创建食物
+med42qmy	消耗能量、步数和锻炼，来自“健康”
 mf5qvz4y	你的目标
 mfnvehry	填写你测量过的项目。腰围和颈围（以及臀围）也可用于估算体脂率。
 mhuniswu	开始使用
@@ -283,7 +306,9 @@ nv2hwm2e	已消耗
 nv44vdks	结束这次断食？
 o2ia6g75	返回
 o3bl57bm	没有 Nutrition 的访问权限
+od4bb2d7	你的手机和手表显示你每天消耗约 {tdee} {unit}；目标会据此调整。
 oeetfflu	你从标签或手动创建的食物。AI 应用也可以根据标签照片为你添加。
+oelqv3u4	每天的步数
 oh6xvdku	常量营养素及更多（可选）
 ok2lur4w	所有内容都保存在你服务器上自己的 Nutrition 文件夹里，存于一个 SQLite 文件中，照片也放在旁边。
 omszujqv	未超过目标
@@ -298,17 +323,21 @@ owu7obkt	结束断食
 ozdwp573	每份营养成分
 p3iklyz6	膳食纤维
 p46apavp	添加到收藏
+p52x7hbn	移除“健康”发送的数据
 p6jaxnrz	7 天
 p6n63bza	保持体重
 p77dxbk7	所有限制均已遵守
 phn3xrmy	此服务器已关闭
+phottw7l	每天消耗
 pipsva5m	收藏
+pm5l6jh5	锻炼
 po4l3xbe	多不饱和脂肪
 pst55kig	水
 pt564ovp	再次添加
 ptfnpyxw	估算体脂率：{pct}%（美国海军法）。
 ptjlx6z2	断食记录
 punci7ff	维生素 A
+pzdl4255	移除“健康”发送的数据？
 q5tv3ob2	食材
 qdbxkrhm	AI 应用记录的内容会标记为其估算值：在日记中点击即可更正。你的日记保存在你的服务器上；应用只能通过你允许的工具读取所见内容。
 qdv32xco	你实际消耗的热量，根据日记和体重秤学习得出
@@ -317,9 +346,12 @@ qjdmrm3f	来源
 qrxldlgd	3 个月
 qryn6zrg	腰围
 qvzupp3j	糖醇
+qwxus7d5	{n} 步
 qzw43ghm	常量营养素
 r3hhsejt	我的食物
 r4rwjyi3	日
+rbkscjxm	在 iPhone 上打开 OwnWing，然后进入“设置 › 健康”，并打开 Nutrition。你的手机和手表记录的消耗能量、步数、锻炼和体重会自动传到这里。
+rkl6qsej	椭圆机
 rq5u7bnc	每日摄入热量
 rrho6wvs	本周
 rvrlqd6u	第{n}餐
@@ -333,6 +365,7 @@ skrr6hpd	蛋白质
 smth6ib5	已复制到今天
 snuh5cip	条形码照片
 stgkdmvs	断食
+swtqacws	徒步
 szp2ln6z	条形码和包装食品，在你扫描或搜索时询问
 szx5qqo7	你的身体每天大约消耗 {tdee} {unit}（静息 {bmr} × 活动量）；目标会据此调整。
 t222hgez	英寸
@@ -356,7 +389,9 @@ tyqxofwe	趋势
 u6nwawiv	由 AI 应用记录：这是其估算值。如果你知道更准确的数字，请更正。
 u7rgengl	维生素 C
 uapzkaji	营养 · 配合 OwnWing
+ucsxdgy5	网球
 uifbgk32	每天相同
+umh2ttrl	活动能量
 upakxmrn	膳食纤维：每 1000 千卡 {g} 克
 uqa7g4qq	条形码
 uylvsaqc	正面
@@ -364,9 +399,11 @@ v3djguvv	食谱
 v6lim37g	你记录过的内容会显示在这里，一键即可再次添加。
 v6tnrokl	今日目标
 vbvpogu2	记录的食物还没有提供任何数值。
+ve2f7akv	你的目标会用到它：你通常每天消耗约 {kcal} {unit}。
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	咖啡因
 vhqayj3c	教练（从你这里学习）
+vkhtpefg	爬楼梯
 vkwlt3rn	数据还不足以做任何调整。
 vq2sbvgg	每天贡献最多的食物。
 vttosexy	营养素
@@ -384,6 +421,8 @@ wgp2k4df	让教练每周调整我的热量
 wk6qk545	千焦（kJ）
 wrwnb4nz	{n} 项目标中已达成 {met} 项
 wsaxnlcb	磅
+wsox5dpd	瑜伽
+wthim7mi	使用教练时，不要计入运动：你消耗的能量已包含在它的学习内容中。使用“健康”时，只会加上超出你平日消耗的部分。
 wubowneo	镁
 wubzyms5	厘米
 wx7fjeaf	还没有断食记录。
@@ -421,6 +460,7 @@ zb5f4ail	此处无法使用相机：请在下方输入数字。
 zj4ydndo	关闭
 zls23wvl	加餐
 zpig3nsn	钠
+zpq3pv7u	足球
 zudxh7w5	占每日参考值的百分比，以上述用量计算。
 zufktblb	克
 zw7ws5pi	目标

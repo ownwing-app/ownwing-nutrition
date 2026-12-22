@@ -30,6 +30,7 @@
 3ti5kir7	Nimi
 3vwjc5uy	Pantoteenhape (B5)
 3xg5uwwc	Rasv
+42z7chon	Paadisõit
 46n7pqkv	Alustasid viimasest söögikorrast? Määra, millal. Saad teatise, kui eesmärk on täidetud.
 47ch2mxi	Salvesta söögina
 47rsq43k	Tavaline soovitus on 14 g 1000 kcal kohta.
@@ -44,6 +45,7 @@
 4s5z6hwo	Algus
 4sq6rhxb	Eelmine päev
 4ttcbedw	Arvuta mu eesmärgid
+4uptwx6l	Intervalltreening
 4wz34uqw	Open Food Facts
 4y3xmpmx	Lisa treening
 53pwpzhs	Päev lõpetatud
@@ -57,6 +59,7 @@
 5qyakxny	Treener alustab valemist ja järgib seejärel, mida ütlevad sinu päevik ja kaal, nädalast nädalasse.
 5s6ittjx	Alustatud
 5sqdoiqx	päevas praegu
+5tdkqrdr	Ühe päevaga kulutatud
 5uak6n5h	Kuidas end tundsid, mis oli täna teisiti…
 5uefga3s	Söögi foto
 5yaabcri	„Mida peaksin õhtul sööma, et saada valku?”
@@ -65,19 +68,23 @@
 626izzva	Kopeeri täna
 62qxp5m3	Kiire paast lõpetatud
 635ii45l	Kopeeri eelmisest päevast
+63pefaoi	Treeningud
 63sphuy7	Lisatud suhkrud
 64nod3zp	Skanni veel üks
 65qtz32m	Kalorid nihkuvad igale päevale. Nädal teeb kokku {sum} {unit}: nulliga jääb nädala summa samaks.
+6dmog4ya	Kui kellast on olemas neli täispäeva aktiivse ja puhkeenergia andmeid, kasutavad su eesmärgid neid. Seni kasutavad nad valemit.
 6dthvlgm	{hours} h {goal} h-st
 6ebjq2zz	Kaal
 6igtotc2	Veidi aktiivne (treening 1–3 päeva nädalas)
 6iphqfri	Lisa toit
 6j7rhubb	Poos
 6l6nh564	Energia
+6peagxrw	Võitlussport
 6qb66raw	nt Jooksmine, Jalgrattasõit, Jõusaal
 6qbkoyn5	B12-vitamiin
 6t4pidnz	Lisa samad toidud uuesti ühe puudutusega, menüüst Lisa toit › Söögid.
 6td2iilq	Sellel fotol vöötkoodi pole
+6tgk4kpb	Töötab
 6tq7v742	Loo sildilt
 6v5pw7jh	Minu
 6vpfh6pv	Portsjon
@@ -95,6 +102,7 @@
 7pflgggr	Eesmärk {target} {unit}
 7qtukfsf	Saavutasid oma {hours} h eesmärgi. Katkesta, kui oled valmis.
 7srl3krk	Tärklis
+7thkwjmd	Jõutreening
 7utnwrni	lb
 a2hhdtol	Su kaal liigub kiiremini kui su eesmärk.
 a3jzlpkg	Kaalu end hommikul, pärast tualetti, enne söömist: trend siluteb ülejäänu.
@@ -115,6 +123,7 @@ azfrabmy	Toidu andmed
 b6jotwsy	Sisselogimine pole seadistatud
 b6zxsus5	Fosfor
 bcq2zmbu	Su kell või masin ütleb, mis põles. Kas see läheb tagasi sinu sihti, on seadetes.
+bdibxewy	Puhkeenergia
 behnimlp	Bränd
 biqcmhay	Otsi see üles
 bp2ttx7w	Kaalium
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition ei saanud sisselogimise lõpetamiseks ühendust. Proovi hetke
 bzg6sqgp	Keskmiselt {avg} {unit} päevas, eesmärk {target}, {n} registreeritud päeva jooksul
 bzlqzjx2	Allikas
 c46a5qfj	Sihtkaal ({unit}, valikuline)
+c4dxqzwd	Keskmiselt, täna välja jäetud
 cjfljf44	Otsitakse
 cmabc5lb	Sees
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Keskmised makrod
 czqt6cyz	{n, plural, one {# toit} other {# toitu}}
 d3ccwarb	Oomega-6
 d3hucqtx	Uus sihteesmärk
+d52lrvpu	Selle energia, sammud, treeningud ja kaalud tulevad rakendusest Nutrition. Mida sa oled kirjutanud, jääb alles ja Apple Tervist ei muudeta.
 da7qb5ed	Säilita
 dbzagkok	Eemalda lemmikutest
 dcytfepr	Tiamiin (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogrammid
 dojiknzg	Lisa progressifoto
 dqjegqff	Vitamiinid ja mineraalid (valikuline)
 dtkgrezv	6 k
+dwv5key7	Kõnd
 dxfpyui3	Puuduta sööki, et kogu see lisada.
+dxr564g5	Sammud
 edfxnoqz	Valem
 eftrhuei	Õhtusöök
 eh7uewyu	Valk {p} g · süsivesikud {c} g · rasv {f} g
 eipeundd	D-vitamiin
 eljsd7dp	Paastueesmärk: {h} h
 elln7c5i	Logi tehisintellekti rakendusega
+eokby67i	Pilates
 ep7rhpz3	Treeneriga jäta treening välja: põletatu on juba see, millest ta õpib.
+epjnonkd	Tants
 erqmmif6	Ei lisatud
 ew5ee3gl	Kõik, mida sõid, on logitud
 exnrplb5	Progressifotod
@@ -173,7 +188,9 @@ fy5vqruc	Nutritionil on AI-rakendustele tööriistad OwnWingi MCP-värava kaudu:
 g6gyhaec	Rind
 geshr2m7	Koliin
 ghkx4pzo	Keharasv (%, valikuline)
+gimodyny	Ühenda Apple Tervis
 gingjfri	„Kaks muna, röstsai võiga ja kohv piimaga hommikusöögiks”
+guyndadl	Korvpall
 gxb624jr	Kasutatakse sinu puhkeoleku energia arvutamiseks (Mifflin-St Jeor). Küsitav sugu on keha oma, valemi jaoks. See jääb sinu serverisse.
 h4kil7g3	Eesmärgid on päevased normid, kui sa ei sea oma (Plaan › Toitainete eesmärgid). Küllastunud rasvad, naatrium, lisatud suhkrud ja kolesterool on piirangud: jää nende alla.
 h6qambb4	B6-vitamiin
@@ -187,6 +204,7 @@ hqztuxrx	Süsivesikud
 hr2xqa2w	Mõõdud
 hriws4iq	Sentimeetrid
 i2g4c64o	Lisa mõõdud
+idady4ha	Kaljuronimine
 iehw7nuc	Makrotoitained
 ihlhzgk7	1 k
 ije7gbky	Vitamiinid
@@ -220,13 +238,16 @@ k2ryutcm	Kalorite jaotus
 k35vwaka	Kas kustutada kõik söögis {meal}?
 k42yasre	Vesi päevas ({unit})
 k5sy4fu7	Eesmärk {target} {unit} · {n} päeva salvestatud
+k76xudht	Valitud
 kbthtj5m	Salvestatud söögid
 kfsleris	Sünnikuupäev
 kh56dxek	Logi uuesti sisse
 khjnkgdw	Tänased numbrid
 kizrh5wh	Salvesta päevikust söök (selle … menüü), et seda saaks ühe puudutusega uuesti lisada.
+knb2yebd	Jalgrattasõit
 kodouxny	Tasakaalus
 kor7zlut	Pikkus ({unit})
+kqrqqaw7	Ujumine
 kuu74d6m	„Lisa see toode” koos pildiga toitumismärgisest
 kwiizu2o	Jood
 kwkv3fse	Paastumise aeg
@@ -235,6 +256,7 @@ kwq4qfms	Istuv (kontoritöö, vähe treeningut)
 kzqycjkl	Eile
 l2isqfay	Vähem vett
 l333vsw5	nt Lõunasöök väljas
+l3d55uci	Keskkeha treening
 l44cg4kl	Rasv (g)
 l4geaik6	Kust su kalorid pärinesid
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Portsjoni suurus (g või ml)
 m4fialv2	Alkohol
 m4tvr7pa	Toitainete eesmärgid
 m6yee75y	Loo toit
+med42qmy	Kulutatud energia, sammud ja treeningud Apple Tervisest
 mf5qvz4y	Sinu eesmärk
 mfnvehry	Täida need, mida mõõtsid. Talje ja kael (ning puusad) annavad samuti hinnangu keharasvale.
 mhuniswu	Alusta
@@ -283,7 +306,9 @@ nv2hwm2e	Põletatud
 nv44vdks	Kas lõpetada see paast?
 o2ia6g75	Tagasi
 o3bl57bm	Nutritionile puudub ligipääs
+od4bb2d7	Su telefon ja kell ütlevad, et kulutad umbes {tdee} {unit} päevas; eesmärk kohandab seda.
 oeetfflu	Ise tehtud toidud, pakendisildilt või käsitsi. Ka tehisintellekti rakendus saab need lisada, sildi fotost.
+oelqv3u4	Iga päeva sammud
 oh6xvdku	Makrod ja veel (valikuline)
 ok2lur4w	Kõik on sinu serveris sinu Nutrition'i kaustas, ühes SQLite-failis, fotod kõrval.
 omszujqv	Eesmärgini
@@ -298,17 +323,21 @@ owu7obkt	Lõpeta paast
 ozdwp573	Toitumisandmed, portsjoni kohta
 p3iklyz6	Kiudaine
 p46apavp	Lisa lemmikutesse
+p52x7hbn	Eemalda see, mis Tervisest saadeti
 p6jaxnrz	7 päeva
 p6n63bza	Hoia kaal
 p77dxbk7	Kõik piirid peetud
 phn3xrmy	Sellel serveril välja lülitatud
+phottw7l	Mida iga päev kulutati
 pipsva5m	Lemmikud
+pm5l6jh5	Treening
 po4l3xbe	Polüküllastumata rasvad
 pst55kig	Vesi
 pt564ovp	Lisa uuesti
 ptfnpyxw	Hinnanguline keharasvasus: {pct} % (USA mereväe meetod).
 ptjlx6z2	Paastud
 punci7ff	A-vitamiin
+pzdl4255	Eemaldada see, mis Tervisest saadeti?
 q5tv3ob2	Koostisosad
 qdbxkrhm	AI-rakenduse logitud andmed on märgitud tema hinnanguna: puuduta päevikus, et parandada. Su päevik jääb sinu serverisse; rakendus näeb ainult seda, mida loeb tööriistade kaudu, mille lubad.
 qdv32xco	Mida tegelikult põletad, õpitud sinu päevikust ja kaalust
@@ -317,9 +346,12 @@ qjdmrm3f	Kust see pärineb
 qrxldlgd	3 k
 qryn6zrg	Talje
 qvzupp3j	Suhkrualkoholid
+qwxus7d5	{n} sammu
 qzw43ghm	Makrod
 r3hhsejt	Minu toidud
 r4rwjyi3	Päev
+rbkscjxm	Ava oma iPhone'is OwnWing, seejärel Seaded › Tervis ja lülita sisse Nutrition. Mida su telefon ja kell ütlevad, et oled kulutanud, sinu sammud, treeningud ja kaal jõuavad siia iseenesest.
+rkl6qsej	Ellipsoid
 rq5u7bnc	Iga päev söödud kalorid
 rrho6wvs	See nädal
 rvrlqd6u	Söök {n}
@@ -333,6 +365,7 @@ skrr6hpd	Valk
 smth6ib5	Kopeeritud täna
 snuh5cip	Vöötkoodi foto
 stgkdmvs	Paastumine
+swtqacws	Matkamine
 szp2ln6z	Vöötkoodid ja pakendatud toidud, küsitakse skannides või otsides
 szx5qqo7	Sinu keha põletab päevas umbes {tdee} {unit} (puhkeolekus {bmr} × aktiivsus); eesmärk kohandab seda.
 t222hgez	Tollid
@@ -356,7 +389,9 @@ tyqxofwe	Trend
 u6nwawiv	AI-rakendus logis selle: see on tema hinnang. Paranda arve, kui sa paremini tead.
 u7rgengl	C-vitamiin
 uapzkaji	Nutrition · OwnWingiga
+ucsxdgy5	Tennis
 uifbgk32	Iga päev sama
+umh2ttrl	Aktiivne energia
 upakxmrn	Kiudaine: {g} g 1000 kcal kohta
 uqa7g4qq	Triipkood
 uylvsaqc	Ees
@@ -364,9 +399,11 @@ v3djguvv	Retsept
 v6lim37g	Siin kuvatakse, mida oled lisanud; selle saab ühe puudutusega uuesti lisada.
 v6tnrokl	Tänased eesmärgid
 vbvpogu2	Veel pole midagi lisatud, mis seda annaks.
+ve2f7akv	Su eesmärgid kasutavad seda: tavaliselt kulutad umbes {kcal} {unit} päevas.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Kofeiin
 vhqayj3c	Treener (õpib sinust)
+vkhtpefg	Trepid
 vkwlt3rn	Andmeid on veel vähe, et midagi muuta.
 vq2sbvgg	Päevas, toidud, mis andsid kõige rohkem.
 vttosexy	Toitained
@@ -384,6 +421,8 @@ wgp2k4df	Las treeneril kohandada mu kaloreid iga nädal
 wk6qk545	Kilodžaulid (kJ)
 wrwnb4nz	{met} {n}-st eesmärgist saavutatud
 wsaxnlcb	Naelad
+wsox5dpd	Jooga
+wthim7mi	Treeneriga jäta treening välja: see, mida kulutad, on juba selles, mida ta õpib. Apple Tervisega lisatakse ainult see, mida kulutad oma tavapärasest päevast üle.
 wubowneo	Magneesium
 wubzyms5	cm
 wx7fjeaf	Paastusid veel pole.
@@ -421,6 +460,7 @@ zb5f4ail	Kaamera pole siin saadaval: sisesta allpool olev number.
 zj4ydndo	Väljas
 zls23wvl	Vahepalad
 zpig3nsn	Naatrium
+zpq3pv7u	Jalgpall
 zudxh7w5	% päevasest väärtusest, esitatud koguse kohta.
 zufktblb	g
 zw7ws5pi	Eesmärk

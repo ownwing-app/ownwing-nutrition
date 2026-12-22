@@ -30,6 +30,7 @@
 3ti5kir7	Nimi
 3vwjc5uy	Pantoteenihappo (B5)
 3xg5uwwc	Rasva
+42z7chon	Soutu
 46n7pqkv	Aloititko aiemmin, viimeisestä ateriasta? Aseta aika. Saat ilmoituksen, kun tavoite on saavutettu.
 47ch2mxi	Tallenna ateriana
 47rsq43k	Tavallinen suositus on 14 g / 1 000 kcal.
@@ -44,6 +45,7 @@
 4s5z6hwo	Alku
 4sq6rhxb	Edellinen päivä
 4ttcbedw	Laske tavoitteeni
+4uptwx6l	Intervalliharjoittelu
 4wz34uqw	Open Food Facts
 4y3xmpmx	Lisää liikunta
 53pwpzhs	Päivä valmis
@@ -57,6 +59,7 @@
 5qyakxny	Valmentaja lähtee kaavasta ja seuraa sitten viikoittain sitä, mitä päiväkirjasi ja vaakasi kertovat.
 5s6ittjx	Aloitettu
 5sqdoiqx	päivässä nyt
+5tdkqrdr	Päivän kulutus
 5uak6n5h	Miltä sinusta tuntui, mikä oli tänään toisin…
 5uefga3s	Aterian kuva
 5yaabcri	”Mitä minun pitäisi syödä tänään illalla, että saan proteiinit?”
@@ -65,19 +68,23 @@
 626izzva	Kopioi tähän päivään
 62qxp5m3	Paasto valmis
 635ii45l	Kopioi edelliseltä päivältä
+63pefaoi	Treenit
 63sphuy7	Lisätyt sokerit
 64nod3zp	Skannaa toinen
 65qtz32m	Kalorit siirtyvät päiviin. Viikko on yhteensä {sum} {unit}: nollalla viikon summa pysyy samana.
+6dmog4ya	Kun neljän täyden päivän aktiivinen ja lepoenergia on kertynyt kellosta, tavoitteesi käyttävät niitä. Siihen asti ne käyttävät kaavaa.
 6dthvlgm	{hours} h / {goal} h
 6ebjq2zz	Vaaka
 6igtotc2	Kevyesti aktiivinen (liikunta 1–3 päivänä viikossa)
 6iphqfri	Lisää ruoka
 6j7rhubb	Asento
 6l6nh564	Energia
+6peagxrw	Kamppailulajit
 6qb66raw	esim. juoksu, pyöräily, kuntosali
 6qbkoyn5	B12-vitamiini
 6t4pidnz	Kirjaa samat ruoat uudelleen yhdellä napautuksella kohdasta Lisää ruoka › Ateriat.
 6td2iilq	Kuvassa ei ole viivakoodia
+6tgk4kpb	Käynnissä
 6tq7v742	Luo etiketistä
 6v5pw7jh	Omat
 6vpfh6pv	Annos
@@ -95,6 +102,7 @@
 7pflgggr	Tavoite {target} {unit}
 7qtukfsf	Saavutit tavoitteesi {hours} h. Keskeytä, kun olet valmis.
 7srl3krk	Tärkkelys
+7thkwjmd	Voimaharjoittelu
 7utnwrni	lb
 a2hhdtol	Painosi liikkuu nopeammin kuin tavoitteesi.
 a3jzlpkg	Punnitse aamulla, vessan jälkeen ja ennen syömistä: trendi tasoittaa loput.
@@ -115,6 +123,7 @@ azfrabmy	Ruokatiedot
 b6jotwsy	Kirjautumista ei ole otettu käyttöön
 b6zxsus5	Fosfori
 bcq2zmbu	Kellosi tai laite kertoo, mitä poltettiin. Se, palautetaanko se tavoitteeseesi, on asetuksissa.
+bdibxewy	Lepoenergia
 behnimlp	Merkki
 biqcmhay	Hae
 bp2ttx7w	Kalium
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition ei saanut yhteyttä kirjautumisen viimeistelemiseksi. Yritä 
 bzg6sqgp	Keskimäärin {avg} {unit} päivässä, tavoite {target}, {n} kirjatulla päivällä
 bzlqzjx2	Lähde
 c46a5qfj	Tavoitepaino ({unit}, valinnainen)
+c4dxqzwd	Keskimäärin, tänään ei mukana
 cjfljf44	Haetaan
 cmabc5lb	Päällä
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Keskimääräiset makroravinteet
 czqt6cyz	{n, plural, one {# ruoka} other {# ruokaa}}
 d3ccwarb	Omega-6
 d3hucqtx	Uusi tavoite
+d52lrvpu	Sen energia, askeleet, treenit ja painot tulevat Nutritionista. Itse kirjoittamasi säilyvät, eikä Apple Terveyttä muuteta.
 da7qb5ed	Säilytä
 dbzagkok	Poista suosikeista
 dcytfepr	Tiamiini (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogrammat
 dojiknzg	Lisää edistymiskuva
 dqjegqff	Vitamiinit ja mineraalit (valinnainen)
 dtkgrezv	6 kk
+dwv5key7	Kävely
 dxfpyui3	Napauta ateriaa, niin kirjaat sen kokonaan.
+dxr564g5	Askeleet
 edfxnoqz	Kaava
 eftrhuei	Päivällinen
 eh7uewyu	Proteiini {p} g · hiilihydraatit {c} g · rasva {f} g
 eipeundd	D-vitamiini
 eljsd7dp	Paastotavoite: {h} h
 elln7c5i	Kirjaa tekoälysovelluksella
+eokby67i	Pilates
 ep7rhpz3	Valmentajan kanssa jätä liikunta pois: mitä poltat, on jo siinä, mistä valmentaja oppii.
+epjnonkd	Tanssi
 erqmmif6	Ei lisätty
 ew5ee3gl	Kaikki syömäsi on kirjattu
 exnrplb5	Edistymiskuvat
@@ -173,7 +188,9 @@ fy5vqruc	Nutritionissa on työkaluja tekoälysovelluksille OwnWingin MCP-yhdysk�
 g6gyhaec	Rinta
 geshr2m7	Koliini
 ghkx4pzo	Rasvaprosentti (%, valinnainen)
+gimodyny	Yhdistä Apple Terveys
 gingjfri	”Kaksi munaa, paahtoleipä voilla ja kahvi maidolla aamiaiseksi”
+guyndadl	Koripallo
 gxb624jr	Käytetään lepoenergiaasi laskettaessa (Mifflin-St Jeor). Kysytty sukupuoli on kehon, kaavaa varten. Se pysyy palvelimellasi.
 h4kil7g3	Tavoitteet ovat päiväarvoja, ellet aseta omia (Suunnitelma › Ravintoainetavoitteet). Tyydyttynyt rasva, natrium, lisätyt sokerit ja kolesteroli ovat rajoja: pysy niiden alla.
 h6qambb4	B6-vitamiini
@@ -187,6 +204,7 @@ hqztuxrx	Hiilihydraatit
 hr2xqa2w	Mitat
 hriws4iq	Senttimetrit
 i2g4c64o	Lisää mittoja
+idady4ha	Kiipeily
 iehw7nuc	Makroravinteet
 ihlhzgk7	1 kk
 ije7gbky	Vitamiinit
@@ -220,13 +238,16 @@ k2ryutcm	Kaloriaikataulu
 k35vwaka	Poistetaanko kaikki aterialta {meal}?
 k42yasre	Vettä päivässä ({unit})
 k5sy4fu7	Tavoite {target} {unit} · {n} päivää kirjattu
+k76xudht	Valittu
 kbthtj5m	Tallennetut ateriat
 kfsleris	Syntymäaika
 kh56dxek	Kirjaudu uudelleen sisään
 khjnkgdw	Tämän päivän luvut
 kizrh5wh	Tallenna ateria päiväkirjasta (sen …-valikosta), jotta voit lisätä sen uudelleen yhdellä napautuksella.
+knb2yebd	Pyöräily
 kodouxny	Tasapainoinen
 kor7zlut	Pituus ({unit})
+kqrqqaw7	Uinti
 kuu74d6m	”Lisää tämä tuote” sen ravintoarvomerkinnän kuvalla
 kwiizu2o	Jodi
 kwkv3fse	Ajastettu paasto
@@ -235,6 +256,7 @@ kwq4qfms	Istuva (istumatyö, vähän liikuntaa)
 kzqycjkl	Eilen
 l2isqfay	Vähemmän vettä
 l333vsw5	esim. Lounas ulkona
+l3d55uci	Keskivartalo
 l44cg4kl	Rasva (g)
 l4geaik6	Mistä kaloreita saatiin
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Annoskoko (g tai ml)
 m4fialv2	Alkoholi
 m4tvr7pa	Ravintoainetavoitteet
 m6yee75y	Luo ruoka
+med42qmy	Kulutettu energia, askeleet ja treenit Apple Terveydestä
 mf5qvz4y	Tavoitteesi
 mfnvehry	Täytä ne, jotka mittasit. Vyötärö, kaula (ja lantio) arvioivat myös rasvaprosenttisi.
 mhuniswu	Aloita
@@ -283,7 +306,9 @@ nv2hwm2e	Poltettu
 nv44vdks	Lopetetaanko tämä paasto?
 o2ia6g75	Takaisin
 o3bl57bm	Ei pääsyä Nutritioniin
+od4bb2d7	Puhelimesi ja kellosi ilmoittavat, että kulutat noin {tdee} {unit} päivässä; tavoite säätää sitä.
 oeetfflu	Itse tehdyt ruoat, etiketistä tai käsin. Tekoälysovellus voi lisätä niitä myös etiketin kuvasta.
+oelqv3u4	Kunkin päivän askeleet
 oh6xvdku	Makroravinteet ja muuta (valinnainen)
 ok2lur4w	Kaikki on omassa Nutrition-kansiossasi palvelimellasi, yhdessä SQLite-tiedostossa, kuvat vieressään.
 omszujqv	Tavoitteeseen asti
@@ -298,17 +323,21 @@ owu7obkt	Lopeta paasto
 ozdwp573	Ravintoarvot annosta kohden
 p3iklyz6	Kuitu
 p46apavp	Lisää suosikkeihin
+p52x7hbn	Poista Terveyden lähettämät tiedot
 p6jaxnrz	7 päivää
 p6n63bza	Painon ylläpito
 p77dxbk7	Kaikki rajat pysyivät
 phn3xrmy	Pois päältä tällä palvelimella
+phottw7l	Kunkin päivän kulutus
 pipsva5m	Suosikit
+pm5l6jh5	Treeni
 po4l3xbe	Monityydyttymätön rasva
 pst55kig	Vesi
 pt564ovp	Lisää uudelleen
 ptfnpyxw	Arvioitu rasvaprosentti: {pct} % (U.S. Navy -menetelmä).
 ptjlx6z2	Paastot
 punci7ff	A-vitamiini
+pzdl4255	Poistetaanko Terveyden lähettämät tiedot?
 q5tv3ob2	Ainesosat
 qdbxkrhm	Tekoälysovelluksen kirjaama merkitään sen arvioksi: napauta sitä päiväkirjassa korjataksesi sen. Päiväkirjasi pysyy palvelimellasi; sovellus näkee sen, minkä luettavaksi sallit työkaluissa.
 qdv32xco	Mitä todella poltat, opittuna päiväkirjasta ja vaa'asta
@@ -317,9 +346,12 @@ qjdmrm3f	Mistä se tuli
 qrxldlgd	3 kk
 qryn6zrg	Vyötärö
 qvzupp3j	Sokerialkoholit
+qwxus7d5	{n} askelta
 qzw43ghm	Makroravinteet
 r3hhsejt	Omat ruoat
 r4rwjyi3	Päivä
+rbkscjxm	Avaa iPhonellasi OwnWing ja sitten Asetukset › Terveys ja laita Nutrition päälle. Puhelimesi ja kellosi ilmoittama kulutus, askeleesi, treenisi ja painosi saapuvat tänne itsestään.
+rkl6qsej	Elliptinen
 rq5u7bnc	Syödyt kalorit päivittäin
 rrho6wvs	Tämä viikko
 rvrlqd6u	Ateria {n}
@@ -333,6 +365,7 @@ skrr6hpd	Proteiini
 smth6ib5	Kopioitu tähän päivään
 snuh5cip	Kuva viivakoodista
 stgkdmvs	Paasto
+swtqacws	Vaellus
 szp2ln6z	Viivakoodit ja pakatut ruoat, kysytään skannatessa tai haettaessa
 szx5qqo7	Kehosi polttaa noin {tdee} {unit} päivässä (lepo {bmr} × aktiivisuutesi); tavoite säätää sitä.
 t222hgez	Tuumat
@@ -356,7 +389,9 @@ tyqxofwe	Trendi
 u6nwawiv	Tekoälysovelluksen kirjaama: sen arvio. Korjaa luvut, jos tiedät paremmin.
 u7rgengl	C-vitamiini
 uapzkaji	Nutrition · OwnWingin kanssa
+ucsxdgy5	Tennis
 uifbgk32	Joka päivä sama
+umh2ttrl	Aktiivinen energia
 upakxmrn	Kuitu: {g} g / 1 000 kcal
 uqa7g4qq	Viivakoodi
 uylvsaqc	Edestä
@@ -364,9 +399,11 @@ v3djguvv	Resepti
 v6lim37g	Kirjaamasi näkyy täällä, ja sen voi lisätä uudelleen yhdellä napautuksella.
 v6tnrokl	Tämän päivän tavoitteet
 vbvpogu2	Kirjatuista ei ole vielä mitään tätä antanut.
+ve2f7akv	Tavoitteesi käyttävät sitä: kulutat yleensä noin {kcal} {unit} päivässä.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Kofeiini
 vhqayj3c	Valmentaja (oppii sinusta)
+vkhtpefg	Portaat
 vkwlt3rn	Dataa ei vielä ole tarpeeksi mitään muuttamiseen.
 vq2sbvgg	Päivittäin, eniten antaneet ruoat.
 vttosexy	Ravintoaineet
@@ -384,6 +421,8 @@ wgp2k4df	Anna valmentajan säätää kaloreitani viikoittain
 wk6qk545	Kilojoulet (kJ)
 wrwnb4nz	{met} / {n} tavoitetta saavutettu
 wsaxnlcb	Paunat
+wsox5dpd	Jooga
+wthim7mi	Valmentajan kanssa jätä liikunta pois: kuluttamasi energia on jo siinä, mitä se oppii. Apple Terveyden kanssa lisätään vain se, mitä kulutat tavallisen päiväsi ylittävältä osalta.
 wubowneo	Magnesium
 wubzyms5	cm
 wx7fjeaf	Ei vielä paastoja.
@@ -421,6 +460,7 @@ zb5f4ail	Kamera ei ole käytettävissä: kirjoita numero alle.
 zj4ydndo	Pois
 zls23wvl	Välipalat
 zpig3nsn	Natrium
+zpq3pv7u	Jalkapallo
 zudxh7w5	% päivän arvosta yllä olevalle määrälle.
 zufktblb	g
 zw7ws5pi	Tavoite

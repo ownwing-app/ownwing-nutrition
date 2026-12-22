@@ -30,6 +30,7 @@
 3ti5kir7	名稱
 3vwjc5uy	泛酸（維生素 B5）
 3xg5uwwc	脂肪
+42z7chon	划船
 46n7pqkv	是否早於上一餐開始？請設定時間。達到目標時你會收到通知。
 47ch2mxi	儲存為餐點
 47rsq43k	一般建議為每 1,000 大卡 14 公克。
@@ -44,6 +45,7 @@
 4s5z6hwo	開始
 4sq6rhxb	前一天
 4ttcbedw	計算我的目標
+4uptwx6l	間歇訓練
 4wz34uqw	Open Food Facts
 4y3xmpmx	加入運動
 53pwpzhs	當日已完成
@@ -57,6 +59,7 @@
 5qyakxny	教練先以公式為起點，之後每週依你的日記與體重計的數據調整。
 5s6ittjx	開始時間
 5sqdoiqx	目前每天
+5tdkqrdr	每日消耗
 5uak6n5h	你的感受、今天有什麼不同…
 5uefga3s	餐點照片
 5yaabcri	「今晚應該吃什麼才能達到蛋白質目標？」
@@ -65,19 +68,23 @@
 626izzva	複製到今日
 62qxp5m3	禁食完成
 635ii45l	從前一天複製
+63pefaoi	體能訓練
 63sphuy7	添加糖
 64nod3zp	再掃描一個
 65qtz32m	熱量會移到每一天。一週總計為 {sum} {unit}：設為 0 時，整週總量維持不變。
+6dmog4ya	手錶提供的活動能量和靜止能量累積滿四天後，你的目標會採用這些數據。在此之前則採用公式計算。
 6dthvlgm	{hours} 小時 / {goal} 小時
 6ebjq2zz	體重計
 6igtotc2	輕度活躍（每週運動 1–3 天）
 6iphqfri	加入食物
 6j7rhubb	姿勢
 6l6nh564	能量
+6peagxrw	武術
 6qb66raw	例如：跑步、騎自行車、健身
 6qbkoyn5	維生素 B12
 6t4pidnz	之後可從「新增食物 › 餐點」一點，再次記錄相同食物。
 6td2iilq	該照片中沒有條碼
+6tgk4kpb	執行中
 6tq7v742	從標籤建立
 6v5pw7jh	我的
 6vpfh6pv	份量
@@ -95,6 +102,7 @@
 7pflgggr	目標 {target} {unit}
 7qtukfsf	你已達到 {hours} 小時的目標。準備好時便可結束。
 7srl3krk	澱粉
+7thkwjmd	肌力訓練
 7utnwrni	lb
 a2hhdtol	你的體重變化速度快於目標。
 a3jzlpkg	早上如廁後、進食前量體重：趨勢會抹平其他波動。
@@ -115,6 +123,7 @@ azfrabmy	食物資料
 b6jotwsy	登入未設定
 b6zxsus5	磷
 bcq2zmbu	你的手錶或機器會顯示消耗了多少。是否將其加回目標，請在「設定」中設定。
+bdibxewy	靜止能量
 behnimlp	品牌
 biqcmhay	查詢
 bp2ttx7w	鉀
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition 無法連線完成你的登入，請稍後再試。
 bzg6sqgp	過去 {n} 個有記錄的日子，平均每日 {avg} {unit}，目標 {target}。
 bzlqzjx2	來源
 c46a5qfj	目標體重（{unit}，選填）
+c4dxqzwd	平均（不計今天）
 cjfljf44	查詢中
 cmabc5lb	開啟
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	平均巨量營養素
 czqt6cyz	{n, plural, other {# 項食物}}
 d3ccwarb	Omega-6
 d3hucqtx	新目標
+d52lrvpu	其能量、步數、體能訓練和體重資料會從 Nutrition 移除。你輸入的內容會保留，Apple 健康不會更改。
 da7qb5ed	保留
 dbzagkok	從最愛中移除
 dcytfepr	硫胺素（維生素 B1）
@@ -148,14 +159,18 @@ do2tuxqu	公斤
 dojiknzg	新增進度照片
 dqjegqff	維他命及礦物質（選填）
 dtkgrezv	6 個月
+dwv5key7	步行
 dxfpyui3	點一下餐點，即可記錄其中全部食物。
+dxr564g5	步數
 edfxnoqz	公式
 eftrhuei	晚餐
 eh7uewyu	蛋白質 {p} 公克 · 碳水化合物 {c} 公克 · 脂肪 {f} 公克
 eipeundd	維生素 D
 eljsd7dp	禁食目標：{h} 小時
 elln7c5i	用 AI 應用程式記錄
+eokby67i	普拉提
 ep7rhpz3	使用教練時，不需計入運動：你的消耗量已包含在它學到的資料中。
+epjnonkd	舞蹈
 erqmmif6	未加入
 ew5ee3gl	你吃過的所有食物都已記錄
 exnrplb5	進度照片
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition 透過 OwnWing 的 MCP 閘道為 AI 應用程式提供工具�
 g6gyhaec	胸圍
 geshr2m7	膽鹼
 ghkx4pzo	體脂（%，選填）
+gimodyny	連接 Apple 健康
 gingjfri	「早餐兩顆蛋、一片奶油吐司和一杯牛奶咖啡」
+guyndadl	籃球
 gxb624jr	用於計算你的基礎能量（Mifflin-St Jeor）。此處詢問的性別為生理性別，供公式使用。資料會保留在你的伺服器上。
 h4kil7g3	除非你自行設定，否則目標皆為每日參考值（計畫 › 營養素目標）。飽和脂肪、鈉、添加糖和膽固醇是上限，請維持在上限以下。
 h6qambb4	維生素 B6
@@ -187,6 +204,7 @@ hqztuxrx	碳水化合物
 hr2xqa2w	身體尺寸
 hriws4iq	公分
 i2g4c64o	新增身體尺寸
+idady4ha	攀岩
 iehw7nuc	巨量營養素
 ihlhzgk7	1 個月
 ije7gbky	維生素
@@ -220,13 +238,16 @@ k2ryutcm	熱量時間表
 k35vwaka	要刪除{meal}裡的所有內容嗎？
 k42yasre	每日水量（{unit}）
 k5sy4fu7	目標 {target} {unit} · 已記錄 {n} 天
+k76xudht	已選取
 kbthtj5m	已儲存的餐點
 kfsleris	出生日期
 kh56dxek	重新登入
 khjnkgdw	今日數字
 kizrh5wh	從日記（…選單）儲存餐點，之後輕點一下即可再次記錄。
+knb2yebd	騎單車
 kodouxny	均衡
 kor7zlut	身高（{unit}）
+kqrqqaw7	游泳
 kuu74d6m	附上營養標示照片，說「加入這項產品」
 kwiizu2o	碘
 kwkv3fse	限時禁食
@@ -235,6 +256,7 @@ kwq4qfms	久坐（辦公室工作，少運動）
 kzqycjkl	昨天
 l2isqfay	水分較少
 l333vsw5	例如：外食午餐
+l3d55uci	核心訓練
 l44cg4kl	脂肪（公克）
 l4geaik6	你的熱量來源
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	每份份量（公克或毫升）
 m4fialv2	酒精
 m4tvr7pa	營養素目標
 m6yee75y	建立食物
+med42qmy	來自 Apple 健康的消耗能量、步數和體能訓練
 mf5qvz4y	你的目標
 mfnvehry	填寫你量過的部位。腰圍和頸圍（以及臀圍）也能估算體脂。
 mhuniswu	開始使用
@@ -283,7 +306,9 @@ nv2hwm2e	已消耗
 nv44vdks	要結束此次禁食嗎？
 o2ia6g75	返回
 o3bl57bm	無法存取 Nutrition
+od4bb2d7	手機和手錶顯示你每天約消耗 {tdee} {unit}；目標會據此調整。
 oeetfflu	你自己建立的食物，可依標示或手動輸入。AI 應用程式也能從標示照片加入。
+oelqv3u4	每日步數
 oh6xvdku	巨量營養素及其他（選填）
 ok2lur4w	所有內容都在你伺服器上自己的 Nutrition 資料夾中，存在一個 SQLite 檔案裡，照片放在旁邊。
 omszujqv	未超過目標
@@ -298,17 +323,21 @@ owu7obkt	結束禁食
 ozdwp573	每份營養資訊
 p3iklyz6	膳食纖維
 p46apavp	加入最愛
+p52x7hbn	移除健康傳來的資料
 p6jaxnrz	7 天
 p6n63bza	維持體重
 p77dxbk7	每項限制都守住了
 phn3xrmy	此伺服器已關閉
+phottw7l	每日消耗量
 pipsva5m	最愛
+pm5l6jh5	運動
 po4l3xbe	多元不飽和脂肪
 pst55kig	水
 pt564ovp	再次加入
 ptfnpyxw	估計體脂率：{pct} %（美國海軍方法）。
 ptjlx6z2	禁食紀錄
 punci7ff	維生素 A
+pzdl4255	要移除健康傳來的資料嗎？
 q5tv3ob2	食材
 qdbxkrhm	AI 應用程式記錄的內容會標示為其估算：在日記中點選即可更正。你的日記保存在你的伺服器上；應用程式只能看到你所允許工具讀取的內容。
 qdv32xco	從你的日記與體重計學到的實際消耗量
@@ -317,9 +346,12 @@ qjdmrm3f	來源
 qrxldlgd	3 個月
 qryn6zrg	腰圍
 qvzupp3j	糖醇
+qwxus7d5	{n} 步
 qzw43ghm	巨量營養素
 r3hhsejt	我的食物
 r4rwjyi3	日
+rbkscjxm	在 iPhone 上打開 OwnWing，然後前往「設定」›「健康」，並開啟 Nutrition。之後，手機和手錶記錄的消耗量、步數、體能訓練和體重會自動傳到這裡。
+rkl6qsej	橢圓機
 rq5u7bnc	每日攝取熱量
 rrho6wvs	本週
 rvrlqd6u	第 {n} 餐
@@ -333,6 +365,7 @@ skrr6hpd	蛋白質
 smth6ib5	已複製到今日
 snuh5cip	條碼照片
 stgkdmvs	禁食
+swtqacws	健行
 szp2ln6z	條碼與包裝食品，於你掃描或搜尋時才會查詢
 szx5qqo7	你的身體每天約消耗 {tdee} {unit}（基礎代謝 {bmr} × 活動量）；目標會據此調整。
 t222hgez	英吋
@@ -356,7 +389,9 @@ tyqxofwe	趨勢
 u6nwawiv	由 AI 應用程式記錄：其為估算數字。如你知道較準確的數字，請作更正。
 u7rgengl	維生素 C
 uapzkaji	Nutrition · 由 OwnWing 提供
+ucsxdgy5	網球
 uifbgk32	每天相同
+umh2ttrl	活動能量
 upakxmrn	膳食纖維：每 1,000 大卡 {g} 公克
 uqa7g4qq	條碼
 uylvsaqc	正面
@@ -364,9 +399,11 @@ v3djguvv	食譜
 v6lim37g	你記錄過的內容會顯示在這裡，一點即可再次加入。
 v6tnrokl	今日目標
 vbvpogu2	目前還沒有任何記錄含有此營養素。
+ve2f7akv	你的目標會採用此數據：你通常每天消耗約 {kcal} {unit}。
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	咖啡因
 vhqayj3c	教練（會從你的資料學習）
+vkhtpefg	爬樓梯
 vkwlt3rn	資料尚不足，暫時無法作出任何更改。
 vq2sbvgg	依每日列出提供最多該營養素的食物。
 vttosexy	營養素
@@ -383,6 +420,8 @@ wgp2k4df	讓教練每週調整我的熱量
 wk6qk545	千焦耳（kJ）
 wrwnb4nz	{n} 個目標中已達成 {met} 個
 wsaxnlcb	磅
+wsox5dpd	瑜伽
+wthim7mi	使用教練功能時，請不要另外記錄運動：教練已在學習中計入你的消耗量。使用 Apple 健康時，只會加入高於你平日消耗量的部分。
 wubowneo	鎂
 wubzyms5	公分
 wx7fjeaf	尚未有禁食紀錄。
@@ -420,6 +459,7 @@ zb5f4ail	這裡無法使用相機：請在下方輸入號碼。
 zj4ydndo	關閉
 zls23wvl	點心
 zpig3nsn	鈉
+zpq3pv7u	足球
 zudxh7w5	每日參考值的百分比，以上述份量計算。
 zufktblb	g
 zw7ws5pi	目標

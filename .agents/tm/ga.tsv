@@ -30,6 +30,7 @@
 3ti5kir7	Ainm
 3vwjc5uy	Aigéad pantaitéiniceach (B5)
 3xg5uwwc	Saill
+42z7chon	Rámhaíocht
 46n7pqkv	Thosaigh tú níos luaithe, ag do bhéile deireanach? Socraigh cathain. Gheobhaidh tú fógra nuair a bhainfear an sprioc amach.
 47ch2mxi	Sábháil mar bhéile
 47rsq43k	Is é 14 g in aghaidh 1,000 kcal an chomhairle is coitianta.
@@ -44,6 +45,7 @@
 4s5z6hwo	Tús
 4sq6rhxb	An lá roimhe
 4ttcbedw	Oibrigh amach mo spriocanna
+4uptwx6l	Eatraimh-oiliúint
 4wz34uqw	Open Food Facts
 4y3xmpmx	Cuir aclaíocht leis
 53pwpzhs	Lá críochnaithe
@@ -57,6 +59,7 @@
 5qyakxny	Tosaíonn an couits ón bhfoirmle agus ina dhiaidh sin leanann sé an rud a deir do dhialann agus do mheá, seachtain ar seachtain.
 5s6ittjx	Thosaigh
 5sqdoiqx	lá anois
+5tdkqrdr	Dóite in aghaidh an lae
 5uak6n5h	Conas a mhothaigh tú, cad a bhí difriúil inniu…
 5uefga3s	Grianghraf an phlátaí
 5yaabcri	“Cad ba chóir dom a ithe anocht chun mo phróitéin a bhaint amach?”
@@ -65,19 +68,23 @@
 626izzva	Cóipeáil go dtí inniu
 62qxp5m3	Críochnaithe go tapa
 635ii45l	Cóipeáil ón lá roimhe
+63pefaoi	Cleachtaí
 63sphuy7	Siúcraí breise
 64nod3zp	Scan eile
 65qtz32m	Aistrítear calraí ar gach lá. Suimíonn an tseachtain suas go {sum} {unit}: ag 0, fanann iomlán na seachtaine mar an gcéanna.
+6dmog4ya	Nuair a bhíonn ceithre lá iomlána de fhuinneamh gníomhach agus scíthe ón fhaire sa chóras, baineann do spriocanna úsáid astu. Go dtí sin baineann siad úsáid as an bhfoirmle.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Meá
 6igtotc2	Éadrom gníomhach (aclaíocht 1–3 lá sa tseachtain)
 6iphqfri	Cuir bia leis
 6j7rhubb	Seasamh
 6l6nh564	Fuinneamh
+6peagxrw	Ealaíona comhraic
 6qb66raw	m.sh. Rith, Rothaíocht, Giomnáisiam
 6qbkoyn5	Vitimín B12
 6t4pidnz	Logáil na bianna céanna arís le brú amháin, ó Cuir bia leis › Béilí.
 6td2iilq	Níl aon barrchód sa ghrianghraf sin
+6tgk4kpb	Ag rith
 6tq7v742	Cruthaigh ón lipéad
 6v5pw7jh	Liom
 6vpfh6pv	Portaíocht
@@ -95,6 +102,7 @@
 7pflgggr	Sprioc {target} {unit}
 7qtukfsf	Bhain tú amach do sprioc {hours} h. Bris é nuair a bheidh tú réidh.
 7srl3krk	Stáirse
+7thkwjmd	Oiliúint neart
 7utnwrni	lb
 a2hhdtol	Tá do mheáchan ag bogadh níos tapa ná do sprioc.
 a3jzlpkg	Meáigh ar maidin, tar éis an leithreas, roimh bhia: réitíonn an treocht an chuid eile.
@@ -115,6 +123,7 @@ azfrabmy	Sonraí bia
 b6jotwsy	Níl logáil isteach socraithe
 b6zxsus5	Fosfar
 bcq2zmbu	Deir do uaireadóir nó an meaisín cad a dódh. Cuirtear ar ais ar do sprioc é nó nach gcuirtear sin sna Socruithe.
+bdibxewy	Fuinneamh scíthe
 behnimlp	Branda
 biqcmhay	Cuardaigh é
 bp2ttx7w	Potaisiam
@@ -126,6 +135,7 @@ bxdn7vwy	Níorbh fhéidir le Nutrition teacht air chun do chlárú isteach a chr
 bzg6sqgp	Meán {avg} {unit} in aghaidh an lae, sprioc {target}, thar {n} lá logáilte
 bzlqzjx2	Foinse
 c46a5qfj	Meáchan spriocach ({unit}, roghnach)
+c4dxqzwd	Ar an meán, fágtha as an lá inniu
 cjfljf44	Á lorg
 cmabc5lb	Air
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Macrainntí meánacha
 czqt6cyz	{n, plural, one {# bia} two {# bhia} few {# bia} many {# bia} other {# bia}}
 d3ccwarb	Omega-6
 d3hucqtx	Sprioc nua
+d52lrvpu	Téann a fhuinneamh, a chéimeanna, a chleachtaí agus a meáchain ó Nutrition. Fanann an méid a chlóscríobh tú, agus ní athraítear Sláinte Apple.
 da7qb5ed	Coinnigh
 dbzagkok	Bain as ceanúlacha
 dcytfepr	Tiaimín (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Cileagraim
 dojiknzg	Cuir grianghraf dhul chun cinn leis
 dqjegqff	Vitimíní agus mianraí (roghnach)
 dtkgrezv	6 mhí
+dwv5key7	Siúl
 dxfpyui3	Brúigh béile chun é ar fad a logáil.
+dxr564g5	Céimeanna
 edfxnoqz	Foirmle
 eftrhuei	Suipéar
 eh7uewyu	Próitéin {p} g · Carbaihiodráití {c} g · Saill {f} g
 eipeundd	Vitimín D
 eljsd7dp	Sprioc troscaidh: {h} u
 elln7c5i	Logáil le haip AI
+eokby67i	Pilates
 ep7rhpz3	Leis an gcouits, fág an cleachtadh as: tá an rud a dhóann tú sa rud a fhoghlaimíonn sé cheana féin.
+epjnonkd	Rince
 erqmmif6	Nár cuireadh leis
 ew5ee3gl	Logáladh gach rud a d'ith tú
 exnrplb5	Grianghraif dhul chun cinn
@@ -173,7 +188,9 @@ fy5vqruc	Tá uirlisí ag Nutrition d'aipeanna AI, tríd an ngátar MCP OwnWing: 
 g6gyhaec	Uchtach
 geshr2m7	Cólín
 ghkx4pzo	Braster coirp (%, roghnach)
+gimodyny	Nasc Sláinte Apple
 gingjfri	“Dhá ubh, tósta le im agus caife le bainne don bhricfeasta”
+guyndadl	Cispheil
 gxb624jr	Úsáidtear é le haghaidh do fhuinnimh scíthe (Mifflin-St Jeor). Is é gnéas an choirp a iarrtar, don fhoirmle. Fanann sé ar do fhreastalaí.
 h4kil7g3	Is iad na Luachanna Laethúla na spriocanna mura socraíonn tú do chuid féin (Plean › Spriocanna cothaithigh). Is teorainneacha iad saill shaturaithe, sóidiam, siúcraí breise agus colaistearól: fan faoina mbun.
 h6qambb4	Vitimín B6
@@ -187,6 +204,7 @@ hqztuxrx	Carbaihiodráití
 hr2xqa2w	Tomhaiseanna
 hriws4iq	Sentiméadair
 i2g4c64o	Cuir tomhaiseanna leis
+idady4ha	Dreapadóireacht
 iehw7nuc	Macrainntí
 ihlhzgk7	1 mhí
 ije7gbky	Vitimíní
@@ -220,13 +238,16 @@ k2ryutcm	Sceideal calraí
 k35vwaka	An scriosfar gach rud in {meal}?
 k42yasre	Uisce in aghaidh an lae ({unit})
 k5sy4fu7	Sprioc {target} {unit} · {n} lá logáilte
+k76xudht	Roghnaithe
 kbthtj5m	Béilí sábháilte
 kfsleris	Dáta breithe
 kh56dxek	Logáil isteach arís
 khjnkgdw	Uimhreacha an lae inniu
 kizrh5wh	Sábháil béile ón dialann (a roghchlár …) chun é a logáil arís le brú amháin.
+knb2yebd	Rothaíocht
 kodouxny	Cothromaithe
 kor7zlut	Airde ({unit})
+kqrqqaw7	Snámh
 kuu74d6m	“Add this product” le grianghraf de lipéad cothaithe
 kwiizu2o	Iódain
 kwkv3fse	Am ag troscadh
@@ -235,6 +256,7 @@ kwq4qfms	Gan bogadh (post deisce, beagán aclaíochta)
 kzqycjkl	Inné
 l2isqfay	Níos lú uisce
 l333vsw5	m.sh. Lón amuigh
+l3d55uci	Oiliúint croí
 l44cg4kl	Saill (g)
 l4geaik6	Cá dtáinig do chalraí
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Méid na portaíochta (g nó ml)
 m4fialv2	Alcól
 m4tvr7pa	Spriocanna cothaithigh
 m6yee75y	Cruthaigh bia
+med42qmy	Fuinneamh dóite, céimeanna agus cleachtaí, ó Sláinte Apple
 mf5qvz4y	Do sprioc
 mfnvehry	Líon isteach na cinn a thomhais tú. Meastann an choim agus an mhuineál (agus na cromáin) braster do choirp freisin.
 mhuniswu	Tosaigh
@@ -283,7 +306,9 @@ nv2hwm2e	Dóite
 nv44vdks	An gcríochnaíonn tú an troscadh seo?
 o2ia6g75	Siar
 o3bl57bm	Gan rochtain ar Nutrition
+od4bb2d7	Deir do fhón agus d'fhaire go ndóann tú thart ar {tdee} {unit} sa lá; coigeartaíonn an sprioc é.
 oeetfflu	Bianna a rinne tú, ó lipéad nó de láimh. Is féidir le aip AI iad a chur leis freisin, ó ghrianghraf den lipéad.
+oelqv3u4	Céimeanna gach lae
 oh6xvdku	Macrainntí agus tuilleadh (roghnach)
 ok2lur4w	Tá gach rud i do fhillteán Nutrition féin ar do fhreastalaí, i gcomhad SQLite amháin, le do ghrianghraif taobh leis.
 omszujqv	Suas go dtí an sprioc
@@ -298,17 +323,21 @@ owu7obkt	Críochnaigh an troscadh
 ozdwp573	Fíricí cothaithe, in aghaidh na fritháirimh
 p3iklyz6	Snáithín
 p46apavp	Cuir le ceanáin
+p52x7hbn	Bain an méid a sheol Sláinte
 p6jaxnrz	7 lá
 p6n63bza	Coinnigh m'meáchan
 p77dxbk7	Coinníodh gach teorainn
 phn3xrmy	Múchta ar an bhfreastalaí seo
+phottw7l	Cad a dhóigh gach lá
 pipsva5m	Ceanúlacha
+pm5l6jh5	Cleachtadh
 po4l3xbe	Saill pholaisaturaithe
 pst55kig	Uisce
 pt564ovp	Cuir leis arís
 ptfnpyxw	Meastachán ar an mbraster comhlachta: {pct} % (modh Chabhlach SAM).
 ptjlx6z2	Troscaí
 punci7ff	Vitimín A
+pzdl4255	Bain an méid a sheol Sláinte?
 q5tv3ob2	Comhábhair
 qdbxkrhm	Marcáiltear an méid a logálann aip AI mar a meastachán: tapáil air sa dialann chun é a cheartú. Fanann do dhialann ar do fhreastalaí; feiceann an aip an méid a léann sí trí na huirlisí a cheadaíonn tú.
 qdv32xco	An rud a dhóann tú i ndáiríre, foghlamtha ó do dhialann agus ón meá
@@ -317,9 +346,12 @@ qjdmrm3f	Cá as a tháinig sé
 qrxldlgd	3 mhí
 qryn6zrg	Caol na coime
 qvzupp3j	Alcóil siúcraigh
+qwxus7d5	{n} céim
 qzw43ghm	Macrainntí
 r3hhsejt	Mo bhianna
 r4rwjyi3	Lá
+rbkscjxm	Ar do iPhone, oscail OwnWing, ansin Socruithe › Sláinte, agus cas Nutrition air. Cad a deir do fhón agus d'fhaire gur dhóigh tú, do chéimeanna, do chleachtaí agus do mheáchan, tiocfaidh siad anseo leo féin.
+rkl6qsej	Eilipteach
 rq5u7bnc	Calraí a itear gach lá
 rrho6wvs	An tseachtain seo
 rvrlqd6u	Béile {n}
@@ -333,6 +365,7 @@ skrr6hpd	Próitéin
 smth6ib5	Cóipeáilte go dtí inniu
 snuh5cip	Grianghraf den barrchód
 stgkdmvs	Troscadh
+swtqacws	Fánaíocht
 szp2ln6z	Barrchóid agus bianna pacáistithe, iarrtar nuair a scanann tú nó a chuardaíonn tú iad
 szx5qqo7	Dónann do chorp timpeall ar {tdee} {unit} in aghaidh an lae (scíthe {bmr} × do ghníomhaíocht); coigeartaíonn an sprioc é.
 t222hgez	Orlaí
@@ -356,7 +389,9 @@ tyqxofwe	Treocht
 u6nwawiv	Logáilte ag aip AI: a meastachán. Ceartaigh na huimhreacha má tá a fhios agat níos fearr.
 u7rgengl	Vitimín C
 uapzkaji	Nutrition · le OwnWing
+ucsxdgy5	Leadóg
 uifbgk32	Mar an gcéanna gach lá
+umh2ttrl	Fuinneamh gníomhach
 upakxmrn	Snáithín: {g} g in aghaidh 1,000 kcal
 uqa7g4qq	Barrachód
 uylvsaqc	Aghaidh
@@ -364,9 +399,11 @@ v3djguvv	Oideas
 v6lim37g	Taispeántar anseo an rud a logálann tú, le cur leis arís le brú amháin.
 v6tnrokl	Spriocanna an lae inniu
 vbvpogu2	Níor thug aon rud logáilte aon cheann go fóill.
+ve2f7akv	Baineann do spriocanna úsáid as: is gnách go ndóann tú thart ar {kcal} {unit} sa lá.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Caiféin
 vhqayj3c	An couits (foghlaimíonn uait)
+vkhtpefg	Staighrí
 vkwlt3rn	Níl sonraí go leor fós chun aon rud a athrú.
 vq2sbvgg	In aghaidh an lae, na bianna a thug an most.
 vttosexy	Cothaithigh
@@ -384,6 +421,8 @@ wgp2k4df	Lig don couits mo chalraí a choigeartú gach seachtain
 wk6qk545	Cileajúil (kJ)
 wrwnb4nz	{met} as {n} sprioc bainte amach
 wsaxnlcb	Puint
+wsox5dpd	Yoga
+wthim7mi	Leis an gcóiste, fág an t-aclaíocht as: tá an méid a dhóiann tú san fhoghlaim cheana féin. Le Sláinte Apple, ní chuirtear leis ach an méid a dhóiann tú thar do lá gnáth.
 wubowneo	Maignéisiam
 wubzyms5	cm
 wx7fjeaf	Níl aon troscadh fós.
@@ -421,6 +460,7 @@ zb5f4ail	Níl an ceamara ar fáil anseo: clóscríobh an uimhir thíos.
 zj4ydndo	As
 zls23wvl	Sneaiceanna
 zpig3nsn	Sóidiam
+zpq3pv7u	Sacar
 zudxh7w5	% de Luach Laethúil, don mhéid thuas.
 zufktblb	g
 zw7ws5pi	Sprioc

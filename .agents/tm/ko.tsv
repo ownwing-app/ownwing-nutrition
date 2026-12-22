@@ -30,6 +30,7 @@
 3ti5kir7	이름
 3vwjc5uy	판토텐산 (B5)
 3xg5uwwc	지방
+42z7chon	조정
 46n7pqkv	마지막 식사 때 시작했나요? 언제인지 설정하세요. 목표에 도달하면 알림을 받습니다.
 47ch2mxi	식사로 저장
 47rsq43k	1,000 kcal당 14 g이 일반적인 권장량입니다.
@@ -44,6 +45,7 @@
 4s5z6hwo	시작
 4sq6rhxb	이전 날
 4ttcbedw	나의 목표 계산
+4uptwx6l	인터벌 트레이닝
 4wz34uqw	Open Food Facts
 4y3xmpmx	운동 추가
 53pwpzhs	하루 완료
@@ -57,6 +59,7 @@
 5qyakxny	코치는 공식에서 시작해, 일기와 체중계가 알려 주는 내용을 주 단위로 따라갑니다.
 5s6ittjx	시작됨
 5sqdoiqx	현재 하루 기준
+5tdkqrdr	하루 소모량
 5uak6n5h	오늘의 컨디션과 평소와 달랐던 점…
 5uefga3s	식사 사진
 5yaabcri	“단백질 목표를 채우려면 오늘 저녁에 무엇을 먹어야 할까?”
@@ -65,19 +68,23 @@
 626izzva	오늘로 복사
 62qxp5m3	단식 완료
 635ii45l	전날에서 복사
+63pefaoi	운동 기록
 63sphuy7	첨가당
 64nod3zp	다른 것 스캔
 65qtz32m	칼로리를 날마다 옮깁니다. 주간 합계는 {sum} {unit}입니다. 0이면 주간 합계는 그대로 유지됩니다.
+6dmog4ya	워치에서 활동 에너지와 기초 에너지가 나흘치 완전히 쌓이면 목표에 이 값을 씁니다. 그때까지는 공식을 씁니다.
 6dthvlgm	{goal}시간 중 {hours}시간
 6ebjq2zz	체중계
 6igtotc2	가볍게 활동적 (주 1–3일 운동)
 6iphqfri	음식 추가
 6j7rhubb	자세
 6l6nh564	에너지
+6peagxrw	무술
 6qb66raw	예: 달리기, 자전거, 헬스
 6qbkoyn5	비타민 B12
 6t4pidnz	음식 추가 › 식사에서 같은 음식을 한 번의 탭으로 다시 기록하세요.
 6td2iilq	그 사진에 바코드가 없습니다
+6tgk4kpb	실행 중
 6tq7v742	라벨에서 만들기
 6v5pw7jh	내 것
 6vpfh6pv	1회 분량
@@ -95,6 +102,7 @@
 7pflgggr	목표 {target} {unit}
 7qtukfsf	{hours}시간 목표를 달성했습니다. 준비되면 단식을 끝내세요.
 7srl3krk	전분
+7thkwjmd	근력 트레이닝
 7utnwrni	lb
 a2hhdtol	체중이 목표보다 빠르게 변하고 있습니다.
 a3jzlpkg	아침에 화장실을 다녀온 뒤 식사 전에 재세요. 추세가 나머지 변동을 고르게 해 줍니다.
@@ -115,6 +123,7 @@ azfrabmy	음식 데이터
 b6jotwsy	로그인이 설정되지 않았습니다
 b6zxsus5	인
 bcq2zmbu	시계나 기계가 소모량을 알려 줍니다. 그것을 목표에 다시 더할지는 설정에서 정합니다.
+bdibxewy	기초 에너지
 behnimlp	브랜드
 biqcmhay	찾아보기
 bp2ttx7w	칼륨
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition이 로그인을 마무리하기 위해 연결할 수 없습�
 bzg6sqgp	기록한 {n}일 동안 하루 평균 {avg} {unit}, 목표 {target}
 bzlqzjx2	출처
 c46a5qfj	목표 체중 ({unit}, 선택)
+c4dxqzwd	오늘 제외한 평균
 cjfljf44	조회 중
 cmabc5lb	켬
 cmpnonbj	kg
@@ -148,14 +158,18 @@ do2tuxqu	킬로그램
 dojiknzg	진행 사진 추가
 dqjegqff	비타민 및 무기질 (선택)
 dtkgrezv	6개월
+dwv5key7	걷기
 dxfpyui3	식사를 탭하면 전부 기록됩니다.
+dxr564g5	걸음 수
 edfxnoqz	공식
 eftrhuei	저녁
 eh7uewyu	단백질 {p} g · 탄수화물 {c} g · 지방 {f} g
 eipeundd	비타민 D
 eljsd7dp	공복 목표: {h}시간
 elln7c5i	AI 앱으로 기록
+eokby67i	필라테스
 ep7rhpz3	코치를 사용할 때는 운동을 빼세요. 소비량은 이미 코치가 배우는 값에 들어 있습니다.
+epjnonkd	댄스
 erqmmif6	추가되지 않음
 ew5ee3gl	먹은 것을 모두 기록함
 exnrplb5	진행 사진
@@ -173,7 +187,9 @@ fy5vqruc	Nutrition은 OwnWing의 MCP 게이트웨이를 통해 AI 앱을 위한 
 g6gyhaec	가슴
 geshr2m7	콜린
 ghkx4pzo	체지방 (%, 선택)
+gimodyny	Apple 건강 연결
 gingjfri	“아침으로 달걀 두 개, 버터 토스트, 우유 커피”
+guyndadl	농구
 gxb624jr	기초대사량 계산에 쓰입니다 (Mifflin-St Jeor). 물어보는 성별은 공식에 쓰이는 신체 기준입니다. 서버에만 보관됩니다.
 h4kil7g3	직접 설정하지 않으면 목표는 일일 권장량입니다 (계획 › 영양소 목표). 포화지방, 나트륨, 첨가당, 콜레스테롤은 한도이니 그 아래로 유지하세요.
 h6qambb4	비타민 B6
@@ -187,6 +203,7 @@ hqztuxrx	탄수화물
 hr2xqa2w	측정값
 hriws4iq	센티미터
 i2g4c64o	측정값 추가
+idady4ha	암벽 등반
 iehw7nuc	다량영양소
 ihlhzgk7	1개월
 ije7gbky	비타민
@@ -220,13 +237,16 @@ k2ryutcm	칼로리 일정
 k35vwaka	{meal}의 모든 항목을 삭제할까요?
 k42yasre	하루 물 ({unit})
 k5sy4fu7	목표 {target} {unit} · {n}일 기록됨
+k76xudht	선택됨
 kbthtj5m	저장된 식사
 kfsleris	생년월일
 kh56dxek	다시 로그인
 khjnkgdw	오늘의 수치
 kizrh5wh	일기에서 식사를 저장해 두면 (… 메뉴) 한 번의 탭으로 다시 기록할 수 있습니다.
+knb2yebd	사이클링
 kodouxny	균형
 kor7zlut	키 ({unit})
+kqrqqaw7	수영
 kuu74d6m	영양성분표 사진과 함께 “이 제품 추가해 줘”
 kwiizu2o	요오드
 kwkv3fse	시간 단식
@@ -235,6 +255,7 @@ kwq4qfms	좌식 생활 (책상 업무, 운동 거의 안 함)
 kzqycjkl	어제
 l2isqfay	물 줄이기
 l333vsw5	예: 외식 점심
+l3d55uci	코어 트레이닝
 l44cg4kl	지방 (g)
 l4geaik6	칼로리의 출처
 lauwou2n	in
@@ -254,6 +275,7 @@ lzmmstyu	분량 크기 (g 또는 ml)
 m4fialv2	알코올
 m4tvr7pa	영양소 목표
 m6yee75y	음식 만들기
+med42qmy	Apple 건강의 소모 에너지, 걸음, 운동
 mf5qvz4y	나의 목표
 mfnvehry	측정한 항목만 입력하세요. 허리와 목(그리고 엉덩이)으로도 체지방을 추정합니다.
 mhuniswu	시작하기
@@ -283,7 +305,9 @@ nv2hwm2e	소모
 nv44vdks	이 단식을 끝낼까요?
 o2ia6g75	뒤로
 o3bl57bm	Nutrition 접근 권한 없음
+od4bb2d7	휴대폰과 워치는 하루에 약 {tdee} {unit} 소모한다고 알려 줍니다. 목표가 이를 조정합니다.
 oeetfflu	라벨이나 직접 만든 음식입니다. AI 앱도 라벨 사진으로 추가할 수 있습니다.
+oelqv3u4	날마다의 걸음 수
 oh6xvdku	다량영양소 등 (선택)
 ok2lur4w	모든 것은 서버의 나만의 Nutrition 폴더에 SQLite 파일 하나로, 사진과 함께 들어 있습니다.
 omszujqv	목표까지
@@ -298,17 +322,21 @@ owu7obkt	단식 끝내기
 ozdwp573	1회 제공량당 영양 정보
 p3iklyz6	식이섬유
 p46apavp	즐겨찾기에 추가
+p52x7hbn	건강이 보낸 데이터 제거
 p6jaxnrz	7일
 p6n63bza	체중 유지
 p77dxbk7	모든 한도 지킴
 phn3xrmy	이 서버에서 꺼져 있음
+phottw7l	날마다 소모한 양
 pipsva5m	즐겨찾기
+pm5l6jh5	운동
 po4l3xbe	다중불포화지방
 pst55kig	물
 pt564ovp	다시 추가
 ptfnpyxw	추정 체지방: {pct} % (U.S. Navy 방식).
 ptjlx6z2	단식 기록
 punci7ff	비타민 A
+pzdl4255	건강이 보낸 데이터를 제거할까요?
 q5tv3ob2	재료
 qdbxkrhm	AI 앱이 기록한 내용은 추정치로 표시됩니다. 일기에서 탭해서 수정하세요. 일기는 서버에 남으며, 앱은 허용한 도구를 통해 읽을 수 있는 것만 봅니다.
 qdv32xco	일기와 체중계에서 배운, 실제로 태우는 양
@@ -317,9 +345,11 @@ qjdmrm3f	출처
 qrxldlgd	3개월
 qryn6zrg	허리
 qvzupp3j	당알코올
+qwxus7d5	걸음 {n}
 qzw43ghm	다량영양소
 r3hhsejt	나의 음식
 r4rwjyi3	일
+rkl6qsej	일립티컬
 rq5u7bnc	날마다 먹은 칼로리
 rrho6wvs	이번 주
 rvrlqd6u	식사 {n}
@@ -333,6 +363,7 @@ skrr6hpd	단백질
 smth6ib5	오늘로 복사됨
 snuh5cip	바코드 사진
 stgkdmvs	단식
+swtqacws	하이킹
 szp2ln6z	바코드와 포장 식품, 스캔하거나 검색할 때 조회
 szx5qqo7	몸은 하루에 약 {tdee} {unit}을 태웁니다 (기초대사량 {bmr} × 활동량). 목표가 이를 조정합니다.
 t222hgez	인치
@@ -356,7 +387,9 @@ tyqxofwe	추세
 u6nwawiv	AI 앱이 기록함: 추정치입니다. 더 정확히 알면 숫자를 고치세요.
 u7rgengl	비타민 C
 uapzkaji	Nutrition · OwnWing과 함께
+ucsxdgy5	테니스
 uifbgk32	날마다 같게
+umh2ttrl	활성 에너지
 upakxmrn	식이섬유: 1,000 kcal당 {g} g
 uqa7g4qq	바코드
 uylvsaqc	정면
@@ -364,9 +397,11 @@ v3djguvv	레시피
 v6lim37g	기록한 것이 여기 나타나며, 한 번의 탭으로 다시 추가할 수 있습니다.
 v6tnrokl	오늘의 목표
 vbvpogu2	아직 이 영양소를 준 기록이 없습니다.
+ve2f7akv	목표에 이 값을 씁니다: 보통 하루에 약 {kcal} {unit} 소모합니다.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	카페인
 vhqayj3c	코치 (당신에게서 배움)
+vkhtpefg	계단 오르기
 vkwlt3rn	아직 바꿀 만큼의 데이터가 충분하지 않습니다.
 vq2sbvgg	하루 기준, 가장 많이 준 음식입니다.
 vttosexy	영양소
@@ -383,6 +418,8 @@ wgp2k4df	코치가 매주 칼로리를 조정하게 하기
 wk6qk545	킬로줄 (kJ)
 wrwnb4nz	목표 {n}개 중 {met}개 달성
 wsaxnlcb	파운드
+wsox5dpd	요가
+wthim7mi	코치와 함께 쓸 때는 운동을 빼세요. 소모량은 코치가 배우는 내용에 이미 들어 있습니다. Apple 건강과 함께 쓸 때는 평소 하루보다 더 소모한 만큼만 더합니다.
 wubowneo	마그네슘
 wubzyms5	cm
 wx7fjeaf	아직 단식 기록이 없습니다.
@@ -420,6 +457,7 @@ zb5f4ail	이 기기에서는 카메라를 쓸 수 없습니다. 아래에 번호
 zj4ydndo	끔
 zls23wvl	간식
 zpig3nsn	나트륨
+zpq3pv7u	축구
 zudxh7w5	위 분량에 대한 일일 권장량의 %.
 zufktblb	g
 zw7ws5pi	목표

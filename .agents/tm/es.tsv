@@ -30,6 +30,7 @@
 3ti5kir7	Nombre
 3vwjc5uy	Ácido pantoténico (B5)
 3xg5uwwc	Grasa
+42z7chon	Remo
 46n7pqkv	¿Empezó antes, con tu última comida? Indica cuándo. Recibirás una notificación cuando se alcance la meta.
 47ch2mxi	Guardar como comida
 47rsq43k	14 g por cada 1.000 kcal es el consejo habitual.
@@ -44,6 +45,7 @@
 4s5z6hwo	Inicio
 4sq6rhxb	Día anterior
 4ttcbedw	Calcular mis objetivos
+4uptwx6l	Entrenamiento por intervalos
 4wz34uqw	Open Food Facts
 4y3xmpmx	Añadir ejercicio
 53pwpzhs	Día completo
@@ -57,6 +59,7 @@
 5qyakxny	El entrenador parte de la fórmula y luego sigue lo que digan tu diario y tu báscula, semana a semana.
 5s6ittjx	Iniciado
 5sqdoiqx	al día ahora
+5tdkqrdr	Quemado en un día
 5uak6n5h	Cómo te sentiste, qué fue distinto hoy…
 5uefga3s	La foto de la comida
 5yaabcri	«¿Qué debería cenar hoy para llegar a mis proteínas?»
@@ -65,19 +68,23 @@
 626izzva	Copiar a hoy
 62qxp5m3	Ayuno rápido completado
 635ii45l	Copiar del día anterior
+63pefaoi	Entrenamientos
 63sphuy7	Azúcares añadidos
 64nod3zp	Escanear otro
 65qtz32m	Calorías trasladadas a cada día. La semana suma {sum} {unit}: en 0, el total de la semana no cambia.
+6dmog4ya	Cuando haya cuatro días completos de energía activa y en reposo desde un reloj, tus objetivos los usan. Hasta entonces usan la fórmula.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Báscula
 6igtotc2	Ligeramente activo (ejercicio 1–3 días a la semana)
 6iphqfri	Añadir comida
 6j7rhubb	Pose
 6l6nh564	Energía
+6peagxrw	Artes marciales
 6qb66raw	p. ej. Correr, Ciclismo, Gimnasio
 6qbkoyn5	Vitamina B12
 6t4pidnz	Registra los mismos alimentos otra vez con un toque, desde Añadir alimento › Comidas.
 6td2iilq	No hay código de barras en esa foto
+6tgk4kpb	En marcha
 6tq7v742	Crear desde la etiqueta
 6v5pw7jh	Míos
 6vpfh6pv	Porción
@@ -95,6 +102,7 @@
 7pflgggr	Objetivo {target} {unit}
 7qtukfsf	Alcanzaste tu meta de {hours} h. Rómpelo cuando quieras.
 7srl3krk	Almidón
+7thkwjmd	Entrenamiento de fuerza
 7utnwrni	lb
 a2hhdtol	Tu peso baja más rápido que tu meta.
 a3jzlpkg	Pésate por la mañana, después del baño y antes de comer: la tendencia suaviza el resto.
@@ -115,6 +123,7 @@ azfrabmy	Datos de alimentos
 b6jotwsy	El inicio de sesión no está configurado
 b6zxsus5	Fósforo
 bcq2zmbu	Tu reloj o la máquina dice lo que se quemó. Si eso vuelve al objetivo se define en Ajustes.
+bdibxewy	Energía en reposo
 behnimlp	Marca
 biqcmhay	Buscarlo
 bp2ttx7w	Potasio
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition no pudo conectar para terminar de iniciar tu sesión. Intént
 bzg6sqgp	Media de {avg} {unit} al día, objetivo {target}, en {n} días registrados
 bzlqzjx2	Fuente
 c46a5qfj	Peso objetivo ({unit}, opcional)
+c4dxqzwd	Media, hoy sin contar
 cjfljf44	Buscando
 cmabc5lb	Activado
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Macros medios
 czqt6cyz	{n, plural, one {# alimento} other {# alimentos}}
 d3ccwarb	Omega-6
 d3hucqtx	Nuevo objetivo
+d52lrvpu	Su energía, pasos, entrenamientos y pesos vienen de Nutrition. Lo que escribiste se queda, y Salud de Apple no se modifica.
 da7qb5ed	Conservar
 dbzagkok	Quitar de favoritos
 dcytfepr	Tiamina (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogramos
 dojiknzg	Añadir una foto de progreso
 dqjegqff	Vitaminas y minerales (opcional)
 dtkgrezv	6 M
+dwv5key7	Caminar
 dxfpyui3	Toca una comida para registrarla completa.
+dxr564g5	Pasos
 edfxnoqz	Una fórmula
 eftrhuei	Cena
 eh7uewyu	Proteína {p} g · Carbohidratos {c} g · Grasa {f} g
 eipeundd	Vitamina D
 eljsd7dp	Objetivo de ayuno: {h} h
 elln7c5i	Registrar con una app de IA
+eokby67i	Pilates
 ep7rhpz3	Con el entrenador, deja fuera el ejercicio: lo que quemas ya está en lo que aprende.
+epjnonkd	Baile
 erqmmif6	No añadido
 ew5ee3gl	Todo lo que comiste está registrado
 exnrplb5	Fotos de progreso
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition tiene herramientas para apps de IA, a través de la puerta de
 g6gyhaec	Pecho
 geshr2m7	Colina
 ghkx4pzo	Grasa corporal (%, opcional)
+gimodyny	Conectar Salud de Apple
 gingjfri	«Dos huevos, una tostada con mantequilla y un café con leche para el desayuno»
+guyndadl	Baloncesto
 gxb624jr	Se usa para tu gasto en reposo (Mifflin-St Jeor). El sexo que se pide es el biológico, para la fórmula. Se queda en tu servidor.
 h4kil7g3	Los objetivos son los valores diarios, salvo que pongas los tuyos (Plan › Objetivos de nutrientes). La grasa saturada, el sodio, los azúcares añadidos y el colesterol son límites: mantente por debajo.
 h6qambb4	Vitamina B6
@@ -187,6 +204,7 @@ hqztuxrx	Carbohidratos
 hr2xqa2w	Medidas
 hriws4iq	Centímetros
 i2g4c64o	Añadir medidas
+idady4ha	Escalada
 iehw7nuc	Macronutrientes
 ihlhzgk7	1 M
 ije7gbky	Vitaminas
@@ -220,13 +238,16 @@ k2ryutcm	Reparto de calorías
 k35vwaka	¿Eliminar todo lo de {meal}?
 k42yasre	Agua al día ({unit})
 k5sy4fu7	Objetivo {target} {unit} · {n} días registrados
+k76xudht	Seleccionado
 kbthtj5m	Comidas guardadas
 kfsleris	Fecha de nacimiento
 kh56dxek	Inicia sesión de nuevo
 khjnkgdw	Números de hoy
 kizrh5wh	Guarda una comida del diario (su menú …) para registrarla otra vez con un toque.
+knb2yebd	Ciclismo
 kodouxny	Equilibrado
 kor7zlut	Altura ({unit})
+kqrqqaw7	Natación
 kuu74d6m	«Añade este producto» con una foto de su etiqueta nutricional
 kwiizu2o	Yodo
 kwkv3fse	Tiempo de ayuno
@@ -235,6 +256,7 @@ kwq4qfms	Sedentario (trabajo de escritorio, poco ejercicio)
 kzqycjkl	Ayer
 l2isqfay	Menos agua
 l333vsw5	p. ej. Comida fuera
+l3d55uci	Entrenamiento de core
 l44cg4kl	Grasa (g)
 l4geaik6	De dónde venían tus calorías
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Tamaño de la porción (g o ml)
 m4fialv2	Alcohol
 m4tvr7pa	Objetivos de nutrientes
 m6yee75y	Crear un alimento
+med42qmy	Energía quemada, pasos y entrenamientos, de Salud de Apple
 mf5qvz4y	Tu objetivo
 mfnvehry	Rellena las que midas. La cintura y el cuello (y las caderas) también sirven para estimar tu grasa corporal.
 mhuniswu	Empezar
@@ -283,7 +306,9 @@ nv2hwm2e	Quemadas
 nv44vdks	¿Terminar este ayuno?
 o2ia6g75	Atrás
 o3bl57bm	Sin acceso a Nutrition
+od4bb2d7	Tu teléfono y tu reloj dicen que quemas unas {tdee} {unit} al día; el objetivo lo ajusta.
 oeetfflu	Alimentos que creaste, desde una etiqueta o a mano. Una app de IA también puede añadirlos, a partir de una foto de la etiqueta.
+oelqv3u4	Los pasos de cada día
 oh6xvdku	Macros y más (opcional)
 ok2lur4w	Todo está en tu propia carpeta de Nutrition en tu servidor, en un solo archivo SQLite, con tus fotos al lado.
 omszujqv	Hasta el objetivo
@@ -298,17 +323,21 @@ owu7obkt	Terminar ayuno
 ozdwp573	Información nutricional, por porción
 p3iklyz6	Fibra
 p46apavp	Añadir a favoritos
+p52x7hbn	Quitar lo que envió Salud
 p6jaxnrz	7 días
 p6n63bza	Mantener mi peso
 p77dxbk7	Todos los límites cumplidos
 phn3xrmy	Desactivado en este servidor
+phottw7l	Lo que quemó cada día
 pipsva5m	Favoritos
+pm5l6jh5	Entrenamiento
 po4l3xbe	Grasa poliinsaturada
 pst55kig	Agua
 pt564ovp	Añadir de nuevo
 ptfnpyxw	Grasa corporal estimada: {pct} % (método de la Marina de EE. UU.).
 ptjlx6z2	Ayunos
 punci7ff	Vitamina A
+pzdl4255	¿Quitar lo que envió Salud?
 q5tv3ob2	Ingredientes
 qdbxkrhm	Lo que registra una app de IA se marca como su estimación: tócalo en el diario para corregirlo. Tu diario se queda en tu servidor; la app ve lo que lee a través de las herramientas que permites.
 qdv32xco	Lo que realmente quemas, aprendido del diario y la báscula
@@ -317,9 +346,12 @@ qjdmrm3f	De dónde viene
 qrxldlgd	3 M
 qryn6zrg	Cintura
 qvzupp3j	Polialcoholes
+qwxus7d5	{n} pasos
 qzw43ghm	Macros
 r3hhsejt	Mis alimentos
 r4rwjyi3	Día
+rbkscjxm	En tu iPhone, abre OwnWing, luego Ajustes › Salud y activa Nutrition. Lo que dicen tu teléfono y tu reloj que quemaste, tus pasos, entrenamientos y peso llegan aquí solos.
+rkl6qsej	Elíptica
 rq5u7bnc	Calorías comidas cada día
 rrho6wvs	Esta semana
 rvrlqd6u	Comida {n}
@@ -333,6 +365,7 @@ skrr6hpd	Proteína
 smth6ib5	Copiado a hoy
 snuh5cip	Foto del código de barras
 stgkdmvs	Ayuno
+swtqacws	Senderismo
 szp2ln6z	Códigos de barras y alimentos envasados, se consulta al escanear o buscar
 szx5qqo7	Tu cuerpo quema unas {tdee} {unit} al día (en reposo {bmr} × tu actividad); el objetivo lo ajusta.
 t222hgez	Pulgadas
@@ -356,7 +389,9 @@ tyqxofwe	Tendencia
 u6nwawiv	Registrado por una app de IA: es su estimación. Corrige los números si sabes más.
 u7rgengl	Vitamina C
 uapzkaji	Nutrition · con OwnWing
+ucsxdgy5	Tenis
 uifbgk32	Igual todos los días
+umh2ttrl	Energía activa
 upakxmrn	Fibra: {g} g por cada 1.000 kcal
 uqa7g4qq	Código de barras
 uylvsaqc	Frente
@@ -364,9 +399,11 @@ v3djguvv	Receta
 v6lim37g	Lo que registras aparece aquí, para añadirlo de nuevo con un toque.
 v6tnrokl	Objetivos de hoy
 vbvpogu2	Aún no hay nada registrado que lo aporte.
+ve2f7akv	Tus objetivos lo usan: normalmente quemas unas {kcal} {unit} al día.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Cafeína
 vhqayj3c	El entrenador (aprende de ti)
+vkhtpefg	Escaleras
 vkwlt3rn	Todavía no hay datos suficientes para cambiar nada.
 vq2sbvgg	Por día, los alimentos que más aportaron.
 vttosexy	Nutrientes
@@ -384,6 +421,8 @@ wgp2k4df	Dejar que el entrenador ajuste mis calorías cada semana
 wk6qk545	Kilojulios (kJ)
 wrwnb4nz	{met} de {n} objetivos alcanzados
 wsaxnlcb	Libras
+wsox5dpd	Yoga
+wthim7mi	Con el coach, deja fuera el ejercicio: lo que quemas ya está en lo que aprende. Con Salud de Apple, solo se suma lo que quemas por encima de tu día habitual.
 wubowneo	Magnesio
 wubzyms5	cm
 wx7fjeaf	Todavía no hay ayunos.
@@ -421,6 +460,7 @@ zb5f4ail	La cámara no está disponible aquí: escribe el número de abajo.
 zj4ydndo	Desactivado
 zls23wvl	Meriendas
 zpig3nsn	Sodio
+zpq3pv7u	Fútbol
 zudxh7w5	% del valor diario, para la cantidad indicada.
 zufktblb	g
 zw7ws5pi	Meta

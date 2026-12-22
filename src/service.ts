@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { z } from "zod";
 import { tx, type Db, People } from "./db.js";
 import { canonicalBarcode, parseServings, validBarcode, type Catalog, type Food, type Serving } from "./foods.js";
+import { addDays, weekOf } from "./expenditure.js";
+import { usual, USUAL_DAYS, type HealthDay, type HealthInput, type Workout } from "./health.js";
 import { add, cleanNutrients, rounded, scale, withEnergy, type Nutrients, NUTRIENT_IDS } from "./nutrients.js";
 import { DEFAULT_PLAN, MACRO_PRESETS, PRESET_SPLITS, ACTIVITY, type Plan } from "./targets.js";
 
@@ -831,6 +833,12 @@ export class Nutrition {
     }
   }
 
+  /** A meal to log again made from a list of items, nothing in the diary (a meal plan's). */
+  createMeal(usr: string, name: string, items: ItemInput[]): SavedMeal {
+    for (const i of items) this.resolve(usr, i);
+    return this.keepMeal(usr, name, items);
+  }
+
   /** Save a day's meal as a meal to log again. */
   saveMeal(usr: string, name: string, from: { day: string; meal: string } | { entryIds: string[] }): SavedMeal {
     const src = "entryIds" in from ? from.entryIds.map((e) => this.entry(usr, e)).filter((e): e is Entry => e !== null) : this.entries(usr, from.day).filter((e) => e.meal === from.meal);
@@ -840,6 +848,10 @@ export class Nutrition {
         ? { foodId: e.foodId, amount: e.amount, unit: e.unit.label }
         : { name: e.name, amount: e.amount, unit: e.unit.label, grams: e.unit.grams ? e.amount * e.unit.grams : undefined, nutrients: e.nutrients as Record<string, number> },
     );
+    return this.keepMeal(usr, name, items);
+  }
+
+  private keepMeal(usr: string, name: string, items: ItemInput[]): SavedMeal {
     const mid = id();
     const now = this.clock.now();
     this.db(usr).prepare("INSERT INTO meals (id, name, items, created_at, updated_at) VALUES (?, ?, ?, ?, ?)").run(mid, name.trim().slice(0, 80) || "Meal", JSON.stringify(items), now, now);
@@ -892,12 +904,56 @@ export class Nutrition {
     this.changed(usr, "diary");
   }
 
+  // ───── The phone's health data (src/health.ts)
+
+  /** Each day given replaces the one sent before, its weight too (never one the person typed). */
+  saveHealth(usr: string, input: HealthInput): number {
+    const db = this.db(usr);
+    const now = this.clock.now();
+    const put = db.prepare("INSERT INTO health (day, active, resting, steps, workouts, source, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(day) DO UPDATE SET active = excluded.active, resting = excluded.resting, steps = excluded.steps, workouts = excluded.workouts, source = excluded.source, updated_at = excluded.updated_at");
+    const weigh = db.prepare("INSERT INTO weights (day, kg, body_fat, note, created_at, source) VALUES (?, ?, ?, NULL, ?, 'health') ON CONFLICT(day) DO UPDATE SET kg = excluded.kg, body_fat = excluded.body_fat WHERE weights.source = 'health'");
+    const unweigh = db.prepare("DELETE FROM weights WHERE day = ? AND source = 'health'");
+    tx(db, () => {
+      for (const d of input.days) {
+        put.run(d.day, d.activeKcal ?? null, d.restingKcal ?? null, d.steps === undefined ? null : Math.round(d.steps), JSON.stringify(d.workouts.map((w) => ({ ...w, kcal: w.kcal ?? null }))), input.source, now);
+        const kg = d.weightKg !== undefined && d.weightKg > 20 && d.weightKg < 400 ? d.weightKg : null;
+        const fat = d.bodyFatPct !== undefined && d.bodyFatPct > 2 && d.bodyFatPct < 70 ? d.bodyFatPct : null;
+        if (kg === null) unweigh.run(d.day);
+        else weigh.run(d.day, kg, fat, now);
+      }
+    });
+    this.changed(usr, "body");
+    return input.days.length;
+  }
+
+  healthBetween(usr: string, from: string, to: string): Map<string, HealthDay> {
+    const rows = this.db(usr).prepare("SELECT * FROM health WHERE day >= ? AND day <= ? ORDER BY day").all(from, to) as { day: string; active: number | null; resting: number | null; steps: number | null; workouts: string; source: string; updated_at: number }[];
+    return new Map(rows.map((r) => [r.day, { day: r.day, activeKcal: r.active, restingKcal: r.resting, steps: r.steps, workouts: (json(r.workouts) as Workout[] | null) ?? [], source: r.source, updatedAt: r.updated_at }]));
+  }
+
+  /** What they usually burn: the two weeks before `d`'s week, so the targets move on Mondays and not every morning. */
+  usualBurn(usr: string, d: string): ReturnType<typeof usual> {
+    const monday = weekOf(d);
+    return usual([...this.healthBetween(usr, addDays(monday, -USUAL_DAYS), addDays(monday, -1)).values()]);
+  }
+
+  healthUpdatedAt(usr: string): number | null {
+    return (this.db(usr).prepare("SELECT max(updated_at) AS at FROM health").get() as { at: number | null }).at;
+  }
+
+  /** Everything the phone sent, gone (what they typed stays). */
+  deleteHealth(usr: string) {
+    const db = this.db(usr);
+    tx(db, () => db.exec("DELETE FROM health; DELETE FROM weights WHERE source = 'health'"));
+    this.changed(usr, "body");
+  }
+
   // ───── The body
 
   logWeight(usr: string, d: string, kg: number, bodyFat: number | null = null, note: string | null = null) {
     if (!(kg > 20 && kg < 400)) throw new NutritionError("invalid", "A weight between 20 and 400 kg.");
     if (bodyFat !== null && !(bodyFat > 2 && bodyFat < 70)) throw new NutritionError("invalid", "A body fat between 2 and 70 %.");
-    this.db(usr).prepare("INSERT INTO weights (day, kg, body_fat, note, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(day) DO UPDATE SET kg = excluded.kg, body_fat = coalesce(excluded.body_fat, weights.body_fat), note = coalesce(excluded.note, weights.note)").run(d, kg, bodyFat, note, this.clock.now());
+    this.db(usr).prepare("INSERT INTO weights (day, kg, body_fat, note, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(day) DO UPDATE SET kg = excluded.kg, body_fat = coalesce(excluded.body_fat, weights.body_fat), note = coalesce(excluded.note, weights.note), source = NULL").run(d, kg, bodyFat, note, this.clock.now());
     this.changed(usr, "body");
   }
 

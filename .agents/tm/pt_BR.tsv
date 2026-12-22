@@ -30,6 +30,7 @@
 3ti5kir7	Nome
 3vwjc5uy	Ácido pantotênico (B5)
 3xg5uwwc	Gordura
+42z7chon	Remo
 46n7pqkv	Começou antes, na sua última refeição? Defina quando. Você recebe uma notificação quando a meta for atingida.
 47ch2mxi	Salvar como refeição
 47rsq43k	14 g por 1.000 kcal é a recomendação usual.
@@ -44,6 +45,7 @@
 4s5z6hwo	Início
 4sq6rhxb	Dia anterior
 4ttcbedw	Calcular minhas metas
+4uptwx6l	Treino intervalado
 4wz34uqw	Open Food Facts
 4y3xmpmx	Adicionar exercício
 53pwpzhs	Dia completo
@@ -57,6 +59,7 @@
 5qyakxny	O coach parte da fórmula e depois segue o que seu diário e sua balança mostram, semana a semana.
 5s6ittjx	Iniciado
 5sqdoiqx	por dia agora
+5tdkqrdr	Gasto no dia
 5uak6n5h	Como você se sentiu, o que foi diferente hoje…
 5uefga3s	A foto da refeição
 5yaabcri	“O que devo comer hoje para bater minha proteína?”
@@ -65,19 +68,23 @@
 626izzva	Copiar para hoje
 62qxp5m3	Jejum concluído
 635ii45l	Copiar do dia anterior
+63pefaoi	Treinos
 63sphuy7	Açúcares adicionados
 64nod3zp	Escanear outro
 65qtz32m	As calorias são movidas para cada dia. A semana soma {sum} {unit}: com 0, o total da semana continua o mesmo.
+6dmog4ya	Quando quatro dias completos de energia ativa e em repouso chegarem, de um relógio, suas metas os usam. Até lá, usam a fórmula.
 6dthvlgm	{hours} h de {goal} h
 6ebjq2zz	Balança
 6igtotc2	Levemente ativo (exercício 1–3 dias por semana)
 6iphqfri	Adicionar comida
 6j7rhubb	Pose
 6l6nh564	Energia
+6peagxrw	Artes marciais
 6qb66raw	ex.: Corrida, Ciclismo, Academia
 6qbkoyn5	Vitamina B12
 6t4pidnz	Registre os mesmos alimentos de novo com um toque, em Adicionar alimento › Refeições.
 6td2iilq	Nenhum código de barras nessa foto
+6tgk4kpb	Em execução
 6tq7v742	Criar a partir do rótulo
 6v5pw7jh	Meus
 6vpfh6pv	Porção
@@ -95,6 +102,7 @@
 7pflgggr	Meta {target} {unit}
 7qtukfsf	Você atingiu sua meta de {hours} h. Quebre quando quiser.
 7srl3krk	Amido
+7thkwjmd	Treino de força
 7utnwrni	lb
 a2hhdtol	Seu peso está mudando mais rápido que sua meta.
 a3jzlpkg	Pese-se de manhã, depois do banheiro, antes de comer: a tendência suaviza o resto.
@@ -115,6 +123,7 @@ azfrabmy	Dados de alimentos
 b6jotwsy	Login não configurado
 b6zxsus5	Fósforo
 bcq2zmbu	Seu relógio ou o aparelho informa o que foi queimado. Se isso volta à sua meta está nas Configurações.
+bdibxewy	Energia em repouso
 behnimlp	Marca
 biqcmhay	Buscar
 bp2ttx7w	Potássio
@@ -126,6 +135,7 @@ bxdn7vwy	O Nutrition não conseguiu se conectar para concluir seu login. Tente d
 bzg6sqgp	Média de {avg} {unit} por dia, meta {target}, em {n} dias registrados
 bzlqzjx2	Fonte
 c46a5qfj	Peso alvo ({unit}, opcional)
+c4dxqzwd	Em média, sem hoje
 cjfljf44	Buscando
 cmabc5lb	Ativado
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Macros médios
 czqt6cyz	{n, plural, one {# alimento} other {# alimentos}}
 d3ccwarb	Ômega-6
 d3hucqtx	Nova meta
+d52lrvpu	Energia, passos, treinos e pesos vêm do Nutrition. O que você digitou continua, e o Saúde não é alterado.
 da7qb5ed	Manter
 dbzagkok	Remover dos favoritos
 dcytfepr	Tiamina (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Quilogramas
 dojiknzg	Adicionar uma foto de progresso
 dqjegqff	Vitaminas e minerais (opcional)
 dtkgrezv	6 M
+dwv5key7	Caminhada
 dxfpyui3	Toque em uma refeição para registrar tudo nela.
+dxr564g5	Passos
 edfxnoqz	Uma fórmula
 eftrhuei	Jantar
 eh7uewyu	Proteína {p} g · Carboidratos {c} g · Gordura {f} g
 eipeundd	Vitamina D
 eljsd7dp	Meta de jejum: {h} h
 elln7c5i	Registrar com um app de IA
+eokby67i	Pilates
 ep7rhpz3	Com o coach, deixe o exercício de fora: o que você gasta já está no que ele aprende.
+epjnonkd	Dança
 erqmmif6	Não adicionado
 ew5ee3gl	Tudo o que você comeu está registrado
 exnrplb5	Fotos de progresso
@@ -173,7 +188,9 @@ fy5vqruc	O Nutrition tem ferramentas para apps de IA, pelo gateway MCP do OwnWin
 g6gyhaec	Peito
 geshr2m7	Colina
 ghkx4pzo	Gordura corporal (%, opcional)
+gimodyny	Conectar ao Saúde
 gingjfri	“Dois ovos, uma torrada com manteiga e um café com leite no café da manhã”
+guyndadl	Basquete
 gxb624jr	Usado para sua energia em repouso (Mifflin-St Jeor). O sexo pedido é o do corpo, para a fórmula. Fica no seu servidor.
 h4kil7g3	As metas são os Valores Diários, a menos que você defina as suas (Plano › Metas de nutrientes). Gordura saturada, sódio, açúcares adicionados e colesterol são limites: fique abaixo deles.
 h6qambb4	Vitamina B6
@@ -187,6 +204,7 @@ hqztuxrx	Carboidratos
 hr2xqa2w	Medidas
 hriws4iq	Centímetros
 i2g4c64o	Adicionar medidas
+idady4ha	Escalada
 iehw7nuc	Macronutrientes
 ihlhzgk7	1 M
 ije7gbky	Vitaminas
@@ -220,13 +238,16 @@ k2ryutcm	Cronograma de calorias
 k35vwaka	Apagar tudo em {meal}?
 k42yasre	Água por dia ({unit})
 k5sy4fu7	Meta {target} {unit} · {n} dias registrados
+k76xudht	Selecionado
 kbthtj5m	Refeições salvas
 kfsleris	Data de nascimento
 kh56dxek	Entrar de novo
 khjnkgdw	Números de hoje
 kizrh5wh	Salve uma refeição do diário (no menu …) para registrá-la de novo com um toque.
+knb2yebd	Ciclismo
 kodouxny	Equilibrado
 kor7zlut	Altura ({unit})
+kqrqqaw7	Natação
 kuu74d6m	“Adicione este produto” com uma foto do rótulo nutricional
 kwiizu2o	Iodo
 kwkv3fse	Jejum por horário
@@ -235,6 +256,7 @@ kwq4qfms	Sedentário (trabalho de escritório, pouco exercício)
 kzqycjkl	Ontem
 l2isqfay	Menos água
 l333vsw5	ex.: Almoço fora
+l3d55uci	Treino de core
 l44cg4kl	Gordura (g)
 l4geaik6	De onde vieram suas calorias
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Tamanho da porção (g ou ml)
 m4fialv2	Álcool
 m4tvr7pa	Metas de nutrientes
 m6yee75y	Criar um alimento
+med42qmy	Energia gasta, passos e treinos, do Saúde
 mf5qvz4y	Seu objetivo
 mfnvehry	Preencha as que você mediu. Cintura e pescoço (e quadril) também estimam sua gordura corporal.
 mhuniswu	Começar
@@ -283,7 +306,9 @@ nv2hwm2e	Gastas
 nv44vdks	Encerrar este jejum?
 o2ia6g75	Voltar
 o3bl57bm	Sem acesso ao Nutrition
+od4bb2d7	Seu celular e relógio dizem que você gasta cerca de {tdee} {unit} por dia; a meta ajusta isso.
 oeetfflu	Alimentos que você fez, a partir de um rótulo ou à mão. Um app de IA também pode adicioná-los, a partir de uma foto do rótulo.
+oelqv3u4	Os passos de cada dia
 oh6xvdku	Macros e mais (opcional)
 ok2lur4w	Tudo fica na sua pasta do Nutrition no seu servidor, em um único arquivo SQLite, com suas fotos ao lado.
 omszujqv	Até a meta
@@ -298,17 +323,21 @@ owu7obkt	Encerrar jejum
 ozdwp573	Informações nutricionais, por porção
 p3iklyz6	Fibras
 p46apavp	Adicionar aos favoritos
+p52x7hbn	Remover o que o Saúde enviou
 p6jaxnrz	7 dias
 p6n63bza	Manter meu peso
 p77dxbk7	Todos os limites cumpridos
 phn3xrmy	Desativado neste servidor
+phottw7l	O que cada dia gastou
 pipsva5m	Favoritos
+pm5l6jh5	Treino
 po4l3xbe	Gordura poli-insaturada
 pst55kig	Água
 pt564ovp	Adicionar de novo
 ptfnpyxw	Gordura corporal estimada: {pct} % (método da U.S. Navy).
 ptjlx6z2	Jejuns
 punci7ff	Vitamina A
+pzdl4255	Remover o que o Saúde enviou?
 q5tv3ob2	Ingredientes
 qdbxkrhm	O que um app de IA registra fica marcado como estimativa dele: toque no diário para corrigir. Seu diário fica no seu servidor; o app vê o que lê pelas ferramentas que você permitir.
 qdv32xco	O que você realmente gasta, aprendido com seu diário e a balança
@@ -317,9 +346,12 @@ qjdmrm3f	De onde veio
 qrxldlgd	3 M
 qryn6zrg	Cintura
 qvzupp3j	Álcoois de açúcar
+qwxus7d5	Passos: {n}
 qzw43ghm	Macros
 r3hhsejt	Meus alimentos
 r4rwjyi3	Dia
+rbkscjxm	No seu iPhone, abra o OwnWing, depois Ajustes › Saúde, e ative Nutrition. O que o seu celular e o relógio dizem que você gastou, seus passos, treinos e peso chegam aqui sozinhos.
+rkl6qsej	Elíptico
 rq5u7bnc	Calorias consumidas por dia
 rrho6wvs	Esta semana
 rvrlqd6u	Refeição {n}
@@ -333,6 +365,7 @@ skrr6hpd	Proteína
 smth6ib5	Copiado para hoje
 snuh5cip	Foto do código de barras
 stgkdmvs	Jejum
+swtqacws	Trilha
 szp2ln6z	Códigos de barras e alimentos industrializados, perguntados quando você lê ou pesquisa
 szx5qqo7	Seu corpo gasta cerca de {tdee} {unit} por dia (repouso {bmr} × sua atividade); o objetivo ajusta isso.
 t222hgez	Polegadas
@@ -356,7 +389,9 @@ tyqxofwe	Tendência
 u6nwawiv	Registrado por um app de IA: é a estimativa dele. Corrija os números se souber melhor.
 u7rgengl	Vitamina C
 uapzkaji	Nutrition · com OwnWing
+ucsxdgy5	Tênis
 uifbgk32	Igual todos os dias
+umh2ttrl	Energia ativa
 upakxmrn	Fibras: {g} g por 1.000 kcal
 uqa7g4qq	Código de barras
 uylvsaqc	Frente
@@ -364,9 +399,11 @@ v3djguvv	Receita
 v6lim37g	O que você registra aparece aqui, para adicionar de novo com um toque.
 v6tnrokl	Metas de hoje
 vbvpogu2	Nada registrado ainda trouxe algum.
+ve2f7akv	Suas metas usam isso: você costuma gastar cerca de {kcal} {unit} por dia.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Cafeína
 vhqayj3c	O coach (aprende com você)
+vkhtpefg	Subir escadas
 vkwlt3rn	Ainda não há dados suficientes para mudar nada.
 vq2sbvgg	Por dia, os alimentos que mais contribuíram.
 vttosexy	Nutrientes
@@ -384,6 +421,8 @@ wgp2k4df	Deixar o coach ajustar minhas calorias toda semana
 wk6qk545	Quilojoules (kJ)
 wrwnb4nz	{met} de {n} metas atingidas
 wsaxnlcb	Libras
+wsox5dpd	Ioga
+wthim7mi	Com o coach, deixe o exercício de fora: o que você gasta já está no que ele aprende. Com o Saúde, só se soma o que você gasta acima do seu dia habitual.
 wubowneo	Magnésio
 wubzyms5	cm
 wx7fjeaf	Nenhum jejum ainda.
@@ -421,6 +460,7 @@ zb5f4ail	A câmera não está disponível aqui: digite o número abaixo.
 zj4ydndo	Desativado
 zls23wvl	Lanches
 zpig3nsn	Sódio
+zpq3pv7u	Futebol
 zudxh7w5	% do Valor Diário, para a quantidade acima.
 zufktblb	g
 zw7ws5pi	Meta

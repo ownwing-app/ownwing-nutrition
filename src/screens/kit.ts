@@ -1,4 +1,5 @@
 import { absolute, act, hstack, icon, shape, text, vstack, type Action, type Block, type Color, type Expr } from "@ownwing/sdk/ui";
+import type { WorkoutType } from "../health.js";
 import type { Translator } from "@ownwing/sdk/i18n";
 import { NUTRIENT, type NutrientId } from "../nutrients.js";
 import type { Meal, Settings } from "../service.js";
@@ -187,6 +188,32 @@ export function nutrientName(t: Translator, id: NutrientId): string {
 }
 
 /** A nutrient unit as shown (µg stays µg in every language). */
+/** A workout the phone sent (src/health.ts WORKOUTS), in the person's language. */
+export function workoutName(t: Translator, type: WorkoutType): string {
+  switch (type) {
+    case "running": return t.t("nutrition.workout.running", "Running");
+    case "walking": return t.t("nutrition.workout.walking", "Walking");
+    case "hiking": return t.t("nutrition.workout.hiking", "Hiking");
+    case "cycling": return t.t("nutrition.workout.cycling", "Cycling");
+    case "swimming": return t.t("nutrition.workout.swimming", "Swimming");
+    case "strength": return t.t("nutrition.workout.strength", "Strength training");
+    case "core": return t.t("nutrition.workout.core", "Core training");
+    case "hiit": return t.t("nutrition.workout.hiit", "Interval training");
+    case "yoga": return t.t("nutrition.workout.yoga", "Yoga");
+    case "pilates": return t.t("nutrition.workout.pilates", "Pilates");
+    case "rowing": return t.t("nutrition.workout.rowing", "Rowing");
+    case "elliptical": return t.t("nutrition.workout.elliptical", "Elliptical");
+    case "stairs": return t.t("nutrition.workout.stairs", "Stairs");
+    case "dance": return t.t("nutrition.workout.dance", "Dance");
+    case "football": return t.t("nutrition.workout.football", "Football");
+    case "basketball": return t.t("nutrition.workout.basketball", "Basketball");
+    case "tennis": return t.t("nutrition.workout.tennis", "Tennis");
+    case "martialArts": return t.t("nutrition.workout.martial_arts", "Martial arts");
+    case "climbing": return t.t("nutrition.workout.climbing", "Climbing");
+    default: return t.t("nutrition.workout.other", "Workout");
+  }
+}
+
 export const unitLabel = (t: Translator, id: NutrientId, u: U): string => {
   const unit = NUTRIENT[id].unit;
   if (unit === "kcal") return u.eu;

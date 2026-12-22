@@ -30,6 +30,7 @@
 3ti5kir7	Név
 3vwjc5uy	Pantoténsav (B5)
 3xg5uwwc	Zsír
+42z7chon	Evezés
 46n7pqkv	Korábban kezdte, az utolsó étkezésekor? Állítsa be, mikor. Értesítést kap, amikor eléri a célt.
 47ch2mxi	Mentés étkezésként
 47rsq43k	Az általános javaslat 14 g 1000 kcal-onként.
@@ -44,6 +45,7 @@
 4s5z6hwo	Kezdés
 4sq6rhxb	Előző nap
 4ttcbedw	Számolja ki a céljaimat
+4uptwx6l	Intervallumedzés
 4wz34uqw	Open Food Facts
 4y3xmpmx	Edzés hozzáadása
 53pwpzhs	Nap teljesítve
@@ -57,6 +59,7 @@
 5qyakxny	Az edző a képletből indul, majd hetente követi, amit a naplója és a mérlege mutat.
 5s6ittjx	Elkezdve
 5sqdoiqx	most naponta
+5tdkqrdr	Egy nap alatt elégetve
 5uak6n5h	Hogyan érezte magát, mi volt másképp ma…
 5uefga3s	Az étel fotója
 5yaabcri	„Mit egyek ma este, hogy elérjem a fehérjecélomat?”
@@ -65,19 +68,23 @@
 626izzva	Másolás mára
 62qxp5m3	Böjt teljesítve
 635ii45l	Másolás az előző napról
+63pefaoi	Edzések
 63sphuy7	Hozzáadott cukrok
 64nod3zp	Másik beolvasása
 65qtz32m	A kalóriák napról napra átkerülnek. A hét összesen {sum} {unit}: 0-nál a hét összege változatlan marad.
+6dmog4ya	Amint négy teljes nap aktív és nyugalmi energiaadata megérkezik egy óráról, a céljaid ezeket használják. Addig a képletet használják.
 6dthvlgm	{hours} óra / {goal} óra
 6ebjq2zz	Mérleg
 6igtotc2	Enyhén aktív (heti 1–3 nap edzés)
 6iphqfri	Étel hozzáadása
 6j7rhubb	Póz
 6l6nh564	Energia
+6peagxrw	Harcművészet
 6qb66raw	pl. futás, kerékpározás, edzőterem
 6qbkoyn5	B12-vitamin
 6t4pidnz	Ugyanazokat az ételeket egy koppintással újra naplózhatja: Étel hozzáadása › Étkezések.
 6td2iilq	Nincs vonalkód azon a fotón
+6tgk4kpb	Fut
 6tq7v742	Létrehozás a címkéről
 6v5pw7jh	Saját
 6vpfh6pv	Adag
@@ -95,6 +102,7 @@
 7pflgggr	Cél: {target} {unit}
 7qtukfsf	Elérte a {hours} órás célját. Megszakíthatja, amikor készen áll.
 7srl3krk	Keményítő
+7thkwjmd	Erőedzés
 7utnwrni	lb
 a2hhdtol	A súlya a céljánál gyorsabban változik.
 a3jzlpkg	Reggel mérjen, a WC után, étkezés előtt: a trend simítja a többit.
@@ -115,6 +123,7 @@ azfrabmy	Élelmiszeradatok
 b6jotwsy	A bejelentkezés nincs beállítva
 b6zxsus5	Foszfor
 bcq2zmbu	Az óra vagy a gép mutatja, mennyit égetett el. Hogy visszakerül-e a céljába, a Beállításokban dől el.
+bdibxewy	Nyugalmi energia
 behnimlp	Márka
 biqcmhay	Keresés
 bp2ttx7w	Kálium
@@ -126,6 +135,7 @@ bxdn7vwy	A Nutrition nem érte el a bejelentkezés befejezéséhez. Próbálja �
 bzg6sqgp	Átlag {avg} {unit} naponta, cél {target}, {n} naplózott napra
 bzlqzjx2	Forrás
 c46a5qfj	Célsúly ({unit}, nem kötelező)
+c4dxqzwd	Átlagosan, a mai nap nélkül
 cjfljf44	Keresés folyamatban
 cmabc5lb	Be
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Átlagos makrók
 czqt6cyz	{n, plural, one {# étel} other {# étel}}
 d3ccwarb	Omega-6
 d3hucqtx	Új cél
+d52lrvpu	Az energia, a lépések, az edzések és a testsúlyok a Nutrition-ből származnak. Amit beírtál, megmarad, és az Apple Egészség nem változik.
 da7qb5ed	Megtart
 dbzagkok	Eltávolítás a kedvencek közül
 dcytfepr	Tiamin (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogramm
 dojiknzg	Fejlődési fotó hozzáadása
 dqjegqff	Vitaminok és ásványi anyagok (nem kötelező)
 dtkgrezv	6 hónap
+dwv5key7	Séta
 dxfpyui3	Koppintson egy étkezésre, hogy az egészet naplózza.
+dxr564g5	Lépések
 edfxnoqz	Egy képlet
 eftrhuei	Vacsora
 eh7uewyu	Fehérje {p} g · Szénhidrát {c} g · Zsír {f} g
 eipeundd	D-vitamin
 eljsd7dp	Böjtölési cél: {h} óra
 elln7c5i	Naplózás AI-alkalmazással
+eokby67i	Pilates
 ep7rhpz3	Az edzővel hagyja ki az edzést: amit éget, az már benne van abban, amiből tanul.
+epjnonkd	Tánc
 erqmmif6	Nincs hozzáadva
 ew5ee3gl	Minden, amit evett, rögzítve van
 exnrplb5	Fejlődési fotók
@@ -173,7 +188,9 @@ fy5vqruc	A Nutrition eszközöket kínál MI-alkalmazásoknak az OwnWing MCP-át
 g6gyhaec	Mellkas
 geshr2m7	Kolin
 ghkx4pzo	Testzsír (%, nem kötelező)
+gimodyny	Apple Egészség összekapcsolása
 gingjfri	„Két tojás, vajas pirítós és tejes kávé reggelire”
+guyndadl	Kosárlabda
 gxb624jr	A nyugalmi energiaszükségletéhez (Mifflin–St Jeor) használjuk. A kérdezett nem a szervezeté, a képlethez. Az Ön szerverén marad.
 h4kil7g3	A célok a napi referenciaértékek, hacsak nem állít be sajátot (Terv › Tápanyagcélok). A telített zsír, a nátrium, a hozzáadott cukrok és a koleszterin határértékek: maradjon alattuk.
 h6qambb4	B6-vitamin
@@ -187,6 +204,7 @@ hqztuxrx	Szénhidrátok
 hr2xqa2w	Méretek
 hriws4iq	Centiméter
 i2g4c64o	Méretek hozzáadása
+idady4ha	Mászás
 iehw7nuc	Makrotápanyagok
 ihlhzgk7	1 hónap
 ije7gbky	Vitaminok
@@ -220,13 +238,16 @@ k2ryutcm	Kalóriaterv
 k35vwaka	Törli az összes bejegyzést ebben: {meal}?
 k42yasre	Napi víz ({unit})
 k5sy4fu7	Cél: {target} {unit} · {n} nap rögzítve
+k76xudht	Kijelölve
 kbthtj5m	Mentett étkezések
 kfsleris	Születési dátum
 kh56dxek	Jelentkezzen be újra
 khjnkgdw	Mai számok
 kizrh5wh	Mentsen el egy étkezést a naplóból (a … menüjéből), hogy egy koppintással újra naplózhassa.
+knb2yebd	Kerékpározás
 kodouxny	Kiegyensúlyozott
 kor7zlut	Magasság ({unit})
+kqrqqaw7	Úszás
 kuu74d6m	„Add hozzá ezt a terméket” a tápérték-címke fotójával
 kwiizu2o	Jód
 kwkv3fse	Időszakos böjt
@@ -235,6 +256,7 @@ kwq4qfms	Ülő életmód (íróasztali munka, kevés mozgás)
 kzqycjkl	Tegnap
 l2isqfay	Kevesebb víz
 l333vsw5	pl. ebéd étteremben
+l3d55uci	Core-edzés
 l44cg4kl	Zsír (g)
 l4geaik6	Honnan származtak a kalóriáid
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Adagméret (g vagy ml)
 m4fialv2	Alkohol
 m4tvr7pa	Tápanyagcélok
 m6yee75y	Étel létrehozása
+med42qmy	Elégetett energia, lépések és edzések az Apple Egészségből
 mf5qvz4y	Az Ön célja
 mfnvehry	Töltse ki azokat, amelyeket lemért. A derék és a nyak (és a csípő) is becslést ad a testzsírra.
 mhuniswu	Kezdés
@@ -283,7 +306,9 @@ nv2hwm2e	Elégetve
 nv44vdks	Befejezi ezt a böjtöt?
 o2ia6g75	Vissza
 o3bl57bm	Nincs hozzáférés a Nutrition-hoz
+od4bb2d7	A telefonod és az órád szerint kb. {tdee} {unit} energiát égetsz el naponta; a cél ehhez igazítja.
 oeetfflu	Címkéről vagy kézzel készített ételek. Egy AI-alkalmazás is hozzáadhatja őket a címke fotójából.
+oelqv3u4	Minden nap lépései
 oh6xvdku	Makrók és egyebek (nem kötelező)
 ok2lur4w	Minden az Ön Nutrition-mappájában van a szerveren, egyetlen SQLite-fájlban, a fotóival együtt.
 omszujqv	Célig
@@ -298,17 +323,21 @@ owu7obkt	Böjt befejezése
 ozdwp573	Tápértékadatok adagonként
 p3iklyz6	Rost
 p46apavp	Hozzáadás a kedvencekhez
+p52x7hbn	Az Egészség által küldöttek eltávolítása
 p6jaxnrz	7 nap
 p6n63bza	Testsúly megtartása
 p77dxbk7	Minden határérték betartva
 phn3xrmy	Ezen a szerveren kikapcsolva
+phottw7l	Mennyit égetett el minden nap
 pipsva5m	Kedvencek
+pm5l6jh5	Edzés
 po4l3xbe	Többszörösen telítetlen zsír
 pst55kig	Víz
 pt564ovp	Újra hozzáadás
 ptfnpyxw	Becsült testzsír: {pct} % (U.S. Navy módszer).
 ptjlx6z2	Böjtök
 punci7ff	A-vitamin
+pzdl4255	Eltávolítod az Egészség által küldötteket?
 q5tv3ob2	Hozzávalók
 qdbxkrhm	Amit egy MI-alkalmazás rögzít, az becslésként jelölődik: a naplóban koppintson rá a javításhoz. A naplója a szerveren marad; az alkalmazás csak azt látja, amit az engedélyezett eszközökön keresztül olvas.
 qdv32xco	Amit valójában éget: a naplójából és a mérlegből tanulva
@@ -317,9 +346,12 @@ qjdmrm3f	Honnan származik
 qrxldlgd	3 hónap
 qryn6zrg	Derék
 qvzupp3j	Cukoralkoholok
+qwxus7d5	{n} lépés
 qzw43ghm	Makrók
 r3hhsejt	Saját ételeim
 r4rwjyi3	Nap
+rbkscjxm	Az iPhone-on nyisd meg az OwnWing-et, majd a Beállítások › Egészség menüpontot, és kapcsold be a Nutrition-t. Ami a telefonodon és az órádon az elégetett energiáról, a lépésekről, az edzésekről és a testsúlyról szerepel, ezután magától ide érkezik.
+rkl6qsej	Elliptikus tréner
 rq5u7bnc	Naponta elfogyasztott kalóriák
 rrho6wvs	Ezen a héten
 rvrlqd6u	{n}. étkezés
@@ -333,6 +365,7 @@ skrr6hpd	Fehérje
 smth6ib5	Átmásolva mára
 snuh5cip	A vonalkód fotója
 stgkdmvs	Böjtölés
+swtqacws	Túrázás
 szp2ln6z	Vonalkódok és csomagolt ételek, akkor kérdezve, amikor beolvassa vagy keresi
 szx5qqo7	Szervezete nagyjából {tdee} {unit} energiát éget naponta (nyugalmi {bmr} × aktivitás); a cél ezt módosítja.
 t222hgez	Hüvelyk
@@ -356,7 +389,9 @@ tyqxofwe	Trend
 u6nwawiv	MI-alkalmazás rögzítette: ez a becslése. Javítsa a számokat, ha jobban tudja.
 u7rgengl	C-vitamin
 uapzkaji	Nutrition · az OwnWing-gel
+ucsxdgy5	Tenisz
 uifbgk32	Minden nap ugyanannyi
+umh2ttrl	Aktív energia
 upakxmrn	Rost: {g} g 1000 kcal-onként
 uqa7g4qq	Vonalkód
 uylvsaqc	Elöl
@@ -364,9 +399,11 @@ v3djguvv	Recept
 v6lim37g	Ami naplózva van, itt jelenik meg, és egy koppintással újra hozzáadható.
 v6tnrokl	Mai célok
 vbvpogu2	Még nincs olyan naplózott étel, amely adna.
+ve2f7akv	A céljaid ezt használják: általában kb. {kcal} {unit} energiát égetsz el naponta.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Koffein
 vhqayj3c	Az edző (tanul Öntől)
+vkhtpefg	Lépcső
 vkwlt3rn	Még nincs elég adat semmi módosításhoz.
 vq2sbvgg	Napi bontásban a legtöbbet adó ételek.
 vttosexy	Tápanyagok
@@ -384,6 +421,8 @@ wgp2k4df	Az edző hetente igazítsa a kalóriáimat
 wk6qk545	Kilojoule (kJ)
 wrwnb4nz	{n} célból {met} teljesült
 wsaxnlcb	Font
+wsox5dpd	Jóga
+wthim7mi	Az edzővel hagyd ki a mozgást: amit elégetsz, az már benne van abban, amit tanul. Az Apple Egészséggel csak az adódik hozzá, amit a szokásos napodnál többet égetsz el.
 wubowneo	Magnézium
 wubzyms5	cm
 wx7fjeaf	Még nincs böjt.
@@ -421,6 +460,7 @@ zb5f4ail	A kamera itt nem érhető el: írd be alább a számot.
 zj4ydndo	Ki
 zls23wvl	Snackek
 zpig3nsn	Nátrium
+zpq3pv7u	Futball
 zudxh7w5	a napi referenciaérték %-a, a fenti mennyiségre.
 zufktblb	g
 zw7ws5pi	Cél

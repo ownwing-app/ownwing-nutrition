@@ -508,6 +508,107 @@ export function nutrientScreen(t: Translator, u: U, id: NutrientId, day: string,
   });
 }
 
+/** What they burned: each day's active and resting energy, steps and workouts, from the phone's health data. */
+export function activityScreen(t: Translator, u: U): ScreenDocument {
+  const A = "data.a";
+  const active = t.t("nutrition.activity.active_energy", "Active energy");
+  const resting = t.t("nutrition.activity.resting", "Resting energy");
+  const none = `${A} != null and ${A}.updatedAt == null`;
+  const some = `=${A} != null and ${A}.updatedAt != null`;
+  const kc = (v: string) => `if(${v} == null, '—', ${energyText(u, `coalesce(${v}, 0)`)})`;
+  return screen({
+    title: t.t("nutrition.activity.title", "Activity"),
+    state: { span: "week" },
+    data: { a: { url: "='/api/activity?span=' + state.span + '&tz=' + urlEncode(coalesce(env.timeZone, 'UTC'))", on: ["changed"] } },
+    events: { url: "/api/ui/events" },
+    body: {
+      type: "scroll",
+      onRefresh: act.refresh(["a"]),
+      children: [
+        column([
+          segmentedFill("span", [
+            { value: "week", label: t.t("nutrition.span.week", "7 days") },
+            { value: "month", label: t.t("nutrition.span.month", "30 days") },
+          ]),
+          when(
+            `=${none}`,
+            card([
+              text(t.t("nutrition.activity.empty.title", "Connect Apple Health"), { style: "headline" }),
+              text(t.t("nutrition.activity.empty", "On your iPhone, open OwnWing, then Settings › Health, and turn Nutrition on. What your phone and watch say you burned, your steps, workouts and weight then arrive here by themselves."), { style: "subheadline", color: "ink2" }),
+            ]),
+          ),
+          when(
+            some,
+            card([
+              cardHeader(
+                t.t("nutrition.activity.burned", "Burned in a day"),
+                t.t("nutrition.activity.burned.sub", "On average, today left out"),
+                figure(`=${kc(`coalesce(${A}.averages.total, ${A}.averages.active)`)}`, u.eu, "", "end", "red"),
+              ),
+              chart({
+                kind: "bar",
+                data: `=flatten(map(coalesce(${A}.days, []), d => [{day: d.day, v: ${energy(u, "coalesce(d.resting, 0)")}, s: ${lit(resting)}}, {day: d.day, v: ${energy(u, "d.active")}, s: ${lit(active)}}]))`,
+                x: "=item.day",
+                y: "=item.v",
+                series: "=item.s",
+                stacked: true,
+                xType: "date",
+                colors: ["indigo", "red"],
+                legend: true,
+                height: 200,
+                a11y: { label: t.t("nutrition.activity.chart", "What each day burned") },
+              }),
+            ]),
+          ),
+          when(
+            some,
+            card([
+              cardHeader(t.t("nutrition.activity.steps.title", "Steps"), undefined, figure(`=if(${A}.averages.steps == null, '—', formatNumber(${A}.averages.steps))`, "", t.t("nutrition.nutrient.average", "Daily average"), "end", "green")),
+              chart({ kind: "bar", data: `=map(coalesce(${A}.days, []), d => {day: d.day, v: coalesce(d.steps, 0)})`, x: "=item.day", y: "=item.v", xType: "date", colors: ["green"], height: 140, a11y: { label: t.t("nutrition.activity.steps.chart", "The steps of each day") } }),
+            ]),
+          ),
+          list(
+            [
+              section(
+                [
+                  repeat({
+                    items: expr(`coalesce(${A}.workouts, [])`),
+                    key: expr("w.id"),
+                    as: "w",
+                    template: row({ title: "=w.name", subtitle: "=formatDate(w.day, 'dayMonth') + ' · ' + formatNumber(w.minutes) + ' min'", value: `=if(w.kcal != null, ${energyText(u, "w.kcal")} + ' ' + ${lit(u.eu)}, '')`, icon: "dumbbell", iconColor: "orange" }),
+                  }),
+                ],
+                { if: `=not isEmpty(coalesce(${A}.workouts, []))`, header: t.t("nutrition.activity.workouts", "Workouts") },
+              ),
+              section(
+                [
+                  row({
+                    title: t.t("nutrition.activity.forget", "Remove what Health sent"),
+                    icon: "trash",
+                    iconColor: "red",
+                    onTap: act.confirm({
+                      title: t.t("nutrition.activity.forget.title", "Remove what Health sent?"),
+                      message: t.t("nutrition.activity.forget.message", "Its energy, steps, workouts and weights go from Nutrition. What you typed stays, and Apple Health isn't changed."),
+                      confirm: t.t("nutrition.remove", "Remove"),
+                      role: "destructive",
+                      then: act.http({ method: "DELETE", path: "/api/health", refresh: ["a"], catch: failed(t) }),
+                    }),
+                  }),
+                ],
+                {
+                  if: some,
+                  footer: `=if(${A}.usual != null, ${fill(t.t("nutrition.activity.usual", "Your targets use it: you usually burn about {kcal} {unit} a day.", { ...holes("kcal"), unit: u.eu }), { kcal: energyText(u, `coalesce(${A}.usual.total, 0)`) }).slice(1)}, ${lit(t.t("nutrition.activity.usual.none", "Once four full days of active and resting energy are in, from a watch, your targets use them. Until then they use the formula."))})`,
+                },
+              ),
+            ],
+            { style: "insetGrouped" },
+          ),
+        ]),
+      ],
+    } as Block,
+  });
+}
+
 /** The macros' share of the calories as one bar in their colours (protein, carbs, fat in grams). */
 function macroSplitBar(p: string, c: string, f: string): Block {
   const total = `max(1, (${p}) * 4 + (${c}) * 4 + (${f}) * 9)`;
@@ -550,10 +651,13 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
     t.t("nutrition.goal.rate", "{kind} {rate} {unit} a week", { ...holes("kind", "rate"), unit: u.wu }),
     { kind: `if(${P}.goal.kind == 'lose', ${lit(t.t("nutrition.goal.lose", "Lose"))}, ${lit(t.t("nutrition.goal.gain", "Gain"))})`, rate: `formatNumber(round(${P}.goal.rateKg * ${u.wf}, 2), {maxDecimals: 2})` },
   ).slice(1)})`;
-  const sourceText = `if(${P}.targets.source == 'coach', ${lit(t.t("nutrition.plan.source.coach", "From your coach's last check-in."))}, if(${P}.targets.source == 'manual', ${lit(t.t("nutrition.plan.source.manual", "Set by you."))}, if(${P}.targets.source == 'formula', ${fill(
+  const sourceText = `if(${P}.targets.source == 'coach', ${lit(t.t("nutrition.plan.source.coach", "From your coach's last check-in."))}, if(${P}.targets.source == 'manual', ${lit(t.t("nutrition.plan.source.manual", "Set by you."))}, if(${P}.targets.source == 'formula' and ${P}.targets.tdeeSource == 'health', ${fill(
+    t.t("nutrition.plan.source.health", "Your phone and watch say you burn about {tdee} {unit} a day; the goal adjusts it.", { ...holes("tdee"), unit: u.eu }),
+    { tdee: energyText(u, `${P}.targets.tdee`) },
+  ).slice(1)}, if(${P}.targets.source == 'formula', ${fill(
     t.t("nutrition.plan.source.formula", "Your body burns about {tdee} {unit} a day (resting {bmr} × your activity); the goal adjusts it.", { ...holes("tdee", "bmr"), unit: u.eu }),
     { tdee: energyText(u, `${P}.targets.tdee`), bmr: energyText(u, `${P}.targets.bmr`) },
-  ).slice(1)}, ${lit(t.t("nutrition.plan.source.default", "A starting point: tell Nutrition about you to get your own."))})))`;
+  ).slice(1)}, ${lit(t.t("nutrition.plan.source.default", "A starting point: tell Nutrition about you to get your own."))}))))`;
   const C = `${P}.checkin`;
   const reason = (code: string, msg: string) => `if(contains(${C}.reasons, ${lit(code)}), ${lit(msg)} + ' ', '')`;
   const reasons = [
@@ -815,6 +919,7 @@ export function settingsTab(t: Translator, s: Settings, u: U, counts: { catalog:
     ),
     section(
       [
+        row({ title: t.t("nutrition.activity.title", "Activity"), subtitle: t.t("nutrition.settings.activity.sub", "Energy burned, steps and workouts, from Apple Health"), icon: "heart", iconColor: "pink", accessory: "chevron", onTap: act.navigate("/api/ui/activity") }),
         row({ title: t.t("nutrition.settings.meals", "Meals"), subtitle: s.meals.map((m) => mealLabel(t, m)).join(", "), icon: "fork", iconColor: "orange", accessory: "chevron", onTap: act.navigate("/api/ui/meals/edit", "sheet") }),
         field({
           kind: "picker",
@@ -834,7 +939,7 @@ export function settingsTab(t: Translator, s: Settings, u: U, counts: { catalog:
           onChange: patch({ checkinDay: "=event.value" }),
         }),
       ],
-      { header: t.t("nutrition.settings.diary", "Diary"), footer: t.t("nutrition.settings.add_back.footer", "With the coach, leave exercise out: what you burn is already in what it learns.") },
+      { header: t.t("nutrition.settings.diary", "Diary"), footer: t.t("nutrition.settings.add_back.footer", "With the coach, leave exercise out: what you burn is already in what it learns. With Apple Health, only what you burn above your usual day is added.") },
     ),
     section(
       [

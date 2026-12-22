@@ -30,6 +30,7 @@
 3ti5kir7	Ism
 3vwjc5uy	Pantotenat kislota (B5)
 3xg5uwwc	Yog'
+42z7chon	Eshkak eshish
 46n7pqkv	Oxirgi ovqatingizdan oldin boshlaganmisiz? Qachonligini belgilang. Maqsadga yetganda bildirishnoma olasiz.
 47ch2mxi	Ovqat sifatida saqlash
 47rsq43k	1000 kkal uchun 14 g — odatiy tavsiya.
@@ -44,6 +45,7 @@
 4s5z6hwo	Boshlanish
 4sq6rhxb	Oldingi kun
 4ttcbedw	Maqsadlarimni hisoblash
+4uptwx6l	Interval mashqi
 4wz34uqw	Open Food Facts
 4y3xmpmx	Mashq qo'shish
 53pwpzhs	Kun tugallandi
@@ -57,6 +59,7 @@
 5qyakxny	Murabbiy formuladan boshlaydi, keyin haftama-hafta kundaligingiz va tarozingiz nima deyishiga qarab boradi.
 5s6ittjx	Boshlandi
 5sqdoiqx	hozir kuniga
+5tdkqrdr	Bir kunda sarflangan
 5uak6n5h	Qanday his qildingiz, bugun nima boshqacha bo'ldi…
 5uefga3s	Taomning surati
 5yaabcri	“Oqsilga yetish uchun bugun kechqurun nima yeyishim kerak?”
@@ -65,19 +68,23 @@
 626izzva	Bugunga nusxalash
 62qxp5m3	Tez tugatish
 635ii45l	Kechagi kundan nusxalash
+63pefaoi	Mashqlar
 63sphuy7	Qo'shilgan shakarlar
 64nod3zp	Yana skanerlash
 65qtz32m	Kaloriyalar har kunga ko'chiriladi. Hafta yig'indisi {sum} {unit}: 0 da haftalik jami o'zgarmaydi.
+6dmog4ya	Soatdan faol va dam olish energiyasining to'rt to'liq kuni kiritilgach, maqsadlaringiz ulardan foydalanadi. Shunga qadar formula ishlatiladi.
 6dthvlgm	{goal} soatdan {hours} soat
 6ebjq2zz	Tarozi
 6igtotc2	Yengil faol (haftada 1–3 kun mashq)
 6iphqfri	Ovqat qo'shish
 6j7rhubb	Holat
 6l6nh564	Energiya
+6peagxrw	Jang san'atlari
 6qb66raw	masalan, Yugurish, Velosiped, Zal
 6qbkoyn5	B12 vitamini
 6t4pidnz	Xuddi shu ovqatlarni bir bosishda qayta qayd qiling: Ovqat qo'shish › Ovqatlar.
 6td2iilq	Bu suratda shtrix-kod yo'q
+6tgk4kpb	Ishlamoqda
 6tq7v742	Yorliqdan yarating
 6v5pw7jh	Mening
 6vpfh6pv	Porsiya
@@ -95,6 +102,7 @@
 7pflgggr	Maqsad {target} {unit}
 7qtukfsf	Siz {hours} soatlik maqsadga yetdingiz. Tayyor bo'lganingizda buzing.
 7srl3krk	Kraxmal
+7thkwjmd	Kuch mashqi
 7utnwrni	funt
 a2hhdtol	Vazningiz maqsadingizdan tezroq o'zgarmoqda.
 a3jzlpkg	Ertalab, hojatxonadan keyin, ovqatlanishdan oldin tortiling: tendensiya qolganini tekislaydi.
@@ -115,6 +123,7 @@ azfrabmy	Ovqat ma'lumotlari
 b6jotwsy	Kirish sozlanmagan
 b6zxsus5	Fosfor
 bcq2zmbu	Soatingiz yoki apparat sarflangan miqdorni aytadi. U maqsadingizga qaytadimi, Sozlamalarda.
+bdibxewy	Dam olish energiyasi
 behnimlp	Brend
 biqcmhay	Qidirish
 bp2ttx7w	Kaliy
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition kirishingizni yakunlash uchun unga yeta olmadi. Bir ozdan key
 bzg6sqgp	{n} ta qayd qilingan kun davomida kuniga o'rtacha {avg} {unit}, maqsad {target}
 bzlqzjx2	Manba
 c46a5qfj	Maqsad vazni ({unit}, ixtiyoriy)
+c4dxqzwd	O'rtacha hisobda bugun kiritilmadi
 cjfljf44	Qidirilmoqda
 cmabc5lb	Yoqilgan
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	O'rtacha makronutriyentlar
 czqt6cyz	{n, plural, one {# ta ovqat} other {# ta ovqat}}
 d3ccwarb	Omega-6
 d3hucqtx	Yangi maqsad
+d52lrvpu	Uning energiyasi, qadamlari, mashqlari va vazni Nutrition'dan keladi. Siz yozganlar qoladi, Apple Salomatlik o'zgarmaydi.
 da7qb5ed	Saqlash
 dbzagkok	Sevimlilardan olib tashlash
 dcytfepr	Tiamin (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Kilogrammlar
 dojiknzg	Taraqqiyot suratini qo'shish
 dqjegqff	Vitaminlar va minerallar (ixtiyoriy)
 dtkgrezv	6 oy
+dwv5key7	Yurish
 dxfpyui3	Butun ovqatni qayd qilish uchun ovqatni bosing.
+dxr564g5	Qadamlar
 edfxnoqz	Formula
 eftrhuei	Kechki ovqat
 eh7uewyu	Oqsil {p} g · Uglevod {c} g · Yog' {f} g
 eipeundd	D vitamini
 eljsd7dp	Ro'za maqsadi: {h} soat
 elln7c5i	AI ilova bilan qayd qilish
+eokby67i	Pilates
 ep7rhpz3	Murabbiy bilan mashqlarni chiqarib tashlang: yoqqaningiz u o'rganadiganlarda allaqachon bor.
+epjnonkd	Raqs
 erqmmif6	Qo'shilmadi
 ew5ee3gl	Yegan hamma narsangiz yozilgan
 exnrplb5	Taraqqiyot suratlari
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition da AI ilovalar uchun vositalar bor, OwnWing ning MCP shlyuzi 
 g6gyhaec	Ko'krak
 geshr2m7	Xolin
 ghkx4pzo	Tana yog'i (%, ixtiyoriy)
+gimodyny	Apple Salomatlikni ulash
 gingjfri	“Nonushtaga ikki tuxum, sariyog'li tost va sutli qahva”
+guyndadl	Basketbol
 gxb624jr	Dam olish energiyangiz uchun ishlatiladi (Mifflin-St Jeor). So'ralgan jins — formula uchun tananing jinsi. U serveringizda qoladi.
 h4kil7g3	Maqsadlar kunlik me'yorlar, agar o'zingiz belgilamagan bo'lsangiz (Reja › Ozuqa moddalari maqsadlari). To'yingan yog', natriy, qo'shilgan shakarlar va xolesterin — bular chegaralar: ulardan pastda turing.
 h6qambb4	B6 vitamini
@@ -187,6 +204,7 @@ hqztuxrx	Uglevodlar
 hr2xqa2w	O'lchamlar
 hriws4iq	Santimetrlar
 i2g4c64o	O'lchamlar qo'shish
+idady4ha	Alpinizm
 iehw7nuc	Makronutriyentlar
 ihlhzgk7	1 oy
 ije7gbky	Vitaminlar
@@ -220,13 +238,16 @@ k2ryutcm	Kaloriyalar jadvali
 k35vwaka	{meal} dagi hammasini o'chirilsinmi?
 k42yasre	Kuniga suv ({unit})
 k5sy4fu7	Maqsad {target} {unit} · {n} kun qayd etildi
+k76xudht	Tanlangan
 kbthtj5m	Saqlangan ovqatlar
 kfsleris	Tug'ilgan sana
 kh56dxek	Qaytadan kirish
 khjnkgdw	Bugungi raqamlar
 kizrh5wh	Ovqatni kundalikdan saqlang (uning … menyusi) — uni bir bosishda yana qayd qilish uchun.
+knb2yebd	Velosiped
 kodouxny	Muvozanatli
 kor7zlut	Bo'y ({unit})
+kqrqqaw7	Suzish
 kuu74d6m	Mahsulot yorlig'i suratini olib “Bu mahsulotni qo'sh”
 kwiizu2o	Yod
 kwkv3fse	Och qolish vaqti
@@ -235,6 +256,7 @@ kwq4qfms	O'tirib ishlaydigan (stol ishi, kam mashq)
 kzqycjkl	Kecha
 l2isqfay	Kamroq suv
 l333vsw5	masalan, Tashqarida tushlik
+l3d55uci	Core mashqi
 l44cg4kl	Yog' (g)
 l4geaik6	Kaloriyalaringiz qayerdan kelgani
 lauwou2n	dyuym
@@ -254,6 +276,7 @@ lzmmstyu	Porsiya hajmi (g yoki ml)
 m4fialv2	Alkogol
 m4tvr7pa	Ozuqa moddalari maqsadlari
 m6yee75y	Ovqat yarating
+med42qmy	Sarflangan energiya, qadamlar va mashqlar, Apple Salomatlikdan
 mf5qvz4y	Maqsadingiz
 mfnvehry	O'lchaganlaringizni to'ldiring. Bel va bo'yin (hamda chanoq) ham tana yog'ini taxmin qiladi.
 mhuniswu	Boshlash
@@ -283,7 +306,9 @@ nv2hwm2e	Yoqilgan
 nv44vdks	Bu ochlikni tugatasizmi?
 o2ia6g75	Orqaga
 o3bl57bm	Nutrition ga kirish yo'q
+od4bb2d7	Telefoningiz va soatingiz kuniga taxminan {tdee} {unit} sarflaysiz deydi; maqsad uni moslaydi.
 oeetfflu	Etiketdan yoki qo'lda yaratgan ovqatlaringiz. AI ilova ularni etiketning suratidan ham qo'shishi mumkin.
+oelqv3u4	Har kunlik qadamlar
 oh6xvdku	Makronutriyentlar va boshqalar (ixtiyoriy)
 ok2lur4w	Hammasi serveringizdagi o'z Nutrition jildingizda, bitta SQLite faylida, suratlaringiz yonida.
 omszujqv	Maqsadgacha
@@ -298,17 +323,21 @@ owu7obkt	Ochlikni tugatish
 ozdwp573	Porsiya uchun oziqlanish faktlari
 p3iklyz6	Tola
 p46apavp	Sevimlilarga qo'shish
+p52x7hbn	Salomatlikdan yuborilganlarni o'chirish
 p6jaxnrz	7 kun
 p6n63bza	Vaznimni saqlash
 p77dxbk7	Barcha chegaralar saqlandi
 phn3xrmy	Bu serverda o'chirilgan
+phottw7l	Har kuni sarflangani
 pipsva5m	Sevimlilar
+pm5l6jh5	Mashq
 po4l3xbe	Ko'p to'yinmagan yog'
 pst55kig	Suv
 pt564ovp	Yana qo'shish
 ptfnpyxw	Taxminiy tana yog'i: {pct} % (AQSh dengiz floti usuli).
 ptjlx6z2	Ochliklar
 punci7ff	A vitamini
+pzdl4255	Salomatlikdan yuborilganlar o'chirilsinmi?
 q5tv3ob2	Tarkibiy qismlar
 qdbxkrhm	AI ilova yozgan narsa uning bahosi sifatida belgilanadi: uni kundalikda bosib tuzating. Kundalik serveringizda qoladi; ilova faqat ruxsat bergan vositalar orqali o'qiydi.
 qdv32xco	Haqiqatda qancha yoqasiz — kundalik va tarozidan o'rganilgan
@@ -317,9 +346,12 @@ qjdmrm3f	Qayerdan kelgan
 qrxldlgd	3 oy
 qryn6zrg	Bel
 qvzupp3j	Shakar spirtlari
+qwxus7d5	{n} qadam
 qzw43ghm	Makronutriyentlar
 r3hhsejt	Mening ovqatlarim
 r4rwjyi3	Kun
+rbkscjxm	iPhone'da OwnWing'ni oching, so'ng Settings › Health bo'limiga kirib, Nutrition'ni yoqing. Telefoningiz va soatingiz qayd etgan sarflangan energiya, qadamlar, mashqlar va vazn o'zi shu yerga keladi.
+rkl6qsej	Elliptik
 rq5u7bnc	Har kuni yeyilgan kaloriyalar
 rrho6wvs	Bu hafta
 rvrlqd6u	Ovqat {n}
@@ -333,6 +365,7 @@ skrr6hpd	Oqsil
 smth6ib5	Bugunga nusxalandi
 snuh5cip	Shtrix-kod surati
 stgkdmvs	Ochlik
+swtqacws	Piyoda sayr
 szp2ln6z	Shtrix-kodlar va qadoqlangan ovqatlar — skanerlaganingizda yoki qidirganingizda so'raladi
 szx5qqo7	Tanangiz kuniga taxminan {tdee} {unit} yoqadi (dam olganda {bmr} × faolligingiz); maqsad uni moslaydi.
 t222hgez	Dyuymlar
@@ -356,7 +389,9 @@ tyqxofwe	Tendensiya
 u6nwawiv	AI ilova yozgan: uning bahosi. Biror narsani yaxshiroq bilsangiz, raqamlarni tuzating.
 u7rgengl	C vitamini
 uapzkaji	Nutrition · OwnWing bilan
+ucsxdgy5	Tennis
 uifbgk32	Har kuni bir xil
+umh2ttrl	Faol energiya
 upakxmrn	Tola: 1000 kkal uchun {g} g
 uqa7g4qq	Shtrix-kod
 uylvsaqc	Old
@@ -364,9 +399,11 @@ v3djguvv	Retsept
 v6lim37g	Qayd qilganingiz shu yerda ko'rinadi, bir bosishda yana qo'shish uchun.
 v6tnrokl	Bugungi maqsadlar
 vbvpogu2	Qayd qilingan narsa hali hech narsa bermadi.
+ve2f7akv	Maqsadlaringiz shundan foydalanadi: odatda kuniga taxminan {kcal} {unit} sarflaysiz.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Kofein
 vhqayj3c	Murabbiy (sizdan o'rganadi)
+vkhtpefg	Zinalar
 vkwlt3rn	Hali biror narsani o'zgartirish uchun ma'lumot yetarli emas.
 vq2sbvgg	Kuniga, eng ko'p bergan ovqatlar.
 vttosexy	Ozuqa moddalari
@@ -384,6 +421,8 @@ wgp2k4df	Murabbiy kaloriyalarimni har hafta moslashtirsin
 wk6qk545	Kilojoullar (kJ)
 wrwnb4nz	{n} ta maqsaddan {met} tasiga erishildi
 wsaxnlcb	Funtlar
+wsox5dpd	Yoga
+wthim7mi	Murabbiy bilan mashqni chiqarib tashlang: sarflaganingiz u o'rganganlarida bor. Apple Salomatlik bilan faqat odatdagi kuningizdan ko'p sarflanganlar qo'shiladi.
 wubowneo	Magniy
 wubzyms5	sm
 wx7fjeaf	Hali ochlik yo'q.
@@ -421,6 +460,7 @@ zb5f4ail	Bu yerda kamera mavjud emas: pastdagi raqamni kiriting.
 zj4ydndo	O'chiq
 zls23wvl	Gazaklar
 zpig3nsn	Natriy
+zpq3pv7u	Futbol
 zudxh7w5	Ko'rsatilgan miqdor uchun kunlik qiymatning %.
 zufktblb	g
 zw7ws5pi	Maqsad

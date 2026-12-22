@@ -1,3 +1,4 @@
+import { held } from "./health.js";
 import { NUTRIENTS, type NutrientId } from "./nutrients.js";
 
 /**
@@ -111,6 +112,8 @@ export type Targets = {
   source: Mode | "default";
   bmr: number | null;
   tdee: number | null;
+  /** what `tdee` is from: the formula (BMR × activity), or what their phone and watch measured */
+  tdeeSource: "formula" | "health" | null;
   /** kcal this weekday's schedule added (or took) */
   scheduled: number;
   belowFloor: boolean;
@@ -121,12 +124,15 @@ export type TargetsContext = {
   bodyFatPct: number | null;
   /** the coach's last applied check-in (mode `coach`) */
   coach: { kcal: number; protein: number | null; carbs: number | null; fat: number | null } | null;
+  /** what the phone measured they usually burn in a day (src/health.ts), when it knows */
+  measured?: number | null;
 };
 
 /** The targets of one day. */
 export function targetsFor(plan: Plan, day: string, ctx: TargetsContext): Targets {
   const b = bmr(plan, day, ctx.weightKg, ctx.bodyFatPct);
-  const tdee = b ? b.kcal * ACTIVITY[plan.activity] : null;
+  const formula = b ? b.kcal * ACTIVITY[plan.activity] : null;
+  const tdee = ctx.measured ? held(ctx.measured, formula) : formula;
   let kcal: number;
   let source: Targets["source"];
   let macros: { protein: number; carbs: number; fat: number };
@@ -171,6 +177,7 @@ export function targetsFor(plan: Plan, day: string, ctx: TargetsContext): Target
     source,
     bmr: b ? Math.round(b.kcal) : null,
     tdee: tdee ? Math.round(tdee) : null,
+    tdeeSource: ctx.measured ? "health" : tdee ? "formula" : null,
     scheduled,
     belowFloor: plan.mode === "manual" && kcal < floorKcal(plan.sex),
   };

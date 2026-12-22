@@ -30,6 +30,7 @@
 3ti5kir7	Nome
 3vwjc5uy	Acido pantotenico (B5)
 3xg5uwwc	Grassi
+42z7chon	Canottaggio
 46n7pqkv	Iniziato prima, al tuo ultimo pasto? Imposta quando. Riceverai una notifica quando l'obiettivo sarà raggiunto.
 47ch2mxi	Salva come pasto
 47rsq43k	14 g ogni 1.000 kcal è il consiglio abituale.
@@ -44,6 +45,7 @@
 4s5z6hwo	Inizio
 4sq6rhxb	Giorno precedente
 4ttcbedw	Calcola i miei obiettivi
+4uptwx6l	Allenamento a intervalli
 4wz34uqw	Open Food Facts
 4y3xmpmx	Aggiungi esercizio
 53pwpzhs	Giorno completo
@@ -57,6 +59,7 @@
 5qyakxny	Il coach parte dalla formula e poi segue, settimana per settimana, ciò che dicono il diario e la bilancia.
 5s6ittjx	Iniziato
 5sqdoiqx	al giorno ora
+5tdkqrdr	Bruciate in un giorno
 5uak6n5h	Come ti sei sentito, cosa è stato diverso oggi…
 5uefga3s	La foto del pasto
 5yaabcri	«Cosa devo mangiare stasera per raggiungere le proteine?»
@@ -65,19 +68,23 @@
 626izzva	Copia a oggi
 62qxp5m3	Completato rapidamente
 635ii45l	Copia dal giorno prima
+63pefaoi	Allenamenti
 63sphuy7	Zuccheri aggiunti
 64nod3zp	Scansiona un altro
 65qtz32m	Calorie spostate su ogni giorno. La settimana somma {sum} {unit}: a 0, il totale della settimana resta invariato.
+6dmog4ya	Appena arrivano quattro giorni interi di energia attiva e a riposo da un orologio, i tuoi obiettivi li usano. Fino ad allora usano la formula.
 6dthvlgm	{hours} h di {goal} h
 6ebjq2zz	Bilancia
 6igtotc2	Leggermente attivo (esercizio 1–3 giorni a settimana)
 6iphqfri	Aggiungi cibo
 6j7rhubb	Posa
 6l6nh564	Energia
+6peagxrw	Arti marziali
 6qb66raw	es. Corsa, Ciclismo, Palestra
 6qbkoyn5	Vitamina B12
 6t4pidnz	Registra di nuovo gli stessi alimenti con un tocco, da Aggiungi alimento › Pasti.
 6td2iilq	Nessun codice a barre in quella foto
+6tgk4kpb	In esecuzione
 6tq7v742	Crea dall'etichetta
 6v5pw7jh	Miei
 6vpfh6pv	Porzione
@@ -95,6 +102,7 @@
 7pflgggr	Obiettivo {target} {unit}
 7qtukfsf	Hai raggiunto il tuo obiettivo di {hours} h. Interrompilo quando vuoi.
 7srl3krk	Amido
+7thkwjmd	Allenamento di forza
 7utnwrni	lb
 a2hhdtol	Il tuo peso si muove più in fretta del tuo obiettivo.
 a3jzlpkg	Pesati al mattino, dopo il bagno e prima di mangiare: la tendenza attenua il resto.
@@ -115,6 +123,7 @@ azfrabmy	Dati sugli alimenti
 b6jotwsy	L'accesso non è configurato
 b6zxsus5	Fosforo
 bcq2zmbu	Il tuo orologio o la macchina dice cosa è stato bruciato. Se rientra nel tuo obiettivo è in Impostazioni.
+bdibxewy	Energia a riposo
 behnimlp	Marca
 biqcmhay	Cercalo
 bp2ttx7w	Potassio
@@ -126,6 +135,7 @@ bxdn7vwy	Nutrition non è riuscito a raggiungerlo per completare l'accesso. Ripr
 bzg6sqgp	Media di {avg} {unit} al giorno, obiettivo {target}, su {n} giorni registrati
 bzlqzjx2	Fonte
 c46a5qfj	Peso obiettivo ({unit}, facoltativo)
+c4dxqzwd	In media, senza oggi
 cjfljf44	Ricerca in corso
 cmabc5lb	Attivo
 cmpnonbj	kg
@@ -137,6 +147,7 @@ cwzuuge6	Macro medi
 czqt6cyz	{n, plural, one {# alimento} other {# alimenti}}
 d3ccwarb	Omega-6
 d3hucqtx	Nuovo obiettivo
+d52lrvpu	Energia, passi, allenamenti e pesi arrivano da Nutrition. Ciò che hai scritto resta, e Apple Health non viene modificata.
 da7qb5ed	Conserva
 dbzagkok	Rimuovi dai preferiti
 dcytfepr	Tiamina (B1)
@@ -148,14 +159,18 @@ do2tuxqu	Chilogrammi
 dojiknzg	Aggiungi una foto dei progressi
 dqjegqff	Vitamine e minerali (facoltativo)
 dtkgrezv	6 M
+dwv5key7	Camminata
 dxfpyui3	Tocca un pasto per registrarlo per intero.
+dxr564g5	Passi
 edfxnoqz	Una formula
 eftrhuei	Cena
 eh7uewyu	Proteine {p} g · Carboidrati {c} g · Grassi {f} g
 eipeundd	Vitamina D
 eljsd7dp	Obiettivo di digiuno: {h} h
 elln7c5i	Registra con un'app IA
+eokby67i	Pilates
 ep7rhpz3	Con il coach, lascia fuori l'esercizio: ciò che bruci è già in ciò che il coach impara.
+epjnonkd	Danza
 erqmmif6	Non aggiunta
 ew5ee3gl	Tutto ciò che hai mangiato è registrato
 exnrplb5	Foto dei progressi
@@ -173,7 +188,9 @@ fy5vqruc	Nutrition ha strumenti per le app IA, tramite il gateway MCP di OwnWing
 g6gyhaec	Petto
 geshr2m7	Colina
 ghkx4pzo	Grasso corporeo (%, facoltativo)
+gimodyny	Collega Apple Health
 gingjfri	«Due uova, un toast con burro e un caffè con latte per colazione»
+guyndadl	Basket
 gxb624jr	Serve per il tuo dispendio a riposo (Mifflin-St Jeor). Il sesso chiesto è quello del corpo, per la formula. Resta sul tuo server.
 h4kil7g3	Gli obiettivi sono i Valori giornalieri, a meno che tu non ne imposti di tuoi (Piano › Obiettivi dei nutrienti). Grassi saturi, sodio, zuccheri aggiunti e colesterolo sono limiti: restaci sotto.
 h6qambb4	Vitamina B6
@@ -187,6 +204,7 @@ hqztuxrx	Carboidrati
 hr2xqa2w	Misure
 hriws4iq	Centimetri
 i2g4c64o	Aggiungi misure
+idady4ha	Arrampicata
 iehw7nuc	Macronutrienti
 ihlhzgk7	1 M
 ije7gbky	Vitamine
@@ -220,13 +238,16 @@ k2ryutcm	Programma delle calorie
 k35vwaka	Eliminare tutto in {meal}?
 k42yasre	Acqua al giorno ({unit})
 k5sy4fu7	Obiettivo {target} {unit} · {n} giorni registrati
+k76xudht	Selezionato
 kbthtj5m	Pasti salvati
 kfsleris	Data di nascita
 kh56dxek	Accedi di nuovo
 khjnkgdw	I numeri di oggi
 kizrh5wh	Salva un pasto dal diario (dal suo menu …) per registrarlo di nuovo con un tocco.
+knb2yebd	Ciclismo
 kodouxny	Bilanciato
 kor7zlut	Altezza ({unit})
+kqrqqaw7	Nuoto
 kuu74d6m	«Aggiungi questo prodotto» con una foto della sua etichetta nutrizionale
 kwiizu2o	Iodio
 kwkv3fse	Tempo di digiuno
@@ -235,6 +256,7 @@ kwq4qfms	Sedentario (lavoro da scrivania, poca attività fisica)
 kzqycjkl	Ieri
 l2isqfay	Meno acqua
 l333vsw5	es. Pranzo fuori
+l3d55uci	Allenamento del core
 l44cg4kl	Grassi (g)
 l4geaik6	Da dove arrivavano le calorie
 lauwou2n	in
@@ -254,6 +276,7 @@ lzmmstyu	Dimensione della porzione (g o ml)
 m4fialv2	Alcol
 m4tvr7pa	Obiettivi dei nutrienti
 m6yee75y	Crea un alimento
+med42qmy	Energia bruciata, passi e allenamenti, da Apple Health
 mf5qvz4y	Il tuo obiettivo
 mfnvehry	Compila quelle che hai misurato. Vita e collo (e fianchi) servono anche a stimare il grasso corporeo.
 mhuniswu	Inizia
@@ -283,7 +306,9 @@ nv2hwm2e	Bruciate
 nv44vdks	Terminare questo digiuno?
 o2ia6g75	Indietro
 o3bl57bm	Nessun accesso a Nutrition
+od4bb2d7	Il telefono e l'orologio dicono che bruci circa {tdee} {unit} al giorno; l'obiettivo lo adatta.
 oeetfflu	Alimenti che hai creato, da un'etichetta o a mano. Anche un'app IA può aggiungerli, da una foto dell'etichetta.
+oelqv3u4	I passi di ogni giorno
 oh6xvdku	Macro e altro (facoltativo)
 ok2lur4w	Tutto è nella tua cartella Nutrition sul tuo server, in un unico file SQLite, con le tue foto accanto.
 omszujqv	Fino all'obiettivo
@@ -298,17 +323,21 @@ owu7obkt	Termina digiuno
 ozdwp573	Informazioni nutrizionali, per porzione
 p3iklyz6	Fibre
 p46apavp	Aggiungi ai preferiti
+p52x7hbn	Rimuovi ciò che ha inviato Salute
 p6jaxnrz	7 giorni
 p6n63bza	Mantieni il peso
 p77dxbk7	Tutti i limiti rispettati
 phn3xrmy	Disattivato su questo server
+phottw7l	Quanto ha bruciato ogni giorno
 pipsva5m	Preferiti
+pm5l6jh5	Allenamento
 po4l3xbe	Grassi polinsaturi
 pst55kig	Acqua
 pt564ovp	Aggiungi di nuovo
 ptfnpyxw	Grasso corporeo stimato: {pct} % (metodo della U.S. Navy).
 ptjlx6z2	Digiuni
 punci7ff	Vitamina A
+pzdl4255	Rimuovere ciò che ha inviato Salute?
 q5tv3ob2	Ingredienti
 qdbxkrhm	Ciò che un'app IA registra è contrassegnato come sua stima: toccalo nel diario per correggerlo. Il tuo diario resta sul tuo server; l'app vede ciò che legge tramite gli strumenti che consenti.
 qdv32xco	Quello che bruci davvero, ricavato dal diario e dalla bilancia
@@ -317,9 +346,12 @@ qjdmrm3f	Da dove arriva
 qrxldlgd	3 M
 qryn6zrg	Vita
 qvzupp3j	Polioli
+qwxus7d5	{n} passi
 qzw43ghm	Macro
 r3hhsejt	I miei alimenti
 r4rwjyi3	Giorno
+rbkscjxm	Sul tuo iPhone apri OwnWing, poi Impostazioni › Salute, e attiva Nutrition. Ciò che dicono il telefono e l'orologio sull'energia bruciata, i tuoi passi, gli allenamenti e il peso arriveranno qui da soli.
+rkl6qsej	Ellittica
 rq5u7bnc	Calorie mangiate ogni giorno
 rrho6wvs	Questa settimana
 rvrlqd6u	Pasto {n}
@@ -333,6 +365,7 @@ skrr6hpd	Proteine
 smth6ib5	Copiato a oggi
 snuh5cip	Foto del codice a barre
 stgkdmvs	Digiuno
+swtqacws	Escursionismo
 szp2ln6z	Codici a barre e alimenti confezionati, interrogati quando scansioni o cerchi
 szx5qqo7	Il tuo corpo brucia circa {tdee} {unit} al giorno (a riposo {bmr} × la tua attività); l'obiettivo lo adatta.
 t222hgez	Pollici
@@ -356,7 +389,9 @@ tyqxofwe	Tendenza
 u6nwawiv	Registrato da un'app IA: è la sua stima. Correggi i numeri se ne sai di più.
 u7rgengl	Vitamina C
 uapzkaji	Nutrition · con OwnWing
+ucsxdgy5	Tennis
 uifbgk32	Uguale ogni giorno
+umh2ttrl	Energia attiva
 upakxmrn	Fibre: {g} g ogni 1.000 kcal
 uqa7g4qq	Codice a barre
 uylvsaqc	Frontale
@@ -364,9 +399,11 @@ v3djguvv	Ricetta
 v6lim37g	Quello che registri appare qui, per aggiungerlo di nuovo con un tocco.
 v6tnrokl	Obiettivi di oggi
 vbvpogu2	Nulla di registrato ne ha ancora dato.
+ve2f7akv	I tuoi obiettivi lo usano: di solito bruci circa {kcal} {unit} al giorno.
 ve5kvtfp	+{amount} {unit}
 vgqv3ngr	Caffeina
 vhqayj3c	Il coach (impara da te)
+vkhtpefg	Scale
 vkwlt3rn	Non ci sono ancora abbastanza dati per cambiare nulla.
 vq2sbvgg	Al giorno, gli alimenti che ne hanno dato di più.
 vttosexy	Nutrienti
@@ -384,6 +421,8 @@ wgp2k4df	Lascia che il coach adatti le mie calorie ogni settimana
 wk6qk545	Kilojoule (kJ)
 wrwnb4nz	{met} obiettivi su {n} raggiunti
 wsaxnlcb	Libbre
+wsox5dpd	Yoga
+wthim7mi	Con il coach, escludi l'esercizio: ciò che bruci è già in ciò che impara. Con Apple Health si aggiunge solo ciò che bruci oltre la tua giornata abituale.
 wubowneo	Magnesio
 wubzyms5	cm
 wx7fjeaf	Ancora nessun digiuno.
@@ -421,6 +460,7 @@ zb5f4ail	La fotocamera non è disponibile qui: digita il numero qui sotto.
 zj4ydndo	Disattivo
 zls23wvl	Spuntini
 zpig3nsn	Sodio
+zpq3pv7u	Calcio
 zudxh7w5	% del Valore giornaliero, per la quantità sopra.
 zufktblb	g
 zw7ws5pi	Obiettivo
