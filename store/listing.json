@@ -63,7 +63,7 @@
     "demo": "npm run --silent demo -- \"$OWNWING_STORE_USERS\" preview"
   },
   "generated": {
-    "digest": "95603a5ef6e8edc6c521a1819f06525f15ab44d214f0133c42a392c2583db5e5",
+    "digest": "585700d2310f21344e74653557520df21226912f65bc0658121fb5add4db66dc",
     "feature": {
       "light": "store/feature-light.webp",
       "dark": "store/feature-dark.webp"
