@@ -1,9 +1,9 @@
-import { act, button, chart, empty, expr, field, form, hstack, list, repeat, row, screen, scroll, section, segmented, text, vstack, when, type Action, type Block, type Color, type ScreenDocument } from "@ownwing/sdk/ui";
+import { act, button, chart, empty, expr, field, form, hstack, list, repeat, row, screen, grid, section, segmented, text, vstack, when, type Action, type Block, type Color, type ScreenDocument } from "@ownwing/sdk/ui";
 import type { Translator } from "@ownwing/sdk/i18n";
 import type { Food } from "../foods.js";
 import { MICROS, NUTRIENT, NUTRIENTS, type NutrientId } from "../nutrients.js";
 import type { Entry, MyFood, Settings } from "../service.js";
-import { MACRO_COLOR, amountPlain, amountText, card, column, energy, energyText, failed, fill, holes, lit, mealLabel, NARROW, mealOptions, nutrientName, split, unitLabel, wideColumn, type U } from "./kit.js";
+import { MACRO_COLOR, amountPlain, amountText, card, column, energy, energyText, failed, fill, holes, lit, mealLabel, NARROW, mealOptions, nutrientName, numberField, split, unitLabel, wideColumn, type U } from "./kit.js";
 
 /**
  * Finding and logging food: the search (their foods, the ones they eat often, the shared database, Open Food Facts),
@@ -35,8 +35,7 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
   const foodRow = (f: string, withAdd = true): Block =>
     row({
       title: `=${f}.name`,
-      subtitle: `=join(filter([${f}.brand, ${f}.serving.label + ' · ' + ${energyText(u, `${f}.kcalPerServing`)} + ' ' + ${lit(u.eu)}], x => x != null and x != ''), ' · ')`,
-      badge: `=if(${f}.source == 'my', ${lit(t.t("nutrition.badge.mine", "Mine"))}, if(${f}.source == 'recipe', ${lit(t.t("nutrition.badge.recipe", "Recipe"))}, null))`,
+      subtitle: `=join(filter([if(${f}.source == 'my', ${lit(t.t("nutrition.badge.mine", "Mine"))}, if(${f}.source == 'recipe', ${lit(t.t("nutrition.badge.recipe", "Recipe"))}, null)), ${f}.brand, ${f}.serving.label + ' · ' + ${energyText(u, `${f}.kcalPerServing`)} + ' ' + ${lit(u.eu)}], x => x != null and x != ''), ' · ')`,
       onTap: act.navigate(foodPath(`${f}.id`, w), "sheet"),
       ...(withAdd ? { trailing: button(t.t("nutrition.add", "Add"), logOne({ foodId: `=${f}.id` }), { icon: "addCircle", iconOnly: true, style: "plain" }) } : {}),
     });
@@ -68,19 +67,17 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
   ];
   const browse = column(
     [
-      // Six choices don't fit a segmented control on a phone: there they are a row of pills that scrolls sideways.
+      // Six choices don't fit a segmented control on a phone: there they are two rows of three, all in sight.
       { ...segmented({ bind: "tab", options: tabs }), width: "fill", if: `=not (${NARROW})` } as Block,
-      scroll(
-        [
-          hstack(
-            tabs.flatMap((o) => [
-              button(o.label, act.set("tab", o.value), { style: "primary", size: "small", if: `=state.tab == ${lit(o.value)}`, a11y: { value: t.t("nutrition.tab.selected", "Selected") } }),
-              button(o.label, act.set("tab", o.value), { style: "secondary", size: "small", if: `=state.tab != ${lit(o.value)}` }),
-            ]),
-            { spacing: "sm" },
+      grid(
+        tabs.map((o) =>
+          when(
+            `=state.tab == ${lit(o.value)}`,
+            button(o.label, act.set("tab", o.value), { style: "primary", size: "small", width: "fill", a11y: { value: t.t("nutrition.tab.selected", "Selected") } }),
+            button(o.label, act.set("tab", o.value), { style: "secondary", size: "small", width: "fill" }),
           ),
-        ],
-        { axis: "horizontal", indicators: false, if: `=${NARROW}` },
+        ),
+        { columns: 3, spacing: "sm", if: `=${NARROW}` },
       ),
       list(
         [
@@ -106,11 +103,12 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
                 "data.lists.meals",
                 row({
                   title: "=m.name",
-                  subtitle: `=formatNumber(len(m.items)) + ' · ' + ${energyText(u, "m.kcal")} + ' ' + ${lit(u.eu)}`,
+                  subtitle: `=if(len(m.items) == 1, ${lit(t.t("nutrition.meals.one_item", "1 item"))}, ${fill(t.t("nutrition.meals.items", "{n} items", holes("n")), { n: "formatNumber(len(m.items))" }).slice(1)}) + ' · ' + ${energyText(u, "m.kcal")} + ' ' + ${lit(u.eu)}`,
                   icon: "bookmark",
                   iconColor: "accent",
                   onTap: act.http({ method: "POST", path: "='/api/meals/' + m.id + '/log'", body: { day: w.day, meal: w.meal }, then: [act.haptic("success"), act.toast(t.t("nutrition.added", "Added"), "success")], catch: failed(t) }),
                   swipe: [{ label: t.t("nutrition.delete", "Delete"), icon: "trash", role: "destructive", action: act.http({ method: "DELETE", path: "='/api/meals/' + m.id", refresh: ["lists"], catch: failed(t) }) }],
+                  menu: [{ label: t.t("nutrition.delete", "Delete"), icon: "trash", role: "destructive", action: act.http({ method: "DELETE", path: "='/api/meals/' + m.id", refresh: ["lists"], catch: failed(t) }) }],
                 }),
                 "m",
                 "m.id",
@@ -146,6 +144,8 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
     ],
     { style: "insetGrouped" },
   )], "md");
+  // in the page's own scroll, so the lists stand on the same edges as the search and the buttons on every device
+  const page = (b: Block): Block => ({ type: "scroll", children: [b] }) as Block;
   return screen({
     title,
     ...(inRecipe ? {} : { subtitle: `=${lit(t.t("nutrition.add_food", "Add food"))} + ' · ' + formatDate(${lit(w.day)}, 'dayMonth')` }),
@@ -161,7 +161,7 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
       { id: "scan", label: t.t("nutrition.scan", "Scan a barcode"), icon: "camera", placement: "primary", action: act.navigate(`/api/ui/barcode?${whereQuery(w)}`, "sheet"), shortcut: "mod+b" },
       ...(inRecipe ? [] : [{ id: "quick", label: t.t("nutrition.quick_add", "Quick add"), icon: "bolt", placement: "primary" as const, action: act.navigate(`/api/ui/quick?${whereQuery(w)}`, "sheet") }]),
     ],
-    body: { type: "switch", value: `=if(${searching}, 'search', 'browse')`, cases: { search: results }, default: browse } as Block,
+    body: { type: "switch", value: `=if(${searching}, 'search', 'browse')`, cases: { search: page(results) }, default: page(browse) } as Block,
   });
 }
 
@@ -206,7 +206,7 @@ export function foodScreen(t: Translator, s: Settings, u: U, f: Food | MyFood, w
     );
   const factRow = (id: NutrientId) => {
     const dv = NUTRIENT[id].dv;
-    const amount = `formatNumber(${id === "kcal" ? energy(u, of(id)) : `round(${of(id)}, 2)`}, {maxDecimals: ${NUTRIENT[id].unit === "g" || id === "kcal" ? 1 : 2}})`;
+    const amount = `formatNumber(${id === "kcal" ? energy(u, of(id)) : of(id)}, {maxDecimals: ${id === "kcal" ? "0" : `if(${of(id)} >= 100, 0, if(${of(id)} >= 10, 1, 2))`}})`;
     return row({
       title: nutrientName(t, id),
       value: `=${amount} + ' ' + ${lit(unitLabel(t, id, u))}${dv ? ` + '  ·  ' + formatNumber(${of(id)} / ${dv}, {style: 'percent'})` : ""}`,
@@ -268,7 +268,7 @@ export function foodScreen(t: Translator, s: Settings, u: U, f: Food | MyFood, w
                 [
                   section(
                     [
-                      field({ kind: "number", bind: "amount", label: t.t("nutrition.amount", "Amount"), min: 0, max: 100000, step: 0.25, required: true, autofocus: !editing }),
+                      numberField({ bind: "amount", label: t.t("nutrition.amount", "Amount"), min: 0, max: 100000, step: 0.25, required: true, autofocus: !editing }),
                       field({ kind: "picker", bind: "unit", label: t.t("nutrition.serving", "Serving"), options: units.map((x, i) => ({ value: `u${i}`, label: x.label === "g" || x.label === "oz" ? x.label : `${x.label} (${Math.round(x.grams * 10) / 10} g)` })), pickerStyle: "menu" }),
                       ...(inRecipe ? [] : [field({ kind: "picker", bind: "meal", label: t.t("nutrition.meal", "Meal"), options: mealOptions(t, s), pickerStyle: "menu" }), field({ kind: "date", bind: "day", label: t.t("nutrition.day.label", "Day") })]),
                     ],
@@ -339,14 +339,14 @@ export function quickScreen(t: Translator, s: Settings, u: U, w: Where, e?: Entr
       [
         section([
           field({ kind: "text", name: "name", label: t.t("nutrition.quick.name", "Name"), placeholder: t.t("nutrition.quick.name.placeholder", "e.g. Lunch out"), value: e?.name, maxLength: 160 }),
-          field({ kind: "number", name: "kcal", label: fill(t.t("nutrition.quick.energy", "Calories ({unit})", { unit: "{unit}" }), { unit: lit(u.eu) }), value: n("kcal"), min: 0, max: 50000, required: true, autofocus: true }),
+          numberField({ name: "kcal", label: fill(t.t("nutrition.quick.energy", "Calories ({unit})", { unit: "{unit}" }), { unit: lit(u.eu) }), value: n("kcal"), min: 0, max: 50000, required: true, autofocus: true }),
         ]),
         section(
-          MAIN_QUICK.map((id) => field({ kind: "number", name: id, label: `${nutrientName(t, id)} (${unitLabel(t, id, u)})`, value: n(id), min: 0, max: 100000 })),
+          MAIN_QUICK.map((id) => numberField({ name: id, label: `${nutrientName(t, id)} (${unitLabel(t, id, u)})`, value: n(id), min: 0, max: 100000 })),
           { header: t.t("nutrition.quick.macros", "Macros and more (optional)") },
         ),
         section([
-          ...(editing ? [field({ kind: "number", name: "amount", label: fill(t.t("nutrition.quick.amount", "Amount ({unit})", { unit: "{unit}" }), { unit: lit(e!.unit.label) }), value: e!.amount, min: 0.001, max: 100000, help: t.t("nutrition.quick.amount.help", "The numbers above are for the whole amount.") })] : []),
+          ...(editing ? [numberField({ name: "amount", label: fill(t.t("nutrition.quick.amount", "Amount ({unit})", { unit: "{unit}" }), { unit: lit(e!.unit.label) }), value: e!.amount, min: 0.001, max: 100000, help: t.t("nutrition.quick.amount.help", "The numbers above are for the whole amount.") })] : []),
           field({ kind: "picker", name: "meal", label: t.t("nutrition.meal", "Meal"), options: mealOptions(t, s), value: e?.meal ?? w.meal, pickerStyle: "menu" }),
           field({ kind: "date", name: "day", label: t.t("nutrition.day.label", "Day"), value: e?.day ?? w.day }),
         ]),
@@ -456,16 +456,16 @@ export function foodFormScreen(t: Translator, u: U, w: Where, f?: MyFood, barcod
         section(
           [
             field({ kind: "text", name: "servingLabel", label: t.t("nutrition.food.serving_label", "Serving"), placeholder: t.t("nutrition.food.serving_label.placeholder", "e.g. 1 bar, 2 cookies, 1 cup"), value: serving?.label ?? "1 serving", maxLength: 80 }),
-            field({ kind: "number", name: "servingGrams", label: t.t("nutrition.food.serving_grams", "Serving size (g or ml)"), value: serving?.grams, min: 0.1, max: 10000, required: true }),
+            numberField({ name: "servingGrams", label: t.t("nutrition.food.serving_grams", "Serving size (g or ml)"), value: serving?.grams, min: 0.1, max: 10000, required: true }),
           ],
           { header: t.t("nutrition.food.serving_header", "Serving"), footer: t.t("nutrition.food.serving_footer", "As printed on the label: the values below are for this serving.") },
         ),
         section(
-          LABEL.map((id) => field({ kind: "number", name: id, label: `${nutrientName(t, id)} (${unitLabel(t, id, u)})`, value: per(id), min: 0, max: 100000, required: id === "kcal" })),
+          LABEL.map((id) => numberField({ name: id, label: `${nutrientName(t, id)} (${unitLabel(t, id, u)})`, value: per(id), min: 0, max: 100000, required: id === "kcal" })),
           { header: t.t("nutrition.food.label", "Nutrition facts, per serving") },
         ),
         section(
-          others.map((id) => field({ kind: "number", name: id, label: `${nutrientName(t, id)} (${unitLabel(t, id, u)})`, value: per(id), min: 0, max: 1000000 })),
+          others.map((id) => numberField({ name: id, label: `${nutrientName(t, id)} (${unitLabel(t, id, u)})`, value: per(id), min: 0, max: 1000000 })),
           { header: t.t("nutrition.food.more", "Vitamins and minerals (optional)") },
         ),
       ],
@@ -509,7 +509,7 @@ export function recipeScreen(t: Translator, u: U, r: MyFood, servings: number): 
               section([
                 field({ kind: "text", bind: "name", label: t.t("nutrition.recipe.name", "Name"), maxLength: 160, onChange: save({ name: "=trim(state.name)" }) }),
                 field({ kind: "stepper", bind: "servings", label: fill(t.t("nutrition.recipe.servings", "Makes {n} servings", holes("n")), { n: "formatNumber(state.servings)" }), min: 1, max: 200, step: 1, onChange: save({ servings: "=state.servings" }) }),
-                field({ kind: "number", bind: "yieldGrams", label: t.t("nutrition.recipe.yield", "Cooked weight (g, optional)"), min: 1, max: 100000, help: t.t("nutrition.recipe.yield.help", "Weigh the pot after cooking to log it by the gram: water lost or taken up changes what a gram holds."), onChange: save({ yieldGrams: "=state.yieldGrams" }) }),
+                numberField({ bind: "yieldGrams", label: t.t("nutrition.recipe.yield", "Cooked weight (g, optional)"), min: 1, max: 100000, help: t.t("nutrition.recipe.yield.help", "Weigh the pot after cooking to log it by the gram: water lost or taken up changes what a gram holds."), onChange: save({ yieldGrams: "=state.yieldGrams" }) }),
               ]),
               section(
                 [
@@ -560,8 +560,8 @@ export function exerciseScreen(t: Translator, u: U, day: string): ScreenDocument
       [
         section([
           field({ kind: "text", name: "name", label: t.t("nutrition.exercise.name", "What"), placeholder: t.t("nutrition.exercise.name.placeholder", "e.g. Running, Cycling, Gym"), required: true, maxLength: 80, autofocus: true }),
-          field({ kind: "number", name: "minutes", label: t.t("nutrition.exercise.minutes", "Minutes"), min: 0, max: 1440 }),
-          field({ kind: "number", name: "kcal", label: fill(t.t("nutrition.exercise.energy", "Energy burned ({unit})", { unit: "{unit}" }), { unit: lit(u.eu) }), min: 0, max: 20000, required: true }),
+          numberField({ name: "minutes", label: t.t("nutrition.exercise.minutes", "Minutes"), min: 0, max: 1440 }),
+          numberField({ name: "kcal", label: fill(t.t("nutrition.exercise.energy", "Energy burned ({unit})", { unit: "{unit}" }), { unit: lit(u.eu) }), min: 0, max: 20000, required: true }),
           field({ kind: "date", name: "day", label: t.t("nutrition.day.label", "Day"), value: day }),
         ], { footer: t.t("nutrition.exercise.footer", "Your watch or the machine says what was burned. Whether it goes back on your target is in Settings.") }),
       ],
@@ -577,8 +577,8 @@ export function weightScreen(t: Translator, u: U, day: string, current: { kg: nu
       "w",
       [
         section([
-          field({ kind: "number", name: "weight", label: fill(t.t("nutrition.weight.label", "Weight ({unit})", { unit: "{unit}" }), { unit: lit(u.wu) }), value: current ? Math.round(current.kg * u.wf * 10) / 10 : undefined, min: 20, max: 900, step: 0.1, required: true, autofocus: true }),
-          field({ kind: "number", name: "bodyFat", label: t.t("nutrition.weight.body_fat", "Body fat (%, optional)"), value: current?.bodyFat ?? undefined, min: 2, max: 70, step: 0.1 }),
+          numberField({ name: "weight", label: fill(t.t("nutrition.weight.label", "Weight ({unit})", { unit: "{unit}" }), { unit: lit(u.wu) }), value: current ? Math.round(current.kg * u.wf * 10) / 10 : undefined, min: 20, max: 900, step: 0.1, required: true, autofocus: true }),
+          numberField({ name: "bodyFat", label: t.t("nutrition.weight.body_fat", "Body fat (%, optional)"), value: current?.bodyFat ?? undefined, min: 2, max: 70, step: 0.1 }),
           field({ kind: "date", name: "day", label: t.t("nutrition.day.label", "Day"), value: day }),
         ], { footer: t.t("nutrition.weight.footer", "Weigh in the morning, after the bathroom, before eating: the trend smooths out the rest.") }),
         ...(current ? [section([button(t.t("nutrition.weight.delete", "Delete this weigh-in"), act.http({ method: "DELETE", path: `/api/weights/${day}`, then: act.back(), catch: failed(t) }), { style: "destructive", icon: "trash" })])] : []),

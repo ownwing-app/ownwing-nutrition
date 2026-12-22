@@ -3,7 +3,7 @@ import type { Translator } from "@ownwing/sdk/i18n";
 import { NUTRIENTS, type Group, type NutrientId } from "../nutrients.js";
 import { MEASUREMENTS, type MeasurementKind, type Settings } from "../service.js";
 import { ACTIVITY, MACRO_PRESETS, type Activity, type MacroPreset } from "../targets.js";
-import { MACRO_COLOR, WIDE, bar, card, cardHeader, column, energy, energyText, failed, figure, fill, holes, lit, mealLabel, nutrientName, split, tiles, unitLabel, weightText, wideColumn, type U } from "./kit.js";
+import { MACRO_COLOR, WIDE, bar, card, cardHeader, column, energy, energyText, failed, figure, fill, holes, lit, mealLabel, nutrientName, numberField, split, tiles, unitLabel, weightText, wideColumn, type U } from "./kit.js";
 
 /**
  * Progress (weight and its trend, calories, the expenditure the coach learnt, the body), Nutrients (every nutrient
@@ -15,13 +15,15 @@ const segmentedFill = (bind: string, options: { value: string; label: string }[]
 
 // ───── Progress
 
-export function progressTab(t: Translator, u: U): Block {
+export function progressTab(t: Translator, s: Settings, u: U): Block {
   const H = "data.h";
   const weights = `filter(coalesce(${H}.days, []), d => d.weightKg != null)`;
   const trends = `filter(coalesce(${H}.days, []), d => d.trendKg != null)`;
   const series = `flatten([map(${weights}, d => {day: d.day, v: round(d.weightKg * ${u.wf}, 1), s: ${lit(t.t("nutrition.progress.scale", "Scale"))}}), map(${trends}, d => {day: d.day, v: round(d.trendKg * ${u.wf}, 2), s: ${lit(t.t("nutrition.progress.trend", "Trend"))}})])`;
   const vs = `map(${series}, p => p.v)`;
   const change = `${H}.weight.trendEnd - ${H}.weight.trendStart`;
+  // green when it goes where they want, orange when it goes the other way
+  const toward = s.plan.goal.kind === "maintain" ? "'ink2'" : `if((${change}) ${s.plan.goal.kind === "lose" ? "<" : ">"} 0, 'accent', 'orange')`;
   const weightCard = card([
     hstack(
       [
@@ -40,7 +42,7 @@ export function progressTab(t: Translator, u: U): Block {
               vstack([text(`=${weightText(u, `${H}.weight.trendEnd`)} + ' ' + ${lit(u.wu)}`, { style: "title2", weight: "bold", monospacedDigits: true }), text(t.t("nutrition.progress.trend_now", "Trend weight"), { style: "caption", color: "ink2" })], { spacing: "xxs", align: "start", grow: 1 }),
               vstack(
                 [
-                  text(`=if(${change} > 0, '+', '') + ${weightText(u, change)} + ' ' + ${lit(u.wu)}`, { style: "title3", weight: "semibold", monospacedDigits: true, color: `=if(abs(${change}) < 0.05, 'ink2', 'accent')` }),
+                  text(`=if(${change} > 0, '+', '') + ${weightText(u, change)} + ' ' + ${lit(u.wu)}`, { style: "title3", weight: "semibold", monospacedDigits: true, color: `=if(abs(${change}) < 0.05, 'ink2', ${toward})` }),
                   text(fill(t.t("nutrition.progress.in_days", "in {n} days", holes("n")), { n: `formatNumber(len(coalesce(${H}.days, [])))` }), { style: "caption", color: "ink2" }),
                 ],
                 { spacing: "xxs", align: "end" },
@@ -67,7 +69,8 @@ export function progressTab(t: Translator, u: U): Block {
       ),
     ),
   ]);
-  const loggedDays = `filter(coalesce(${H}.days, []), d => d.kcal != null)`;
+  // every day has its place, so two logged days are two bars of a month and not two walls
+  const everyDay = `coalesce(${H}.days, [])`;
   const within = lit(t.t("nutrition.week.within", "Up to the target"));
   const over = lit(t.t("nutrition.week.over", "Over target"));
   const calories = card([
@@ -78,7 +81,7 @@ export function progressTab(t: Translator, u: U): Block {
     ),
     chart({
       kind: "bar",
-      data: `=flatten(map(${loggedDays}, d => [{day: d.day, v: ${energy(u, "min(d.kcal, d.target)")}, s: ${within}}, {day: d.day, v: ${energy(u, "max(0, d.kcal - d.target)")}, s: ${over}}]))`,
+      data: `=flatten(map(${everyDay}, d => [{day: d.day, v: ${energy(u, "min(coalesce(d.kcal, 0), d.target)")}, s: ${within}}, {day: d.day, v: ${energy(u, "max(0, coalesce(d.kcal, 0) - d.target)")}, s: ${over}}]))`,
       x: "=item.day",
       y: "=item.v",
       series: "=item.s",
@@ -254,7 +257,7 @@ export function measureScreen(t: Translator, u: U, day: string): ScreenDocument 
       "m",
       [
         section(
-          MEASUREMENTS.map((k) => field({ kind: "number", name: k, label: `${measurementName(t, k)} (${u.hu === "in" ? t.t("nutrition.unit.in", "in") : t.t("nutrition.unit.cm", "cm")})`, min: 1, max: 400, step: 0.1 })),
+          MEASUREMENTS.map((k) => numberField({ name: k, label: `${measurementName(t, k)} (${u.hu === "in" ? t.t("nutrition.unit.in", "in") : t.t("nutrition.unit.cm", "cm")})`, min: 1, max: 400, step: 0.1 })),
           { footer: t.t("nutrition.measure.footer", "Fill in the ones you measured. Waist and neck (and hips) also estimate your body fat.") },
         ),
         section([field({ kind: "date", name: "day", label: t.t("nutrition.day.label", "Day"), value: day })]),
@@ -627,11 +630,11 @@ function macroSplitBar(p: string, c: string, f: string): Block {
 
 const activityName = (t: Translator, a: Activity) =>
   ({
-    sedentary: () => t.t("nutrition.activity.sedentary", "Sedentary (desk job, little exercise)"),
-    light: () => t.t("nutrition.activity.light", "Lightly active (exercise 1–3 days a week)"),
-    moderate: () => t.t("nutrition.activity.moderate", "Moderately active (3–5 days a week)"),
-    active: () => t.t("nutrition.activity.active", "Very active (6–7 days a week)"),
-    very: () => t.t("nutrition.activity.very", "Athlete (hard training or a physical job)"),
+    sedentary: () => t.t("nutrition.activity.sedentary", "Mostly sitting"),
+    light: () => t.t("nutrition.activity.light", "Light: 1–3 days"),
+    moderate: () => t.t("nutrition.activity.moderate", "Moderate: 3–5 days"),
+    active: () => t.t("nutrition.activity.active", "Active: 6–7 days"),
+    very: () => t.t("nutrition.activity.very", "Athlete"),
   })[a]();
 
 const presetName = (t: Translator, p: MacroPreset) =>
@@ -739,10 +742,10 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
                   ],
                   onChange: patch({ mode: "=event.value" }),
                 }),
-                field({ kind: "number", bind: "manualKcal", label: fill(t.t("nutrition.plan.manual_kcal", "Calories ({unit})", { unit: "{unit}" }), { unit: lit(u.eu) }), if: "=state.mode == 'manual'", min: 500, max: 10000, onChange: patch({ manualKcal: `=event.value / ${u.ef}` }) }),
-                field({ kind: "number", bind: "manualProtein", label: t.t("nutrition.plan.manual_protein", "Protein (g)"), if: "=state.mode == 'manual'", min: 0, max: 600, onChange: patch({ manualProtein: "=event.value" }) }),
-                field({ kind: "number", bind: "manualCarbs", label: t.t("nutrition.plan.manual_carbs", "Carbs (g)"), if: "=state.mode == 'manual'", min: 0, max: 1500, onChange: patch({ manualCarbs: "=event.value" }) }),
-                field({ kind: "number", bind: "manualFat", label: t.t("nutrition.plan.manual_fat", "Fat (g)"), if: "=state.mode == 'manual'", min: 0, max: 600, onChange: patch({ manualFat: "=event.value" }) }),
+                numberField({ bind: "manualKcal", label: fill(t.t("nutrition.plan.manual_kcal", "Calories ({unit})", { unit: "{unit}" }), { unit: lit(u.eu) }), if: "=state.mode == 'manual'", min: 500, max: 10000, onChange: patch({ manualKcal: `=event.value / ${u.ef}` }) }),
+                numberField({ bind: "manualProtein", label: t.t("nutrition.plan.manual_protein", "Protein (g)"), if: "=state.mode == 'manual'", min: 0, max: 600, onChange: patch({ manualProtein: "=event.value" }) }),
+                numberField({ bind: "manualCarbs", label: t.t("nutrition.plan.manual_carbs", "Carbs (g)"), if: "=state.mode == 'manual'", min: 0, max: 1500, onChange: patch({ manualCarbs: "=event.value" }) }),
+                numberField({ bind: "manualFat", label: t.t("nutrition.plan.manual_fat", "Fat (g)"), if: "=state.mode == 'manual'", min: 0, max: 600, onChange: patch({ manualFat: "=event.value" }) }),
               ],
               { header: t.t("nutrition.plan.energy", "Calories"), footer: t.t("nutrition.plan.energy.footer", "The coach starts from the formula and then follows what your diary and your scale say, week by week.") },
             ),
@@ -758,7 +761,7 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
               [
                 row({ title: t.t("nutrition.plan.schedule", "Calorie schedule"), subtitle: t.t("nutrition.plan.schedule.sub", "More on some days, less on others"), icon: "calendar", iconColor: "blue", accessory: "chevron", onTap: act.navigate("/api/ui/schedule", "sheet") }),
                 row({ title: t.t("nutrition.plan.micros", "Nutrient targets"), subtitle: t.t("nutrition.plan.micros.sub", "Fiber, vitamins, minerals, limits"), icon: "leaf", iconColor: "green", accessory: "chevron", onTap: act.navigate("/api/ui/micros", "sheet") }),
-                field({ kind: "number", bind: "waterGoal", label: fill(t.t("nutrition.plan.water", "Water a day ({unit})", { unit: "{unit}" }), { unit: lit(u.vu) }), min: 0, max: 10000, onChange: patch({ waterMl: `=event.value / ${u.vf}` }) }),
+                numberField({ bind: "waterGoal", label: fill(t.t("nutrition.plan.water", "Water a day ({unit})", { unit: "{unit}" }), { unit: lit(u.vu) }), min: 0, max: 10000, onChange: patch({ waterMl: `=event.value / ${u.vf}` }) }),
               ],
               { header: t.t("nutrition.plan.more", "More") },
             ),
@@ -789,7 +792,7 @@ export function planState(s: Settings, u: U) {
 /** The first questions, and later the goal and the body. */
 export function setupScreen(t: Translator, s: Settings, u: U, weightKg: number | null): ScreenDocument {
   const p = s.plan;
-  const rates = [0.25, 0.5, 0.75, 1];
+  const rates = [...new Set([0.25, 0.5, 0.75, 1, ...(p.goal.rateKg > 0 ? [p.goal.rateKg] : [])])].sort((a, b) => a - b);
   const height = p.heightCm ? (u.hu === "in" ? Math.round((p.heightCm / 2.54) * 10) / 10 : p.heightCm) : undefined;
   return screen({
     title: s.onboarded ? t.t("nutrition.plan.goal_header", "Your goal") : t.t("nutrition.setup.card.title", "Set your goal"),
@@ -808,7 +811,7 @@ export function setupScreen(t: Translator, s: Settings, u: U, weightKg: number |
               pickerStyle: "menu",
               options: rates.map((r) => ({ value: r, label: `${Math.round(r * u.wf * 100) / 100} ${u.wu}` })),
             }),
-            field({ kind: "number", name: "targetWeight", label: fill(t.t("nutrition.plan.target_weight_unit", "Target weight ({unit}, optional)", { unit: "{unit}" }), { unit: lit(u.wu) }), value: p.goal.targetKg ? Math.round(p.goal.targetKg * u.wf * 10) / 10 : undefined, min: 20, max: 900, if: "=form.goal != 'maintain'" }),
+            numberField({ name: "targetWeight", label: fill(t.t("nutrition.plan.target_weight_unit", "Target weight ({unit}, optional)", { unit: "{unit}" }), { unit: lit(u.wu) }), value: p.goal.targetKg ? Math.round(p.goal.targetKg * u.wf * 10) / 10 : undefined, min: 20, max: 900, if: "=form.goal != 'maintain'" }),
           ],
           { header: t.t("nutrition.setup.goal", "What you want"), footer: t.t("nutrition.setup.goal.footer", "Half a kilo (about a pound) a week is a pace most people keep.") },
         ),
@@ -816,8 +819,8 @@ export function setupScreen(t: Translator, s: Settings, u: U, weightKg: number |
           [
             field({ kind: "picker", name: "sex", label: t.t("nutrition.setup.sex", "Body"), value: p.sex ?? "female", pickerStyle: "segmented", options: [{ value: "female", label: t.t("nutrition.setup.female", "Female") }, { value: "male", label: t.t("nutrition.setup.male", "Male") }] }),
             field({ kind: "date", name: "birthDate", label: t.t("nutrition.setup.birth", "Birth date"), value: p.birthDate ?? "1990-01-01" }),
-            field({ kind: "number", name: "height", label: fill(t.t("nutrition.setup.height", "Height ({unit})", { unit: "{unit}" }), { unit: lit(u.hu === "in" ? t.t("nutrition.unit.in", "in") : t.t("nutrition.unit.cm", "cm")) }), value: height, min: 20, max: 260, required: true }),
-            field({ kind: "number", name: "weight", label: fill(t.t("nutrition.weight.label", "Weight ({unit})", { unit: "{unit}" }), { unit: lit(u.wu) }), value: weightKg ? Math.round(weightKg * u.wf * 10) / 10 : undefined, min: 20, max: 900, step: 0.1, required: true }),
+            numberField({ name: "height", label: fill(t.t("nutrition.setup.height", "Height ({unit})", { unit: "{unit}" }), { unit: lit(u.hu === "in" ? t.t("nutrition.unit.in", "in") : t.t("nutrition.unit.cm", "cm")) }), value: height, min: 20, max: 260, required: true }),
+            numberField({ name: "weight", label: fill(t.t("nutrition.weight.label", "Weight ({unit})", { unit: "{unit}" }), { unit: lit(u.wu) }), value: weightKg ? Math.round(weightKg * u.wf * 10) / 10 : undefined, min: 20, max: 900, step: 0.1, required: true }),
             field({ kind: "picker", name: "activity", label: t.t("nutrition.setup.activity", "Activity"), value: p.activity, pickerStyle: "menu", options: (Object.keys(ACTIVITY) as Activity[]).map((a) => ({ value: a, label: activityName(t, a) })) }),
           ],
           { header: t.t("nutrition.setup.body", "About you"), footer: t.t("nutrition.setup.body.footer", "Used for your resting energy (Mifflin-St Jeor). The sex asked is the body's, for the formula. It stays on your server.") },
@@ -889,7 +892,7 @@ export function microsScreen(t: Translator, s: Settings, u: U): ScreenDocument {
       [
         section([field({ kind: "stepper", name: "fiberPer1000", label: `=${fill(t.t("nutrition.micros.fiber", "Fiber: {g} g per 1,000 kcal", holes("g")), { g: "formatNumber(form.fiberPer1000)" }).slice(1)}`, value: s.plan.fiberPer1000, min: 0, max: 40, step: 1 })], { footer: t.t("nutrition.micros.fiber.footer", "14 g per 1,000 kcal is the usual advice.") }),
         section(
-          editable.map((n) => field({ kind: "number", name: n.id, label: `${nutrientName(t, n.id)} (${unitLabel(t, n.id, u)})`, value: s.plan.micros[n.id] ?? n.dv, min: 0, max: 1000000, placeholder: n.dv ? String(n.dv) : undefined })),
+          editable.map((n) => numberField({ name: n.id, label: `${nutrientName(t, n.id)} (${unitLabel(t, n.id, u)})`, value: s.plan.micros[n.id] ?? n.dv, min: 0, max: 1000000, placeholder: n.dv ? String(n.dv) : undefined })),
           { header: t.t("nutrition.micros.header", "Daily targets"), footer: t.t("nutrition.micros.footer", "Prefilled with the Daily Values. Clear one to go back to its Daily Value.") },
         ),
       ],
@@ -935,7 +938,7 @@ export function settingsTab(t: Translator, s: Settings, u: U, counts: { catalog:
           bind: "checkinDay",
           label: t.t("nutrition.settings.checkin", "Check-in day"),
           pickerStyle: "menu",
-          options: [1, 2, 3, 4, 5, 6, 0].map((d) => ({ value: d, label: `=formatDate(addDays(startOfWeek(today()), ${(d + 6) % 7}), 'weekday')` })),
+          options: [1, 2, 3, 4, 5, 6, 0].map((d) => ({ value: d, label: t.date(Date.UTC(2024, 0, 7 + d), { weekday: "long", timeZone: "UTC" }) })),
           onChange: patch({ checkinDay: "=event.value" }),
         }),
       ],

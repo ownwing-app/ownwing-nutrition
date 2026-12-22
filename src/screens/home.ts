@@ -52,7 +52,7 @@ export function homeScreen(t: Translator, s: Settings, tab: Tab, extra: { counts
       bind: "tab",
       tabs: [
         { id: "diary", label: names.diary, icon: "book", body: diaryTab(t, s, u) },
-        { id: "progress", label: names.progress, icon: "chartLine", body: progressTab(t, u) },
+        { id: "progress", label: names.progress, icon: "chartLine", body: progressTab(t, s, u) },
         { id: "nutrients", label: names.nutrients, icon: "leaf", body: nutrientsBody(t, u) },
         { id: "plan", label: names.plan, icon: "target", body: planTab(t, s, u) },
         { id: "settings", label: names.settings, icon: "settings", body: settingsTab(t, s, u, extra.counts, extra.offOn) },

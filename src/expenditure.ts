@@ -4,8 +4,9 @@ import { KCAL_PER_KG, floorKcal, goalDelta, type Goal, type Sex } from "./target
  * The coach: what a person really burns, learnt from what they log and what the scale says, the way MacroFactor
  * and Carbon do it (energy balance), and the weekly check-in that sets the next week's target from it. Pure.
  *
- * 1. **Trend weight**: an exponential moving average of the scale (α = 0.1 a day; over a gap of Δ days
- *    α = 1 − 0.9^Δ), so a salty dinner or a day of water doesn't move it.
+ * 1. **Trend weight**: an exponential moving average of the scale (α = 0.1 a day), so a salty dinner or a day of
+ *    water doesn't move it. Days without a weigh-in are on the line between the two around them, so a gap of weeks is
+ *    a slope in the trend and not a jump on the day they weigh in again.
  * 2. **Expenditure**: over a rolling window (21 days), what was eaten on average minus what the trend's change
  *    stored: E = mean(intake) − Δtrend × 7700 / days. Days with nothing logged, or marked incomplete, are left out
  *    of the mean; a window with fewer than half its days logged, or fewer than two weigh-ins, doesn't update.
@@ -41,21 +42,26 @@ export function fillDays(days: DayIn[], until?: string): DayIn[] {
   return out;
 }
 
+/** The scale of each day: between two weigh-ins, on the line from one to the other (nobody gains three kilos in a night). */
+function between(days: DayIn[]): (number | null)[] {
+  const out = days.map((d) => (d.weightKg !== null && d.weightKg > 0 ? d.weightKg : null));
+  let a = -1;
+  out.forEach((w, i) => {
+    if (w === null) return;
+    for (let k = a + 1; a >= 0 && k < i; k++) out[k] = out[a]! + ((w - out[a]!) * (k - a)) / (i - a);
+    a = i;
+  });
+  return out;
+}
+
 /** The trend weight of each day (null before the first weigh-in). */
 export function trend(days: DayIn[]): (number | null)[] {
+  const scale = between(days);
   const out: (number | null)[] = [];
   let t: number | null = null;
-  let since = 0;
-  for (const d of days) {
-    since++;
-    if (d.weightKg !== null && d.weightKg > 0) {
-      if (t === null) t = d.weightKg;
-      else {
-        const a = 1 - Math.pow(1 - ALPHA_TREND, Math.max(1, since));
-        t = t + a * (d.weightKg - t);
-      }
-      since = 0;
-    }
+  for (const w of scale) {
+    // after the last weigh-in it stays where it is
+    if (w !== null) t = t === null ? w : t + ALPHA_TREND * (w - t);
     out.push(t === null ? null : Math.round(t * 100) / 100);
   }
   return out;
@@ -137,7 +143,8 @@ export function checkIn(week: string, est: Estimate, goal: Goal, sex: Sex | null
       reasons.push("capped");
     }
     const want = goal.kind === "lose" ? -Math.abs(goal.rateKg) : goal.kind === "gain" ? Math.abs(goal.rateKg) : 0;
-    if (est.weeklyChangeKg !== null) {
+    // too early to judge a pace on a few days of data
+    if (est.weeklyChangeKg !== null && est.confidence >= 0.25) {
       const off = est.weeklyChangeKg - want;
       if (Math.abs(off) <= 0.15) reasons.push("onTrack");
       else reasons.push(off < 0 ? "faster" : "slower");

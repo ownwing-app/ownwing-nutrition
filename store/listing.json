@@ -1,8 +1,8 @@
 {
   "summary": "Track food, calories and nutrients privately, with a coach that adapts",
   "description": "Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, or let your iPhone bring energy burned, steps, workouts and weight from Apple Health, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.\n\nThe coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.\n\nYour AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.\n\nSigns in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.",
-  "whatsNew": "Apple Health: on the iPhone, Nutrition can read what your phone and watch say you burned, with your steps, workouts and weight, and shows them on the day and on a new Activity page. Your targets then start from what you really burn instead of a formula. Nothing is counted twice, a weight you type always wins, and you can turn it off or remove it at any time.",
-  "version": "0.3.0",
+  "whatsNew": "Tidier on every screen. The six food lists are all in view when you add food, buttons and menus no longer overlap or cut their words, and lists line up with the cards above them. Charts put every day in its place, and the weight trend slopes between weigh-ins instead of dropping. Calorie targets never go below a safe floor, even before your first weigh-in.",
+  "version": "0.3.1",
   "categories": [
     "food",
     "health"

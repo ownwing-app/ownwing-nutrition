@@ -9,7 +9,7 @@ natively, so a screen is on all three or on none. A row differs only where a pla
 | Feature | Web | iOS | Android | Notes |
 |---|---|---|---|---|
 | Sign in with OwnWing (the phones: `/api/auth/phone`) | ✅ | ✅ | ✅ | `src/app.ts` § 1–3 |
-| Diary: days, meals, entries with photo, swipe to delete or copy, the day's summary (gauge, macros, fiber) | ✅ | ✅ | ✅ | `src/screens/diary.ts`, `GET /api/day` |
+| Diary: days, meals, entries with photo, swipe to delete or copy, the day's summary (gauge, macros, fiber) | ✅ | ✅ long press or the food's page; ⏳ iOS later (2026-12-22): the row's `…` menu | ✅ | `src/screens/diary.ts`, `GET /api/day`; a page that mixes blocks and a list is one `scroll`, where the iPhone has no swipe: give each such row a `menu` beside its `swipe` |
 | Add food: search (theirs, the USDA database, Open Food Facts on a tap), recent, frequent, favorites, my foods, recipes, saved meals | ✅ | ✅ | ✅ | `addScreen` |
 | A food with live nutrition facts as the amount and serving change, %DV | ✅ | ✅ | ✅ | `foodScreen` |
 | Quick add (numbers), own foods from a label, recipes, saved meals | ✅ | ✅ | ✅ | |

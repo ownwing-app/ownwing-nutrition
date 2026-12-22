@@ -148,7 +148,7 @@ export function targetsFor(plan: Plan, day: string, ctx: TargetsContext): Target
       kcal = Math.max(floorKcal(plan.sex), tdee + goalDelta(plan.goal));
       source = "formula";
     } else {
-      kcal = 2000 + goalDelta(plan.goal);
+      kcal = Math.max(floorKcal(plan.sex), 2000 + goalDelta(plan.goal));
       source = "default";
     }
     macros = splitMacros(kcal, plan.macros, ctx.weightKg);

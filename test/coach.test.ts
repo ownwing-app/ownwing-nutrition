@@ -82,6 +82,10 @@ describe("splitMacros (2000 kcal, 80 kg)", () => {
 });
 
 describe("targetsFor: formula mode", () => {
+  it("before a weight is known the goal still never goes below the floor: 2000 - 1100 = 900 -> 1500 for a man", () => {
+    const t = targetsFor({ ...man, goal: { kind: "lose", rateKg: 1, targetKg: null } }, DAY, ctx(null));
+    expect(t).toMatchObject({ kcal: 1500, source: "default" });
+  });
   it("maintain: 1780 * 1.375 = 2447.5 -> 2448 kcal; reports bmr and tdee", () => {
     const t = targetsFor(man, DAY, ctx(80));
     expect(t).toMatchObject({ kcal: 2448, bmr: 1780, tdee: 2448, source: "formula", scheduled: 0, belowFloor: false });
@@ -232,14 +236,22 @@ describe("fillDays and trend", () => {
     expect(out[1]).toEqual({ day: "2026-12-02", intake: null, weightKg: null });
     expect(fillDays([])).toEqual([]);
   });
-  it("trend starts at the first weigh-in and moves 10 % per day; over a 2-day gap 1 - 0.9^2 = 19 %", () => {
+  it("trend starts at the first weigh-in and moves 10 % per day; a day without one is on the line between its neighbours", () => {
     const days: DayIn[] = [
       { day: "2026-12-01", intake: null, weightKg: 80 },
       { day: "2026-12-02", intake: null, weightKg: null },
-      { day: "2026-12-03", intake: null, weightKg: 79 }, // 80 + 0.19 * (79 - 80) = 79.81
-      { day: "2026-12-04", intake: null, weightKg: 80 }, // 79.81 + 0.1 * (80 - 79.81) = 79.829 -> 79.83
+      { day: "2026-12-03", intake: null, weightKg: 79 }, // the 2nd counts as 79.5: 79.95, then 79.855
+      { day: "2026-12-04", intake: null, weightKg: 80 }, // 79.855 + 0.1 * (80 - 79.855) = 79.87
     ];
-    expect(trend(days)).toEqual([80, 80, 79.81, 79.83]);
+    expect(trend(days)).toEqual([80, 79.95, 79.86, 79.87]);
+  });
+  it("a month without weighing in is a slope, not a jump on the day they do again", () => {
+    const days: DayIn[] = Array.from({ length: 31 }, (_, i) => ({ day: `2026-10-${String(i + 1).padStart(2, "0")}`, intake: null, weightKg: i === 0 ? 91 : i === 30 ? 97 : null }));
+    const t = trend(days) as number[];
+    const steps = t.slice(1).map((v, i) => v - t[i]!);
+    expect(Math.max(...steps)).toBeLessThan(0.25);
+    expect(t[30]! - t[23]!).toBeGreaterThan(1); // the last week's change is a week's, about 1.4 kg
+    expect(t[30]! - t[23]!).toBeLessThan(1.6);
   });
   it("trend is null before the first weigh-in", () => {
     expect(trend([{ day: "2026-12-01", intake: null, weightKg: null }, { day: "2026-12-02", intake: null, weightKg: 75 }])).toEqual([null, 75]);

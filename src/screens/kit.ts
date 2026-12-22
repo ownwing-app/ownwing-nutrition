@@ -1,4 +1,4 @@
-import { absolute, act, hstack, icon, shape, text, vstack, type Action, type Block, type Color, type Expr } from "@ownwing/sdk/ui";
+import { absolute, act, field, hstack, icon, shape, text, vstack, type Action, type Block, type Color, type Expr } from "@ownwing/sdk/ui";
 import type { WorkoutType } from "../health.js";
 import type { Translator } from "@ownwing/sdk/i18n";
 import { NUTRIENT, type NutrientId } from "../nutrients.js";
@@ -214,6 +214,9 @@ export function workoutName(t: Translator, type: WorkoutType): string {
   }
 }
 
+/** A number to type: a faint 0 shows where, in a row whose label is long too. */
+export const numberField = (props: Omit<Parameters<typeof field>[0], "kind">): Block => field({ kind: "number", placeholder: "0", ...props });
+
 export const unitLabel = (t: Translator, id: NutrientId, u: U): string => {
   const unit = NUTRIENT[id].unit;
   if (unit === "kcal") return u.eu;
@@ -260,10 +263,11 @@ export function macroTile(label: string, color: Color, eaten: string, target: st
 
 /** A small label over a big number (the diary's summary). */
 export function stat(label: string, value: Expr, color: Color = "ink"): Block {
-  return vstack([text(value, { style: "title3", weight: "semibold", monospacedDigits: true, color, align: "center" }), text(label, { style: "caption", color: "ink2", align: "center", lines: 1 })], {
+  return vstack([text(value, { style: "title3", weight: "semibold", monospacedDigits: true, color, align: "center", lines: 1 }), text(label, { style: "caption", color: "ink2", align: "center", lines: 1 })], {
     spacing: "xxs",
     align: "center",
     grow: 1,
+    minWidth: 64,
     a11y: { label, value },
   });
 }
