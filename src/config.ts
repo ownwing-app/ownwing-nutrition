@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { configFromEnv as signInFromEnv, type SignInConfig } from "@ownwing/sdk";
+import { languages } from "./i18n.js";
 import manifest from "../ownwing-extension.json" with { type: "json" };
 
 /**
@@ -34,7 +35,7 @@ export type Config = {
   /** OwnWing's service address, where notifications go (`OWNWING_ID_INTERNAL_URL`; the SDK's default `http://id:3000`) */
   ownwingInternal?: string;
   /** the app as the renderer shows it: the manifest's name and colour */
-  app: { id: string; name: string; color: string };
+  app: { id: string; name: string; color: string; languages?: readonly string[] };
   /** OwnWing: where it is, who we are to it, its public key */
   signIn: SignInConfig;
 };
@@ -63,7 +64,7 @@ export function configFromEnv(env: Record<string, string | undefined> = process.
     uiLive: ui.live,
     notifications: "notifications" in manifest,
     ownwingInternal: env.OWNWING_ID_INTERNAL_URL?.trim() || undefined,
-    app: { id: manifest.id, name: manifest.name, color: manifest.launcher.color },
+    app: { id: manifest.id, name: manifest.name, color: manifest.launcher.color, languages },
     signIn: signInFromEnv(env, { clientId: env.NUTRITION_CLIENT_ID?.trim() || "nutrition", publicUrl }),
   };
 }

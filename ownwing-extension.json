@@ -3,6 +3,7 @@
   "name": "Nutrition",
   "description": "Log food, calories, macros and 40 nutrients, weigh in, fast, and let the coach set your targets",
   "version": "0.3.0",
+  "languages": ["ar", "ast", "be", "bg", "ca", "cs", "da", "de", "de-DE", "el", "en-GB", "es", "es-MX", "et-EE", "eu", "fa", "fi", "fr", "ga", "gl", "hr", "hu", "id", "is", "it", "ja", "ka", "ko", "lo", "lt-LT", "mk", "mn", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sl", "sr", "sv", "sw", "th", "tr", "ug", "uk", "uz", "vi", "zh-Hans-CN", "zh-Hant-HK", "zh-Hant-TW"],
   "ownwing": ">=1.0",
   "host": "nutrition",
   "service": "nutrition:3000",
