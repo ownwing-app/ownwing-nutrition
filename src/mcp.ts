@@ -6,7 +6,7 @@ import type { Food } from "./foods.js";
 import { NUTRIENTS, NUTRIENT, rounded, type Nutrients } from "./nutrients.js";
 import { OffBusyError, OffUnavailableError } from "./off.js";
 import { applyCheckIn, daySummary, history, nutrientsReport, weeklyCheckIn, type DaySummary } from "./reports.js";
-import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, RecipeInput, SettingsPatch, type Change, type Entry, type MyFood } from "./service.js";
+import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, PlanInput, RecipeInput, SettingsPatch, type Change, type Entry, type MealPlan, type MyFood } from "./service.js";
 import { targetsOn } from "./reports.js";
 
 /**
@@ -32,7 +32,7 @@ Logging workflow:
 4. The meal photo can be kept with attach_meal_photo (entry_ids from log_food).
 5. ALWAYS confirm with get_day after logging (or use the totals log_food returns) and tell the person what was logged and what is left today.
 Corrections: update_entry (change amount or nutrients; the numbers are recomputed), delete_entries, move_entries, copy_meal. Meals are breakfast, lunch, dinner, snacks (get_settings lists the person's own); omit meal to pick by the time of day. Also: log_weight, log_measurement, log_water, log_exercise, start_fast / end_fast, set_day (mark a day complete when everything eaten is logged: the coach ignores incomplete days), weekly_checkin / apply_checkin, get_history and nutrient_report for trends.
-Burned: when their phone sends its health data, get_day exercise.health and get_history have what they really burned (active_kcal includes the workouts; do not log those again with log_exercise). A meal plan: create_recipe for what they cook, then save_meal with items for each box or plate, to log in one tap.`;
+Burned: when their phone sends its health data, get_day exercise.health and get_history have what they really burned (active_kcal includes the workouts; do not log those again with log_exercise). A meal plan: create_recipe for what they cook, then save_meal with items for each box or plate (notes: how it's made, a step a line), then set_meal_plan to put them on the days of the week with what to prepare and your advice. The diary shows each day's planned meals above the meals, one tap to log. get_shopping_list says what the week needs.`;
 
 // ───────────── shapes
 
@@ -121,6 +121,17 @@ const CHECKIN = z.object({
   fat: z.number(),
   reasons: z.array(z.string()),
   applied: z.boolean(),
+});
+
+const PLAN_OUT = {
+  days: z.array(z.object({ weekday: z.number(), kcal: z.number(), protein: z.number(), carbs: z.number(), fat: z.number(), items: z.array(z.object({ id: z.string(), meal: z.string(), saved_meal_id: z.string(), name: z.string(), kcal: z.number(), protein: z.number() })) })),
+  prep: z.array(z.object({ weekday: z.number(), text: z.string() })),
+  tips: z.array(z.object({ title: z.string(), text: z.string() })),
+};
+const showPlan = (p: MealPlan) => ({
+  days: p.days.map((d) => ({ ...d, items: d.items.map((i) => ({ id: i.id, meal: i.meal, saved_meal_id: i.savedMealId, name: i.name, kcal: i.kcal, protein: i.protein })) })),
+  prep: p.prep,
+  tips: p.tips,
 });
 
 const REASONS: Record<string, string> = {
@@ -438,11 +449,31 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       access: "read",
       inputSchema: {},
       outputSchema: out({
-        meals: z.array(z.object({ id: z.string(), name: z.string(), kcal: z.number(), items: z.array(z.object({ food_id: z.string().nullable(), name: z.string().nullable(), amount: z.number().nullable(), unit: z.string().nullable(), grams: z.number().nullable() })) })),
+        meals: z.array(z.object({ id: z.string(), name: z.string(), kcal: z.number(), notes: z.string().nullable(), items: z.array(z.object({ food_id: z.string().nullable(), name: z.string().nullable(), amount: z.number().nullable(), unit: z.string().nullable(), grams: z.number().nullable() })) })),
       }),
       run: (_a: unknown, usr) => ({
-        meals: nutrition.savedMeals(usr).map((m) => ({ id: m.id, name: m.name, kcal: m.kcal, items: m.items.map((i) => ({ food_id: i.foodId ?? null, name: i.name ?? null, amount: i.amount ?? null, unit: i.unit ?? null, grams: i.grams ?? null })) })),
+        meals: nutrition.savedMeals(usr).map((m) => ({ id: m.id, name: m.name, kcal: m.kcal, notes: m.notes, items: m.items.map((i) => ({ food_id: i.foodId ?? null, name: i.name ?? null, amount: i.amount ?? null, unit: i.unit ?? null, grams: i.grams ?? null })) })),
       }),
+    });
+
+    tool({
+      name: "get_meal_plan",
+      title: "Read the meal plan",
+      description: "The person's week of planned meals (1 Monday … 7 Sunday) with each day's totals, what to prepare on which day, and the suggestions kept with it.",
+      access: "read",
+      inputSchema: {},
+      outputSchema: PLAN_OUT,
+      run: (_a: unknown, usr) => showPlan(nutrition.mealPlan(usr)),
+    });
+
+    tool({
+      name: "get_shopping_list",
+      title: "Read the shopping list",
+      description: "What the week's meal plan needs, recipes taken apart into raw ingredients, by aisle, with what is already ticked.",
+      access: "read",
+      inputSchema: {},
+      outputSchema: out({ items: z.array(z.object({ name: z.string(), aisle: z.string(), amount: z.number(), unit: z.string(), grams: z.number().nullable(), done: z.boolean() })) }),
+      run: (_a: unknown, usr) => ({ items: nutrition.shoppingList(usr).map(({ key: _key, ...i }) => i) }),
     });
 
     tool({
@@ -766,13 +797,38 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       title: "Save a meal to log again",
       description: "Save a meal as a named combination to log again with log_saved_meal: from a list of items (like log_food's; nothing goes in the diary: the way to set up a meal plan), from a day's meal ({day, meal}), or from specific entry_ids.",
       access: "write",
-      inputSchema: { name: z.string().trim().min(1).max(80), day: dayArg("With meal: the day it is taken from. Default today"), meal: z.string().max(24).optional(), entry_ids: z.array(z.string().max(40)).min(1).max(40).optional(), items: z.array(z.object(snakeShape(ItemInput.shape))).min(1).max(40).optional().describe("Each: {food_id, amount + unit | grams} or {name, nutrients for its amount}") },
+      inputSchema: { name: z.string().trim().min(1).max(80), notes: z.string().max(4000).optional().describe("With items: how it's made, one step a line"), day: dayArg("With meal: the day it is taken from. Default today"), meal: z.string().max(24).optional(), entry_ids: z.array(z.string().max(40)).min(1).max(40).optional(), items: z.array(z.object(snakeShape(ItemInput.shape))).min(1).max(40).optional().describe("Each: {food_id, amount + unit | grams} or {name, nutrients for its amount}") },
       outputSchema: out({ saved_meal: z.object({ id: z.string(), name: z.string(), kcal: z.number() }) }),
-      run: ({ name, day, meal, entry_ids, items }: { name: string; day?: string; meal?: string; entry_ids?: string[]; items?: Record<string, unknown>[] }, usr) => {
+      run: ({ name, notes, day, meal, entry_ids, items }: { name: string; notes?: string; day?: string; meal?: string; entry_ids?: string[]; items?: Record<string, unknown>[] }, usr) => {
         if (!entry_ids && !meal && !items) throw new ToolError("invalid_arguments", "Give items, entry_ids, or day and meal.");
-        const m = items ? nutrition.createMeal(usr, name, items.map((i) => check(ItemInput, camelKeys(i)))) : nutrition.saveMeal(usr, name, entry_ids ? { entryIds: entry_ids } : { day: dayOf(usr, day), meal: meal! });
+        const m = items ? nutrition.createMeal(usr, name, items.map((i) => check(ItemInput, camelKeys(i))), notes ?? null) : nutrition.saveMeal(usr, name, entry_ids ? { entryIds: entry_ids } : { day: dayOf(usr, day), meal: meal! });
         return { saved_meal: { id: m.id, name: m.name, kcal: m.kcal } };
       },
+    });
+
+    tool({
+      name: "update_saved_meal",
+      title: "Change a saved meal",
+      description: "Change a saved meal (id from list_saved_meals): its name, how it's made (notes, one step a line), or its items (all of them, replacing the old). What is left out stays; it keeps its place in the meal plan.",
+      access: "write",
+      idempotent: true,
+      inputSchema: { saved_meal_id: z.string().max(40), name: z.string().trim().min(1).max(80).optional(), notes: z.string().max(4000).nullable().optional(), items: z.array(z.object(snakeShape(ItemInput.shape))).min(1).max(40).optional() },
+      outputSchema: out({ saved_meal: z.object({ id: z.string(), name: z.string(), kcal: z.number(), notes: z.string().nullable() }) }),
+      run: ({ saved_meal_id, name, notes, items }: { saved_meal_id: string; name?: string; notes?: string | null; items?: Record<string, unknown>[] }, usr) => {
+        const m = nutrition.updateSavedMeal(usr, saved_meal_id, { name, notes, items: items?.map((i) => check(ItemInput, camelKeys(i))) });
+        return { saved_meal: { id: m.id, name: m.name, kcal: m.kcal, notes: m.notes } };
+      },
+    });
+
+    tool({
+      name: "set_meal_plan",
+      title: "Set the week's meal plan",
+      description: "Replace the person's week of meals (it repeats): items put saved meals on weekdays (1 Monday … 7 Sunday) at a meal; prep says what to prepare on which day; tips are your suggestions. prep or tips left out stay as they are. Read get_meal_plan first: this replaces every item.",
+      access: "write",
+      idempotent: true,
+      inputSchema: { items: z.array(z.object(snakeShape((PlanInput.shape.items as unknown as { element: z.ZodObject }).element.shape))).max(100), prep: PlanInput.shape.prep, tips: PlanInput.shape.tips },
+      outputSchema: PLAN_OUT,
+      run: ({ items, prep, tips }: { items: Record<string, unknown>[]; prep?: PlanInput["prep"]; tips?: PlanInput["tips"] }, usr) => showPlan(nutrition.setMealPlan(usr, check(PlanInput, { items: items.map((i) => camelKeys(i)), prep, tips }))),
     });
 
     tool({

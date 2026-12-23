@@ -1,8 +1,8 @@
 {
   "summary": "Track food, calories and nutrients privately, with a coach that adapts",
-  "description": "Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, or let your iPhone bring energy burned, steps, workouts and weight from Apple Health, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.\n\nThe coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.\n\nYour AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.\n\nSigns in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.",
-  "whatsNew": "Fixes to every screen. Each day of the calorie schedule is named right wherever your week starts. The six food lists are all in view when you add food, labels and numbers show whole, lists line up with the cards above them, and charts put every day in its place. On the iPhone, titles shrink as you scroll and each food has a menu to copy or delete it. Calorie targets never go below a safe floor.",
-  "version": "0.3.2",
+  "description": "Log what you eat by meal from the USDA food database, your own foods and recipes, or a barcode, and see calories, protein, carbs, fat and 40 more nutrients against your targets. Weigh in, measure, add water and exercise, or let your iPhone bring energy burned, steps, workouts and weight from Apple Health, and run intermittent fasts with a live countdown on the Lock Screen and Android's notification.\n\nPlan a week of meals with how to make each one, what to prepare ahead and the shopping list it adds up to.\n\nThe coach works out what you really burn from what you eat and weigh, and moves your targets once a week toward your goal, never by more than 300 kcal.\n\nYour AI app can log a meal from a photo or a sentence through OwnWing's connection for agents; Nutrition itself runs no model and asks Open Food Facts only when you look a product up.\n\nSigns in with OwnWing, keeps your diary on your machine, and draws its screens natively on the web, iPhone and Android.",
+  "whatsNew": "A meal plan. Put your saved meals on the days you eat them, or have your AI app write the week: the diary shows what to eat today, one tap to log. Open a meal to see what's in it and how to make it, read what to prepare and when, and take the shopping list the week adds up to, with ticks. Recipes now show their steps too.",
+  "version": "0.4.0",
   "categories": [
     "food",
     "health"
@@ -22,6 +22,12 @@
       "screen": "/api/ui/add?meal=lunch&tab=recent",
       "headline": "Log a meal in two taps",
       "caption": "Recent foods, favorites, recipes and saved meals"
+    },
+    {
+      "platform": "iphone",
+      "screen": "/api/ui/meal-plan",
+      "headline": "Know what to eat today",
+      "caption": "Your week of meals, how to make them, what to prepare"
     },
     {
       "platform": "android",

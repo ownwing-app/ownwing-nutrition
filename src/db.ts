@@ -66,6 +66,10 @@ const MIGRATIONS: string[] = [
   CREATE TABLE health (day TEXT PRIMARY KEY, active REAL, resting REAL, steps INTEGER, workouts TEXT NOT NULL, source TEXT NOT NULL, updated_at INTEGER NOT NULL);
   ALTER TABLE weights ADD COLUMN source TEXT;
   `,
+  `
+  -- how a saved meal is made (its own steps; a recipe in it has its own too)
+  ALTER TABLE meals ADD COLUMN notes TEXT;
+  `,
 ];
 
 export type Db = DatabaseSync;

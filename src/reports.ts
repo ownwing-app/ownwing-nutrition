@@ -1,7 +1,7 @@
 import { addDays, checkIn, daysBetween, estimate, weekOf, type CheckIn, type Estimate } from "./expenditure.js";
 import { burned, held, wholeBurn, type HealthDay, type Workout } from "./health.js";
 import { add, NUTRIENT, NUTRIENTS, rounded, type NutrientId, type Nutrients } from "./nutrients.js";
-import type { Entry, Nutrition, Settings } from "./service.js";
+import type { Entry, Nutrition, PlannedMeal, Settings } from "./service.js";
 import { ACTIVITY, bmr, targetsFor, type Targets } from "./targets.js";
 
 /**
@@ -10,7 +10,7 @@ import { ACTIVITY, bmr, targetsFor, type Targets } from "./targets.js";
  * that gave them, the coach's check-in, the streak, the export. Read-only.
  */
 
-export type MealSummary = { id: string; name: string | null; entries: Entry[]; kcal: number; protein: number; carbs: number; fat: number };
+export type MealSummary = { id: string; name: string | null; entries: Entry[]; kcal: number; protein: number; carbs: number; fat: number; };
 
 export type DaySummary = {
   day: string;
@@ -24,6 +24,8 @@ export type DaySummary = {
   /** target + exercise added back − eaten */
   remaining: number;
   meals: MealSummary[];
+  /** the meal plan's meals for the day, without the ones already eaten (today and later) */
+  planned: PlannedMeal[];
   water: { ml: number; goal: number };
   complete: boolean | null;
   note: string | null;
@@ -86,6 +88,7 @@ export function daySummary(n: Nutrition, usr: string, day: string): DaySummary {
     exercise: { items: ex, health, kcal: exKcal, addedBack },
     remaining: Math.round(targets.kcal + addedBack - (totals.kcal ?? 0)),
     meals,
+    planned: n.plannedOn(usr, day, entries),
     water: { ml: Math.round(n.water(usr, day)), goal: targets.waterMl },
     complete: flags.complete,
     note: flags.note,

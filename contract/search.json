@@ -2,24 +2,24 @@
   "app": "nutrition",
   "items": [
     {
-      "id": "FA6lK7G87wKA",
+      "id": "PthBpmwuCDTW",
       "title": "Soup 3",
       "kind": "entry",
-      "url": "/?entry=%2Fapi%2Fui%2Fentry%2FFA6lK7G87wKA",
+      "url": "/?entry=%2Fapi%2Fui%2Fentry%2FPthBpmwuCDTW",
       "subtitle": "100 kcal"
     },
     {
-      "id": "43NeGjRwI-cg",
+      "id": "W6ocOeoxPDhF",
       "title": "Soup 2",
       "kind": "entry",
-      "url": "/?entry=%2Fapi%2Fui%2Fentry%2F43NeGjRwI-cg",
+      "url": "/?entry=%2Fapi%2Fui%2Fentry%2FW6ocOeoxPDhF",
       "subtitle": "100 kcal"
     },
     {
-      "id": "VEFcb1oM4PvL",
+      "id": "j9yqEgfXbstx",
       "title": "Soup 1",
       "kind": "entry",
-      "url": "/?entry=%2Fapi%2Fui%2Fentry%2FVEFcb1oM4PvL",
+      "url": "/?entry=%2Fapi%2Fui%2Fentry%2Fj9yqEgfXbstx",
       "subtitle": "100 kcal"
     }
   ]

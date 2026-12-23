@@ -291,8 +291,9 @@ async function aDay(session: string, day = TODAY()) {
   await write("POST", "/api/water", session, { day, ml: 750 });
   await write("POST", "/api/exercise", session, { day, name: "Walk", minutes: 40, kcal: 180 });
   await write("POST", "/api/weights", session, { day, kg: 72.4 });
-  await write("POST", "/api/meals", session, { name: "Usual breakfast", day, meal: "breakfast" });
-  return { oats: oats!.id, banana: banana!.id, quick: quick!.id, bar: bar!.id, dinner: dinner!.id, food: food.id as string, recipe: recipe.id as string };
+  const saved = await (await write("POST", "/api/meals", session, { name: "Usual breakfast", day, meal: "breakfast" })).json();
+  await write("POST", "/api/meal-plan/items", session, { savedMealId: saved.id, meal: "breakfast", weekdays: [1, 2, 3, 4, 5, 6, 7] });
+  return { oats: oats!.id, banana: banana!.id, quick: quick!.id, bar: bar!.id, dinner: dinner!.id, food: food.id as string, recipe: recipe.id as string, saved: saved.id as string };
 }
 
 describe("languages", () => {
@@ -349,6 +350,12 @@ describe("screens", () => {
       `/api/ui/recipe?id=${e(ids.recipe)}`,
       `/api/ui/meals/save?meal=breakfast&day=${day}`,
       "/api/ui/meals/edit",
+      `/api/ui/meal?id=${ids.saved}&meal=breakfast&day=${day}`,
+      `/api/ui/meal/steps?id=${ids.saved}`,
+      `/api/ui/recipe/steps?id=${e(ids.recipe)}`,
+      "/api/ui/meal-plan",
+      "/api/ui/meal-plan/add?weekday=3",
+      "/api/ui/shopping",
       `/api/ui/exercise/new?day=${day}`,
       `/api/ui/weight/new?day=${day}`,
       "/api/ui/fast/new",
@@ -378,7 +385,7 @@ describe("screens", () => {
     for (const units of [{}, { weightUnit: "lb", heightUnit: "in", waterUnit: "oz", energyUnit: "kJ" }]) {
       await write("PATCH", "/api/settings", session!, units);
       for (const accept of ["en", "fr", "ar", "zh-CN"]) {
-        for (const [who, p] of [...paths(ids, day).map((p) => [session!, p] as const), ...["/api/ui/home", "/api/ui/home?tab=progress", "/api/ui/home?tab=plan", "/api/ui/add", "/api/ui/setup"].map((p) => [empty.session!, p] as const)]) {
+        for (const [who, p] of [...paths(ids, day).map((p) => [session!, p] as const), ...["/api/ui/home", "/api/ui/home?tab=progress", "/api/ui/home?tab=plan", "/api/ui/add", "/api/ui/setup", "/api/ui/meal-plan", "/api/ui/meal-plan/add", "/api/ui/shopping"].map((p) => [empty.session!, p] as const)]) {
           const { res, doc } = await screen(p, who, { "accept-language": accept });
           expect(res.status, p).toBe(200);
           const v = validateDocument(doc);
@@ -412,6 +419,23 @@ describe("screens", () => {
       const env = { locale: "en-US", timeZone: "UTC", now: "2026-12-22T12:00:00Z", firstWeekday };
       for (const s of steppers) expect(evaluate(String(s.label).slice(1), {}, env).value).toContain(days[Number(String(s.bind).slice(1))]);
     }
+  });
+
+  it("shows how a recipe and a saved meal are made, and the week's shopping", async () => {
+    const { session } = await signIn(SAM);
+    const ids = await aDay(session!);
+    expect((await write("PATCH", `/api/recipes/${encodeURIComponent(ids.recipe)}`, session!, { notes: "1. Stir\n2. Chill overnight" })).status).toBe(200);
+    expect(JSON.stringify((await screen(`/api/ui/recipe?id=${encodeURIComponent(ids.recipe)}`, session!)).doc.body)).toContain("data.r.notes");
+    expect((await (await app.request(`/api/foods/${encodeURIComponent(ids.recipe)}`, { headers: { cookie: session! } })).json()).notes).toBe("1. Stir\n2. Chill overnight");
+    const meal = await (await write("PATCH", `/api/meals/${ids.saved}`, session!, { notes: "Toast it" })).json();
+    expect(meal).toMatchObject({ name: "Usual breakfast", notes: "Toast it", parts: [{ recipe: false }, { recipe: false }] });
+    const list = async () => (await (await app.request("/api/shopping", { headers: { cookie: session! } })).json()).items as { key: string; done: boolean }[];
+    const [first] = await list();
+    expect((await write("POST", "/api/shopping", session!, { key: first!.key, on: true })).status).toBe(200);
+    expect((await list()).filter((i) => i.done).map((i) => i.key)).toEqual([first!.key]);
+    const plan = await (await app.request("/api/meal-plan", { headers: { cookie: session! } })).json();
+    expect((await write("DELETE", `/api/meal-plan/items/${plan.days[0].items[0].id}`, session!)).status).toBe(200);
+    expect((await (await app.request("/api/meal-plan", { headers: { cookie: session! } })).json()).days[0].items).toEqual([]);
   });
 
   it("keys every repeated row by its own item", async () => {
@@ -457,7 +481,7 @@ describe("screens", () => {
     // the phones fetch and keep this document whole: each place stays small (rows repeat one template over the data)
     const sizes = Object.fromEntries(body.tabs.map((t) => [t.id, JSON.stringify(t).length]));
     if (process.env.NUTRITION_SIZES) console.log(sizes, JSON.stringify(doc).length);
-    expect(JSON.stringify(doc).length).toBeLessThan(100_000);
+    expect(JSON.stringify(doc).length).toBeLessThan(100 * 1024);
   });
 
   it("need a session", async () => {

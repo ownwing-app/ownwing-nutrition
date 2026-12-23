@@ -264,7 +264,27 @@ function seed(usr: string) {
   n.log(usr, { day: padThaiDay, meal: "dinner", time: "20:30", source: "ai", items: [{ name: "Pad thai (from a photo)", amount: 1, unit: "plate", note: "Estimated from the photo: about 350 g, with prawns and peanuts.", nutrients: { kcal: 640, protein: 27, carbs: 78, fat: 24, fiber: 5, sugar: 14, sodium: 1450, potassium: 520, calcium: 110, iron: 3.2, vitC: 14 } }] }, "agent");
   n.setDay(usr, dayAt(DAYS - 8), { note: "Dinner out with friends" });
 
-  for (const [name, entryIds] of Object.entries(saved)) n.saveMeal(usr, name, { entryIds });
+  const meal: Record<string, string> = {};
+  for (const [name, entryIds] of Object.entries(saved)) meal[name] = n.saveMeal(usr, name, { entryIds }).id;
+  n.updateSavedMeal(usr, meal["Chicken and rice"], { notes: "1. Cook the rice.\n2. Season the chicken and grill it 6 minutes a side.\n3. Let it rest 5 minutes, slice it over the rice." });
+  meal.oats = n.createMeal(usr, "Overnight oats and a banana", [{ foodId: ids.oatsRecipe, amount: 1 }, { foodId: ids.banana, amount: 1 }]).id;
+  meal.salmon = n.createMeal(usr, "Salmon, rice and broccoli", [{ foodId: ids.salmon, grams: 150 }, { foodId: ids.rice, grams: 180 }, { foodId: ids.broccoli, grams: 150 }], "1. Heat the oven to 200 °C and put the rice on.\n2. Bake the salmon and the broccoli for 12 minutes.\n3. Finish with lemon.").id;
+  n.setMealPlan(usr, {
+    items: [
+      { weekdays: [1, 2, 3, 4, 5], meal: "breakfast", savedMealId: meal.oats },
+      { weekdays: [6, 7], meal: "breakfast", savedMealId: meal["Yogurt bowl"] },
+      { weekdays: [1, 2, 3, 4, 5, 6, 7], meal: "lunch", savedMealId: meal["Chicken and rice"] },
+      { weekdays: [1, 2, 3, 4, 5, 6, 7], meal: "dinner", savedMealId: meal.salmon },
+    ],
+    prep: [
+      { weekday: 7, text: "Make two jars of overnight oats and cook the rice for three days." },
+      { weekday: 3, text: "Grill the chicken for the rest of the week." },
+    ],
+    tips: [
+      { title: "Measure the oil", text: "One tablespoon is about 120 kcal: a spoon, not a pour." },
+      { title: "Protein at breakfast", text: "The yogurt in the oats keeps you full until lunch." },
+    ],
+  });
 
   // weight: nearly every morning, 68.4 down to 66.9, with the ups and downs of a real week
   const skipped = new Set([4, 12, 20, 27]);

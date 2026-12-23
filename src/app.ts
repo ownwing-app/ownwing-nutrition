@@ -23,11 +23,12 @@ import { isNutrientId, scale } from "./nutrients.js";
 import { OffBusyError, OffUnavailableError, OpenFoodFacts } from "./off.js";
 import { problemPage, type Problem } from "./pages.js";
 import { activity, applyCheckIn, daySummary, exportCsv, history, nutrientsReport, targetsOn, weeklyCheckIn } from "./reports.js";
-import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, RecipeInput, SettingsPatch, mealAt, photoKind, systemClock, type Clock, type MyFood } from "./service.js";
+import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, PlanItemInput, RecipeInput, SettingsPatch, mealAt, photoKind, systemClock, type Clock, type MyFood } from "./service.js";
 import { ADD_TABS, addScreen, barcodeScreen, barcodeUnknown, exerciseScreen, fastScreen, foodFormScreen, foodScreen, noteScreen, quickScreen, recipeScreen, saveMealScreen, weightScreen, type AddTab, type Where } from "./screens/food.js";
 import { TABS, homeScreen } from "./screens/home.js";
 import { activityScreen, aiScreen, fastsScreen, mealsEditScreen, measureScreen, microsScreen, nutrientScreen, nutrientsScreen, photoScreen, scheduleScreen, setupScreen } from "./screens/insights.js";
 import { unitsOf, workoutName } from "./screens/kit.js";
+import { mealPlanScreen, planAddScreen, savedMealScreen, shoppingScreen, stepsScreen } from "./screens/meals.js";
 import { SESSION_COOKIE, SESSION_SECONDS, Sessions, type Session } from "./sessions.js";
 import { navyBodyFat } from "./targets.js";
 
@@ -385,9 +386,33 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     nutrition.deleteSavedMeal(usr(c), param(c, "id"));
     return c.json({ ok: true });
   }));
+  app.get("/api/meals/:id", route((c) => c.json(nutrition.savedMeal(usr(c), param(c, "id")))));
+  app.patch("/api/meals/:id", route(async (c) => c.json(nutrition.updateSavedMeal(usr(c), param(c, "id"), z.object({ name: z.string().trim().min(1).max(80), notes: z.string().max(4000).nullable() }).partial().parse(await json(c))))));
   app.post("/api/meals/:id/log", route(async (c) => {
     const to = z.object({ day: z.string().regex(DAY).optional(), meal: z.string().max(24).optional() }).parse((await json(c)) ?? {});
     return c.json({ entries: nutrition.logSavedMeal(usr(c), param(c, "id"), to, "app") }, 201);
+  }));
+
+  // ── The meal plan and its shopping list
+
+  app.get("/api/meal-plan", route((c) => {
+    seen(c);
+    return c.json(nutrition.mealPlan(usr(c)));
+  }));
+  app.post("/api/meal-plan/items", route(async (c) => c.json(nutrition.addToPlan(usr(c), PlanItemInput.parse(await json(c))), 201)));
+  app.delete("/api/meal-plan/items/:id", route((c) => {
+    nutrition.removeFromPlan(usr(c), param(c, "id"));
+    return c.json({ ok: true });
+  }));
+  app.get("/api/shopping", route((c) => c.json({ items: nutrition.shoppingList(usr(c)) })));
+  app.post("/api/shopping", route(async (c) => {
+    const { key, on } = z.object({ key: z.string().min(1).max(200), on: z.boolean() }).parse(await json(c));
+    nutrition.tickShopping(usr(c), key, on);
+    return c.json({ ok: true });
+  }));
+  app.post("/api/shopping/clear", route((c) => {
+    nutrition.clearShopping(usr(c));
+    return c.json({ ok: true });
   }));
 
   // ── Water, exercise, the body
@@ -679,6 +704,24 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     const r = recipeOf(usr(c), c.req.query("id") ?? "");
     return show(recipeScreen(t, u, r, nutrition.recipeAsInput(r).servings));
   }));
+  app.get("/api/ui/recipe/steps", screenOf(({ t, c }) => {
+    const r = recipeOf(usr(c), c.req.query("id") ?? "");
+    return show(stepsScreen(t, `/api/recipes/${encodeURIComponent(r.id)}`, r.notes));
+  }));
+  app.get("/api/ui/meal", screenOf(({ t, u, who, c }) => show(savedMealScreen(t, u, nutrition.savedMeal(who, c.req.query("id") ?? ""), whereOf(c)))));
+  app.get("/api/ui/meal/steps", screenOf(({ t, who, c }) => {
+    const m = nutrition.savedMeal(who, c.req.query("id") ?? "");
+    return show(stepsScreen(t, `/api/meals/${encodeURIComponent(m.id)}`, m.notes));
+  }));
+  app.get("/api/ui/meal-plan", screenOf(({ t, s, u, who, c }) => {
+    seen(c);
+    return show(mealPlanScreen(t, s, u, nutrition.mealPlan(who).weekday));
+  }));
+  app.get("/api/ui/meal-plan/add", screenOf(({ t, s, who, c }) => {
+    const weekday = Number(c.req.query("weekday"));
+    return show(planAddScreen(t, s, nutrition.savedMeals(who), weekday >= 1 && weekday <= 7 ? Math.round(weekday) : 1));
+  }));
+  app.get("/api/ui/shopping", screenOf(({ t }) => show(shoppingScreen(t))));
   app.get("/api/ui/meals/save", screenOf(({ t, s, c }) => show(saveMealScreen(t, s, whereOf(c)))));
   app.get("/api/ui/meals/edit", screenOf(({ t, s }) => show(mealsEditScreen(t, s))));
   app.get("/api/ui/exercise/new", screenOf(({ t, u, c }) => show(exerciseScreen(t, u, dayOf(c)))));

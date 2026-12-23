@@ -123,6 +123,9 @@ are `usda:<id>`, `off:<barcode>`, `my:<id>`, `recipe:<id>`; `source` is `usda`, 
 | `POST /api/recipes/<id>/ingredients {foodId?, name?, amount?, unit?, grams?, nutrients?}` | 201 the recipe with it added |
 | `DELETE /api/recipes/<id>/ingredients/<index>` | the recipe without it; 404 for an index that isn't there |
 | `GET /api/meals` | `{meals}`, each `{id, name, items, kcal}` |
+| `GET /api/meals/:id`, `PATCH /api/meals/:id {name?, notes?}` | a saved meal opened: `parts` (by name, `recipe` true for one), `recipes` with their `notes` (the steps, one a line), its own `notes` |
+| `GET /api/meal-plan`, `POST /api/meal-plan/items {savedMealId, meal, weekdays}`, `DELETE /api/meal-plan/items/:id` | the week that repeats: `{weekday (today's), empty, days[7] {weekday, kcal, protein, carbs, fat, items}, prep, tips}`; weekdays are 1 Monday … 7 Sunday. `GET /api/day` has the day's `planned` meals (today and later, not eaten yet) |
+| `GET /api/shopping`, `POST /api/shopping {key, on}`, `POST /api/shopping/clear` | what the week needs, recipes taken apart, by `aisle`; ticks stay until cleared or the plan is set again |
 | `POST /api/meals {name, entryIds}` or `{name, day, meal}` | 201 the saved meal, from those entries or a day's meal; 404 when empty |
 | `DELETE /api/meals/<id>` | `{ok}`; 404 |
 | `POST /api/meals/<id>/log {day?, meal?}` | 201 `{entries}` |

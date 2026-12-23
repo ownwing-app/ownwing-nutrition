@@ -12,6 +12,7 @@ natively, so a screen is on all three or on none. A row differs only where a pla
 | Diary: days, meals, entries with photo, swipe to delete or copy, the day's summary (gauge, macros, fiber) | ✅ | ✅ (2026-12-22) the row's `…` menu, long press or the food's page | ✅ | `src/screens/diary.ts`, `GET /api/day`; a page that mixes blocks and a list is one `scroll`, where the iPhone has no swipe: give each such row a `menu` beside its `swipe` |
 | Add food: search (theirs, the USDA database, Open Food Facts on a tap), recent, frequent, favorites, my foods, recipes, saved meals | ✅ | ✅ | ✅ | `addScreen` |
 | A food with live nutrition facts as the amount and serving change, %DV | ✅ | ✅ | ✅ | `foodScreen` |
+| Meal plan: the week's meals, each one opened (what's in it, how to make it, log it), what to prepare, suggestions, the shopping list with ticks; the day's planned meals in the diary (2026-12-22) | ✅ | ✅ | ✅ | `src/screens/meals.ts`, `GET /api/meal-plan`, `/api/shopping`; AI apps write it (`set_meal_plan`) |
 | Quick add (numbers), own foods from a label, recipes, saved meals | ✅ | ✅ | ✅ | |
 | Barcode: read live by the camera (the core `scanner` block), or the number typed | ✅ | ✅ | ✅ | the web asks for the camera (BarcodeDetector, else zxing-wasm in the renderer); without one, the typed number |
 | Water, exercise (added back as set), weigh-ins, measurements, progress photos | ✅ | ✅ | ✅ | |

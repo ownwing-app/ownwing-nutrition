@@ -1,6 +1,6 @@
 {
-  "day": "2026-12-22",
-  "today": "2026-12-22",
+  "day": "2026-12-23",
+  "today": "2026-12-23",
   "isToday": true,
   "targets": {
     "kcal": 2000,
@@ -187,7 +187,7 @@
   "exercise": {
     "items": [
       {
-        "id": "fZKJ2sA_OXgL",
+        "id": "8jqL1di6aaLM",
         "name": "Run",
         "minutes": 30,
         "kcal": 300,
@@ -205,8 +205,8 @@
       "name": null,
       "entries": [
         {
-          "id": "7AGlounlbYN0",
-          "day": "2026-12-22",
+          "id": "Zfx7VcT-sJKW",
+          "day": "2026-12-23",
           "meal": "breakfast",
           "time": null,
           "name": "Oats, raw",
@@ -235,7 +235,7 @@
           "note": "with cinnamon",
           "photo": null,
           "createdVia": "app",
-          "createdAt": 1797904497984
+          "createdAt": 1797986140495
         }
       ],
       "kcal": 153,
@@ -271,6 +271,7 @@
       "fat": 0
     }
   ],
+  "planned": [],
   "water": {
     "ml": 0,
     "goal": 2500
@@ -279,11 +280,11 @@
   "note": "Busy day",
   "weight": {
     "kg": 61.2,
-    "day": "2026-12-22"
+    "day": "2026-12-23"
   },
   "fast": {
-    "startedAt": 1797904497986,
-    "endsAt": 1797962097986,
+    "startedAt": 1797986140496,
+    "endsAt": 1798043740496,
     "targetHours": 16
   },
   "units": {
@@ -295,11 +296,6 @@
   "streak": 1,
   "entryCount": 1,
   "week": [
-    {
-      "day": "2026-12-16",
-      "kcal": null,
-      "target": 2000
-    },
     {
       "day": "2026-12-17",
       "kcal": null,
@@ -327,6 +323,11 @@
     },
     {
       "day": "2026-12-22",
+      "kcal": null,
+      "target": 2000
+    },
+    {
+      "day": "2026-12-23",
       "kcal": 153,
       "target": 2000
     }

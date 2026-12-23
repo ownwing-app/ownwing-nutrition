@@ -2,6 +2,7 @@ import { act, button, chart, expr, hstack, list, menuButton, repeat, row, sectio
 import type { Translator } from "@ownwing/sdk/i18n";
 import type { Settings } from "../service.js";
 import { MACRO_COLOR, WIDE, amountText, bar, card, cardHeader, dayWords, energy, energyText, failed, fill, gramsText, holes, iconButton, lit, macroTile, mealLabel, split, stat, wideColumn, type U } from "./kit.js";
+import { dayPlan } from "./meals.js";
 
 /**
  * The Diary: one day at a time. The day bar, what's left (eaten, burned, the target, the macros), a fast that is
@@ -178,7 +179,7 @@ function weekCard(t: Translator, u: U, props: Record<string, unknown> = {}): Blo
 
 /** One meal: its foods, Add food, and its menu. */
 function mealSection(t: Translator, u: U, m: Settings["meals"][number]): Block {
-  const M = `find(coalesce(${D}.meals, []), x => x.id == ${lit(m.id)})`;
+  const M = `find(${D}.meals, x => x.id == ${lit(m.id)})`;
   const name = mealLabel(t, m);
   const addPath = `='/api/ui/add?meal=${m.id}&day=' + ${dayPath}`;
   const entryRow = row({
@@ -370,6 +371,7 @@ export function diaryTab(t: Translator, s: Settings, u: U): Block {
             vstack([dayBar(t), weekStrip()], { spacing: "sm", align: "stretch" }),
             ...(setup ? [setup] : []),
             when(`=${D} == null`, { type: "progress", style: "spinner", label: t.t("nutrition.loading", "Loading") } as Block, vstack([summary(t, u), fastCard(t)], { spacing: "lg", align: "stretch" })),
+            dayPlan(t, s, u, D, dayPath),
             waterCard(t, u),
             weekCard(t, u, { if: `=${D} != null and ${WIDE}` }),
           ],

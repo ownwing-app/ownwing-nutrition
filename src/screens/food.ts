@@ -3,7 +3,8 @@ import type { Translator } from "@ownwing/sdk/i18n";
 import type { Food } from "../foods.js";
 import { MICROS, NUTRIENT, NUTRIENTS, type NutrientId } from "../nutrients.js";
 import type { Entry, MyFood, Settings } from "../service.js";
-import { MACRO_COLOR, amountPlain, amountText, card, column, energy, energyText, failed, fill, holes, lit, mealLabel, NARROW, mealOptions, nutrientName, numberField, split, unitLabel, wideColumn, type U } from "./kit.js";
+import { MACRO_COLOR, amountPlain, amountText, card, cardHeader, column, energy, energyText, failed, fill, holes, lit, mealLabel, NARROW, mealOptions, nutrientName, numberField, split, unitLabel, wideColumn, type U } from "./kit.js";
+import { stepLines } from "./meals.js";
 
 /**
  * Finding and logging food: the search (their foods, the ones they eat often, the shared database, Open Food Facts),
@@ -106,7 +107,8 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
                   subtitle: `=if(len(m.items) == 1, ${lit(t.t("nutrition.meals.one_item", "1 item"))}, ${fill(t.t("nutrition.meals.items", "{n} items", holes("n")), { n: "formatNumber(len(m.items))" }).slice(1)}) + ' · ' + ${energyText(u, "m.kcal")} + ' ' + ${lit(u.eu)}`,
                   icon: "bookmark",
                   iconColor: "accent",
-                  onTap: act.http({ method: "POST", path: "='/api/meals/' + m.id + '/log'", body: { day: w.day, meal: w.meal }, then: [act.haptic("success"), act.toast(t.t("nutrition.added", "Added"), "success")], catch: failed(t) }),
+                  onTap: act.navigate(`='/api/ui/meal?id=' + urlEncode(m.id) + ${lit(`&${whereQuery(w)}`)}`),
+                  trailing: button(t.t("nutrition.add", "Add"), act.http({ method: "POST", path: "='/api/meals/' + m.id + '/log'", body: { day: w.day, meal: w.meal }, then: [act.haptic("success"), act.toast(t.t("nutrition.added", "Added"), "success")], catch: failed(t) }), { icon: "addCircle", iconOnly: true, style: "plain" }),
                   swipe: [{ label: t.t("nutrition.delete", "Delete"), icon: "trash", role: "destructive", action: act.http({ method: "DELETE", path: "='/api/meals/' + m.id", refresh: ["lists"], catch: failed(t) }) }],
                   menu: [{ label: t.t("nutrition.delete", "Delete"), icon: "trash", role: "destructive", action: act.http({ method: "DELETE", path: "='/api/meals/' + m.id", refresh: ["lists"], catch: failed(t) }) }],
                 }),
@@ -114,7 +116,7 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
                 "m.id",
               ),
             ],
-            { if: "=state.tab == 'meals'", footer: `=if(isEmpty(data.lists.meals), ${lit(t.t("nutrition.lists.empty_meals", "Save a meal from the diary (its … menu) to log it again in one tap."))}, ${lit(t.t("nutrition.lists.meals_footer", "Tap a meal to log all of it."))})` },
+            { if: "=state.tab == 'meals'", footer: `=if(isEmpty(data.lists.meals), ${lit(t.t("nutrition.lists.empty_meals", "Save a meal from the diary (its … menu) to log it again in one tap."))}, ${lit(t.t("nutrition.lists.meals_footer", "Tap a meal to see what's in it and how to make it; + logs all of it."))})` },
           ),
         ],
         { style: "insetGrouped" },
@@ -532,6 +534,11 @@ export function recipeScreen(t: Translator, u: U, r: MyFood, servings: number): 
             ],
             { style: "insetGrouped" },
           ),
+          card([
+            cardHeader(t.t("nutrition.howto", "How to make it"), undefined, button(t.t("nutrition.edit", "Edit"), act.navigate(`/api/ui/recipe/steps?id=${enc(r.id)}`, "sheet"), { style: "plain", size: "small" })),
+            stepLines("data.r.notes"),
+            text(t.t("nutrition.howto.none", "No steps yet. Write them here, or ask your AI app to."), { style: "subheadline", color: "ink2", if: "=data.r != null and isEmpty(coalesce(data.r.notes, ''))" }),
+          ]),
         ]),
       ],
     } as Block,

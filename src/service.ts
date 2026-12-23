@@ -338,7 +338,49 @@ const myRowToFood = (r: MyFoodRow): MyFood => ({
 
 // ───── Saved meals
 
-export type SavedMeal = { id: string; name: string; items: ItemInput[]; kcal: number };
+export type SavedMeal = { id: string; name: string; items: ItemInput[]; kcal: number; protein: number; carbs: number; fat: number; /** how it's made */ notes: string | null };
+/** A saved meal opened: what's in it, by name, and the steps of the recipes in it. */
+export type SavedMealDetail = SavedMeal & { parts: { foodId: string | null; name: string; amount: number; unit: Unit; kcal: number; recipe: boolean }[]; recipes: { id: string; name: string; notes: string | null }[] };
+
+// ───── The meal plan: a week of saved meals, repeated, with what to prepare and advice (src/screens/meals.ts)
+
+const isoWeekday = z.number().int().min(1).max(7).describe("1 Monday … 7 Sunday");
+export const PlanItemInput = z.object({ weekdays: z.array(isoWeekday).min(1).max(7), meal: mealId, savedMealId: z.string().max(40) });
+export const PlanInput = z.object({
+  items: z.array(PlanItemInput).max(100),
+  prep: z.array(z.object({ weekday: isoWeekday, text: z.string().trim().min(1).max(800) })).max(14).optional(),
+  tips: z.array(z.object({ title: z.string().trim().min(1).max(120), text: z.string().trim().min(1).max(800) })).max(20).optional(),
+});
+export type PlanInput = z.infer<typeof PlanInput>;
+
+type PlanItem = { id: string; weekday: number; meal: string; savedMealId: string };
+type StoredPlan = { items: PlanItem[]; prep: { weekday: number; text: string }[]; tips: { title: string; text: string }[] };
+export type PlannedMeal = { id: string; meal: string; savedMealId: string; name: string; kcal: number; protein: number; carbs: number; fat: number };
+export type MealPlan = {
+  /** today's weekday, 1 Monday … 7 Sunday */
+  weekday: number;
+  empty: boolean;
+  days: { weekday: number; kcal: number; protein: number; carbs: number; fat: number; items: PlannedMeal[] }[];
+  prep: StoredPlan["prep"];
+  tips: StoredPlan["tips"];
+};
+
+export const AISLES = ["produce", "meat", "dairy", "grains", "pantry"] as const;
+export type Aisle = (typeof AISLES)[number];
+export type ShoppingItem = { key: string; name: string; aisle: Aisle; amount: number; unit: string; grams: number | null; done: boolean };
+
+/** Where a shop keeps it, from the food database's category; food without one is in the pantry. */
+export function aisleOf(category: string | null | undefined): Aisle {
+  const c = category ?? "";
+  if (/vegetable|fruit/i.test(c)) return "produce";
+  if (/beef|pork|poultry|lamb|veal|fish|sausage|meat/i.test(c)) return "meat";
+  if (/dairy|egg/i.test(c)) return "dairy";
+  if (/bak|cereal|grain|pasta/i.test(c)) return "grains";
+  return "pantry";
+}
+
+/** A day's weekday, 1 Monday … 7 Sunday. */
+export const weekdayOf = (d: string) => new Date(`${d}T12:00:00Z`).getUTCDay() || 7;
 
 // ───── The body
 
@@ -819,24 +861,47 @@ export class Nutrition {
   // ───── Saved meals
 
   savedMeals(usr: string): SavedMeal[] {
-    return (this.db(usr).prepare("SELECT * FROM meals ORDER BY lower(name)").all() as { id: string; name: string; items: string }[]).map((r) => {
+    return (this.db(usr).prepare("SELECT * FROM meals ORDER BY lower(name)").all() as { id: string; name: string; items: string; notes: string | null }[]).map((r) => {
       const items = (json(r.items) as ItemInput[] | null) ?? [];
-      return { id: r.id, name: r.name, items, kcal: Math.round(items.reduce((a, i) => a + this.safeKcal(usr, i), 0)) };
+      const n = add(...items.map((i) => this.resolved(usr, i)?.nutrients ?? {}));
+      const g = (v: number | undefined) => Math.round((v ?? 0) * 10) / 10;
+      return { id: r.id, name: r.name, items, kcal: Math.round(n.kcal ?? 0), protein: g(n.protein), carbs: g(n.carbs), fat: g(n.fat), notes: r.notes };
     });
   }
 
-  private safeKcal(usr: string, i: ItemInput): number {
+  /** What an item is now, or null when its food is gone. */
+  private resolved(usr: string, i: ItemInput) {
     try {
-      return this.resolve(usr, i).nutrients.kcal ?? 0;
+      return this.resolve(usr, i);
     } catch {
-      return 0;
+      return null;
     }
   }
 
+  savedMeal(usr: string, mealId: string): SavedMealDetail {
+    const m = this.savedMeals(usr).find((x) => x.id === mealId);
+    if (!m) throw new NutritionError("not_found");
+    const parts = m.items.map((i) => this.resolved(usr, i)).filter((r) => r !== null);
+    const recipes = parts.map((r) => r.food).filter((f): f is MyFood => !!f && "ingredients" in f && f.kind === "recipe");
+    return {
+      ...m,
+      parts: parts.map((r) => ({ foodId: r.food?.id ?? null, name: r.name, amount: r.amount, unit: r.unit, kcal: Math.round(r.nutrients.kcal ?? 0), recipe: r.food?.kind === "recipe" })),
+      recipes: [...new Map(recipes.map((f) => [f.id, { id: f.id, name: f.name, notes: f.notes }])).values()],
+    };
+  }
+
+  updateSavedMeal(usr: string, mealId: string, patch: { name?: string; notes?: string | null; items?: ItemInput[] }): SavedMealDetail {
+    const m = this.savedMeal(usr, mealId);
+    for (const i of patch.items ?? []) this.resolve(usr, i);
+    this.db(usr).prepare("UPDATE meals SET name = ?, notes = ?, items = ?, updated_at = ? WHERE id = ?").run(patch.name ?? m.name, patch.notes === undefined ? m.notes : patch.notes?.trim() || null, JSON.stringify(patch.items ?? m.items), this.clock.now(), mealId);
+    this.changed(usr, "foods");
+    return this.savedMeal(usr, mealId);
+  }
+
   /** A meal to log again made from a list of items, nothing in the diary (a meal plan's). */
-  createMeal(usr: string, name: string, items: ItemInput[]): SavedMeal {
+  createMeal(usr: string, name: string, items: ItemInput[], notes: string | null = null): SavedMeal {
     for (const i of items) this.resolve(usr, i);
-    return this.keepMeal(usr, name, items);
+    return this.keepMeal(usr, name, items, notes);
   }
 
   /** Save a day's meal as a meal to log again. */
@@ -851,10 +916,10 @@ export class Nutrition {
     return this.keepMeal(usr, name, items);
   }
 
-  private keepMeal(usr: string, name: string, items: ItemInput[]): SavedMeal {
+  private keepMeal(usr: string, name: string, items: ItemInput[], notes: string | null = null): SavedMeal {
     const mid = id();
     const now = this.clock.now();
-    this.db(usr).prepare("INSERT INTO meals (id, name, items, created_at, updated_at) VALUES (?, ?, ?, ?, ?)").run(mid, name.trim().slice(0, 80) || "Meal", JSON.stringify(items), now, now);
+    this.db(usr).prepare("INSERT INTO meals (id, name, items, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)").run(mid, name.trim().slice(0, 80) || "Meal", JSON.stringify(items), notes?.trim() || null, now, now);
     this.changed(usr, "foods");
     return this.savedMeals(usr).find((m) => m.id === mid)!;
   }
@@ -862,6 +927,136 @@ export class Nutrition {
   deleteSavedMeal(usr: string, mealId: string) {
     const r = this.db(usr).prepare("DELETE FROM meals WHERE id = ?").run(mealId);
     if (!r.changes) throw new NutritionError("not_found");
+    const p = this.storedPlan(usr);
+    if (p.items.some((i) => i.savedMealId === mealId)) this.keepPlan(usr, { ...p, items: p.items.filter((i) => i.savedMealId !== mealId) });
+    this.changed(usr, "foods");
+  }
+
+  // ───── The meal plan
+
+  private meta<T>(usr: string, key: string): T | null {
+    const r = this.db(usr).prepare("SELECT value FROM meta WHERE key = ?").get(key) as { value: string } | undefined;
+    return r ? (json(r.value) as T | null) : null;
+  }
+
+  private setMeta(usr: string, key: string, value: unknown) {
+    this.db(usr).prepare("INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(key, JSON.stringify(value));
+  }
+
+  private storedPlan(usr: string): StoredPlan {
+    return { items: [], prep: [], tips: [], ...this.meta<Partial<StoredPlan>>(usr, "meal_plan") };
+  }
+
+  private keepPlan(usr: string, p: StoredPlan) {
+    this.setMeta(usr, "meal_plan", p);
+  }
+
+  /** The week as planned: each day's meals in the order the person eats them, and what they add up to. */
+  mealPlan(usr: string): MealPlan {
+    const p = this.storedPlan(usr);
+    const saved = new Map(this.savedMeals(usr).map((m) => [m.id, m]));
+    const order = this.settings(usr).meals.map((m) => m.id);
+    const days = Array.from({ length: 7 }, (_, k) => {
+      const items = p.items
+        .filter((i) => i.weekday === k + 1 && saved.has(i.savedMealId) && order.includes(i.meal))
+        .sort((a, b) => order.indexOf(a.meal) - order.indexOf(b.meal))
+        .map((i) => {
+          const m = saved.get(i.savedMealId)!;
+          return { id: i.id, meal: i.meal, savedMealId: m.id, name: m.name, kcal: m.kcal, protein: m.protein, carbs: m.carbs, fat: m.fat };
+        });
+      const total = (key: "kcal" | "protein" | "carbs" | "fat") => Math.round(items.reduce((a, i) => a + i[key], 0));
+      return { weekday: k + 1, kcal: total("kcal"), protein: total("protein"), carbs: total("carbs"), fat: total("fat"), items };
+    });
+    return { weekday: weekdayOf(this.today(usr)), empty: days.every((d) => !d.items.length), days, prep: [...p.prep].sort((a, b) => a.weekday - b.weekday), tips: p.tips };
+  }
+
+  private planItems(usr: string, input: PlanInput["items"]): PlanItem[] {
+    const saved = new Set(this.savedMeals(usr).map((m) => m.id));
+    const meals = new Set(this.settings(usr).meals.map((m) => m.id));
+    return input.flatMap((i) => {
+      if (!saved.has(i.savedMealId)) throw new NutritionError("not_found", `No saved meal ${i.savedMealId}.`);
+      if (!meals.has(i.meal)) throw new NutritionError("invalid", `No meal "${i.meal}": use one of ${[...meals].join(", ")}.`);
+      return [...new Set(i.weekdays)].map((weekday) => ({ id: id(), weekday, meal: i.meal, savedMealId: i.savedMealId }));
+    });
+  }
+
+  /** The whole week at once; `prep` and `tips` left out stay as they are. */
+  setMealPlan(usr: string, input: PlanInput): MealPlan {
+    const p = this.storedPlan(usr);
+    this.keepPlan(usr, { items: this.planItems(usr, input.items), prep: input.prep ?? p.prep, tips: input.tips ?? p.tips });
+    this.setMeta(usr, "shopping_done", []);
+    this.changed(usr, "foods");
+    return this.mealPlan(usr);
+  }
+
+  addToPlan(usr: string, input: z.infer<typeof PlanItemInput>): MealPlan {
+    const p = this.storedPlan(usr);
+    const same = (a: PlanItem, b: PlanItem) => a.weekday === b.weekday && a.meal === b.meal && a.savedMealId === b.savedMealId;
+    this.keepPlan(usr, { ...p, items: [...p.items, ...this.planItems(usr, [input]).filter((n) => !p.items.some((i) => same(i, n)))] });
+    this.changed(usr, "foods");
+    return this.mealPlan(usr);
+  }
+
+  removeFromPlan(usr: string, itemId: string) {
+    const p = this.storedPlan(usr);
+    if (!p.items.some((i) => i.id === itemId)) throw new NutritionError("not_found");
+    this.keepPlan(usr, { ...p, items: p.items.filter((i) => i.id !== itemId) });
+    this.changed(usr, "foods");
+  }
+
+  /** What a day's plan still has to eat: its meals without the ones already in the diary. A day that's over has none. */
+  plannedOn(usr: string, d: string, entries: Entry[]): PlannedMeal[] {
+    if (d < this.today(usr)) return [];
+    const items = this.mealPlan(usr).days[weekdayOf(d) - 1].items;
+    if (!items.length) return [];
+    const saved = new Map(this.savedMeals(usr).map((m) => [m.id, m]));
+    const eaten = (p: PlannedMeal) => saved.get(p.savedMealId)!.items.every((i) => entries.some((e) => e.meal === p.meal && (i.foodId ? e.foodId === i.foodId : e.name === i.name)));
+    return items.filter((p) => !eaten(p));
+  }
+
+  /** What the week's plan needs, recipes taken apart into their ingredients, each food once. */
+  shoppingList(usr: string): ShoppingItem[] {
+    const saved = new Map(this.savedMeals(usr).map((m) => [m.id, m]));
+    const done = new Set(this.meta<string[]>(usr, "shopping_done") ?? []);
+    const all = new Map<string, { name: string; aisle: Aisle; uses: { amount: number; unit: string; grams: number | null }[] }>();
+    const put = (foodId: string | null, name: string, category: string | null | undefined, amount: number, unit: Unit) => {
+      const key = foodId ?? name.toLowerCase();
+      const it = all.get(key) ?? { name, aisle: aisleOf(category), uses: [] };
+      it.uses.push({ amount, unit: unit.label, grams: unit.grams ? amount * unit.grams : null });
+      all.set(key, it);
+    };
+    for (const p of this.mealPlan(usr).days.flatMap((d) => d.items))
+      for (const i of saved.get(p.savedMealId)!.items) {
+        const r = this.resolved(usr, i);
+        if (!r) continue;
+        const f = r.food;
+        if (f && "ingredients" in f && f.ingredients?.length) {
+          const part = r.unit.grams ? (r.amount * r.unit.grams) / ((f.servings[0]?.grams ?? 100) * (f.makes ?? 1)) : r.amount / (f.makes ?? 1);
+          for (const g of f.ingredients) put(g.foodId, g.name, g.foodId ? this.food(usr, g.foodId)?.category : null, g.amount * part, g.unit);
+        } else put(f?.id ?? null, r.name, f?.category, r.amount, r.unit);
+      }
+    return [...all]
+      .map(([key, it]) => {
+        const grams = it.uses.every((x) => x.grams !== null) ? Math.round(it.uses.reduce((a, x) => a + x.grams!, 0)) : null;
+        const oneUnit = it.uses.every((x) => x.unit === it.uses[0].unit);
+        // one way of counting it stays; two (a cup here, grams there) are added up as weight
+        const [amount, unit] = oneUnit || grams === null ? [it.uses.filter((x) => x.unit === it.uses[0].unit).reduce((a, x) => a + x.amount, 0), it.uses[0].unit] : [grams, "g"];
+        return { key, name: it.name, aisle: it.aisle, amount: Math.round(amount * 10) / 10, unit, grams, done: done.has(key) };
+      })
+      .sort((a, b) => AISLES.indexOf(a.aisle) - AISLES.indexOf(b.aisle) || a.name.localeCompare(b.name));
+  }
+
+  tickShopping(usr: string, key: string, on: boolean) {
+    const done = new Set(this.meta<string[]>(usr, "shopping_done") ?? []);
+    if (on) done.add(key);
+    else done.delete(key);
+    const known = new Set(this.shoppingList(usr).map((i) => i.key));
+    this.setMeta(usr, "shopping_done", [...done].filter((k) => known.has(k)));
+    this.changed(usr, "foods");
+  }
+
+  clearShopping(usr: string) {
+    this.setMeta(usr, "shopping_done", []);
     this.changed(usr, "foods");
   }
 
