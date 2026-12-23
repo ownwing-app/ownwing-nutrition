@@ -7,6 +7,13 @@ expenditure from what you eat and weigh and sets your targets every week. Your A
 sentence through OwnWing's MCP gateway; Nutrition itself runs no model and sends nothing anywhere unless you look a
 product up.
 
+Add it to your OwnWing, from its folder:
+
+```sh
+./ownwing ext add https://github.com/ownwing-app/ownwing-nutrition.git
+./ownwing up
+```
+
 It is an adaptive extension: it describes its screens as data and OwnWing's web, iPhone and Android apps draw them
 with native controls, so it has no web UI code and no phone package. What it does, measured against the apps it
 replaces: `.agents/design/features.md`.
@@ -82,4 +89,10 @@ docker build --build-context sdk=../../packages/sdk -t ownwing-nutrition .
 ```
 
 New strings: `t("nutrition.<what>", "English")`, then `tools/scripts/i18n/i18n extract` (the ownwing-i18n skill).
-Add it to an install with `./ownwing ext add extensions/nutrition`.
+Add this checkout to an install with `./ownwing ext add extensions/nutrition`.
+
+## Licence
+
+The code is MIT (`LICENSE`). What isn't the code keeps its own terms: the recipe pictures in `ideas/` are under the
+[Unsplash License](https://unsplash.com/license), each photographer credited in `ideas/credits.json`; the USDA food database is
+public domain; products looked up in Open Food Facts are under the ODbL.

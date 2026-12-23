@@ -4,7 +4,8 @@ A private food, calorie and nutrient tracker: everything a person logs stays on 
 (`/users/<username>/Nutrition/nutrition.db`), and nothing leaves it unless they tap "Search Open Food Facts" or look a
 barcode up (`NUTRITION_OPEN_FOOD_FACTS=off` stops even that). Decided 2026-12-20 with the owner: adaptive screens on the
 web, iPhone and Android; **no AI inside the app**: photos and words go through the person's own AI app, which logs
-through OwnWing's MCP gateway (`src/mcp.ts`, tools `nutrition_*`); a private repository.
+through OwnWing's MCP gateway (`src/mcp.ts`, tools `nutrition_*`); its own repository, private at first, public under MIT
+since 2026-12-23 (`ownwing-app/ownwing-nutrition`).
 
 ## The apps it was measured against
 
