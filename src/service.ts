@@ -7,6 +7,8 @@ import { canonicalBarcode, parseServings, validBarcode, type Catalog, type Food,
 import { addDays, weekOf } from "./expenditure.js";
 import { usual, USUAL_DAYS, type HealthDay, type HealthInput, type Workout } from "./health.js";
 import { add, cleanNutrients, rounded, scale, withEnergy, type Nutrients, NUTRIENT_IDS } from "./nutrients.js";
+import { ideaOf, IDEAS, shopName, type Idea } from "./ideas.js";
+import { kitchen, parseSteps, scaleText, store, weave, type Batch, type Session, type Step } from "./prep.js";
 import { DEFAULT_PLAN, MACRO_PRESETS, PRESET_SPLITS, ACTIVITY, type Plan } from "./targets.js";
 
 /**
@@ -289,6 +291,17 @@ export const FoodInput = z.object({
 });
 export type FoodInput = z.infer<typeof FoodInput>;
 
+export const RECIPE_KINDS = ["main", "breakfast", "soup", "salad", "snack"] as const;
+export type RecipeKind = (typeof RECIPE_KINDS)[number];
+
+export const StepInput = z.object({
+  text: z.string().trim().min(1).max(600).describe("What to do. Write an amount in braces, '{200 g} of rice', and it follows the portions cooked"),
+  minutes: z.number().int().min(1).max(1440),
+  hands: z.boolean().describe("true: needs the cook's hands; false: goes on by itself (the oven, a simmer, a rest)"),
+  uses: z.enum(["oven", "stove"]).nullable().default(null),
+  temp: z.number().int().min(40).max(300).nullable().default(null).describe("The oven's, in °C"),
+});
+
 export const RecipeInput = z.object({
   name: z.string().trim().min(1).max(160),
   servings: num(1, 200).describe("How many servings the recipe makes"),
@@ -306,7 +319,12 @@ export const RecipeInput = z.object({
     )
     .max(100)
     .describe("The ingredients (none yet: an empty recipe to fill in the app)"),
-  notes: z.string().max(4000).nullable().optional(),
+  notes: z.string().max(4000).nullable().optional().describe("Advice; without `steps`, how it's made, a step a line"),
+  steps: z.array(StepInput).max(40).optional().describe("How it's made, in order: what the app plans a cooking session from. Left out: they stay"),
+  category: z.enum(RECIPE_KINDS).optional(),
+  fridgeDays: z.number().int().min(0).max(14).optional().describe("Days it keeps in the fridge"),
+  freezerDays: z.number().int().min(0).max(365).optional().describe("Days it keeps in the freezer; 0: don't freeze it"),
+  idea: z.string().max(40).optional().describe("The built-in recipe it comes from (list_recipes): its picture shows until the person adds their own"),
 });
 export type RecipeInput = z.infer<typeof RecipeInput>;
 
@@ -315,9 +333,14 @@ export type Ingredient = { foodId: string | null; name: string; amount: number; 
 type MyFoodRow = {
   id: string; kind: string; name: string; brand: string | null; barcode: string | null; per100: string; servings: string;
   ingredients: string | null; yield_grams: number | null; recipe_servings: number | null; notes: string | null; archived: number; created_via: string; created_at: number; updated_at: number;
+  cooking: string | null; photo: string | null;
 };
 
-export type MyFood = Food & { ingredients: Ingredient[] | null; yieldGrams: number | null; /** how many servings a recipe makes */ makes: number | null; notes: string | null; archived: boolean };
+type Cooking = { steps?: Step[]; category?: RecipeKind; fridgeDays?: number; freezerDays?: number; idea?: string };
+/** How long food keeps when a recipe doesn't say. */
+const KEEPS = { fridge: 3, freezer: 60 };
+
+export type MyFood = Food & { /** a recipe's: how it's cooked and kept */ cooking: Cooking | null; /** the address of its picture */ image: string | null; ownPhoto: string | null; ingredients: Ingredient[] | null; yieldGrams: number | null; /** how many servings a recipe makes */ makes: number | null; notes: string | null; archived: boolean };
 
 const myRowToFood = (r: MyFoodRow): MyFood => ({
   id: `${r.kind === "recipe" ? "recipe" : "my"}:${r.id}`,
@@ -334,7 +357,50 @@ const myRowToFood = (r: MyFoodRow): MyFood => ({
   makes: r.kind === "recipe" ? (r.recipe_servings ?? 1) : null,
   notes: r.notes,
   archived: !!r.archived,
+  cooking: r.kind === "recipe" ? ((json(r.cooking) as Cooking | null) ?? {}) : null,
+  image: r.photo ? `/api/photos/${r.photo}` : pictureOf((json(r.cooking) as Cooking | null)?.idea),
+  ownPhoto: r.photo,
 });
+
+/** The address of a built-in recipe's picture. */
+const pictureOf = (slug: string | undefined) => (slug && ideaOf(slug) ? `/api/ideas/${slug}/picture` : null);
+
+/** A recipe opened for some portions: what to buy, what to do, how it keeps. An idea has no `id` until it's the person's. */
+export type RecipeView = {
+  id: string | null; idea: string | null; name: string; category: RecipeKind; image: string | null; ownPhoto: boolean;
+  makes: number; portions: number; kcal: number; protein: number; carbs: number; fat: number;
+  minutes: number; hands: number; fridgeDays: number; freezerDays: number;
+  ingredients: { name: string; amount: number; unit: string }[];
+  steps: { text: string; minutes: number; hands: boolean; uses: Step["uses"]; temp: number | null }[];
+  tips: string | null;
+};
+export type GalleryItem = Pick<RecipeView, "id" | "idea" | "name" | "category" | "image" | "kcal" | "protein" | "minutes" | "hands" | "freezerDays"> & { key: string };
+
+// ───── Meal prep: some days' portions cooked at once (src/prep.ts plans the cooking)
+
+export const PrepInput = z.object({
+  start: day.describe("The first day it is eaten"),
+  days: z.number().int().min(1).max(14).describe("How many days it feeds"),
+  before: z.boolean().default(true).describe("Cook the day before the first day (else on it)"),
+  freeze: z.boolean().default(true).describe("Freeze what the fridge can't keep; false: cook again instead"),
+  items: z.array(z.object({ recipe: z.string().max(80).describe("A recipe's id, or a built-in one's (idea) name"), portions: z.number().int().min(1).max(60).optional().describe("Default one a day"), meal: mealId.optional() })).max(12),
+});
+export type PrepInput = z.infer<typeof PrepInput>;
+type PrepItem = { id: string; recipeId: string; portions: number; meal: string; /** the days (from the first) it is eaten, when they come from the week's plan */ on?: number[] };
+type StoredPrep = { start: string; days: number; before: boolean; freeze: boolean; items: PrepItem[]; done: string[]; bought: string[] };
+export type PrepSession = Session & {
+  /** which session: ticks are kept by it */
+  key: string; day: string; heat: number | null; saves: number;
+  dishes: { id: string; name: string; image: string | null; portions: number; fridge: number; freezer: number; frozen: string[]; eatBy: string }[];
+  /** cut once for several dishes */
+  together: { name: string; grams: number }[];
+  steps: (Session["doing"][number] & { id: string; done: boolean })[];
+};
+export type MealPrep = {
+  empty: boolean; start: string; end: string; days: number; before: boolean; freeze: boolean;
+  items: (Omit<PrepItem, "on"> & { on: number[] | null; name: string; image: string | null; kcal: number; protein: number })[];
+  portions: number; kcal: number; protein: number; sessions: PrepSession[];
+};
 
 // ───── Saved meals
 
@@ -345,7 +411,7 @@ export type SavedMealDetail = SavedMeal & { parts: { foodId: string | null; name
 // ───── The meal plan: a week of saved meals, repeated, with what to prepare and advice (src/screens/meals.ts)
 
 const isoWeekday = z.number().int().min(1).max(7).describe("1 Monday … 7 Sunday");
-export const PlanItemInput = z.object({ weekdays: z.array(isoWeekday).min(1).max(7), meal: mealId, savedMealId: z.string().max(40) });
+export const PlanItemInput = z.object({ weekdays: z.array(isoWeekday).min(1).max(7), meal: mealId, savedMealId: z.string().max(80).describe("A saved meal's id, or a recipe's (one serving of it)") });
 export const PlanInput = z.object({
   items: z.array(PlanItemInput).max(100),
   prep: z.array(z.object({ weekday: isoWeekday, text: z.string().trim().min(1).max(800) })).max(14).optional(),
@@ -367,6 +433,7 @@ export type MealPlan = {
 
 export const AISLES = ["produce", "meat", "dairy", "grains", "pantry"] as const;
 export type Aisle = (typeof AISLES)[number];
+export type ShoppingFor = "week" | "prep";
 export type ShoppingItem = { key: string; name: string; aisle: Aisle; amount: number; unit: string; grams: number | null; done: boolean };
 
 /** Where a shop keeps it, from the food database's category; food without one is in the pantry. */
@@ -822,6 +889,10 @@ export class Nutrition {
   // ───── Recipes
 
   saveRecipe(usr: string, input: RecipeInput, via: Via, recipeId?: string): MyFood {
+    if (input.idea && !ideaOf(input.idea)) throw new NutritionError("invalid", `No built-in recipe "${input.idea}".`);
+    const before = recipeId ? (this.food(usr, recipeId) as MyFood | null)?.cooking : null;
+    const { steps = before?.steps, category = before?.category, fridgeDays = before?.fridgeDays, freezerDays = before?.freezerDays, idea = before?.idea } = input;
+    const cooking = JSON.stringify({ steps, category, fridgeDays, freezerDays, idea } satisfies Cooking);
     const ingredients: Ingredient[] = input.ingredients.map((i) => {
       const r = this.resolve(usr, i);
       return { foodId: r.food?.id ?? null, name: r.name, amount: r.amount, unit: r.unit, grams: r.unit.grams ? r.amount * r.unit.grams : null, nutrients: r.nutrients };
@@ -835,11 +906,11 @@ export class Nutrition {
     const now = this.clock.now();
     const rid = recipeId ? recipeId.replace(/^recipe:/, "") : id();
     if (recipeId) {
-      const r = db.prepare("UPDATE my_foods SET name = ?, per100 = ?, servings = ?, ingredients = ?, yield_grams = ?, recipe_servings = ?, notes = ?, updated_at = ? WHERE id = ? AND kind = 'recipe'").run(input.name, JSON.stringify(per100), JSON.stringify(servings), JSON.stringify(ingredients), input.yieldGrams ?? null, input.servings, input.notes ?? null, now, rid);
+      const r = db.prepare("UPDATE my_foods SET name = ?, per100 = ?, servings = ?, ingredients = ?, yield_grams = ?, recipe_servings = ?, notes = ?, cooking = ?, updated_at = ? WHERE id = ? AND kind = 'recipe'").run(input.name, JSON.stringify(per100), JSON.stringify(servings), JSON.stringify(ingredients), input.yieldGrams ?? null, input.servings, input.notes ?? null, cooking, now, rid);
       if (!r.changes) throw new NutritionError("not_found");
     } else
-      db.prepare("INSERT INTO my_foods (id, kind, name, per100, servings, ingredients, yield_grams, recipe_servings, notes, created_via, created_at, updated_at) VALUES (?, 'recipe', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(
-        rid, input.name, JSON.stringify(per100), JSON.stringify(servings), JSON.stringify(ingredients), input.yieldGrams ?? null, input.servings, input.notes ?? null, via, now, now,
+      db.prepare("INSERT INTO my_foods (id, kind, name, per100, servings, ingredients, yield_grams, recipe_servings, notes, cooking, created_via, created_at, updated_at) VALUES (?, 'recipe', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(
+        rid, input.name, JSON.stringify(per100), JSON.stringify(servings), JSON.stringify(ingredients), input.yieldGrams ?? null, input.servings, input.notes ?? null, cooking, via, now, now,
       );
     this.changed(usr, "foods");
     return this.food(usr, `recipe:${rid}`) as MyFood;
@@ -848,6 +919,7 @@ export class Nutrition {
   /** Recipe fields the screens edit one at a time: the ingredients as they are, plus or minus one. */
   recipeAsInput(r: MyFood): RecipeInput {
     return {
+      ...r.cooking,
       name: r.name,
       servings: r.makes ?? 1,
       yieldGrams: r.yieldGrams,
@@ -970,7 +1042,8 @@ export class Nutrition {
     return { weekday: weekdayOf(this.today(usr)), empty: days.every((d) => !d.items.length), days, prep: [...p.prep].sort((a, b) => a.weekday - b.weekday), tips: p.tips };
   }
 
-  private planItems(usr: string, input: PlanInput["items"]): PlanItem[] {
+  private planItems(usr: string, given: PlanInput["items"], via: Via = "app"): PlanItem[] {
+    const input = given.map((i) => (i.savedMealId.startsWith("recipe:") || ideaOf(i.savedMealId) ? { ...i, savedMealId: this.mealOfRecipe(usr, i.savedMealId, via).id } : i));
     const saved = new Set(this.savedMeals(usr).map((m) => m.id));
     const meals = new Set(this.settings(usr).meals.map((m) => m.id));
     return input.flatMap((i) => {
@@ -1014,50 +1087,317 @@ export class Nutrition {
     return items.filter((p) => !eaten(p));
   }
 
-  /** What the week's plan needs, recipes taken apart into their ingredients, each food once. */
-  shoppingList(usr: string): ShoppingItem[] {
-    const saved = new Map(this.savedMeals(usr).map((m) => [m.id, m]));
-    const done = new Set(this.meta<string[]>(usr, "shopping_done") ?? []);
+  /** Foods added up, each once, in a shop's order; a recipe is taken apart into its ingredients. */
+  private basket(usr: string, items: ItemInput[], done: Set<string>): ShoppingItem[] {
     const all = new Map<string, { name: string; aisle: Aisle; uses: { amount: number; unit: string; grams: number | null }[] }>();
     const put = (foodId: string | null, name: string, category: string | null | undefined, amount: number, unit: Unit) => {
       const key = foodId ?? name.toLowerCase();
-      const it = all.get(key) ?? { name, aisle: aisleOf(category), uses: [] };
+      const it = all.get(key) ?? { name: shopName(foodId) ?? name, aisle: aisleOf(category), uses: [] };
       it.uses.push({ amount, unit: unit.label, grams: unit.grams ? amount * unit.grams : null });
       all.set(key, it);
     };
-    for (const p of this.mealPlan(usr).days.flatMap((d) => d.items))
-      for (const i of saved.get(p.savedMealId)!.items) {
-        const r = this.resolved(usr, i);
-        if (!r) continue;
-        const f = r.food;
-        if (f && "ingredients" in f && f.ingredients?.length) {
-          const part = r.unit.grams ? (r.amount * r.unit.grams) / ((f.servings[0]?.grams ?? 100) * (f.makes ?? 1)) : r.amount / (f.makes ?? 1);
-          for (const g of f.ingredients) put(g.foodId, g.name, g.foodId ? this.food(usr, g.foodId)?.category : null, g.amount * part, g.unit);
-        } else put(f?.id ?? null, r.name, f?.category, r.amount, r.unit);
-      }
+    for (const i of items) {
+      const r = this.resolved(usr, i);
+      if (!r) continue;
+      const f = r.food;
+      if (f && "ingredients" in f && f.ingredients?.length) {
+        const part = r.unit.grams ? (r.amount * r.unit.grams) / ((f.servings[0]?.grams ?? 100) * (f.makes ?? 1)) : r.amount / (f.makes ?? 1);
+        for (const g of f.ingredients) put(g.foodId, g.name, g.foodId ? this.food(usr, g.foodId)?.category : null, g.amount * part, g.unit);
+      } else put(f?.id ?? null, r.name, f?.category, r.amount, r.unit);
+    }
     return [...all]
       .map(([key, it]) => {
         const grams = it.uses.every((x) => x.grams !== null) ? Math.round(it.uses.reduce((a, x) => a + x.grams!, 0)) : null;
         const oneUnit = it.uses.every((x) => x.unit === it.uses[0].unit);
         // one way of counting it stays; two (a cup here, grams there) are added up as weight
         const [amount, unit] = oneUnit || grams === null ? [it.uses.filter((x) => x.unit === it.uses[0].unit).reduce((a, x) => a + x.amount, 0), it.uses[0].unit] : [grams, "g"];
-        return { key, name: it.name, aisle: it.aisle, amount: Math.round(amount * 10) / 10, unit, grams, done: done.has(key) };
+        return { key, name: it.name, aisle: it.aisle, amount: kitchen(amount), unit, grams, done: done.has(key) };
       })
       .sort((a, b) => AISLES.indexOf(a.aisle) - AISLES.indexOf(b.aisle) || a.name.localeCompare(b.name));
   }
 
-  tickShopping(usr: string, key: string, on: boolean) {
-    const done = new Set(this.meta<string[]>(usr, "shopping_done") ?? []);
-    if (on) done.add(key);
-    else done.delete(key);
-    const known = new Set(this.shoppingList(usr).map((i) => i.key));
-    this.setMeta(usr, "shopping_done", [...done].filter((k) => known.has(k)));
+  /** What the week's plan needs, or the meal prep. */
+  shoppingList(usr: string, list: ShoppingFor = "week"): ShoppingItem[] {
+    if (list === "prep") {
+      const p = this.storedPrep(usr);
+      return this.basket(usr, p.items.map((i) => ({ foodId: i.recipeId, amount: i.portions, unit: "1 serving" })), new Set(p.bought));
+    }
+    const saved = new Map(this.savedMeals(usr).map((m) => [m.id, m]));
+    return this.basket(usr, this.mealPlan(usr).days.flatMap((d) => d.items).flatMap((p) => saved.get(p.savedMealId)!.items), new Set(this.meta<string[]>(usr, "shopping_done") ?? []));
+  }
+
+  tickShopping(usr: string, key: string, on: boolean, list: ShoppingFor = "week") {
+    const items = this.shoppingList(usr, list);
+    this.keepBought(usr, list, items.filter((i) => (i.key === key ? on : i.done)).map((i) => i.key));
+  }
+
+  clearShopping(usr: string, list: ShoppingFor = "week") {
+    this.keepBought(usr, list, []);
+  }
+
+  private keepBought(usr: string, list: ShoppingFor, bought: string[]) {
+    if (list === "prep") this.setMeta(usr, "meal_prep", { ...this.storedPrep(usr), bought });
+    else this.setMeta(usr, "shopping_done", bought);
     this.changed(usr, "foods");
   }
 
-  clearShopping(usr: string) {
-    this.setMeta(usr, "shopping_done", []);
+  // ───── The recipes as a gallery: the person's own, then the built-in ones they don't have
+
+  private ideaViews = new Map<string, RecipeView>();
+
+  private view(usr: string, r: { name: string; makes: number; per: Nutrients; cooking: Cooking; notes: string | null; ingredients: { foodId: string | null; name: string; amount: number; unit: string }[] }, portions: number): Omit<RecipeView, "id" | "idea" | "image" | "ownPhoto"> {
+    const factor = portions / r.makes;
+    const said = r.cooking.steps?.length ? { steps: r.cooking.steps, tips: r.notes } : parseSteps(r.notes);
+    const [one] = said.steps.length ? [weave([{ id: "r", name: r.name, factor, steps: said.steps }])] : [null];
+    const g = (n: number | undefined) => Math.round((n ?? 0) * 10) / 10;
+    return {
+      name: r.name, category: r.cooking.category ?? "main", makes: r.makes, portions,
+      kcal: Math.round(r.per.kcal ?? 0), protein: g(r.per.protein), carbs: g(r.per.carbs), fat: g(r.per.fat),
+      minutes: one?.minutes ?? 0, hands: one?.hands ?? 0,
+      fridgeDays: r.cooking.fridgeDays ?? KEEPS.fridge, freezerDays: r.cooking.freezerDays ?? KEEPS.freezer,
+      ingredients: r.ingredients.map((i) => ({ name: shopName(i.foodId) ?? i.name, amount: kitchen(i.amount * factor), unit: i.unit })),
+      steps: said.steps.map((s) => ({ ...s, text: scaleText(s.text, factor) })),
+      tips: said.tips,
+    };
+  }
+
+  ideaView(usr: string, slug: string, portions?: number): RecipeView {
+    const known = this.ideaViews.get(`${slug}/${portions ?? ""}`);
+    if (known) return known;
+    const i = ideaOf(slug);
+    if (!i) throw new NutritionError("not_found");
+    const parts = i.ingredients.map((x) => this.resolved(usr, x)).filter((x) => x !== null);
+    const v: RecipeView = {
+      id: null, idea: slug, image: pictureOf(slug), ownPhoto: false,
+      ...this.view(usr, { name: i.name, makes: i.servings, per: scale(add(...parts.map((p) => p.nutrients)), 1 / i.servings), cooking: i, notes: i.notes ?? null, ingredients: parts.map((p) => ({ foodId: p.food?.id ?? null, name: p.name, amount: p.amount, unit: p.unit.label })) }, portions ?? i.servings),
+    };
+    if (this.ideaViews.size < 400) this.ideaViews.set(`${slug}/${portions ?? ""}`, v);
+    return v;
+  }
+
+  recipe(usr: string, recipeId: string): MyFood {
+    const f = this.food(usr, recipeId.startsWith("recipe:") ? recipeId : `recipe:${recipeId}`);
+    if (!f || !("ingredients" in f) || f.kind !== "recipe" || f.archived) throw new NutritionError("not_found", `No recipe ${recipeId}.`);
+    return f;
+  }
+
+  recipeView(usr: string, recipeId: string, portions?: number): RecipeView {
+    const r = this.recipe(usr, recipeId);
+    const makes = r.makes ?? 1;
+    return {
+      id: r.id, idea: r.cooking?.idea ?? null, image: r.image, ownPhoto: !!r.ownPhoto,
+      ...this.view(usr, { name: r.name, makes, per: scale(r.per100, (r.servings[0]?.grams ?? 100) / 100), cooking: r.cooking ?? {}, notes: r.notes, ingredients: (r.ingredients ?? []).map((i) => ({ ...i, unit: i.unit.label })) }, portions ?? makes),
+    };
+  }
+
+  /** The built-in recipes the person hasn't made theirs. */
+  ideas(usr: string): Idea[] {
+    const mine = new Set(this.myFoods(usr, "recipe").map((r) => r.cooking?.idea));
+    return IDEAS.filter((i) => !mine.has(i.slug));
+  }
+
+  gallery(usr: string): GalleryItem[] {
+    const own = this.myFoods(usr, "recipe").map((r) => this.recipeView(usr, r.id));
+    return [...own, ...this.ideas(usr).map((i) => this.ideaView(usr, i.slug))].map((v) => ({
+      key: v.id ?? v.idea!, id: v.id, idea: v.idea, name: v.name, category: v.category, image: v.image, kcal: v.kcal, protein: v.protein, minutes: v.minutes, hands: v.hands, freezerDays: v.freezerDays,
+    }));
+  }
+
+  /** A built-in recipe becomes the person's, to change as they like; once. */
+  keepIdea(usr: string, slug: string, via: Via): MyFood {
+    const had = this.myFoods(usr, "recipe").find((r) => r.cooking?.idea === slug);
+    if (had) return this.recipe(usr, had.id);
+    const i = ideaOf(slug);
+    if (!i) throw new NutritionError("not_found", `No built-in recipe "${slug}".`);
+    const { slug: _s, ...input } = i;
+    return this.saveRecipe(usr, { ...input, idea: slug }, via);
+  }
+
+  /** `ref`: a recipe's id or a built-in one's name. */
+  private recipeFrom(usr: string, ref: string, via: Via): MyFood {
+    return ideaOf(ref) ? this.keepIdea(usr, ref, via) : this.recipe(usr, ref);
+  }
+
+  /** The person's own picture of a recipe; null goes back to the built-in one, if it has one. */
+  setRecipePhoto(usr: string, recipeId: string, bytes: Uint8Array | null): MyFood {
+    const r = this.recipe(usr, recipeId);
+    const name = bytes ? this.savePhoto(usr, bytes) : null;
+    this.db(usr).prepare("UPDATE my_foods SET photo = ?, updated_at = ? WHERE id = ?").run(name, this.clock.now(), r.id.slice("recipe:".length));
+    if (r.ownPhoto) this.removePhotoFile(usr, r.ownPhoto);
     this.changed(usr, "foods");
+    return this.recipe(usr, r.id);
+  }
+
+  /** The saved meal that is one serving of a recipe (what the week's plan holds), made when there is none. */
+  mealOfRecipe(usr: string, ref: string, via: Via): SavedMeal {
+    const r = this.recipeFrom(usr, ref, via);
+    return this.savedMeals(usr).find((m) => m.items.length === 1 && m.items[0].foodId === r.id && (m.items[0].amount ?? 1) === 1 && !m.items[0].grams) ?? this.keepMeal(usr, r.name, [{ foodId: r.id, amount: 1, unit: "1 serving" }]);
+  }
+
+  // ───── Meal prep
+
+  private storedPrep(usr: string): StoredPrep {
+    const today = this.today(usr);
+    return { start: addDays(today, 1), days: 5, before: true, freeze: true, items: [], done: [], bought: [], ...this.meta<Partial<StoredPrep>>(usr, "meal_prep") };
+  }
+
+  /** Whatever changes what is cooked starts its cooking ticks again; what is bought stays bought. */
+  private keepPrep(usr: string, p: StoredPrep): MealPrep {
+    this.setMeta(usr, "meal_prep", { ...p, done: [] });
+    this.changed(usr, "foods");
+    return this.mealPrep(usr);
+  }
+
+  /** Lunch and dinner in turn, breakfast and snacks where they belong. */
+  private prepMeal(usr: string, r: MyFood, items: PrepItem[]): string {
+    const meals = this.settings(usr).meals.map((m) => m.id);
+    const want = r.cooking?.category === "breakfast" ? "breakfast" : r.cooking?.category === "snack" ? "snacks" : items.some((i) => i.meal === "lunch") && !items.some((i) => i.meal === "dinner") ? "dinner" : "lunch";
+    return meals.includes(want) ? want : meals[0];
+  }
+
+  setPrep(usr: string, input: PrepInput, via: Via): MealPrep {
+    const items: PrepItem[] = [];
+    for (const i of input.items) {
+      const r = this.recipeFrom(usr, i.recipe, via);
+      if (i.meal && !this.settings(usr).meals.some((m) => m.id === i.meal)) throw new NutritionError("invalid", `No meal "${i.meal}".`);
+      items.push({ id: id(), recipeId: r.id, portions: i.portions ?? input.days, meal: i.meal ?? this.prepMeal(usr, r, items) });
+    }
+    return this.keepPrep(usr, { ...input, items, done: [], bought: [] });
+  }
+
+  /** The period or how it's kept. Other days: the portions follow. */
+  changePrep(usr: string, patch: Partial<Pick<PrepInput, "start" | "days" | "before" | "freeze">>): MealPrep {
+    const p = this.storedPrep(usr);
+    const days = patch.days ?? p.days;
+    const items = days === p.days ? p.items : p.items.map(({ on: _on, ...i }) => ({ ...i, portions: Math.min(60, Math.max(1, Math.round((i.portions * days) / p.days))) }));
+    return this.keepPrep(usr, { ...p, ...patch, items });
+  }
+
+  addToPrep(usr: string, ref: string, via: Via): MealPrep {
+    const p = this.storedPrep(usr);
+    const r = this.recipeFrom(usr, ref, via);
+    if (p.items.some((i) => i.recipeId === r.id)) return this.mealPrep(usr);
+    if (p.items.length >= 12) throw new NutritionError("invalid");
+    return this.keepPrep(usr, { ...p, items: [...p.items, { id: id(), recipeId: r.id, portions: p.days, meal: this.prepMeal(usr, r, p.items) }] });
+  }
+
+  /** A dish's portions or meal, or another recipe in its place. */
+  changePrepItem(usr: string, itemId: string, patch: { portions?: number; meal?: string; recipe?: string }, via: Via): MealPrep {
+    const p = this.storedPrep(usr);
+    if (!p.items.some((i) => i.id === itemId)) throw new NutritionError("not_found");
+    if (patch.meal && !this.settings(usr).meals.some((m) => m.id === patch.meal)) throw new NutritionError("invalid");
+    const recipeId = patch.recipe ? this.recipeFrom(usr, patch.recipe, via).id : undefined;
+    return this.keepPrep(usr, {
+      ...p,
+      items: p.items.map(({ on, ...i }) => (i.id !== itemId ? { ...i, on } : { ...i, portions: patch.portions ?? i.portions, meal: patch.meal ?? i.meal, recipeId: recipeId ?? i.recipeId, on: patch.portions === undefined || patch.portions === i.portions ? on : undefined })),
+    });
+  }
+
+  removeFromPrep(usr: string, itemId: string): MealPrep {
+    const p = this.storedPrep(usr);
+    if (!p.items.some((i) => i.id === itemId)) throw new NutritionError("not_found");
+    return this.keepPrep(usr, { ...p, items: p.items.filter((i) => i.id !== itemId) });
+  }
+
+  tickPrep(usr: string, stepId: string, on: boolean) {
+    const p = this.storedPrep(usr);
+    this.setMeta(usr, "meal_prep", { ...p, done: on ? [...new Set([...p.done, stepId])].slice(-400) : p.done.filter((k) => k !== stepId) });
+    this.changed(usr, "foods");
+  }
+
+  /** The dishes from the week's plan: every recipe it has on those days, as often as it has it. */
+  prepFromPlan(usr: string): MealPrep {
+    const p = this.storedPrep(usr);
+    const week = this.mealPlan(usr).days;
+    const saved = new Map(this.savedMeals(usr).map((m) => [m.id, m]));
+    const items: PrepItem[] = [];
+    for (let k = 0; k < p.days; k++)
+      for (const planned of week[weekdayOf(addDays(p.start, k)) - 1].items)
+        for (const i of saved.get(planned.savedMealId)!.items) {
+          if (!i.foodId?.startsWith("recipe:") || !this.food(usr, i.foodId)) continue;
+          const it = items.find((x) => x.recipeId === i.foodId) ?? { id: id(), recipeId: i.foodId, portions: 0, meal: planned.meal, on: [] };
+          if (!it.portions) items.push(it);
+          for (let n = Math.max(1, Math.round(i.unit && /serving/i.test(i.unit) ? (i.amount ?? 1) : 1)); n > 0; n--) {
+            it.portions++;
+            it.on!.push(k);
+          }
+        }
+    if (!items.length) throw new NutritionError("not_found", "The meal plan has no recipes on those days.");
+    return this.keepPrep(usr, { ...p, items: items.slice(0, 12) });
+  }
+
+  /** The days (from the first) each portion of a dish is eaten: spread over the period, as many a day as it takes. */
+  private eatenOn(i: PrepItem, days: number): { offset: number; portions: number }[] {
+    const a = Math.ceil(i.portions / days);
+    const on = i.on?.length === i.portions ? i.on : Array.from({ length: i.portions }, (_, k) => Math.floor(k / a));
+    return [...new Set(on)].map((offset) => ({ offset, portions: on.filter((o) => o === offset).length }));
+  }
+
+  /** The prep worked out: when to cook what, how it keeps, and each session's steps woven together. */
+  mealPrep(usr: string): MealPrep {
+    const p = this.storedPrep(usr);
+    const items = p.items.flatMap((i) => {
+      try {
+        const v = this.recipeView(usr, i.recipeId);
+        return [{ i, v, r: this.recipe(usr, i.recipeId), left: this.eatenOn(i, p.days) }];
+      } catch {
+        return []; // the recipe is gone
+      }
+    });
+    const sessions: PrepSession[] = [];
+    const done = new Set(p.done);
+    for (let cook = p.before ? -1 : 0; items.some((x) => x.left.length) && sessions.length < 15; cook = Math.min(...items.flatMap((x) => x.left.map((d) => d.offset)))) {
+      const batches: Batch[] = [];
+      const dishes: PrepSession["dishes"] = [];
+      const cut = new Map<string, { name: string; grams: number; in: number }>();
+      for (const x of items.filter((y) => y.left.length)) {
+        // a day at least, or a dish that keeps none would never be cooked
+        const s = store(x.left, cook, Math.max(x.v.fridgeDays, cook < 0 ? 1 : 0), p.freeze ? x.v.freezerDays : 0);
+        x.left = s.later;
+        const portions = s.fridge + s.freezer;
+        if (!portions) continue;
+        const factor = portions / x.v.makes;
+        const own = x.r.cooking?.steps?.length ? x.r.cooking.steps : parseSteps(x.r.notes).steps;
+        batches.push({ id: x.i.id, name: x.v.name, factor, steps: own });
+        dishes.push({ id: x.i.id, name: x.v.name, image: x.v.image, portions, fridge: s.fridge, freezer: s.freezer, frozen: s.frozen.map((o) => addDays(p.start, o)), eatBy: addDays(p.start, cook + Math.max(1, x.v.fridgeDays)) });
+        for (const g of x.r.ingredients ?? []) {
+          if (!g.foodId || !g.grams || aisleOf(this.food(usr, g.foodId)?.category) !== "produce" || /, (frozen|canned|dry)\b|juice/i.test(shopName(g.foodId) ?? g.name)) continue;
+          const c = cut.get(g.foodId) ?? { name: shopName(g.foodId) ?? g.name, grams: 0, in: 0 };
+          cut.set(g.foodId, { ...c, grams: c.grams + g.grams * factor, in: c.in + 1 });
+        }
+      }
+      if (!batches.length) continue;
+      const w = weave(batches);
+      const key = String(cook);
+      sessions.push({
+        ...w, key, day: addDays(p.start, cook), heat: w.doing.find((d) => d.key === "heat")?.temp ?? null, saves: Math.max(0, w.oneByOne - w.minutes), dishes,
+        together: [...cut.values()].filter((c) => c.in > 1).map((c) => ({ name: c.name, grams: kitchen(c.grams) })),
+        steps: w.doing.map((d) => ({ ...d, id: `${key}:${d.key}`, done: done.has(`${key}:${d.key}`) })),
+      });
+    }
+    const total = (k: "kcal" | "protein") => Math.round(items.reduce((a, x) => a + x.v[k] * x.i.portions, 0));
+    return {
+      empty: !items.length, start: p.start, end: addDays(p.start, p.days - 1), days: p.days, before: p.before, freeze: p.freeze,
+      items: items.map(({ i, v }) => ({ ...i, on: i.on ?? null, name: v.name, image: v.image, kcal: v.kcal, protein: v.protein })),
+      portions: items.reduce((a, x) => a + x.i.portions, 0), kcal: total("kcal"), protein: total("protein"), sessions,
+    };
+  }
+
+  /** The prepared dishes on the week's plan, in place of what was at those meals on those days. */
+  prepToPlan(usr: string, via: Via): MealPlan {
+    const p = this.storedPrep(usr);
+    const plan = this.storedPlan(usr);
+    const put: PlanItem[] = [];
+    // a dish taken from the plan is on it already
+    for (const i of p.items.filter((x) => !x.on)) {
+      const saved = this.mealOfRecipe(usr, i.recipeId, via);
+      // with a second portion the same day, it takes the other main meal
+      for (const d of this.eatenOn(i, p.days).filter((x) => x.offset < 7))
+        for (let n = 0; n < Math.min(d.portions, 2); n++) put.push({ id: id(), weekday: weekdayOf(addDays(p.start, d.offset)), meal: n === 0 ? i.meal : i.meal === "dinner" ? "lunch" : "dinner", savedMealId: saved.id });
+    }
+    this.keepPlan(usr, { ...plan, items: [...plan.items.filter((o) => !put.some((n) => n.weekday === o.weekday && n.meal === o.meal)), ...put] });
+    this.changed(usr, "foods");
+    return this.mealPlan(usr);
   }
 
   logSavedMeal(usr: string, mealId: string, to: { day?: string; meal?: string }, via: Via): Entry[] {

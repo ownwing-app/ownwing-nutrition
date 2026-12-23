@@ -23,12 +23,16 @@ import { isNutrientId, scale } from "./nutrients.js";
 import { OffBusyError, OffUnavailableError, OpenFoodFacts } from "./off.js";
 import { problemPage, type Problem } from "./pages.js";
 import { activity, applyCheckIn, daySummary, exportCsv, history, nutrientsReport, targetsOn, weeklyCheckIn } from "./reports.js";
-import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, PlanItemInput, RecipeInput, SettingsPatch, mealAt, photoKind, systemClock, type Clock, type MyFood } from "./service.js";
-import { ADD_TABS, addScreen, barcodeScreen, barcodeUnknown, exerciseScreen, fastScreen, foodFormScreen, foodScreen, noteScreen, quickScreen, recipeScreen, saveMealScreen, weightScreen, type AddTab, type Where } from "./screens/food.js";
+import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, PlanItemInput, PrepInput, RecipeInput, SettingsPatch, mealAt, photoKind, systemClock, type Clock, type MyFood, type ShoppingFor } from "./service.js";
+import { ADD_TABS, addScreen, barcodeScreen, barcodeUnknown, exerciseScreen, fastScreen, foodFormScreen, foodScreen, noteScreen, quickScreen, recipeEditScreen, saveMealScreen, weightScreen, type AddTab, type Where } from "./screens/food.js";
 import { TABS, homeScreen } from "./screens/home.js";
 import { activityScreen, aiScreen, fastsScreen, mealsEditScreen, measureScreen, microsScreen, nutrientScreen, nutrientsScreen, photoScreen, scheduleScreen, setupScreen } from "./screens/insights.js";
 import { unitsOf, workoutName } from "./screens/kit.js";
 import { mealPlanScreen, planAddScreen, savedMealScreen, shoppingScreen, stepsScreen } from "./screens/meals.js";
+import { prepAddScreen, prepItemScreen, prepScreen } from "./screens/prep.js";
+import { recipePhotoScreen, recipePlanScreen, recipeScreen, recipeStepsScreen } from "./screens/recipes.js";
+import { ideaOf } from "./ideas.js";
+import { editSteps, parseSteps, stepsText } from "./prep.js";
 import { SESSION_COOKIE, SESSION_SECONDS, Sessions, type Session } from "./sessions.js";
 import { navyBodyFat } from "./targets.js";
 
@@ -352,17 +356,45 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
 
   // ── Recipes and saved meals
 
-  const recipeOf = (who: string, raw: string): MyFood => {
-    const f = nutrition.food(who, raw.startsWith("recipe:") ? raw : `recipe:${raw}`);
-    if (!f || !("ingredients" in f) || f.kind !== "recipe" || f.archived) throw new NutritionError("not_found");
-    return f;
-  };
+  const recipeOf = (who: string, raw: string): MyFood => nutrition.recipe(who, raw);
   app.post("/api/recipes", route(async (c) => c.json(nutrition.saveRecipe(usr(c), RecipeInput.parse(await json(c)), "app"), 201)));
   app.patch("/api/recipes/:id", route(async (c) => {
     const r = recipeOf(usr(c), param(c, "id"));
-    const patch = RecipeInput.pick({ name: true, servings: true, yieldGrams: true, notes: true }).partial().parse(await json(c));
-    return c.json(nutrition.saveRecipe(usr(c), { ...nutrition.recipeAsInput(r), ...patch }, "app", r.id));
+    const patch = RecipeInput.pick({ name: true, servings: true, yieldGrams: true, notes: true, category: true, fridgeDays: true, freezerDays: true }).extend({ stepsText: z.string().max(8000) }).partial().parse(await json(c));
+    const { stepsText: typed, ...rest } = patch;
+    const input = { ...nutrition.recipeAsInput(r), ...rest };
+    return c.json(nutrition.saveRecipe(usr(c), typed === undefined ? input : { ...input, steps: editSteps(typed, r.cooking?.steps ?? parseSteps(r.notes).steps).slice(0, 40) }, "app", r.id));
   }));
+  /** For how many portions a recipe is shown (1 to 60; else what it makes). */
+  const portionsOf = (c: Context) => {
+    const n = Math.round(Number(c.req.query("portions")));
+    return n >= 1 && n <= 60 ? n : undefined;
+  };
+  app.get("/api/recipes/:id/view", route((c) => c.json(nutrition.recipeView(usr(c), param(c, "id"), portionsOf(c)))));
+  app.post("/api/recipes/:id/photo", route(async (c) => {
+    const r = recipeOf(usr(c), param(c, "id"));
+    const { bytes } = await photoBytes(c);
+    nutrition.setRecipePhoto(usr(c), r.id, bytes);
+    return c.json({ ok: true }, 201);
+  }));
+  app.delete("/api/recipes/:id/photo", route((c) => {
+    nutrition.setRecipePhoto(usr(c), param(c, "id"), null);
+    return c.json({ ok: true });
+  }));
+
+  // ── The gallery, and the built-in recipes (src/ideas.ts) with their pictures
+
+  app.get("/api/gallery", route((c) => c.json({ items: nutrition.gallery(usr(c)) })));
+  app.get("/api/ideas/:slug", route((c) => c.json(nutrition.ideaView(usr(c), param(c, "slug"), portionsOf(c)))));
+  app.post("/api/ideas/:slug/keep", route((c) => c.json({ id: nutrition.keepIdea(usr(c), param(c, "slug"), "app").id }, 201)));
+  app.get("/api/ideas/:slug/picture", (c) => {
+    const i = ideaOf(param(c, "slug"));
+    const file = i && join(config.ideasDir, `${i.slug}.webp`);
+    if (!file || !existsSync(file)) return c.json({ ok: false, error: "not found" }, 404);
+    return c.body(readFileSync(file) as Uint8Array<ArrayBuffer>, 200, { "Content-Type": "image/webp", "X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=604800" });
+  });
+  const creditsFile = join(config.ideasDir, "credits.json");
+  const credits = (existsSync(creditsFile) ? JSON.parse(readFileSync(creditsFile, "utf8")) : {}) as Record<string, { by: string; license: string; page: string }>;
   app.post("/api/recipes/:id/ingredients", route(async (c) => {
     const r = recipeOf(usr(c), param(c, "id"));
     const item = ItemInput.omit({ note: true }).parse(await json(c));
@@ -404,14 +436,33 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     nutrition.removeFromPlan(usr(c), param(c, "id"));
     return c.json({ ok: true });
   }));
-  app.get("/api/shopping", route((c) => c.json({ items: nutrition.shoppingList(usr(c)) })));
+  const shoppingFor = (v: unknown): ShoppingFor => (v === "prep" ? "prep" : "week");
+  app.get("/api/shopping", route((c) => c.json({ items: nutrition.shoppingList(usr(c), shoppingFor(c.req.query("list"))) })));
   app.post("/api/shopping", route(async (c) => {
-    const { key, on } = z.object({ key: z.string().min(1).max(200), on: z.boolean() }).parse(await json(c));
-    nutrition.tickShopping(usr(c), key, on);
+    const { key, on, list } = z.object({ key: z.string().min(1).max(200), on: z.boolean(), list: z.enum(["week", "prep"]).optional() }).parse(await json(c));
+    nutrition.tickShopping(usr(c), key, on, shoppingFor(list));
     return c.json({ ok: true });
   }));
-  app.post("/api/shopping/clear", route((c) => {
-    nutrition.clearShopping(usr(c));
+  app.post("/api/shopping/clear", route(async (c) => {
+    nutrition.clearShopping(usr(c), shoppingFor(((await json(c)) as { list?: unknown } | null)?.list));
+    return c.json({ ok: true });
+  }));
+
+  // ── Meal prep: some days cooked at once
+
+  app.get("/api/prep", route((c) => {
+    seen(c);
+    return c.json(nutrition.mealPrep(usr(c)));
+  }));
+  app.patch("/api/prep", route(async (c) => c.json(nutrition.changePrep(usr(c), z.object({ start: PrepInput.shape.start, days: PrepInput.shape.days, before: z.boolean(), freeze: z.boolean() }).partial().parse(await json(c))))));
+  app.post("/api/prep/items", route(async (c) => c.json(nutrition.addToPrep(usr(c), z.object({ recipe: z.string().max(80) }).parse(await json(c)).recipe, "app"), 201)));
+  app.patch("/api/prep/items/:id", route(async (c) => c.json(nutrition.changePrepItem(usr(c), param(c, "id"), z.object({ portions: z.number().int().min(1).max(60), meal: z.string().max(24), recipe: z.string().max(80) }).partial().parse(await json(c)), "app"))));
+  app.delete("/api/prep/items/:id", route((c) => c.json(nutrition.removeFromPrep(usr(c), param(c, "id")))));
+  app.post("/api/prep/from-plan", route((c) => c.json(nutrition.prepFromPlan(usr(c)))));
+  app.post("/api/prep/to-plan", route((c) => c.json(nutrition.prepToPlan(usr(c), "app"))));
+  app.post("/api/prep/tick", route(async (c) => {
+    const { step, on } = z.object({ step: z.string().min(1).max(80), on: z.boolean() }).parse(await json(c));
+    nutrition.tickPrep(usr(c), step, on);
     return c.json({ ok: true });
   }));
 
@@ -700,13 +751,30 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
     if (!f || f.source !== "my" || !("ingredients" in f)) throw new NutritionError("not_found");
     return show(foodFormScreen(t, u, whereOf(c), f));
   }));
-  app.get("/api/ui/recipe", screenOf(({ t, u, c }) => {
-    const r = recipeOf(usr(c), c.req.query("id") ?? "");
-    return show(recipeScreen(t, u, r, nutrition.recipeAsInput(r).servings));
+  app.get("/api/ui/recipe", screenOf(({ t, u, who, c }) => {
+    const idea = c.req.query("idea");
+    const v = idea ? nutrition.ideaView(who, idea) : nutrition.recipeView(who, c.req.query("id") ?? "");
+    return show(recipeScreen(t, u, v, (v.idea && credits[v.idea]) || null));
   }));
-  app.get("/api/ui/recipe/steps", screenOf(({ t, c }) => {
+  app.get("/api/ui/recipe/edit", screenOf(({ t, u, c }) => {
     const r = recipeOf(usr(c), c.req.query("id") ?? "");
-    return show(stepsScreen(t, `/api/recipes/${encodeURIComponent(r.id)}`, r.notes));
+    return show(recipeEditScreen(t, u, r, r.makes ?? 1));
+  }));
+  app.get("/api/ui/recipe/photo", screenOf(({ t, who, c }) => show(recipePhotoScreen(t, nutrition.recipeView(who, c.req.query("id") ?? "")))));
+  app.get("/api/ui/recipe/steps", screenOf(({ t, who, c }) => {
+    const r = recipeOf(who, c.req.query("id") ?? "");
+    const said = r.cooking?.steps?.length ? { steps: r.cooking.steps, tips: r.notes } : parseSteps(r.notes);
+    return show(recipeStepsScreen(t, r.id, stepsText(said.steps), said.tips, nutrition.recipeView(who, r.id)));
+  }));
+  app.get("/api/ui/prep", screenOf(({ t, s, u, who, c }) => {
+    seen(c);
+    return show(prepScreen(t, s, u, nutrition.mealPrep(who)));
+  }));
+  app.get("/api/ui/prep/add", screenOf(({ t, u }) => show(prepAddScreen(t, u))));
+  app.get("/api/ui/prep/item", screenOf(({ t, s, who, c }) => {
+    const item = nutrition.mealPrep(who).items.find((i) => i.id === c.req.query("id"));
+    if (!item) throw new NutritionError("not_found");
+    return show(prepItemScreen(t, s, item, nutrition.gallery(who)));
   }));
   app.get("/api/ui/meal", screenOf(({ t, u, who, c }) => show(savedMealScreen(t, u, nutrition.savedMeal(who, c.req.query("id") ?? ""), whereOf(c)))));
   app.get("/api/ui/meal/steps", screenOf(({ t, who, c }) => {
@@ -719,9 +787,11 @@ export function createApp(config: Config, deps: { fetch?: typeof fetch; clock?: 
   }));
   app.get("/api/ui/meal-plan/add", screenOf(({ t, s, who, c }) => {
     const weekday = Number(c.req.query("weekday"));
+    const recipe = c.req.query("recipe");
+    if (recipe) return show(recipePlanScreen(t, s, recipe, ideaOf(recipe) ? nutrition.ideaView(who, recipe) : nutrition.recipeView(who, recipe), nutrition.mealPlan(who).weekday));
     return show(planAddScreen(t, s, nutrition.savedMeals(who), weekday >= 1 && weekday <= 7 ? Math.round(weekday) : 1));
   }));
-  app.get("/api/ui/shopping", screenOf(({ t }) => show(shoppingScreen(t))));
+  app.get("/api/ui/shopping", screenOf(({ t, c }) => show(shoppingScreen(t, shoppingFor(c.req.query("list"))))));
   app.get("/api/ui/meals/save", screenOf(({ t, s, c }) => show(saveMealScreen(t, s, whereOf(c)))));
   app.get("/api/ui/meals/edit", screenOf(({ t, s }) => show(mealsEditScreen(t, s))));
   app.get("/api/ui/exercise/new", screenOf(({ t, u, c }) => show(exerciseScreen(t, u, dayOf(c)))));

@@ -13,6 +13,8 @@ natively, so a screen is on all three or on none. A row differs only where a pla
 | Add food: search (theirs, the USDA database, Open Food Facts on a tap), recent, frequent, favorites, my foods, recipes, saved meals | ✅ | ✅ | ✅ | `addScreen` |
 | A food with live nutrition facts as the amount and serving change, %DV | ✅ | ✅ | ✅ | `foodScreen` |
 | Meal plan: the week's meals, each one opened (what's in it, how to make it, log it), what to prepare, suggestions, the shopping list with ticks; the day's planned meals in the diary (2026-12-22) | ✅ | ✅ | ✅ | `src/screens/meals.ts`, `GET /api/meal-plan`, `/api/shopping`; AI apps write it (`set_meal_plan`) |
+| Recipes: the gallery with pictures, by kind; one opened for any number of portions (what to buy, steps with times, how it keeps), the person's own picture (2026-12-22) | ✅ | ✅ | ✅ | `src/screens/recipes.ts`, `GET /api/gallery`, the built-in ones in `src/ideas.ts` |
+| Meal prep: days, dishes and portions; amounts, shopping, the cooking order, fridge and freezer; to and from the week's plan (2026-12-22) | ✅ | ✅ | ✅ | `src/screens/prep.ts`, `src/prep.ts`, `/api/prep`; AI apps set it (`set_meal_prep`) |
 | Quick add (numbers), own foods from a label, recipes, saved meals | ✅ | ✅ | ✅ | |
 | Barcode: read live by the camera (the core `scanner` block), or the number typed | ✅ | ✅ | ✅ | the web asks for the camera (BarcodeDetector, else zxing-wasm in the renderer); without one, the typed number |
 | Water, exercise (added back as set), weigh-ins, measurements, progress photos | ✅ | ✅ | ✅ | |

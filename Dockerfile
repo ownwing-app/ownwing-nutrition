@@ -44,6 +44,8 @@ COPY --from=build /src/extensions/nutrition/dist/server.js ./dist/server.js
 COPY --from=catalog /catalog.db ./catalog.db
 COPY --from=web /src/packages/sdk/react/dist ./web
 COPY icon.svg ./icon.svg
+# the built-in recipes' pictures and their credits
+COPY ideas ./ideas
 ENV NODE_ENV=production PORT=3000
 # runs as the image's own unprivileged user (uid 1000); /data and /users are mounted by compose
 USER node

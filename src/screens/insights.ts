@@ -4,7 +4,6 @@ import { NUTRIENTS, type Group, type NutrientId } from "../nutrients.js";
 import { MEASUREMENTS, type MeasurementKind, type Settings } from "../service.js";
 import { ACTIVITY, MACRO_PRESETS, type Activity, type MacroPreset } from "../targets.js";
 import { MACRO_COLOR, WIDE, bar, card, cardHeader, column, energy, energyText, failed, figure, fill, holes, lit, mealLabel, nutrientName, numberField, split, tiles, unitLabel, weightText, wideColumn, type U } from "./kit.js";
-import { planLinks } from "./meals.js";
 
 /**
  * Progress (weight and its trend, calories, the expenditure the coach learnt, the body), Nutrients (every nutrient
@@ -693,7 +692,6 @@ export function planTab(t: Translator, s: Settings, u: U): Block {
           macroSplitBar(`coalesce(${P}.targets.protein, 0)`, `coalesce(${P}.targets.carbs, 0)`, `coalesce(${P}.targets.fat, 0)`),
           text(`=${sourceText}`, { style: "footnote", color: "ink2" }),
         ]),
-        planLinks(t),
         when(
           `=${C} != null`,
           card(

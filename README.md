@@ -1,7 +1,7 @@
 # Nutrition
 
 A private food, calorie and nutrient tracker for OwnWing: a food diary by meal, the USDA food database built in and
-Open Food Facts on a tap, barcodes, recipes and saved meals, 45 nutrients against their Daily Values, weigh-ins with a
+Open Food Facts on a tap, barcodes, recipes with pictures, meal prep and shopping lists, saved meals, 45 nutrients against their Daily Values, weigh-ins with a
 trend and body measurements, progress photos, water, exercise, intermittent fasting, and a coach that works out your
 expenditure from what you eat and weigh and sets your targets every week. Your AI app logs a meal from a photo or a
 sentence through OwnWing's MCP gateway; Nutrition itself runs no model and sends nothing anywhere unless you look a
@@ -17,6 +17,8 @@ replaces: `.agents/design/features.md`.
 | Its screens, as data (built with `@ownwing/sdk/ui`) | `src/screens/`, answered under `/api/ui/` in `src/app.ts` |
 | The web: the prebuilt renderer, served at its root | `src/app.ts` (`webRenderer`), built by `npm run web` |
 | Sign-in with OwnWing (OpenID Connect, code + PKCE), the role, events, the phone's sign-in | `src/app.ts` § 1–3, with `@ownwing/sdk` |
+| The built-in recipes, their pictures (Unsplash License, each photographer credited) | `src/ideas.ts`, `ideas/` |
+| Meal prep: the amounts, the cooking order, fridge and freezer | `src/prep.ts` |
 | The JSON API the screens read | `src/app.ts`, shapes in `contract/` |
 | The service every route, screen and tool calls; each person's database | `src/service.ts`, `src/db.ts`; sums and reports in `src/reports.ts` |
 | Targets and the coach | `src/targets.ts`, `src/expenditure.ts` |

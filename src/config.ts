@@ -24,6 +24,8 @@ export type Config = {
   mcpPath: string;
   /** the web renderer's build (`packages/sdk/react`'s dist; `/app/web` in the image): Nutrition serves it at its root, it has no web code of its own */
   webDir: string;
+  /** the built-in recipes' pictures and credits.json */
+  ideasDir: string;
   /** the first screen: the manifest's `ui.entry` */
   uiEntry: string;
   /** the manifest's `ui.accessory`, when it has one (README § 2.1) */
@@ -59,6 +61,7 @@ export function configFromEnv(env: Record<string, string | undefined> = process.
     // OWNWING_ID_ISSUER, OWNWING_ID_URL, OWNWING_ID_TOKEN_URL, OWNWING_ID_PUBLIC_KEY; our client id is the manifest's `id`
     mcpPath: "/mcp",
     webDir: env.NUTRITION_WEB?.trim() || fileURLToPath(new URL("../web", import.meta.url)),
+    ideasDir: fileURLToPath(new URL("../ideas", import.meta.url)),
     uiEntry: ui.entry,
     uiAccessory: ui.accessory,
     uiLive: ui.live,

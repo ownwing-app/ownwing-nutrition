@@ -1,12 +1,12 @@
-import { act, button, empty, expr, field, form, hstack, list, repeat, row, screen, section, text, vstack, when, type Action, type Block, type ScreenDocument } from "@ownwing/sdk/ui";
+import { act, button, empty, expr, field, form, hstack, list, repeat, row, screen, section, segmented, text, vstack, when, type Action, type Block, type ScreenDocument } from "@ownwing/sdk/ui";
 import type { Translator } from "@ownwing/sdk/i18n";
-import { AISLES, type Aisle, type SavedMeal, type SavedMealDetail, type Settings } from "../service.js";
+import { AISLES, type Aisle, type SavedMeal, type SavedMealDetail, type Settings, type ShoppingFor } from "../service.js";
 import { MACRO_COLOR, amountText, card, cardHeader, column, energyText, failed, fill, gramsText, holes, lit, mealLabel, mealOptions, nutrientName, split, wideColumn, type U } from "./kit.js";
 
 /**
  * The meal plan: a week of saved meals (what to eat each day, what to prepare and when, advice), a meal opened
  * (what's in it, how it's made, log it), the shopping list the week adds up to. The diary shows the day's own above
- * its meals (`dayPlan`).
+ * its meals (`dayPlan`). The recipes are src/screens/recipes.ts, the meal prep src/screens/prep.ts.
  */
 
 const enc = (s: string) => encodeURIComponent(s);
@@ -64,21 +64,6 @@ export function dayPlan(t: Translator, s: Settings, u: U, d: string, day: string
     { style: "insetGrouped", if: `=not isEmpty(coalesce(${d}.planned, []))` } as never,
   );
 }
-
-/** The way in, on the Plan place. */
-export const planLinks = (t: Translator): Block =>
-  list(
-    [
-      section(
-        [
-          row({ title: t.t("nutrition.mealplan.title", "Meal plan"), subtitle: t.t("nutrition.mealplan.sub", "What to eat each day, how to make it, what to prepare"), icon: "calendar", iconColor: "indigo", accessory: "chevron", onTap: act.navigate("/api/ui/meal-plan") }),
-          row({ title: t.t("nutrition.shopping.title", "Shopping list"), subtitle: t.t("nutrition.shopping.sub", "Everything the week's meals need"), icon: "cart", iconColor: "green", accessory: "chevron", onTap: act.navigate("/api/ui/shopping") }),
-        ],
-        { header: t.t("nutrition.mealplan.header", "Meals") },
-      ),
-    ],
-    { style: "insetGrouped" },
-  );
 
 export function mealPlanScreen(t: Translator, s: Settings, u: U, today: number): ScreenDocument {
   const P = "data.m";
@@ -325,21 +310,28 @@ const aisleName = (t: Translator, a: Aisle) =>
     pantry: () => t.t("nutrition.aisle.pantry", "Pantry"),
   })[a]();
 
-export function shoppingScreen(t: Translator): ScreenDocument {
+/** What to buy, for the week or for the meal prep. */
+export function shoppingScreen(t: Translator, which: ShoppingFor): ScreenDocument {
   const S = "coalesce(data.s.items, [])";
   return screen({
     title: t.t("nutrition.shopping.title", "Shopping list"),
-    data: { s: { url: "/api/shopping", on: ["changed"] } },
+    state: { list: which },
+    data: { s: { url: "='/api/shopping?list=' + state.list", on: ["changed"] } },
     events: { url: "/api/ui/events" },
-    toolbar: [{ id: "clear", label: t.t("nutrition.shopping.clear", "Untick everything"), icon: "refresh", if: `=not isEmpty(filter(${S}, x => x.done))`, action: act.http({ method: "POST", path: "/api/shopping/clear", refresh: ["s"], catch: failed(t) }) }],
+    toolbar: [{ id: "clear", label: t.t("nutrition.shopping.clear", "Untick everything"), icon: "refresh", if: `=not isEmpty(filter(${S}, x => x.done))`, action: act.http({ method: "POST", path: "/api/shopping/clear", body: { list: "=state.list" } as never, refresh: ["s"], catch: failed(t) }) }],
     body: {
       type: "scroll",
       onRefresh: act.refresh(["s"]),
       children: [
         column([
+          { ...segmented({ bind: "list", options: [{ value: "week", label: t.t("nutrition.shopping.week", "My week") }, { value: "prep", label: t.t("nutrition.prep.title", "Meal prep") }] }), width: "fill" } as Block,
           when(
-            `=data.s != null and isEmpty(${S})`,
+            `=data.s != null and isEmpty(${S}) and state.list == 'week'`,
             empty({ icon: "cart", title: t.t("nutrition.shopping.empty", "Nothing to buy yet"), message: t.t("nutrition.shopping.empty.text", "The list comes from your meal plan: what its meals and recipes need for a week."), button: { label: t.t("nutrition.mealplan.open", "Open the meal plan"), action: act.navigate("/api/ui/meal-plan", "replace") } }),
+          ),
+          when(
+            `=data.s != null and isEmpty(${S}) and state.list == 'prep'`,
+            empty({ icon: "cart", title: t.t("nutrition.shopping.empty", "Nothing to buy yet"), message: t.t("nutrition.shopping.empty.prep", "The list comes from your meal prep: what its dishes need for all their portions."), button: { label: t.t("nutrition.prep.open_prep", "Open the meal prep"), action: act.navigate("/api/ui/prep", "replace") } }),
           ),
           list(
             AISLES.map((a, i) =>
@@ -354,11 +346,11 @@ export function shoppingScreen(t: Translator): ScreenDocument {
                       value: `=${amountText("x.amount", "x.unit")}`,
                       icon: "=if(x.done, 'checkCircle', 'circle')" as never,
                       iconColor: "=if(x.done, 'green', 'ink3')" as never,
-                      onTap: [act.haptic("selection"), act.http({ method: "POST", path: "/api/shopping", body: { key: "=x.key", on: "=not x.done" } as never, refresh: ["s"], catch: failed(t) })],
+                      onTap: [act.haptic("selection"), act.http({ method: "POST", path: "/api/shopping", body: { key: "=x.key", on: "=not x.done", list: "=state.list" } as never, refresh: ["s"], catch: failed(t) })],
                     }),
                   }),
                 ],
-                { header: aisleName(t, a), if: `=not isEmpty(filter(${S}, x => x.aisle == '${a}'))`, ...(i === AISLES.length - 1 ? { footer: t.t("nutrition.shopping.footer", "For one week, weighed the way your meals and recipes say. You may have some of it already.") } : {}) },
+                { header: aisleName(t, a), if: `=not isEmpty(filter(${S}, x => x.aisle == '${a}'))`, ...(i === AISLES.length - 1 ? { footer: t.t("nutrition.shopping.footer", "Weighed the way your meals and recipes say. You may have some of it already.") } : {}) },
               ),
             ),
             { style: "insetGrouped", if: `=not isEmpty(${S})` } as never,

@@ -114,7 +114,7 @@ describe("a database from before", () => {
     openDb(file).close();
     // back to version 1, as 0.2.0 left it
     const old = new DatabaseSync(file);
-    old.exec("DROP TABLE health; ALTER TABLE weights DROP COLUMN source; ALTER TABLE meals DROP COLUMN notes; PRAGMA user_version = 1; INSERT INTO weights (day, kg, created_at) VALUES ('2026-12-01', 81, 0)");
+    old.exec("DROP TABLE health; ALTER TABLE weights DROP COLUMN source; ALTER TABLE meals DROP COLUMN notes; ALTER TABLE my_foods DROP COLUMN cooking; ALTER TABLE my_foods DROP COLUMN photo; PRAGMA user_version = 1; INSERT INTO weights (day, kg, created_at) VALUES ('2026-12-01', 81, 0)");
     old.close();
     const db = openDb(file);
     expect(db.prepare("SELECT kg, source FROM weights").all()).toEqual([{ kg: 81, source: null }]);

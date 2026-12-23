@@ -93,7 +93,7 @@ export function addScreen(t: Translator, s: Settings, u: U, w: Where, tab: AddTa
           ),
           section(
             [
-              row({ title: t.t("nutrition.recipe.new", "New recipe"), icon: "add", iconColor: "accent", if: `=${!inRecipe}`, onTap: act.http({ method: "POST", path: "/api/recipes", body: { name: t.t("nutrition.recipe.untitled", "New recipe"), servings: 1, ingredients: [] }, then: act.navigate("='/api/ui/recipe?id=' + urlEncode(result.body.id)"), catch: failed(t) }) }),
+              row({ title: t.t("nutrition.recipe.new", "New recipe"), icon: "add", iconColor: "accent", if: `=${!inRecipe}`, onTap: act.http({ method: "POST", path: "/api/recipes", body: { name: t.t("nutrition.recipe.untitled", "New recipe"), servings: 1, ingredients: [] }, then: act.navigate("='/api/ui/recipe/edit?id=' + urlEncode(result.body.id)"), catch: failed(t) }) }),
               listOf("data.lists.foods", foodRow("f"), "f", "f.id"),
             ],
             { if: "=state.tab == 'recipes'" },
@@ -226,7 +226,7 @@ export function foodScreen(t: Translator, s: Settings, u: U, f: Food | MyFood, w
     },
   ];
   if (f.source === "my") toolbar.push({ id: "edit", label: t.t("nutrition.edit", "Edit"), icon: "edit", action: act.navigate(`/api/ui/foods/edit?id=${enc(f.id)}&${whereQuery(w)}`, "sheet") });
-  if (f.source === "recipe") toolbar.push({ id: "edit", label: t.t("nutrition.recipe.edit", "Edit recipe"), icon: "edit", action: act.navigate(`/api/ui/recipe?id=${enc(f.id)}`) });
+  if (f.source === "recipe") toolbar.push({ id: "edit", label: t.t("nutrition.recipe.open", "Open the recipe"), icon: "book", action: act.navigate(`/api/ui/recipe?id=${enc(f.id)}`) });
   return screen({
     title: f.name,
     ...(f.brand ? { subtitle: f.brand } : {}),
@@ -478,7 +478,7 @@ export function foodFormScreen(t: Translator, u: U, w: Where, f?: MyFood, barcod
 
 // ───── A recipe: its ingredients, servings and what one serving gives
 
-export function recipeScreen(t: Translator, u: U, r: MyFood, servings: number): ScreenDocument {
+export function recipeEditScreen(t: Translator, u: U, r: MyFood, servings: number): ScreenDocument {
   const perServing = r.servings[0]?.grams ?? 100;
   const one = (id: NutrientId) => ((r.per100[id] ?? 0) * perServing) / 100;
   const save = (body: Record<string, unknown>): Action => act.http({ method: "PATCH", path: `/api/recipes/${enc(r.id)}`, body: body as never, catch: failed(t) });
@@ -488,7 +488,7 @@ export function recipeScreen(t: Translator, u: U, r: MyFood, servings: number): 
     data: { r: { url: `/api/foods/${enc(r.id)}`, on: ["changed"] } },
     events: { url: "/api/ui/events" },
     toolbar: [
-      { id: "delete", label: t.t("nutrition.delete", "Delete"), icon: "trash", action: act.confirm({ title: t.t("nutrition.recipe.delete.confirm", "Delete this recipe?"), message: t.t("nutrition.food.delete.text", "What you logged with it stays in the diary."), confirm: t.t("nutrition.delete", "Delete"), role: "destructive", then: act.http({ method: "DELETE", path: `/api/foods/${enc(r.id)}`, then: act.back(), catch: failed(t) }) }) },
+      { id: "delete", label: t.t("nutrition.delete", "Delete"), icon: "trash", action: act.confirm({ title: t.t("nutrition.recipe.delete.confirm", "Delete this recipe?"), message: t.t("nutrition.food.delete.text", "What you logged with it stays in the diary."), confirm: t.t("nutrition.delete", "Delete"), role: "destructive", then: act.http({ method: "DELETE", path: `/api/foods/${enc(r.id)}`, then: act.navigate("/api/ui/home?tab=meals", "replace"), catch: failed(t) }) }) },
     ],
     body: {
       type: "scroll",
@@ -534,11 +534,6 @@ export function recipeScreen(t: Translator, u: U, r: MyFood, servings: number): 
             ],
             { style: "insetGrouped" },
           ),
-          card([
-            cardHeader(t.t("nutrition.howto", "How to make it"), undefined, button(t.t("nutrition.edit", "Edit"), act.navigate(`/api/ui/recipe/steps?id=${enc(r.id)}`, "sheet"), { style: "plain", size: "small" })),
-            stepLines("data.r.notes"),
-            text(t.t("nutrition.howto.none", "No steps yet. Write them here, or ask your AI app to."), { style: "subheadline", color: "ink2", if: "=data.r != null and isEmpty(coalesce(data.r.notes, ''))" }),
-          ]),
         ]),
       ],
     } as Block,

@@ -6,7 +6,8 @@ import type { Food } from "./foods.js";
 import { NUTRIENTS, NUTRIENT, rounded, type Nutrients } from "./nutrients.js";
 import { OffBusyError, OffUnavailableError } from "./off.js";
 import { applyCheckIn, daySummary, history, nutrientsReport, weeklyCheckIn, type DaySummary } from "./reports.js";
-import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, PlanInput, RecipeInput, SettingsPatch, type Change, type Entry, type MealPlan, type MyFood } from "./service.js";
+import { ideaOf } from "./ideas.js";
+import { EntryPatch, FoodInput, ItemInput, LogInput, MEASUREMENTS, Nutrition, NutritionError, PlanInput, PrepInput, RecipeInput, SettingsPatch, type Change, type Entry, type MealPlan, type MealPrep, type MyFood } from "./service.js";
 import { targetsOn } from "./reports.js";
 
 /**
@@ -469,11 +470,67 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
     tool({
       name: "get_shopping_list",
       title: "Read the shopping list",
-      description: "What the week's meal plan needs, recipes taken apart into raw ingredients, by aisle, with what is already ticked.",
+      description: "What the week's meal plan needs (list \"week\"), or the meal prep (list \"prep\"): recipes taken apart into raw ingredients, by aisle, with what is already ticked.",
+      access: "read",
+      inputSchema: { list: z.enum(["week", "prep"]).optional().describe("Default week") },
+      outputSchema: out({ items: z.array(z.object({ name: z.string(), aisle: z.string(), amount: z.number(), unit: z.string(), grams: z.number().nullable(), done: z.boolean() })) }),
+      run: ({ list }: { list?: "week" | "prep" }, usr) => ({ items: nutrition.shoppingList(usr, list).map(({ key: _key, ...i }) => i) }),
+    });
+
+    tool({
+      name: "list_recipes",
+      title: "The recipe gallery",
+      description: "The person's recipes and the built-in ones they don't have yet (food_id null: give `ref` to the other tools and it becomes theirs), each with its kind, kcal and protein a serving, and minutes. Read one with get_recipe.",
       access: "read",
       inputSchema: {},
-      outputSchema: out({ items: z.array(z.object({ name: z.string(), aisle: z.string(), amount: z.number(), unit: z.string(), grams: z.number().nullable(), done: z.boolean() })) }),
-      run: (_a: unknown, usr) => ({ items: nutrition.shoppingList(usr).map(({ key: _key, ...i }) => i) }),
+      outputSchema: out({ recipes: z.array(z.object({ ref: z.string(), food_id: z.string().nullable(), name: z.string(), category: z.string(), kcal: z.number(), protein: z.number(), minutes: z.number(), hands_on_minutes: z.number(), has_picture: z.boolean() })) }),
+      run: (_a: unknown, usr) => ({ recipes: nutrition.gallery(usr).map((g) => ({ ref: g.key, food_id: g.id, name: g.name, category: g.category, kcal: g.kcal, protein: g.protein, minutes: g.minutes, hands_on_minutes: g.hands, has_picture: g.image !== null })) }),
+    });
+
+    tool({
+      name: "get_recipe",
+      title: "Read a recipe",
+      description: "A recipe for some portions (default: what it makes): what to buy, the steps with their minutes, how long it keeps, and one serving's nutrition. ref: from list_recipes.",
+      access: "read",
+      inputSchema: { ref: z.string().max(80), portions: z.number().int().min(1).max(60).optional() },
+      outputSchema: out({
+        name: z.string(), food_id: z.string().nullable(), makes: z.number(), portions: z.number(), kcal: z.number(), protein: z.number(), carbs: z.number(), fat: z.number(), minutes: z.number(), hands_on_minutes: z.number(), fridge_days: z.number(), freezer_days: z.number(),
+        ingredients: z.array(z.object({ name: z.string(), amount: z.number(), unit: z.string() })),
+        steps: z.array(z.object({ text: z.string(), minutes: z.number(), hands: z.boolean(), uses: z.string().nullable(), temp: z.number().nullable() })),
+        tips: z.string().nullable(),
+      }),
+      run: ({ ref, portions }: { ref: string; portions?: number }, usr) => {
+        const v = ideaOf(ref) ? nutrition.ideaView(usr, ref, portions) : nutrition.recipeView(usr, ref, portions);
+        return { name: v.name, food_id: v.id, makes: v.makes, portions: v.portions, kcal: v.kcal, protein: v.protein, carbs: v.carbs, fat: v.fat, minutes: v.minutes, hands_on_minutes: v.hands, fridge_days: v.fridgeDays, freezer_days: v.freezerDays, ingredients: v.ingredients, steps: v.steps, tips: v.tips };
+      },
+    });
+
+    const PREP_OUT = out({
+      start: DAY, end: DAY, days: z.number(), cook_the_day_before: z.boolean(), freeze: z.boolean(), portions: z.number(), kcal: z.number(), protein: z.number(),
+      items: z.array(z.object({ recipe: z.string(), name: z.string(), portions: z.number(), meal: z.string() })),
+      sessions: z.array(z.object({
+        day: DAY, minutes: z.number(), hands_on_minutes: z.number(), saved_minutes: z.number(),
+        dishes: z.array(z.object({ name: z.string(), portions: z.number(), fridge: z.number(), freezer: z.number(), eat_by: DAY })),
+        steps: z.array(z.object({ at_minute: z.number(), minutes: z.number(), recipe: z.string().nullable(), text: z.string(), hands: z.boolean() })),
+      })),
+    });
+    const showPrep = (p: MealPrep) => ({
+      start: p.start, end: p.end, days: p.days, cook_the_day_before: p.before, freeze: p.freeze, portions: p.portions, kcal: p.kcal, protein: p.protein,
+      items: p.items.map((i) => ({ recipe: i.recipeId, name: i.name, portions: i.portions, meal: i.meal })),
+      sessions: p.sessions.map((s) => ({
+        day: s.day, minutes: s.minutes, hands_on_minutes: s.hands, saved_minutes: s.saves,
+        dishes: s.dishes.map((d) => ({ name: d.name, portions: d.portions, fridge: d.fridge, freezer: d.freezer, eat_by: d.eatBy })),
+        steps: s.steps.map((x) => ({ at_minute: x.at, minutes: x.minutes, recipe: x.recipe, text: x.recipe === null ? `Heat the oven${x.temp ? ` to ${x.temp} °C` : ""}` : x.text, hands: x.hands })),
+      })),
+    });
+    tool({
+      name: "get_meal_prep",
+      title: "Read the meal prep",
+      description: "The meal prep: the days it feeds, its dishes and portions, and what follows from them: which day to cook, what goes in the fridge or the freezer, and one timeline for each cooking session. Its shopping: get_shopping_list {list: \"prep\"}.",
+      access: "read",
+      inputSchema: {},
+      outputSchema: PREP_OUT,
+      run: (_a: unknown, usr) => showPrep(nutrition.mealPrep(usr)),
     });
 
     tool({
@@ -639,6 +696,16 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       },
     });
 
+    /** The bytes of a picture sent as base64. */
+    const photoFrom = (image_base64: string): Uint8Array => {
+      const b64 = image_base64.replace(/^data:[^,]*,/, "").replace(/\s+/g, "");
+      if (b64.length > Math.ceil((15 * 1024 * 1024 * 4) / 3) + 8) throw new ToolError("too_large", "A photo is 15 MB at most.");
+      if (!/^[A-Za-z0-9+/_-]+={0,2}$/.test(b64)) throw new ToolError("invalid_arguments", "image_base64 isn't base64.");
+      const bytes = new Uint8Array(Buffer.from(b64, "base64"));
+      if (bytes.length > 15 * 1024 * 1024) throw new ToolError("too_large", "A photo is 15 MB at most.");
+      return bytes;
+    };
+
     tool({
       name: "attach_meal_photo",
       title: "Keep a photo with a meal",
@@ -648,11 +715,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       outputSchema: out({ attached_to: z.number(), photo: z.string() }),
       targets: ({ entry_ids }) => entry_ids.map(entryUri),
       run: ({ entry_ids, image_base64 }: { entry_ids: string[]; image_base64: string }, usr) => {
-        const b64 = image_base64.replace(/^data:[^,]*,/, "").replace(/\s+/g, "");
-        if (b64.length > Math.ceil((15 * 1024 * 1024 * 4) / 3) + 8) throw new ToolError("too_large", "A photo is 15 MB at most.");
-        if (!/^[A-Za-z0-9+/_-]+={0,2}$/.test(b64)) throw new ToolError("invalid_arguments", "image_base64 isn't base64.");
-        const bytes = new Uint8Array(Buffer.from(b64, "base64"));
-        if (bytes.length > 15 * 1024 * 1024) throw new ToolError("too_large", "A photo is 15 MB at most.");
+        const bytes = photoFrom(image_base64);
         const days = entry_ids.map((i) => nutrition.entry(usr, i)?.day).filter((d): d is string => !!d);
         const name = nutrition.attachPhoto(usr, entry_ids, bytes);
         announce(usr, days);
@@ -768,7 +831,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
     tool({
       name: "create_recipe",
       title: "Create a recipe",
-      description: "Create a recipe: name, servings (how many it makes), ingredients (database foods with grams or a serving, or your own numbers like log_food), optional yield_grams (cooked weight). Per-serving nutrition is derived. Then log_food {food_id: the recipe's id, amount: servings eaten}.",
+      description: "Create a recipe: name, servings (how many it makes), ingredients (database foods with grams or a serving, or your own numbers like log_food), optional yield_grams (cooked weight), and steps with minutes, whether they need hands and the oven or stove (the app plans meal prep from them), category, fridge_days, freezer_days. Per-serving nutrition is derived. Then log_food {food_id: the recipe's id, amount: servings eaten}.",
       access: "write",
       inputSchema: recipeShape,
       outputSchema: out({ food: MY_OUT }),
@@ -779,7 +842,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
     tool({
       name: "update_recipe",
       title: "Change a recipe",
-      description: "Replace a recipe (recipe_id `recipe:…`) with a new version: all the fields of create_recipe.",
+      description: "Replace a recipe (recipe_id `recipe:…`) with a new version: all the fields of create_recipe (steps, category, idea and the days it keeps stay when left out).",
       access: "write",
       idempotent: true,
       inputSchema: { recipe_id: z.string().max(80), ...recipeShape },
@@ -829,6 +892,31 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       inputSchema: { items: z.array(z.object(snakeShape((PlanInput.shape.items as unknown as { element: z.ZodObject }).element.shape))).max(100), prep: PlanInput.shape.prep, tips: PlanInput.shape.tips },
       outputSchema: PLAN_OUT,
       run: ({ items, prep, tips }: { items: Record<string, unknown>[]; prep?: PlanInput["prep"]; tips?: PlanInput["tips"] }, usr) => showPlan(nutrition.setMealPlan(usr, check(PlanInput, { items: items.map((i) => camelKeys(i)), prep, tips }))),
+    });
+
+    tool({
+      name: "set_meal_prep",
+      title: "Set the meal prep",
+      description: "Replace the meal prep: the first day, how many days it feeds, the dishes (recipe: a ref from list_recipes; portions default one a day). The amounts, the shopping, the cooking days and the timeline are worked out from it.",
+      access: "write",
+      idempotent: true,
+      inputSchema: PrepInput.shape,
+      outputSchema: PREP_OUT,
+      run: (a: Record<string, unknown>, usr) => showPrep(nutrition.setPrep(usr, check(PrepInput, a), "agent")),
+    });
+
+    tool({
+      name: "set_recipe_photo",
+      title: "Give a recipe a picture",
+      description: "Store a picture of a recipe (recipe_id `recipe:…`), in place of the one it has. image_base64 is the JPEG, PNG or WebP bytes, base64 (no data: prefix), 15 MB at most.",
+      access: "write",
+      idempotent: true,
+      inputSchema: { recipe_id: z.string().max(80), image_base64: z.string().min(8) },
+      outputSchema: out({ recipe_id: z.string(), photo: z.string() }),
+      run: ({ recipe_id, image_base64 }: { recipe_id: string; image_base64: string }, usr) => {
+        const r = nutrition.setRecipePhoto(usr, recipe_id, photoFrom(image_base64));
+        return { recipe_id: r.id, photo: r.ownPhoto! };
+      },
     });
 
     tool({

@@ -4,19 +4,21 @@ import type { Settings } from "../service.js";
 import { D, daySource, diaryTab } from "./diary.js";
 import { nutrientsBody, nutrientsSource, planState, planTab, progressTab, settingsState, settingsTab } from "./insights.js";
 import { lit, unitsOf } from "./kit.js";
+import { mealsSource, mealsState, mealsTab } from "./recipes.js";
 
 /**
- * The first screen (manifest `ui.entry`): five places, the sidebar's on the web, the tab bar on the phones (four and
+ * The first screen (manifest `ui.entry`): six places, the sidebar's on the web, the tab bar on the phones (four and
  * More). Each place reads its own source only while it is open.
  */
 
-export const TABS = ["diary", "progress", "nutrients", "plan", "settings"] as const;
+export const TABS = ["diary", "meals", "progress", "plan", "nutrients", "settings"] as const;
 export type Tab = (typeof TABS)[number];
 
 export function homeScreen(t: Translator, s: Settings, tab: Tab, extra: { counts: { catalog: number; products: number }; offOn: boolean }): ScreenDocument {
   const u = unitsOf(t, s);
   const names: Record<Tab, string> = {
     diary: t.t("nutrition.tab.diary", "Diary"),
+    meals: t.t("nutrition.tab.meals", "Meals"),
     progress: t.t("nutrition.tab.progress", "Progress"),
     nutrients: t.t("nutrition.tab.nutrients", "Nutrients"),
     plan: t.t("nutrition.tab.plan", "Plan"),
@@ -28,10 +30,11 @@ export function homeScreen(t: Translator, s: Settings, tab: Tab, extra: { counts
   return screen({
     title,
     largeTitle: true,
-    state: { tab, day: "=today()", range: "30", span: "day", ...planState(s, u), ...settingsState(s) },
+    state: { tab, day: "=today()", range: "30", span: "day", ...mealsState, ...planState(s, u), ...settingsState(s) },
     persist: { tab: "screen", range: "app", span: "app" },
     data: {
       d: { ...daySource, url: only("diary", `'/api/day?day=' + state.day + '&tz=' + ${tz}`) },
+      g: { ...mealsSource, url: only("meals", `'${mealsSource.url}'`) },
       h: { url: only("progress", `'/api/history?days=' + state.range + '&tz=' + ${tz}`), on: ["changed"] },
       b: { url: only("progress", `'/api/body?tz=' + ${tz}`), on: ["changed"] },
       n: { ...nutrientsSource, url: only("nutrients", nutrientsSource.url.slice(1)) },
@@ -52,9 +55,10 @@ export function homeScreen(t: Translator, s: Settings, tab: Tab, extra: { counts
       bind: "tab",
       tabs: [
         { id: "diary", label: names.diary, icon: "book", body: diaryTab(t, s, u) },
+        { id: "meals", label: names.meals, icon: "fork", body: mealsTab(t, u) },
         { id: "progress", label: names.progress, icon: "chartLine", body: progressTab(t, s, u) },
-        { id: "nutrients", label: names.nutrients, icon: "leaf", body: nutrientsBody(t, u) },
         { id: "plan", label: names.plan, icon: "target", body: planTab(t, s, u) },
+        { id: "nutrients", label: names.nutrients, icon: "leaf", body: nutrientsBody(t, u) },
         { id: "settings", label: names.settings, icon: "settings", body: settingsTab(t, s, u, extra.counts, extra.offOn) },
       ],
     }),

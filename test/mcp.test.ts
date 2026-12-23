@@ -88,7 +88,7 @@ describe("Nutrition's MCP server", () => {
     const { client } = await agent();
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name);
-    for (const n of ["get_day", "search_foods", "search_open_food_facts", "lookup_barcode", "get_food", "recent_foods", "frequent_foods", "list_my_foods", "list_saved_meals", "get_history", "nutrient_report", "get_settings", "weekly_checkin", "list_nutrients", "get_fasting", "log_food", "attach_meal_photo", "update_entry", "delete_entries", "copy_meal", "move_entries", "create_food", "update_food", "create_recipe", "update_recipe", "save_meal", "update_saved_meal", "get_meal_plan", "set_meal_plan", "get_shopping_list", "log_saved_meal", "set_favorite", "log_weight", "log_measurement", "log_water", "log_exercise", "start_fast", "end_fast", "set_day", "update_settings", "apply_checkin"]) expect(names).toContain(n);
+    for (const n of ["get_day", "search_foods", "search_open_food_facts", "lookup_barcode", "get_food", "recent_foods", "frequent_foods", "list_my_foods", "list_saved_meals", "list_recipes", "get_recipe", "get_meal_prep", "get_history", "nutrient_report", "get_settings", "weekly_checkin", "list_nutrients", "get_fasting", "log_food", "attach_meal_photo", "update_entry", "delete_entries", "copy_meal", "move_entries", "create_food", "update_food", "create_recipe", "update_recipe", "save_meal", "update_saved_meal", "get_meal_plan", "set_meal_plan", "get_shopping_list", "log_saved_meal", "set_favorite", "log_weight", "log_measurement", "log_water", "log_exercise", "start_fast", "end_fast", "set_day", "update_settings", "apply_checkin"]) expect(names).toContain(n);
     const by = Object.fromEntries(tools.map((t) => [t.name, t]));
     expect(by.get_day!.annotations?.readOnlyHint).toBe(true);
     expect(by.get_day!.outputSchema).toBeTruthy();
@@ -280,6 +280,26 @@ describe("Nutrition's MCP server", () => {
     nutrition.deleteSavedMeal("ana", stew.id);
     expect((await call("get_meal_plan")).data.days[0].items).toEqual([]);
     expect((await call("set_meal_plan", { items: [{ weekdays: [1], meal: "dinner", saved_meal_id: "nope" }] })).error).toBe("not_found");
+  });
+
+  it("sets a meal prep from recipes, and gives its timeline and shopping", async () => {
+    const { call } = await agent();
+    const recipe = (await call("create_recipe", { name: "Stew", servings: 4, category: "main", fridge_days: 3, freezer_days: 60, steps: [{ text: "Chop {400 g} of oats", minutes: 10, hands: true }, { text: "Simmer", minutes: 30, hands: false, uses: "stove" }], ingredients: [{ food_id: "usda:1", grams: 400 }] })).data.food;
+    const listed = (await call("list_recipes")).data.recipes;
+    expect(listed.find((r: any) => r.food_id === recipe.id)).toMatchObject({ ref: recipe.id, minutes: 40, hands_on_minutes: 10, has_picture: false });
+    expect(listed.length).toBeGreaterThan(10);
+    expect((await call("get_recipe", { ref: recipe.id, portions: 8 })).data).toMatchObject({ portions: 8, ingredients: [{ amount: 800, unit: "g" }], steps: [{ text: "Chop 800 g of oats" }, { uses: "stove" }] });
+    const prep = (await call("set_meal_prep", { start: "2026-12-21", days: 5, items: [{ recipe: recipe.id }] })).data;
+    expect(prep).toMatchObject({ end: "2026-12-25", portions: 5, items: [{ portions: 5, meal: "lunch" }], sessions: [{ day: "2026-12-20", dishes: [{ fridge: 3, freezer: 2, eat_by: "2026-12-23" }] }] });
+    expect(prep.sessions[0].steps.map((x: any) => x.text)).toEqual(["Chop 500 g of oats", "Simmer"]);
+    expect((await call("get_shopping_list", { list: "prep" })).data.items).toMatchObject([{ amount: 500, unit: "g" }]);
+    // a new version without its steps keeps them
+    await call("update_recipe", { recipe_id: recipe.id, name: "Stew", servings: 4, ingredients: [{ food_id: "usda:1", grams: 200 }] });
+    expect((await call("get_recipe", { ref: recipe.id })).data).toMatchObject({ minutes: 40, fridge_days: 3 });
+    expect((await call("set_meal_prep", { start: "2026-12-21", days: 5, items: [{ recipe: "recipe:nope" }] })).error).toBe("not_found");
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString("base64");
+    expect((await call("set_recipe_photo", { recipe_id: recipe.id, image_base64: jpeg })).data.photo).toMatch(/\.jpeg$/);
+    expect((await call("set_recipe_photo", { recipe_id: recipe.id, image_base64: "!!!!!!!!" })).error).toBe("invalid_arguments");
   });
 
   it("reports nutrients against targets", async () => {

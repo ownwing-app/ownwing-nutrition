@@ -70,6 +70,11 @@ const MIGRATIONS: string[] = [
   -- how a saved meal is made (its own steps; a recipe in it has its own too)
   ALTER TABLE meals ADD COLUMN notes TEXT;
   `,
+  `
+  -- how a recipe is cooked and kept (JSON: src/service.ts Cooking), and its own picture's file
+  ALTER TABLE my_foods ADD COLUMN cooking TEXT;
+  ALTER TABLE my_foods ADD COLUMN photo TEXT;
+  `,
 ];
 
 export type Db = DatabaseSync;

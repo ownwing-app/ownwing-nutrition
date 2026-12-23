@@ -124,8 +124,14 @@ are `usda:<id>`, `off:<barcode>`, `my:<id>`, `recipe:<id>`; `source` is `usda`, 
 | `DELETE /api/recipes/<id>/ingredients/<index>` | the recipe without it; 404 for an index that isn't there |
 | `GET /api/meals` | `{meals}`, each `{id, name, items, kcal}` |
 | `GET /api/meals/:id`, `PATCH /api/meals/:id {name?, notes?}` | a saved meal opened: `parts` (by name, `recipe` true for one), `recipes` with their `notes` (the steps, one a line), its own `notes` |
+| `PATCH /api/recipes/<id>` also `{category?, fridgeDays?, freezerDays?, stepsText?}` | `category` `main`, `breakfast`, `soup`, `salad`, `snack`; `stepsText` is one step a line |
+| `GET /api/gallery` | the person's recipes, then the built-in ones they haven't made theirs: `{key, id, idea, name, category, image, kcal, protein, minutes, hands, freezerDays}` (`id` null for a built-in one) |
+| `GET /api/recipes/<id>/view?portions=`, `GET /api/ideas/<slug>?portions=` | a recipe opened: what to buy (`ingredients`), `steps` (`{text, minutes, hands, uses, temp}`, amounts scaled), times, `fridgeDays`, `freezerDays`, its numbers a serving |
+| `POST /api/ideas/<slug>/keep`, `GET /api/ideas/<slug>/picture` | makes a built-in recipe the person's; its picture (`image/webp`) |
+| `POST /api/recipes/<id>/photo` (multipart), `DELETE` | the person's own picture; without it the built-in one shows again |
+| `GET /api/prep`, `PATCH /api/prep {start?, days?, before?, freeze?}`, `/api/prep/items`, `/from-plan`, `/to-plan`, `/tick` | the meal prep worked out: `items`, `portions`, and `sessions` (each a cooking day: `minutes`, `hands`, `saves`, `together`, `steps` in order with `at`, `dishes` with `fridge`, `freezer`, `eatBy`) |
 | `GET /api/meal-plan`, `POST /api/meal-plan/items {savedMealId, meal, weekdays}`, `DELETE /api/meal-plan/items/:id` | the week that repeats: `{weekday (today's), empty, days[7] {weekday, kcal, protein, carbs, fat, items}, prep, tips}`; weekdays are 1 Monday … 7 Sunday. `GET /api/day` has the day's `planned` meals (today and later, not eaten yet) |
-| `GET /api/shopping`, `POST /api/shopping {key, on}`, `POST /api/shopping/clear` | what the week needs, recipes taken apart, by `aisle`; ticks stay until cleared or the plan is set again |
+| `GET /api/shopping?list=week\|prep`, `POST /api/shopping {key, on}`, `POST /api/shopping/clear` | what the week needs, recipes taken apart, by `aisle`; ticks stay until cleared or the plan is set again |
 | `POST /api/meals {name, entryIds}` or `{name, day, meal}` | 201 the saved meal, from those entries or a day's meal; 404 when empty |
 | `DELETE /api/meals/<id>` | `{ok}`; 404 |
 | `POST /api/meals/<id>/log {day?, meal?}` | 201 `{entries}` |

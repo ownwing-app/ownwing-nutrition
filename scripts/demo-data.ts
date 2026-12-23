@@ -1,13 +1,13 @@
 /**
  * Demo data for the store screenshots: a person's whole Nutrition, filled through the service layer only, so every
  * screen has something to show: five weeks of diary, weights, water, exercise, measurements, two progress photos,
- * a fast going, two applied check-ins, a recipe and saved meals. Fictional and fixed (a seeded generator), every
+ * a fast going, two applied check-ins, recipes, saved meals, a week's plan and a meal prep. Fictional and fixed (a seeded generator), every
  * instant relative to now, so a screen taken right after shows the same thing.
  *
  *   npm run --silent demo -- <users dir> [username…]      (default: alice)
  *
  * It deletes and recreates <users dir>/<username>/Nutrition for each name (`./ownwing ext preview` and the listing
- * tool sign in as `preview`, so seed that name). TypeScript with `.js` import specifiers: `npm run demo` bundles
+ * tool sign in as `preview`, so seed that name). The built-in recipes need the food database: `npm run catalog` first. TypeScript with `.js` import specifiers: `npm run demo` bundles
  * it with esbuild to `.data/demo-data.mjs` (dependencies external) and runs that, like `npm run catalog`.
  */
 import { rmSync } from "node:fs";
@@ -171,7 +171,7 @@ function gradientPng(top: [number, number, number], bottom: [number, number, num
 function seed(usr: string) {
   rmSync(join(users, usr, "Nutrition"), { recursive: true, force: true });
   T = realNow;
-  const n = new Nutrition(users, new Catalog(null, ":memory:"), {}, clock);
+  const n = new Nutrition(users, new Catalog(process.env.NUTRITION_CATALOG ?? "catalog.db", ":memory:"), {}, clock);
 
   n.updateSettings(usr, { sex: "female", birthDate: "1991-04-12", heightCm: 168, activity: "light", goal: "lose", rateKg: 0.4, targetKg: 62, mode: "coach", preset: "highProtein", onboarded: true });
   n.seen(usr, TZ);
@@ -190,6 +190,8 @@ function seed(usr: string) {
     {
       name: "Overnight oats",
       servings: 2,
+      category: "breakfast",
+      idea: "overnight-oats",
       notes: "Stir everything in a jar, leave it in the fridge overnight, top with the berries in the morning.",
       ingredients: [
         { foodId: ids.oats, grams: 80 },
@@ -285,6 +287,15 @@ function seed(usr: string) {
       { title: "Protein at breakfast", text: "The yogurt in the oats keeps you full until lunch." },
     ],
   });
+
+  // two of the built-in recipes made theirs, and a meal prep for the five days from tomorrow
+  const chili = n.keepIdea(usr, "turkey-chili", "app");
+  n.keepIdea(usr, "shakshuka", "app");
+  n.setPrep(usr, {
+    start: addDays(today, 1),
+    days: 5,
+    items: [{ recipe: chili.id, meal: "dinner" }, { recipe: "burrito-bowl", meal: "lunch" }],
+  }, "app");
 
   // weight: nearly every morning, 68.4 down to 66.9, with the ups and downs of a real week
   const skipped = new Set([4, 12, 20, 27]);
