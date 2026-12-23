@@ -30,7 +30,7 @@ skills beside it). `tools/scripts/agent/sync-agents.sh` links its skills into `.
 | A role or permission | `ownwing-extension.json` `auth.roles` (one role, `use`), `ROLE` in `src/app.ts`, a test | a changed manifest needs `./ownwing ext remove nutrition` then `ext add` |
 | Photos (a meal's, progress) | `savePhoto` / `photo` in `src/service.ts`, `photoBytes` and `GET /api/photos/:name` in `src/app.ts` | 15 MB cap, type by the first bytes, `nosniff`, only to their owner |
 | What the Home search finds | `GET /api/search` in `src/app.ts`, `contract/search.json`, a test | only the person's own |
-| A tool or resource for AI apps (MCP) | `src/mcp.ts`, `test/mcp.test.ts` | a write tool is `access: "write"`; tools call the service, never SQL |
+| A tool or resource for AI apps (MCP) | `src/mcp.ts`, `test/mcp.test.ts` | a write tool is `access: "write"`; tools call the service, never SQL; `run` answers exactly its `outputSchema` (a missing field is an error for the agent after the work was done: the tests refuse it); what an agent can add it can also change and remove |
 | A setting | `ownwing-extension.json` `settings`, `src/config.ts`, `compose.yaml` | name it `NUTRITION_…`; `./ownwing ext check` |
 | Its icon | `icon.svg` (the ownwing-icons skill: an apple, the leaf its accent) | ext remove + ext add to refresh the launcher |
 | New or changed words | `t(…)` calls, then `tools/scripts/i18n/i18n extract` and the translate loop (the ownwing-i18n skill) | never hand-edit `src/locales/` |

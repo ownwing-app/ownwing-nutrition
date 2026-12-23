@@ -32,7 +32,7 @@ Logging workflow:
 3. A photo of a nutrition label: create_food with the per-serving values exactly as printed (serving_grams, nutrients) and its barcode if visible; then log_food it with food_id from the result. The food is then reusable. Never invent values the label does not print.
 4. The meal photo can be kept with attach_meal_photo (entry_ids from log_food).
 5. ALWAYS confirm with get_day after logging (or use the totals log_food returns) and tell the person what was logged and what is left today.
-Corrections: update_entry (change amount or nutrients; the numbers are recomputed), delete_entries, move_entries, copy_meal. Meals are breakfast, lunch, dinner, snacks (get_settings lists the person's own); omit meal to pick by the time of day. Also: log_weight, log_measurement, log_water, log_exercise, start_fast / end_fast, set_day (mark a day complete when everything eaten is logged: the coach ignores incomplete days), weekly_checkin / apply_checkin, get_history and nutrient_report for trends.
+Corrections: update_entry (change amount or nutrients; the numbers are recomputed), delete_entries, move_entries, copy_meal. Meals are breakfast, lunch, dinner, snacks (get_settings lists the person's own); omit meal to pick by the time of day. Also: log_weight, log_measurement, log_water, log_exercise, start_fast / end_fast, set_day (mark a day complete when everything eaten is logged: the coach ignores incomplete days), weekly_checkin / apply_checkin, get_history and nutrient_report for trends. To adjust a plan: change_meal_plan and change_meal_prep change only what you name (set_meal_plan and set_meal_prep replace everything); tick_shopping marks what is bought. To remove: delete_food (also recipes), delete_saved_meal, delete_record (a weigh-in, exercise, measurement or fast); say what you will delete before you do.
 Burned: when their phone sends its health data, get_day exercise.health and get_history have what they really burned (active_kcal includes the workouts; do not log those again with log_exercise). A meal plan: create_recipe for what they cook, then save_meal with items for each box or plate (notes: how it's made, a step a line), then set_meal_plan to put them on the days of the week with what to prepare and your advice. The diary shows each day's planned meals above the meals, one tap to log. get_shopping_list says what the week needs.`;
 
 // ───────────── shapes
@@ -886,7 +886,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
     tool({
       name: "set_meal_plan",
       title: "Set the week's meal plan",
-      description: "Replace the person's week of meals (it repeats): items put saved meals on weekdays (1 Monday … 7 Sunday) at a meal; prep says what to prepare on which day; tips are your suggestions. prep or tips left out stay as they are. Read get_meal_plan first: this replaces every item.",
+      description: "Replace the person's week of meals (it repeats): items put saved meals on weekdays (1 Monday … 7 Sunday) at a meal; prep says what to prepare on which day; tips are your suggestions. prep or tips left out stay as they are. Read get_meal_plan first: this replaces every item (change_meal_plan changes only some).",
       access: "write",
       idempotent: true,
       inputSchema: { items: z.array(z.object(snakeShape((PlanInput.shape.items as unknown as { element: z.ZodObject }).element.shape))).max(100), prep: PlanInput.shape.prep, tips: PlanInput.shape.tips },
@@ -903,6 +903,143 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       inputSchema: PrepInput.shape,
       outputSchema: PREP_OUT,
       run: (a: Record<string, unknown>, usr) => showPrep(nutrition.setPrep(usr, check(PrepInput, a), "agent")),
+    });
+
+    tool({
+      name: "change_meal_plan",
+      title: "Change some planned meals",
+      description: "Add or remove single meals of the week's plan, the rest stays: remove takes item ids from get_meal_plan; add puts a saved meal (or a recipe, one serving) on weekdays (1 Monday … 7 Sunday) at a meal. To swap a meal, remove it and add the other in one call.",
+      access: "write",
+      inputSchema: {
+        add: z.array(z.object({ weekdays: PlanInput.shape.items.element.shape.weekdays, meal: PlanInput.shape.items.element.shape.meal, saved_meal_id: PlanInput.shape.items.element.shape.savedMealId })).max(50).optional(),
+        remove: z.array(z.string().max(80)).max(100).optional(),
+      },
+      outputSchema: PLAN_OUT,
+      run: ({ add, remove }: { add?: { weekdays: number[]; meal: string; saved_meal_id: string }[]; remove?: string[] }, usr) => showPlan(nutrition.changePlan(usr, { add: (add ?? []).map(({ saved_meal_id, ...i }) => ({ ...i, savedMealId: saved_meal_id })), remove: remove ?? [] })),
+    });
+
+    tool({
+      name: "change_meal_prep",
+      title: "Change the meal prep",
+      description: "Change parts of the meal prep, the rest stays: its first day, its days (portions follow), cooking the day before, freezing; add recipes (refs from list_recipes), change a dish's portions or meal, or remove dishes (recipe ids from get_meal_prep). Everything is worked out again.",
+      access: "write",
+      inputSchema: {
+        start: PrepInput.shape.start.optional(), days: PrepInput.shape.days.optional(), cook_the_day_before: z.boolean().optional(), freeze: z.boolean().optional(),
+        remove: z.array(z.string().max(80)).max(12).optional(),
+        add: z.array(z.string().max(80)).max(12).optional(),
+        change: z.array(z.object({ recipe: z.string().max(80), portions: z.number().int().min(1).max(60).optional(), meal: z.string().max(24).optional() })).max(12).optional(),
+      },
+      outputSchema: PREP_OUT,
+      run: ({ start, days, cook_the_day_before, freeze, remove, add, change }: { start?: string; days?: number; cook_the_day_before?: boolean; freeze?: boolean; remove?: string[]; add?: string[]; change?: { recipe: string; portions?: number; meal?: string }[] }, usr) => {
+        const dish = (recipe: string) => {
+          const i = nutrition.mealPrep(usr).items.find((x) => x.recipeId === recipe);
+          if (!i) throw new ToolError("not_found", `${recipe} isn't in the meal prep.`);
+          return i.id;
+        };
+        // every dish named is there before anything changes
+        for (const r of [...(remove ?? []), ...(change ?? []).map((c) => c.recipe).filter((r) => !add?.includes(r))]) dish(r);
+        const patch = Object.fromEntries(Object.entries({ start, days, before: cook_the_day_before, freeze }).filter(([, v]) => v !== undefined));
+        if (Object.keys(patch).length) nutrition.changePrep(usr, patch);
+        for (const r of remove ?? []) nutrition.removeFromPrep(usr, dish(r));
+        for (const r of add ?? []) nutrition.addToPrep(usr, r, "agent");
+        for (const { recipe, ...c } of change ?? []) nutrition.changePrepItem(usr, dish(recipe), c, "agent");
+        return showPrep(nutrition.mealPrep(usr));
+      },
+    });
+
+    tool({
+      name: "put_prep_on_meal_plan",
+      title: "Put the meal prep on the meal plan",
+      description: "Put the meal prep's dishes on the week's meal plan, in place of what is planned at those meals on those days.",
+      access: "write",
+      idempotent: true,
+      inputSchema: {},
+      outputSchema: PLAN_OUT,
+      run: (_a: unknown, usr) => showPlan(nutrition.prepToPlan(usr, "agent")),
+    });
+
+    tool({
+      name: "tick_shopping",
+      title: "Tick the shopping list",
+      description: "Mark items of the shopping list as bought, or not (bought false), by their names from get_shopping_list. list as there: week (default) or prep.",
+      access: "write",
+      idempotent: true,
+      inputSchema: { names: z.array(z.string().max(200)).min(1).max(200), bought: z.boolean().optional().describe("Default true"), list: z.enum(["week", "prep"]).optional() },
+      outputSchema: out({ ticked: z.number(), left: z.number() }),
+      run: ({ names, bought, list }: { names: string[]; bought?: boolean; list?: "week" | "prep" }, usr) => {
+        const items = nutrition.shoppingList(usr, list);
+        const missing = names.find((n) => !items.some((i) => i.name === n));
+        if (missing !== undefined) throw new ToolError("not_found", `${missing} isn't on the list.`);
+        const hit = items.filter((i) => names.includes(i.name));
+        for (const i of hit) nutrition.tickShopping(usr, i.key, bought ?? true, list);
+        return { ticked: hit.length, left: nutrition.shoppingList(usr, list).filter((i) => !i.done).length };
+      },
+    });
+
+    tool({
+      name: "keep_recipe",
+      title: "Make a built-in recipe theirs",
+      description: "Copy a built-in recipe (ref from list_recipes with food_id null) into the person's own, so update_recipe can change it. Returns its recipe_id.",
+      access: "write",
+      idempotent: true,
+      inputSchema: { ref: z.string().max(80) },
+      outputSchema: out({ recipe_id: z.string(), name: z.string() }),
+      run: ({ ref }: { ref: string }, usr) => {
+        const r = nutrition.keepIdea(usr, ref, "agent");
+        return { recipe_id: r.id, name: r.name };
+      },
+    });
+
+    tool({
+      name: "delete_food",
+      title: "Delete a food or a recipe",
+      description: "Delete one of the person's own foods (`my:…`) or recipes (`recipe:…`). It leaves their lists; what was already logged with it stays in the diary. Built-in foods can't be deleted.",
+      access: "write",
+      destructive: true,
+      inputSchema: { food_id: z.string().max(80) },
+      outputSchema: out({ deleted: z.string() }),
+      run: ({ food_id }: { food_id: string }, usr) => {
+        nutrition.archiveFood(usr, food_id);
+        return { deleted: food_id };
+      },
+    });
+
+    tool({
+      name: "delete_saved_meal",
+      title: "Delete a saved meal",
+      description: "Delete a saved meal (id from list_saved_meals), and take it off the meal plan. The diary keeps what was logged. Permanent.",
+      access: "write",
+      destructive: true,
+      inputSchema: { saved_meal_id: z.string().max(80) },
+      outputSchema: out({ deleted: z.string() }),
+      run: ({ saved_meal_id }: { saved_meal_id: string }, usr) => {
+        nutrition.deleteSavedMeal(usr, saved_meal_id);
+        return { deleted: saved_meal_id };
+      },
+    });
+
+    tool({
+      name: "delete_record",
+      title: "Delete a weigh-in, exercise, measurement or fast",
+      description: "Delete one record: a weight by its day (YYYY-MM-DD), an exercise by its id (get_day), a measurement by its id (list_measurements), a fast by its id (get_fasting). Permanent.",
+      access: "write",
+      destructive: true,
+      inputSchema: { kind: z.enum(["weight", "exercise", "measurement", "fast"]), id: z.string().min(1).max(80) },
+      outputSchema: out({ kind: z.string(), deleted: z.string() }),
+      run: ({ kind, id }: { kind: "weight" | "exercise" | "measurement" | "fast"; id: string }, usr) => {
+        ({ weight: () => nutrition.deleteWeight(usr, id), exercise: () => nutrition.deleteExercise(usr, id), measurement: () => nutrition.deleteMeasurement(usr, id), fast: () => nutrition.deleteFast(usr, id) })[kind]();
+        return { kind, deleted: id };
+      },
+    });
+
+    tool({
+      name: "list_measurements",
+      title: "Read the body measurements",
+      description: "The person's body measurements (waist, chest, …) in cm, each with its day and id.",
+      access: "read",
+      inputSchema: {},
+      outputSchema: out({ measurements: z.array(z.object({ id: z.string(), day: DAY, kind: z.string(), cm: z.number() })) }),
+      run: (_a: unknown, usr) => ({ measurements: nutrition.measurements(usr) }),
     });
 
     tool({
@@ -1012,7 +1149,7 @@ export function createNutritionMcp(config: Config, nutrition: Nutrition) {
       description: "Record exercise on a day (default today): a name, the kcal burned, optional minutes and steps. Depending on the person's setting some of it goes back on the day's calories (see get_day exercise.added_back_kcal).",
       access: "write",
       inputSchema: { day: dayArg(), name: z.string().trim().min(1).max(80), minutes: z.number().min(0).max(1440).optional(), kcal: z.number().min(0).max(19999), steps: z.number().int().min(0).max(200000).optional() },
-      outputSchema: out({ id: z.string(), day: DAY, day_exercise_kcal: z.number(), resting_kcal: z.number().nullable(), steps: z.number().nullable() }),
+      outputSchema: out({ id: z.string(), day: DAY, day_exercise_kcal: z.number() }),
       targets: (_a, r) => [dayUri(r.day)],
       run: ({ day, name, minutes, kcal, steps }: { day?: string; name: string; minutes?: number; kcal: number; steps?: number }, usr) => {
         const d = dayOf(usr, day);

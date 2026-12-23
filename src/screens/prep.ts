@@ -55,7 +55,7 @@ export function prepScreen(t: Translator, s: Settings, u: U, p: MealPrep): Scree
                 as: "k",
                 template: row({
                   title: `=if(k.recipe == null, if(k.temp == null, ${lit(t.t("nutrition.prep.heat", "Heat the oven"))}, ${fill(t.t("nutrition.prep.heat_to", "Heat the oven to {temp} °C", holes("temp")), { temp: "formatNumber(k.temp)" }).slice(1)}), k.text)`,
-                  subtitle: `=join(filter([${fill(t.t("nutrition.prep.at", "At {time}", holes("time")), { time: "formatDuration(k.at * 60000, 'hm')" }).slice(1)}, k.recipe, ${stepMeta(t, "k")}], y => y != null), ' · ')`,
+                  subtitle: `=join(filter([${fill(t.t("nutrition.prep.at", "At {time}", holes("time")), { time: "formatDuration(k.at * 60000, 'hm')" }).slice(1)}, k.recipe, ${stepMeta(t, "k")}], y => y != null), '\u00a0· ')`,
                   icon: "=if(k.done, 'checkCircle', 'circle')" as never,
                   iconColor: "=if(k.done, 'green', 'ink3')" as never,
                   onTap: [act.haptic("selection"), act.http({ method: "POST", path: "/api/prep/tick", body: { step: "=k.id", on: "=not k.done" } as never, refresh: ["x"], catch: failed(t) })],
@@ -136,7 +136,7 @@ export function prepScreen(t: Translator, s: Settings, u: U, p: MealPrep): Scree
               when(
                 `=${X} != null and not ${X}.empty`,
                 card([
-                  text(`=${portions(`${X}.portions`)} + ' · ' + ${energyText(u, `${X}.kcal / ${X}.portions`)} + ' ' + ${lit(u.eu)} + ' · ' + ${fill(t.t("nutrition.prep.protein", "{n} g protein each", holes("n")), { n: gramsText(`${X}.protein / ${X}.portions`) }).slice(1)}`, { style: "subheadline", color: "ink2" }),
+                  text(`=${portions(`${X}.portions`)} + ' · ' + ${energyText(u, `${X}.kcal / ${X}.portions`)} + ' ' + ${lit(u.eu)} + ' · ' + ${fill(t.t("nutrition.prep.protein", "{n}\u00a0g protein each", holes("n")), { n: gramsText(`${X}.protein / ${X}.portions`) }).slice(1)}`, { style: "subheadline", color: "ink2" }),
                   button(t.t("nutrition.prep.shop", "What to buy"), act.navigate("/api/ui/shopping?list=prep"), { style: "primary", width: "fill", icon: "cart" }),
                   button(
                     t.t("nutrition.prep.to_plan", "Put them on my meal plan"),

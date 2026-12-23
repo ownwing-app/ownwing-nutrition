@@ -24,12 +24,30 @@ replaces: `.agents/design/features.md`.
 | Targets and the coach | `src/targets.ts`, `src/expenditure.ts` |
 | The food database (USDA FoodData Central, public domain), Open Food Facts (ODbL), barcodes (read live by OwnWing's `scanner` block) | `scripts/build-catalog.ts` (`npm run catalog`), `src/foods.ts`, `src/off.ts`, `barcodeScreen` |
 | Fasting's live activity and its notification | `src/live.ts` (`GET /api/live`), `src/notify.ts` |
-| Its MCP server for AI apps (`nutrition_*` tools: log a meal, look a food up, the day, the week) | `src/mcp.ts`, mounted at the manifest's `mcp.path` |
+| Its MCP server for AI apps (`nutrition_*` tools: read, add, change and remove the diary, foods, recipes, the meal plan, the prep and its shopping, weight and exercise; § With a coding agent) | `src/mcp.ts`, mounted at the manifest's `mcp.path` |
 | What OwnWing's Home search finds in it | `GET /api/search` in `src/app.ts` |
 | Its data: `/users/<username>/Nutrition/` (each person's `nutrition.db` and photos); `/data/products.db` (products Open Food Facts answered) | `src/db.ts`, `src/foods.ts` |
 | Its words, in the person's language | `src/i18n.ts`, `src/locales/` (written by `tools/scripts/i18n/i18n`) |
 | The launcher icon | `icon.svg` |
 | One container, no published ports | `Dockerfile`, `compose.yaml` |
+
+## With a coding agent
+
+Any agent that speaks MCP reaches Nutrition on its own, with no app open and nothing from this repository, through OwnWing's gateway:
+
+```sh
+claude mcp add --transport http ownwing https://mcp.<domain>/mcp   # Claude Code; then /mcp to sign in
+npx ownwing mcp --login                                            # an agent that only runs local servers: then the command `npx ownwing mcp`
+```
+
+Give it **Nutrition: read and write** when it asks (read alone to only pull data). Its tools are named `nutrition_…`. What it can do:
+
+- read: a day, a history, nutrient reports, foods, recipes, saved meals, the plan, the prep, the shopping list, measurements, fasts, the coach;
+- add and change: `log_food`, `create_recipe`, `update_recipe`, `keep_recipe`, `save_meal`, `log_weight`, `log_exercise`…; `change_meal_plan` and
+  `change_meal_prep` change only what they name, `set_meal_plan` and `set_meal_prep` replace the whole;
+- remove: `delete_entries`, `delete_food` (recipes too), `delete_saved_meal`, `delete_record` (a weigh-in, exercise, measurement or fast).
+
+The gateway is the one door for every OwnWing app (one sign-in, one place to revoke it, each call in the audit log): OwnWing's `docs/mcp.md`.
 
 ## Roles
 

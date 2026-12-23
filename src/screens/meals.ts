@@ -28,7 +28,7 @@ export const stepLines = (notes: string): Block =>
   );
 
 /** "535 kcal · 46 g protein" of a meal in the plan. */
-const numbersOf = (t: Translator, u: U, m: string) => fill(t.t("nutrition.mealplan.numbers", "{kcal} {unit} · {protein} g protein", { ...holes("kcal", "protein"), unit: u.eu }), { kcal: energyText(u, `${m}.kcal`), protein: gramsText(`${m}.protein`) }).slice(1);
+const numbersOf = (t: Translator, u: U, m: string) => fill(t.t("nutrition.mealplan.numbers", "{kcal}\u00a0{unit} · {protein}\u00a0g protein", { ...holes("kcal", "protein"), unit: u.eu }), { kcal: energyText(u, `${m}.kcal`), protein: gramsText(`${m}.protein`) }).slice(1);
 
 /** Meal ids to their names, as an expression map. */
 const mealNames = (t: Translator, s: Settings) => `{${s.meals.map((m) => `${lit(m.id)}: ${lit(mealLabel(t, m))}`).join(", ")}}`;

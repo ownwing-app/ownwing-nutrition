@@ -58,7 +58,7 @@ export function kitchen(n: number): number {
 }
 
 /** The amounts a step says, in braces ("{15 g} of oil"), for `factor` times the recipe. */
-export const scaleText = (text: string, factor: number) => text.replace(/\{(\d+(?:\.\d+)?)([^}]*)\}/g, (_, n: string, unit: string) => `${kitchen(Number(n) * factor)}${unit}`);
+export const scaleText = (text: string, factor: number) => text.replace(/\{(\d+(?:\.\d+)?)([^}]*)\}/g, (_, n: string, unit: string) => `${kitchen(Number(n) * factor)}${unit.replace(/^ /, "\u00a0")}`);
 
 /** How long a step takes for `factor` times the recipe: twice the cutting isn't twice the time, the oven hardly minds. */
 export function stepMinutes(s: Step, factor: number): number {

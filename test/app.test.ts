@@ -495,7 +495,7 @@ describe("screens", () => {
     expect(all).toHaveLength(IDEAS.length);
     const own = IDEAS.find((i) => i.slug === "overnight-oats")!;
     const view = await get("/api/ideas/overnight-oats?portions=6");
-    expect(view.steps[0].text).toContain("300 g of oats");
+    expect(view.steps[0].text).toContain("300\u00a0g of oats");
     expect((await app.request("/api/ideas/nope", { headers: { cookie: session! } })).status).toBe(404);
     const plain = (await write("POST", "/api/recipes", session!, { name: "Oats", servings: own.servings, ingredients: [{ foodId: "usda:169705", grams: 100 }], idea: own.slug, steps: own.steps })).json();
     const { id } = await plain;

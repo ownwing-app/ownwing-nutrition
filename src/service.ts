@@ -1063,18 +1063,22 @@ export class Nutrition {
   }
 
   addToPlan(usr: string, input: z.infer<typeof PlanItemInput>): MealPlan {
+    return this.changePlan(usr, { add: [input], remove: [] });
+  }
+
+  /** Some planned meals taken off and others put on, all or nothing. */
+  changePlan(usr: string, { add, remove }: { add: z.infer<typeof PlanItemInput>[]; remove: string[] }): MealPlan {
     const p = this.storedPlan(usr);
-    const same = (a: PlanItem, b: PlanItem) => a.weekday === b.weekday && a.meal === b.meal && a.savedMealId === b.savedMealId;
-    this.keepPlan(usr, { ...p, items: [...p.items, ...this.planItems(usr, [input]).filter((n) => !p.items.some((i) => same(i, n)))] });
+    if (remove.some((r) => !p.items.some((i) => i.id === r))) throw new NutritionError("not_found");
+    const items = p.items.filter((i) => !remove.includes(i.id));
+    for (const n of this.planItems(usr, add)) if (!items.some((i) => i.weekday === n.weekday && i.meal === n.meal && i.savedMealId === n.savedMealId)) items.push(n);
+    this.keepPlan(usr, { ...p, items });
     this.changed(usr, "foods");
     return this.mealPlan(usr);
   }
 
   removeFromPlan(usr: string, itemId: string) {
-    const p = this.storedPlan(usr);
-    if (!p.items.some((i) => i.id === itemId)) throw new NutritionError("not_found");
-    this.keepPlan(usr, { ...p, items: p.items.filter((i) => i.id !== itemId) });
-    this.changed(usr, "foods");
+    this.changePlan(usr, { add: [], remove: [itemId] });
   }
 
   /** What a day's plan still has to eat: its meals without the ones already in the diary. A day that's over has none. */

@@ -19,6 +19,12 @@
     },
     {
       "platform": "iphone",
+      "screen": "/api/ui/home?tab=meals",
+      "headline": "Pick dinner by the picture",
+      "caption": "Recipes with what to buy, timed steps and how long they keep"
+    },
+    {
+      "platform": "iphone",
       "screen": "/api/ui/add?meal=lunch&tab=recent",
       "headline": "Log a meal in two taps",
       "caption": "Recent foods, favorites, recipes and saved meals"
@@ -48,12 +54,6 @@
       "caption": "Energy, steps and workouts from Apple Health"
     },
     {
-      "platform": "iphone",
-      "screen": "/api/ui/home?tab=nutrients",
-      "headline": "Every nutrient, not just calories",
-      "caption": "Vitamins and minerals against their Daily Values"
-    },
-    {
       "platform": "android",
       "screen": "/api/ui/home?tab=plan",
       "headline": "Targets that adapt each week",
@@ -69,7 +69,7 @@
     "demo": "npm run --silent demo -- \"$OWNWING_STORE_USERS\" preview"
   },
   "generated": {
-    "digest": "585700d2310f21344e74653557520df21226912f65bc0658121fb5add4db66dc",
+    "digest": "2dd18d9c127dc4df4fdcf3d0b99cb91fcc27e4835673209ae894e608cc6820b4",
     "feature": {
       "light": "store/feature-light.webp",
       "dark": "store/feature-dark.webp"
@@ -96,8 +96,8 @@
       {
         "light": "store/shot-4-light.webp",
         "dark": "store/shot-4-dark.webp",
-        "width": 1920,
-        "height": 1200
+        "width": 1080,
+        "height": 1920
       },
       {
         "light": "store/shot-5-light.webp",
@@ -108,12 +108,18 @@
       {
         "light": "store/shot-6-light.webp",
         "dark": "store/shot-6-dark.webp",
-        "width": 1080,
-        "height": 1920
+        "width": 1920,
+        "height": 1200
       },
       {
         "light": "store/shot-7-light.webp",
         "dark": "store/shot-7-dark.webp",
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "light": "store/shot-8-light.webp",
+        "dark": "store/shot-8-dark.webp",
         "width": 1080,
         "height": 1920
       }

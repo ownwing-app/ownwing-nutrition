@@ -39,7 +39,7 @@ describe("a cooking session", () => {
   });
 
   it("scales amounts in braces and time by the work", () => {
-    expect(scaleText("Add {900 g} of beef and {1} egg", 2)).toBe("Add 1800 g of beef and 2 egg");
+    expect(scaleText("Add {900 g} of beef and {1} egg", 2)).toBe("Add 1800\u00a0g of beef and 2 egg");
     expect([1237, 137, 13.4, 2.4, 0.1].map(kitchen)).toEqual([1240, 135, 13, 2.5, 0.25]);
     expect(stepMinutes(step(10, true), 2)).toBe(15);
     expect(stepMinutes(step(20, false, "oven"), 2)).toBe(22);

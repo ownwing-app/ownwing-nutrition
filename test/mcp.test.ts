@@ -5,6 +5,7 @@ import { ResourceUpdatedNotificationSchema } from "@modelcontextprotocol/sdk/typ
 import { testAgentToken, testIssuer } from "@ownwing/sdk/testing";
 import { configFromEnv } from "../src/config.js";
 import { Catalog, type Food } from "../src/foods.js";
+import { ideaOf } from "../src/ideas.js";
 import { createNutritionMcp } from "../src/mcp.js";
 import { OffBusyError } from "../src/off.js";
 import { daySummary } from "../src/reports.js";
@@ -68,6 +69,9 @@ async function agent(o: { scope?: string; access?: "read" | "write"; sub?: strin
   await client.connect(transport);
   const call = async (name: string, args: Record<string, unknown> = {}) => {
     const r = await client.callTool({ name, arguments: args });
+    // an answer that isn't what the tool declares: the agent sees an error though the work was done
+    const said = JSON.stringify(r.content);
+    if (r.isError && /output validation/i.test(said)) throw new Error(`${name}: ${said}`);
     return { error: r.isError ? ((r.structuredContent as { error?: { code: string } } | undefined)?.error?.code ?? "invalid_input") : null, message: (r.structuredContent as any)?.error?.message as string | undefined, data: r.structuredContent as any };
   };
   return { client, call, updated };
@@ -88,11 +92,11 @@ describe("Nutrition's MCP server", () => {
     const { client } = await agent();
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name);
-    for (const n of ["get_day", "search_foods", "search_open_food_facts", "lookup_barcode", "get_food", "recent_foods", "frequent_foods", "list_my_foods", "list_saved_meals", "list_recipes", "get_recipe", "get_meal_prep", "get_history", "nutrient_report", "get_settings", "weekly_checkin", "list_nutrients", "get_fasting", "log_food", "attach_meal_photo", "update_entry", "delete_entries", "copy_meal", "move_entries", "create_food", "update_food", "create_recipe", "update_recipe", "save_meal", "update_saved_meal", "get_meal_plan", "set_meal_plan", "get_shopping_list", "log_saved_meal", "set_favorite", "log_weight", "log_measurement", "log_water", "log_exercise", "start_fast", "end_fast", "set_day", "update_settings", "apply_checkin"]) expect(names).toContain(n);
+    for (const n of ["get_day", "search_foods", "search_open_food_facts", "lookup_barcode", "get_food", "recent_foods", "frequent_foods", "list_my_foods", "list_saved_meals", "list_recipes", "get_recipe", "get_meal_prep", "get_history", "nutrient_report", "get_settings", "weekly_checkin", "list_nutrients", "get_fasting", "log_food", "attach_meal_photo", "update_entry", "delete_entries", "copy_meal", "move_entries", "create_food", "update_food", "create_recipe", "update_recipe", "save_meal", "update_saved_meal", "get_meal_plan", "set_meal_plan", "change_meal_plan", "change_meal_prep", "put_prep_on_meal_plan", "tick_shopping", "keep_recipe", "delete_food", "delete_saved_meal", "delete_record", "list_measurements", "get_shopping_list", "log_saved_meal", "set_favorite", "log_weight", "log_measurement", "log_water", "log_exercise", "start_fast", "end_fast", "set_day", "update_settings", "apply_checkin"]) expect(names).toContain(n);
     const by = Object.fromEntries(tools.map((t) => [t.name, t]));
     expect(by.get_day!.annotations?.readOnlyHint).toBe(true);
     expect(by.get_day!.outputSchema).toBeTruthy();
-    expect(by.delete_entries!.annotations).toMatchObject({ destructiveHint: true });
+    for (const n of names.filter((n) => n.startsWith("delete_"))) expect(by[n]!.annotations).toMatchObject({ destructiveHint: true });
     expect(by.set_favorite!.annotations).toMatchObject({ idempotentHint: true });
     expect(by.log_food!.inputSchema.properties).toHaveProperty("items");
     expect(client.getInstructions()).toContain("log_food");
@@ -282,16 +286,93 @@ describe("Nutrition's MCP server", () => {
     expect((await call("set_meal_plan", { items: [{ weekdays: [1], meal: "dinner", saved_meal_id: "nope" }] })).error).toBe("not_found");
   });
 
+  it("adjusts a plan and a prep piece by piece, and removes what it made", async () => {
+    const { call } = await agent();
+    const recipe = async (name: string) => (await call("create_recipe", { name, servings: 4, steps: [{ text: "Simmer", minutes: 30, hands: false, uses: "stove" }], ingredients: [{ food_id: "usda:1", grams: 400 }] })).data.food.id as string;
+    const [stew, soup] = [await recipe("Stew"), await recipe("Soup")];
+    const meal = (await call("save_meal", { name: "Oat bowl", items: [{ food_id: "usda:1", grams: 80 }] })).data.saved_meal.id as string;
+
+    // the plan: one meal swapped, the rest stays; an unknown id changes nothing
+    const plan = (await call("change_meal_plan", { add: [{ weekdays: [1, 2], meal: "breakfast", saved_meal_id: meal }, { weekdays: [1], meal: "dinner", saved_meal_id: stew }] })).data;
+    expect(plan.days.map((d: any) => d.items.length)).toEqual([2, 1, 0, 0, 0, 0, 0]);
+    const dinner = plan.days[0].items.find((i: any) => i.meal === "dinner").id;
+    expect((await call("change_meal_plan", { remove: [dinner, "nope"] })).error).toBe("not_found");
+    const swapped = (await call("change_meal_plan", { remove: [dinner], add: [{ weekdays: [1], meal: "dinner", saved_meal_id: soup }] })).data;
+    expect(swapped.days[0].items.map((i: any) => i.name)).toEqual(["Oat bowl", "Soup"]);
+    expect(swapped.days[1].items).toHaveLength(1);
+
+    // the prep: its days, dishes and portions
+    await call("set_meal_prep", { start: "2026-12-21", days: 5, items: [{ recipe: stew }] });
+    const prep = (await call("change_meal_prep", { days: 3, add: [soup], change: [{ recipe: soup, portions: 2, meal: "dinner" }] })).data;
+    expect(prep).toMatchObject({ days: 3, items: [{ recipe: stew, portions: 3 }, { recipe: soup, portions: 2, meal: "dinner" }] });
+    expect((await call("change_meal_prep", { days: 9, remove: ["recipe:nope"] })).error).toBe("not_found");
+    expect((await call("change_meal_prep", { remove: [stew], freeze: false })).data).toMatchObject({ days: 3, freeze: false, items: [{ recipe: soup }] });
+    expect((await call("put_prep_on_meal_plan")).data.days[0].items.map((i: any) => i.name)).toContain("Soup");
+
+    // the shopping list
+    const name = (await call("get_shopping_list", { list: "prep" })).data.items[0].name;
+    expect((await call("tick_shopping", { names: [name], list: "prep" })).data).toEqual({ ticked: 1, left: 0 });
+    expect((await call("get_shopping_list", { list: "prep" })).data.items[0].done).toBe(true);
+    expect((await call("tick_shopping", { names: ["Gold"], list: "prep" })).error).toBe("not_found");
+
+    // a built-in recipe made theirs, then changed
+    for (const i of ideaOf("harira")!.ingredients) catalog.saveProduct(food({ id: i.foodId!, source: "usda", name: i.name!, per100: { kcal: 100 } }));
+    const kept = (await call("keep_recipe", { ref: "harira" })).data;
+    expect((await call("keep_recipe", { ref: "harira" })).data).toEqual(kept);
+    expect((await call("update_recipe", { recipe_id: kept.recipe_id, name: "My harira", servings: 4, ingredients: [{ food_id: "usda:1", grams: 200 }] })).data.food.name).toBe("My harira");
+
+    // removing
+    expect((await call("delete_food", { food_id: stew })).data).toEqual({ deleted: stew });
+    expect((await call("list_recipes")).data.recipes.some((r: any) => r.food_id === stew)).toBe(false);
+    expect((await call("delete_food", { food_id: "usda:1" })).error).toBe("not_found");
+    await call("delete_saved_meal", { saved_meal_id: meal });
+    expect((await call("list_saved_meals")).data.meals.some((m: any) => m.id === meal)).toBe(false);
+    expect((await call("get_meal_plan")).data.days[1].items.some((i: any) => i.name === "Oat bowl")).toBe(false);
+    const run = (await call("log_exercise", { name: "Run", kcal: 300 })).data;
+    await call("log_weight", { day: "2026-12-20", kg: 80 });
+    await call("log_measurement", { day: "2026-12-20", kind: "waist", cm: 90 });
+    const waist = (await call("list_measurements")).data.measurements[0];
+    expect(waist).toMatchObject({ kind: "waist", cm: 90 });
+    for (const [kind, id] of [["exercise", run.id], ["weight", "2026-12-20"], ["measurement", waist.id]]) {
+      expect((await call("delete_record", { kind, id })).error).toBeNull();
+      expect((await call("delete_record", { kind, id })).error).toBe("not_found");
+    }
+    expect((await call("list_measurements")).data.measurements).toEqual([]);
+
+    // an agent that may only read can't
+    const reader = await agent({ access: "read" });
+    expect((await reader.call("delete_food", { food_id: soup }).catch(() => ({ error: "refused" }))).error).toBeTruthy();
+  });
+
+  it("answers every read tool as it declares, on an empty and a filled account", async () => {
+    const { client, call } = await agent();
+    const args: Record<string, Record<string, unknown>> = { list_my_foods: { kind: "recipe" }, search_foods: { query: "oat" }, search_open_food_facts: { query: "oat" }, lookup_barcode: { barcode: BAR.barcode! }, get_food: { food_id: "usda:1" }, get_recipe: { ref: "harira" }, get_history: { from: "2026-12-14", to: "2026-12-20" }, nutrient_report: { from: "2026-12-14", to: "2026-12-20" } };
+    const reads = (await client.listTools()).tools.filter((t) => t.annotations?.readOnlyHint).map((t) => t.name);
+    const all = async () => {
+      for (const n of reads) expect([n, (await call(n, args[n] ?? {})).error]).toEqual([n, null]);
+    };
+    await all();
+    await call("log_food", { items: [{ food_id: "usda:1", grams: 80 }] });
+    await call("log_weight", { kg: 80 });
+    await call("log_water", { ml: 250 });
+    await call("log_exercise", { name: "Run", kcal: 300, minutes: 30, steps: 4000 });
+    await call("start_fast", { target_hours: 16 });
+    await call("end_fast");
+    const meal = (await call("save_meal", { name: "Oats", items: [{ food_id: "usda:1", grams: 80 }] })).data.saved_meal.id;
+    await call("change_meal_plan", { add: [{ weekdays: [7], meal: "lunch", saved_meal_id: meal }] });
+    await all();
+  });
+
   it("sets a meal prep from recipes, and gives its timeline and shopping", async () => {
     const { call } = await agent();
     const recipe = (await call("create_recipe", { name: "Stew", servings: 4, category: "main", fridge_days: 3, freezer_days: 60, steps: [{ text: "Chop {400 g} of oats", minutes: 10, hands: true }, { text: "Simmer", minutes: 30, hands: false, uses: "stove" }], ingredients: [{ food_id: "usda:1", grams: 400 }] })).data.food;
     const listed = (await call("list_recipes")).data.recipes;
     expect(listed.find((r: any) => r.food_id === recipe.id)).toMatchObject({ ref: recipe.id, minutes: 40, hands_on_minutes: 10, has_picture: false });
     expect(listed.length).toBeGreaterThan(10);
-    expect((await call("get_recipe", { ref: recipe.id, portions: 8 })).data).toMatchObject({ portions: 8, ingredients: [{ amount: 800, unit: "g" }], steps: [{ text: "Chop 800 g of oats" }, { uses: "stove" }] });
+    expect((await call("get_recipe", { ref: recipe.id, portions: 8 })).data).toMatchObject({ portions: 8, ingredients: [{ amount: 800, unit: "g" }], steps: [{ text: "Chop 800\u00a0g of oats" }, { uses: "stove" }] });
     const prep = (await call("set_meal_prep", { start: "2026-12-21", days: 5, items: [{ recipe: recipe.id }] })).data;
     expect(prep).toMatchObject({ end: "2026-12-25", portions: 5, items: [{ portions: 5, meal: "lunch" }], sessions: [{ day: "2026-12-20", dishes: [{ fridge: 3, freezer: 2, eat_by: "2026-12-23" }] }] });
-    expect(prep.sessions[0].steps.map((x: any) => x.text)).toEqual(["Chop 500 g of oats", "Simmer"]);
+    expect(prep.sessions[0].steps.map((x: any) => x.text)).toEqual(["Chop 500\u00a0g of oats", "Simmer"]);
     expect((await call("get_shopping_list", { list: "prep" })).data.items).toMatchObject([{ amount: 500, unit: "g" }]);
     // a new version without its steps keeps them
     await call("update_recipe", { recipe_id: recipe.id, name: "Stew", servings: 4, ingredients: [{ food_id: "usda:1", grams: 200 }] });

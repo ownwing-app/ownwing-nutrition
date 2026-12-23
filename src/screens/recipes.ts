@@ -1,7 +1,7 @@
 import { act, button, empty, expr, field, form, grid, hstack, icon, image, list, repeat, row, screen, section, text, vstack, when, type Action, type Block, type ScreenDocument } from "@ownwing/sdk/ui";
 import type { Translator } from "@ownwing/sdk/i18n";
 import { RECIPE_KINDS, type RecipeKind, type RecipeView, type Settings } from "../service.js";
-import { MACRO_COLOR, WIDE, amountText, card, cardHeader, energyText, failed, fill, gramsText, holes, lit, mealOptions, nutrientName, split, wideColumn, type U } from "./kit.js";
+import { MACRO_COLOR, NARROW, WIDE, amountText, card, cardHeader, energyText, failed, fill, gramsText, holes, lit, mealOptions, nutrientName, split, wideColumn, type U } from "./kit.js";
 
 /**
  * The Meals place (the way to the week, the meal prep and the shopping list, then the recipes as pictures), a recipe
@@ -31,7 +31,7 @@ export const picture = (src: string, props: Record<string, unknown>): Block =>
   );
 
 /** "612 kcal · 48 g protein" */
-const numbers = (t: Translator, u: U, x: string) => fill(t.t("nutrition.mealplan.numbers", "{kcal} {unit} · {protein} g protein", { ...holes("kcal", "protein"), unit: u.eu }), { kcal: energyText(u, `${x}.kcal`), protein: gramsText(`${x}.protein`) });
+const numbers = (t: Translator, u: U, x: string) => fill(t.t("nutrition.mealplan.numbers", "{kcal}\u00a0{unit} · {protein}\u00a0g protein", { ...holes("kcal", "protein"), unit: u.eu }), { kcal: energyText(u, `${x}.kcal`), protein: gramsText(`${x}.protein`) });
 
 export const mealsState = { kind: "all" };
 export const mealsSource = { url: "/api/gallery", on: ["changed"] };
@@ -47,7 +47,7 @@ export function mealsTab(t: Translator, u: U): Block {
       picture("x.image", { aspectRatio: 4 / 3, width: "fill" }),
       vstack(
         [
-          text("=x.name", { style: "subheadline", weight: "semibold", lines: 2 }),
+          text("=x.name", { style: "subheadline", weight: "semibold", lines: 3 }),
           text(numbers(t, u, "x"), { style: "caption", color: "ink2", lines: 1 }),
           text(`=${minutesText("x.minutes")} + if(x.freezerDays > 0, ${lit(` · ${t.t("nutrition.recipe.freezes", "freezes")}`)}, '')`, { style: "caption", color: "ink2", lines: 1, if: "=x.minutes > 0" }),
         ],
@@ -65,7 +65,7 @@ export function mealsTab(t: Translator, u: U): Block {
           [
             section([
               place(t.t("nutrition.mealplan.title", "Meal plan"), t.t("nutrition.mealplan.sub", "What to eat each day, how to make it, what to prepare"), "calendar", "indigo", "/api/ui/meal-plan"),
-              place(t.t("nutrition.prep.title", "Meal prep"), t.t("nutrition.prep.sub", "Cook once for several days: amounts, shopping and steps worked out"), "timer", "orange", "/api/ui/prep"),
+              place(t.t("nutrition.prep.title", "Meal prep"), t.t("nutrition.prep.sub", "Cook once for several days, all worked out"), "timer", "orange", "/api/ui/prep"),
               place(t.t("nutrition.shopping.title", "Shopping list"), t.t("nutrition.shopping.sub", "What your week or your meal prep needs"), "cart", "green", "/api/ui/shopping"),
             ]),
           ],
@@ -102,7 +102,7 @@ export function mealsTab(t: Translator, u: U): Block {
 
 /** A step of a recipe or of a prep: how long, on what heat, and whether it needs you. */
 export const stepMeta = (t: Translator, s: string) =>
-  `join(filter([${minutesText(`${s}.minutes`)}, if(${s}.uses == 'oven', ${lit(t.t("nutrition.step.oven", "oven"))} + if(${s}.temp != null, ' ' + formatNumber(${s}.temp) + ' °C', ''), null), if(${s}.uses == 'stove', ${lit(t.t("nutrition.step.stove", "stove"))}, null), if(${s}.hands, null, ${lit(t.t("nutrition.step.alone", "goes on by itself"))})], x => x != null), ' · ')`;
+  `join(filter([${minutesText(`${s}.minutes`)}, if(${s}.uses == 'oven', ${lit(t.t("nutrition.step.oven", "oven"))} + if(${s}.temp != null, ' ' + formatNumber(${s}.temp) + ' °C', ''), null), if(${s}.uses == 'stove', ${lit(t.t("nutrition.step.stove", "stove"))}, null), if(${s}.hands, null, ${lit(t.t("nutrition.step.alone", "goes on by itself"))})], x => x != null), '\u00a0· ')`;
 
 /** A recipe, for the portions chosen. `v.id` null: a built-in one, the person's once kept. */
 export function recipeScreen(t: Translator, u: U, v: RecipeView, credit: { by: string; license: string; page: string } | null): ScreenDocument {
@@ -135,6 +135,8 @@ export function recipeScreen(t: Translator, u: U, v: RecipeView, credit: { by: s
             [
               ...(v.image ? [image({ src: `=coalesce(${R}.image, ${lit(v.image)})`, alt: v.name, fit: "fill", aspectRatio: 4 / 3, width: "fill", cornerRadius: "card", clip: true } as never)] : []),
               card([
+                // a phone's title bar cuts a long name: here it is whole
+                text(v.name, { style: "title3", weight: "semibold", if: `=${NARROW}` }),
                 text(t.t("nutrition.recipe.per_serving", "One serving"), { style: "footnote", color: "ink2" }),
                 hstack(
                   [
