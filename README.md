@@ -1,4 +1,17 @@
-# Nutrition
+<p align="center">
+  <img src="icon.svg" width="96" alt="">
+</p>
+
+<h1 align="center">Nutrition</h1>
+
+<p align="center">Eat well, privately, on every device. A <a href="https://ownwing.app/apps/">community app</a> for <a href="https://github.com/ownwing-app/ownwing">OwnWing</a>.</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="store/feature-dark.webp">
+    <img src="store/feature-light.webp" width="820" alt="Nutrition on a phone: meals, a plan for the week and recipes with pictures">
+  </picture>
+</p>
 
 A private food, calorie and nutrient tracker for OwnWing: a food diary by meal, the USDA food database built in and
 Open Food Facts on a tap, barcodes, recipes with pictures, meal prep and shopping lists, saved meals, 45 nutrients against their Daily Values, weigh-ins with a
@@ -10,7 +23,7 @@ product up.
 Add it to your OwnWing, from its folder:
 
 ```sh
-./ownwing ext add https://github.com/ownwing-app/ownwing-nutrition.git
+./ownwing ext add nutrition
 ./ownwing up
 ```
 
