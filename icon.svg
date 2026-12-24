@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <!-- Nutrition: a whole apple with its stem, the leaf on the stem the pale accent, a shine cut out of its shoulder.
-       The family's rules: the ownwing-icons skill. -->
-  <defs>
-    <linearGradient id="gnutrition" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62C173"/><stop offset="1" stop-color="#317D3F"/></linearGradient>
-    <mask id="shine"><rect width="120" height="120" fill="#fff"/><path d="M38 62C38 56 41 52 46 50" stroke="#000" stroke-width="6" stroke-linecap="round" fill="none"/></mask>
-  </defs>
-  <rect width="120" height="120" rx="28" fill="url(#gnutrition)"/>
-  <path mask="url(#shine)" fill="#FFFFFF" d="M60 48C52 42 40 40 32 46C22 54 21 70 26 82C31 95 41 104 51 103C55 102.5 57 101 60 101C63 101 65 102.5 69 103C79 104 89 95 94 82C99 70 98 54 88 46C80 40 68 42 60 48Z"/>
-  <path d="M60 46C60 38 60.5 33 62 27" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none"/>
-  <path d="M64 30C67 21 76 16 88 17C86 28 77 33 64 30Z" fill="#D8F3DD"/>
-</svg>
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="2.300" y="2.300" width="115.400" height="115.400" rx="28" fill="#FF9A3D" stroke="#14183D" stroke-width="4.6"/><g transform="translate(60 60) rotate(0) scale(1 1)"><g transform="scale(1)"><path d="M0 -14C-9 -23 -34 -21 -34 7C-34 27 -15 40 0 33C15 40 34 27 34 7C34 -21 9 -23 0 -14Z" fill="#fff" stroke="#14183D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M1 -17C0 -32 11 -40 25 -40C26 -26 16 -16 1 -17Z" fill="#2DBE8D" stroke="#14183D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg>

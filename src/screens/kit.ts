@@ -229,7 +229,7 @@ export const unitLabel = (t: Translator, id: NutrientId, u: U): string => {
 export const nutrientNameMap = (t: Translator, ids: readonly NutrientId[]) => `{${ids.map((id) => `${id}: ${lit(nutrientName(t, id))}`).join(", ")}}`;
 
 /** The colours of the macros, everywhere. */
-export const MACRO_COLOR = { kcal: "accent", protein: "blue", carbs: "orange", fat: "purple", fiber: "green" } as const;
+export const MACRO_COLOR = { kcal: "accent", protein: "blue", carbs: "yellow", fat: "purple", fiber: "green" } as const;
 
 /** A thin bar: `value` of `max` filled with `color`, red past the end when `limit`. */
 export function bar(value: string, max: string, color: Color, height = 6): Block {

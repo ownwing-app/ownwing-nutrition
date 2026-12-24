@@ -87,7 +87,7 @@ export function progressTab(t: Translator, s: Settings, u: U): Block {
       series: "=item.s",
       stacked: true,
       xType: "date",
-      colors: ["accent", "orange"],
+      colors: ["accent", "blue"],
       height: 200,
       a11y: { label: t.t("nutrition.progress.calories.chart", "Calories eaten each day") },
     }),
@@ -105,7 +105,7 @@ export function progressTab(t: Translator, s: Settings, u: U): Block {
       x: "=item.day",
       y: "=item.v",
       xType: "date",
-      colors: ["orange"],
+      colors: ["blue"],
       yMin: `=floor((min(map(${exp}, p => p.v)) - 150) / 100) * 100`,
       yMax: `=ceil((max(map(${exp}, p => p.v)) + 150) / 100) * 100`,
       height: 170,
@@ -115,7 +115,7 @@ export function progressTab(t: Translator, s: Settings, u: U): Block {
     vstack(
       [
         hstack([text(t.t("nutrition.progress.confidence.label", "Confidence"), { style: "footnote", color: "ink2", grow: 1 }), text(`=formatNumber(coalesce(${H}.confidence, 0), {style: 'percent'})`, { style: "footnote", weight: "semibold", monospacedDigits: true })], { spacing: "sm" }),
-        bar(`coalesce(${H}.confidence, 0)`, "1", "orange"),
+        bar(`coalesce(${H}.confidence, 0)`, "1", "blue"),
         text(t.t("nutrition.progress.confidence.text", "It starts from a formula and trusts your data more as you log full days and weigh in: about four weeks to be sure."), { style: "caption", color: "ink3" }),
       ],
       { spacing: "xs", align: "stretch" },

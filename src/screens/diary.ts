@@ -168,7 +168,7 @@ function weekCard(t: Translator, u: U, props: Record<string, unknown> = {}): Blo
         y: "=item.v",
         series: "=item.s",
         stacked: true,
-        colors: ["accent", "orange"],
+        colors: ["accent", "blue"],
         height: 150,
         a11y: { label: t.t("nutrition.week.chart", "Calories eaten each of the last seven days") },
       }),
