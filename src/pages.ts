@@ -10,8 +10,8 @@ import { MOMENT } from "./moment.js";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Why the page is here, which says the bird on it: Owen asleep or thinking, Luna at a locked door. */
-const BIRDS = { failed: MOMENT.sleep, offline: MOMENT.sleep, expired: MOMENT.think, info: MOMENT.think, locked: MOMENT.luna } as const;
+/** Why the page is here, which says the bird on it: the page being mended, the plug out, the sand run through, Luna at the gate. */
+const BIRDS = { failed: MOMENT.failed, offline: MOMENT.offline, expired: MOMENT.expired, info: MOMENT.expired, locked: MOMENT.locked } as const;
 
 export type Problem = {
   symbol: keyof typeof BIRDS;
