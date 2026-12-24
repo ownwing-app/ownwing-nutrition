@@ -456,12 +456,12 @@ export function nutrientScreen(t: Translator, u: U, id: NutrientId, day: string,
     body: {
       type: "scroll",
       children: [
-        column([
-          segmentedFill("span", [
+        wideColumn([
+          { ...segmentedFill("span", [
             { value: "week", label: t.t("nutrition.span.week", "7 days") },
             { value: "month", label: t.t("nutrition.span.month", "30 days") },
-          ]),
-          card([
+          ]), maxWidth: 520, alignSelf: "center" } as Block,
+          split([card([
             cardHeader(
               t.t("nutrition.nutrient.average", "Daily average"),
               `=if(${R}.target == null, null, ${fill(t.t("nutrition.nutrient.target", "Target {target} {unit}", { ...holes("target"), unit }), { target: num(`${R}.target`) }).slice(1)})`,
@@ -477,8 +477,7 @@ export function nutrientScreen(t: Translator, u: U, id: NutrientId, day: string,
               height: 180,
               a11y: { label: t.t("nutrition.nutrient.chart", "How much each day gave") },
             }),
-          ]),
-          list(
+          ])], [list(
             [
               section(
                 [
@@ -504,7 +503,7 @@ export function nutrientScreen(t: Translator, u: U, id: NutrientId, day: string,
               ),
             ],
             { style: "insetGrouped" },
-          ),
+          )], [7, 5]),
         ]),
       ],
     } as Block,
@@ -528,11 +527,11 @@ export function activityScreen(t: Translator, u: U): ScreenDocument {
       type: "scroll",
       onRefresh: act.refresh(["a"]),
       children: [
-        column([
-          segmentedFill("span", [
+        wideColumn([
+          { ...segmentedFill("span", [
             { value: "week", label: t.t("nutrition.span.week", "7 days") },
             { value: "month", label: t.t("nutrition.span.month", "30 days") },
-          ]),
+          ]), maxWidth: 520, alignSelf: "center" } as Block,
           when(
             `=${none}`,
             card([
@@ -540,7 +539,7 @@ export function activityScreen(t: Translator, u: U): ScreenDocument {
               text(t.t("nutrition.activity.empty", "On your iPhone, open OwnWing, then Settings › Health, and turn Nutrition on. What your phone and watch say you burned, your steps, workouts and weight then arrive here by themselves."), { style: "subheadline", color: "ink2" }),
             ]),
           ),
-          when(
+          split([when(
             some,
             card([
               cardHeader(
@@ -562,8 +561,7 @@ export function activityScreen(t: Translator, u: U): ScreenDocument {
                 a11y: { label: t.t("nutrition.activity.chart", "What each day burned") },
               }),
             ]),
-          ),
-          when(
+          )], [when(
             some,
             card([
               cardHeader(t.t("nutrition.activity.steps.title", "Steps"), undefined, figure(`=if(${A}.averages.steps == null, '—', formatNumber(${A}.averages.steps))`, "", t.t("nutrition.nutrient.average", "Daily average"), "end", "green")),
@@ -605,7 +603,7 @@ export function activityScreen(t: Translator, u: U): ScreenDocument {
               ),
             ],
             { style: "insetGrouped" },
-          ),
+          )], [7, 5]),
         ]),
       ],
     } as Block,

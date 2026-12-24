@@ -40,8 +40,20 @@ export function mealsTab(t: Translator, u: U): Block {
   const G = "coalesce(data.g.items, [])";
   const shown = `filter(${G}, x => state.kind == 'all' or x.category == state.kind)`;
   const kinds = [{ value: "all", label: t.t("nutrition.kind.all", "All") }, ...RECIPE_KINDS.map((k) => ({ value: k as string, label: kindName(t, k) }))];
-  const place = (title: string, sub: string, glyph: "calendar" | "timer" | "cart", color: "indigo" | "orange" | "green", to: string) =>
-    row({ title, subtitle: sub, icon: glyph, iconColor: color, accessory: "chevron", onTap: act.navigate(to) });
+  const PLACES = [
+    { title: t.t("nutrition.mealplan.title", "Meal plan"), sub: t.t("nutrition.mealplan.sub", "What to eat each day, how to make it, what to prepare"), icon: "calendar", color: "indigo", to: "/api/ui/meal-plan" },
+    { title: t.t("nutrition.prep.title", "Meal prep"), sub: t.t("nutrition.prep.sub", "Cook once for several days, all worked out"), icon: "timer", color: "orange", to: "/api/ui/prep" },
+    { title: t.t("nutrition.shopping.title", "Shopping list"), sub: t.t("nutrition.shopping.sub", "What your week or your meal prep needs"), icon: "cart", color: "green", to: "/api/ui/shopping" },
+  ] as const;
+  // three cards across in a wide window, a list below it
+  const placeCard = (p: (typeof PLACES)[number]) =>
+    hstack(
+      [
+        icon(p.icon, { size: 24, color: p.color }),
+        vstack([text(p.title, { style: "headline", lines: 1 }), text(p.sub, { style: "footnote", color: "ink2", lines: 2 })], { spacing: "xxs", align: "start", grow: 1 }),
+      ],
+      { spacing: "md", align: "top", padding: "lg", background: "surface", cornerRadius: "card", height: "fill", a11y: { label: p.title, role: "button" }, onTap: act.navigate(p.to) } as never,
+    );
   const dish = vstack(
     [
       picture("x.image", { aspectRatio: 4 / 3, width: "fill" }),
@@ -61,15 +73,10 @@ export function mealsTab(t: Translator, u: U): Block {
     onRefresh: act.refresh(["g"]),
     children: [
       wideColumn([
-        list(
-          [
-            section([
-              place(t.t("nutrition.mealplan.title", "Meal plan"), t.t("nutrition.mealplan.sub", "What to eat each day, how to make it, what to prepare"), "calendar", "indigo", "/api/ui/meal-plan"),
-              place(t.t("nutrition.prep.title", "Meal prep"), t.t("nutrition.prep.sub", "Cook once for several days, all worked out"), "timer", "orange", "/api/ui/prep"),
-              place(t.t("nutrition.shopping.title", "Shopping list"), t.t("nutrition.shopping.sub", "What your week or your meal prep needs"), "cart", "green", "/api/ui/shopping"),
-            ]),
-          ],
-          { style: "insetGrouped" },
+        when(
+          `=${WIDE}`,
+          { type: "grid", columns: 3, spacing: "lg", rowSpacing: "lg", children: PLACES.map(placeCard) } as Block,
+          list([section(PLACES.map((p) => row({ title: p.title, subtitle: p.sub, icon: p.icon, iconColor: p.color, accessory: "chevron", onTap: act.navigate(p.to) })))], { style: "insetGrouped" }),
         ),
         vstack(
           [
